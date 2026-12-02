@@ -45,6 +45,8 @@ interface ProfileAvatarProps {
     userId?: string; // ID de l'utilisateur pour charger les personnalisations
     customization?: ProfileCustomization; // Personnalisations passées en props
     role?: string; // Rôle de l'utilisateur pour afficher l'icône
+    /** size=large : ne pas afficher le pseudo sous l'avatar (la page l'affiche déjà en titre) */
+    hideName?: boolean;
 }
 
 const sizeClasses = {
@@ -74,6 +76,7 @@ const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
     userId,
     customization: propCustomization,
     role,
+    hideName = false,
 }) => {
     const [customization, setCustomization] = useState<ProfileCustomization | null>(null);
     const [loading, setLoading] = useState(false);
@@ -298,7 +301,7 @@ const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
     const prestigeInfo = getPrestigeInfo(points);
 
     // Nom d'utilisateur (affiché en dehors du contour quand size=large)
-    const usernameContent = size === "large" && (
+    const usernameContent = size === "large" && !hideName && (
         <div className="mt-3 text-center">
             <div
                 className="font-bold text-xl flex items-center justify-center gap-2"
