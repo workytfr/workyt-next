@@ -1,12 +1,179 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, type ReactNode } from "react";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import { signIn } from "next-auth/react";
 import { FaDiscord } from "react-icons/fa";
+import { Eye, EyeOff, Loader2, ArrowLeft, ArrowRight } from "lucide-react";
 import PrivacyConsent from "./PrivacyConsent";
 import Foxy from "@/components/foxy/Foxy";
+import OnboardingStep from "./OnboardingStep";
+
+import { SIGNUP_POINTS } from "@/lib/signupPoints";
+
+const INPUT_CLASS = "h-11 rounded-xl bg-white focus-visible:ring-2 focus-visible:ring-orange-500/25 focus-visible:border-orange-500";
+
+type Mode = "login" | "register" | "forgot";
+type Notice = { kind: "error" | "success"; text: string } | null;
+
+function Field({ label, htmlFor, aside, hint, error, children }: {
+    label: string;
+    htmlFor: string;
+    aside?: ReactNode;
+    hint?: ReactNode;
+    error?: string;
+    children: ReactNode;
+}) {
+    return (
+        <div className="space-y-1.5">
+            <div className="flex items-baseline justify-between gap-2">
+                <label htmlFor={htmlFor} className="text-sm font-medium text-gray-800">{label}</label>
+                {aside}
+            </div>
+            {children}
+            {error ? (
+                <p className="text-xs text-red-600" role="alert">{error}</p>
+            ) : hint ? (
+                <div className="text-xs text-gray-500">{hint}</div>
+            ) : null}
+        </div>
+    );
+}
+
+function PasswordInput({ id, value, onChange, autoComplete, disabled, minLength }: {
+    id: string;
+    value: string;
+    onChange: (v: string) => void;
+    autoComplete: string;
+    disabled?: boolean;
+    minLength?: number;
+}) {
+    const [visible, setVisible] = useState(false);
+    return (
+        <div className="relative">
+            <Input
+                id={id}
+                type={visible ? "text" : "password"}
+                value={value}
+                onChange={(e) => onChange(e.target.value)}
+                autoComplete={autoComplete}
+                required
+                minLength={minLength}
+                disabled={disabled}
+                className={`${INPUT_CLASS} pr-11`}
+            />
+            <button
+                type="button"
+                onClick={() => setVisible((v) => !v)}
+                className="absolute right-1 top-1/2 -translate-y-1/2 grid size-9 place-items-center rounded-lg text-gray-500 hover:text-gray-800"
+                aria-label={visible ? "Masquer le mot de passe" : "Afficher le mot de passe"}
+                aria-pressed={visible}
+            >
+                {visible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
+        </div>
+    );
+}
+
+/** Compteur qui monte de 0 à `to`, en décélérant (vu une seule fois : on peut se le permettre). */
+function useCountUp(to: number, duration = 900, delay = 250) {
+    const [reduced] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const [value, setValue] = useState(reduced ? to : 0);
+    useEffect(() => {
+        if (reduced) return;
+        let raf = 0;
+        const start = performance.now() + delay;
+        const tick = (now: number) => {
+            const t = Math.min(1, Math.max(0, (now - start) / duration));
+            setValue(Math.round(to * (1 - Math.pow(1 - t, 3))));
+            if (t < 1) raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+        return () => cancelAnimationFrame(raf);
+    }, [to, duration, delay, reduced]);
+    return value;
+}
+
+const COINS = [
+    { dx: "-70px", dy: "-60px", rot: "-30deg", delay: 250 },
+    { dx: "64px", dy: "-72px", rot: "25deg", delay: 320 },
+    { dx: "-88px", dy: "8px", rot: "-15deg", delay: 380 },
+    { dx: "86px", dy: "-4px", rot: "35deg", delay: 290 },
+    { dx: "-30px", dy: "-90px", rot: "10deg", delay: 420 },
+    { dx: "34px", dy: "-94px", rot: "-20deg", delay: 350 },
+];
+
+type SignupStatus = "pending" | "ok" | "failed";
+
+/**
+ * Écran de bienvenue (+20 points). Une fois l'élève connecté, l'étape 2
+ * (`children`, « Dis-nous qui tu es ») s'affiche dessous à la place du bouton.
+ */
+function SignupReward({ name, status, onRetryLogin, children }: {
+    name: string;
+    status: SignupStatus;
+    onRetryLogin: () => void;
+    children?: ReactNode;
+}) {
+    const points = useCountUp(SIGNUP_POINTS);
+    const ctaRef = useRef<HTMLButtonElement>(null);
+    useEffect(() => { if (status === "failed") ctaRef.current?.focus(); }, [status]);
+
+    return (
+        <div className="flex flex-col items-center text-center py-2" aria-live="polite">
+            <div className="relative grid place-items-center">
+                <Foxy pose="points" size={104} eager className="wk-reward-pop" />
+                <span className="wk-reward-ring pointer-events-none absolute inset-0 m-auto size-28 rounded-full border-4 border-orange-300" />
+                {COINS.map((c, i) => (
+                    // eslint-disable-next-line @next/next/no-img-element -- petit SVG décoratif
+                    <img
+                        key={i}
+                        src="/badge/coin.svg"
+                        alt=""
+                        width={22}
+                        height={22}
+                        className="wk-coin-fly pointer-events-none absolute left-1/2 top-1/2 -ml-[11px] -mt-[11px]"
+                        style={{ "--dx": c.dx, "--dy": c.dy, "--rot": c.rot, animationDelay: `${c.delay}ms` } as React.CSSProperties}
+                    />
+                ))}
+            </div>
+
+            <h3 className="mt-3 font-serif-display text-2xl text-gray-900">
+                Bienvenue{name.trim() ? `, ${name.trim()}` : ""} !
+            </h3>
+            <p className="mt-1 text-sm text-gray-600">Ton compte est prêt. Voici de quoi bien démarrer :</p>
+
+            <div
+                className="wk-reward-pop mt-4 inline-flex items-center gap-2 rounded-full bg-orange-50 px-5 py-2.5 ring-1 ring-orange-200"
+                style={{ animationDelay: "150ms" }}
+            >
+                {/* eslint-disable-next-line @next/next/no-img-element -- petit SVG décoratif */}
+                <img src="/badge/coin.svg" alt="" width={26} height={26} />
+                <span className="font-serif-display text-3xl tabular-nums text-orange-600">+{points}</span>
+                <span className="text-sm font-semibold text-orange-700">points</span>
+            </div>
+            <p className="mt-3 max-w-xs text-xs text-gray-500">
+                Les points s&apos;utilisent sur le forum pour poser tes questions. Tu en gagnes en aidant les autres.
+            </p>
+
+            {status === "ok" ? (
+                <div className="mt-5 w-full border-t border-gray-100 pt-5 text-left">{children}</div>
+            ) : (
+                <button
+                    ref={ctaRef}
+                    type="button"
+                    onClick={onRetryLogin}
+                    disabled={status === "pending"}
+                    className="wk-btn-ink wk-press mt-5 w-full justify-center !py-3 disabled:opacity-60"
+                >
+                    {status === "pending"
+                        ? <><Loader2 className="h-4 w-4 animate-spin" /> Connexion…</>
+                        : <>Me connecter <ArrowRight className="h-4 w-4" /></>}
+                </button>
+            )}
+        </div>
+    );
+}
 
 // Fonction pour normaliser le username côté client
 function normalizeUsername(username: string): string {
@@ -44,57 +211,33 @@ function validateUsername(username: string): { isValid: boolean; error?: string 
     return { isValid: true };
 }
 
-// Types pour la configuration des niveaux
-interface LevelConfig {
-    label: string;
-    levels?: { value: string; label: string }[];
-    subjects?: string[];
-    commonSubjects?: string[];
-    tracks?: { value: string; label: string }[];
-    specialities?: { value: string; label: string }[];
-    techTracks?: { value: string; label: string }[];
-    proTracks?: { value: string; label: string }[];
-    categories?: {
-        key: string;
-        label: string;
-        levels: { value: string; label: string }[];
-        tracks: { value: string; label: string }[];
-    }[];
-}
-
-interface LevelsConfig {
-    [key: string]: LevelConfig;
-}
-
 export default function AuthPage() {
-    const [isRegister, setIsRegister] = useState(false);
-    const [isForgotPassword, setIsForgotPassword] = useState(false);
+    const [mode, setMode] = useState<Mode>("login");
     const [isLoading, setIsLoading] = useState(false);
     const [name, setName] = useState("");
     const [username, setUsername] = useState("");
+    // Tant que l'élève n'a pas touché au pseudo, on le déduit du prénom (champ où l'on bloque le plus)
+    const [usernameTouched, setUsernameTouched] = useState(false);
     const [normalizedUsername, setNormalizedUsername] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
-    const [message, setMessage] = useState("");
+    const [notice, setNotice] = useState<Notice>(null);
+    const setMessage = (text: string, kind: "error" | "success" = "error") =>
+        setNotice(text ? { kind, text } : null);
     const [usernameError, setUsernameError] = useState("");
     const [usernameSuggestions, setUsernameSuggestions] = useState<string[]>([]);
     const [hasAcceptedPrivacyPolicy, setHasAcceptedPrivacyPolicy] = useState(false);
+    const [showPrivacyError, setShowPrivacyError] = useState(false);
+    // Inscription réussie : on affiche l'écran des points pendant la connexion automatique
+    const [registered, setRegistered] = useState<{ status: SignupStatus } | null>(null);
 
-    // Champs pour le profil académique
-    const [levelsConfig, setLevelsConfig] = useState<LevelsConfig | null>(null);
-    const [selectedCycle, setSelectedCycle] = useState("");
-    const [selectedLevel, setSelectedLevel] = useState("");
-    const [selectedTrack, setSelectedTrack] = useState("");
-    const [selectedSpecialities, setSelectedSpecialities] = useState<string[]>([]);
-    const [selectedCategory, setSelectedCategory] = useState(""); // Pour supérieur (BTS, BUT, etc.)
-
-    // Charger la configuration des niveaux
-    useEffect(() => {
-        fetch("/api/curriculum/levels")
-            .then((r) => r.json())
-            .then((data) => setLevelsConfig(data))
-            .catch(console.error);
-    }, []);
+    const isRegister = mode === "register";
+    const switchMode = (next: Mode) => {
+        setMode(next);
+        setNotice(null);
+        setUsernameSuggestions([]);
+        setShowPrivacyError(false);
+    };
 
     // Normalisation en temps réel du username
     useEffect(() => {
@@ -115,17 +258,10 @@ export default function AuthPage() {
         setUsernameSuggestions([]); // Reset suggestions quand l'utilisateur tape
     }, [username]);
 
-    // Reset des champs dépendants quand le cycle change
-    useEffect(() => {
-        setSelectedLevel("");
-        setSelectedTrack("");
-        setSelectedSpecialities([]);
-        setSelectedCategory("");
-    }, [selectedCycle]);
-
     const handleUsernameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const value = e.target.value;
         setUsername(value);
+        setUsernameTouched(true);
     };
 
     const handleSuggestionClick = (suggestion: string) => {
@@ -136,252 +272,7 @@ export default function AuthPage() {
 
     const handlePrivacyConsent = (hasConsented: boolean) => {
         setHasAcceptedPrivacyPolicy(hasConsented);
-    };
-
-    // Obtenir les niveaux disponibles selon le cycle sélectionné
-    const getAvailableLevels = () => {
-        if (!levelsConfig || !selectedCycle) return [];
-        const config = levelsConfig[selectedCycle];
-        if (!config) return [];
-
-        // Pour le supérieur, on regroupe par catégorie
-        if (selectedCycle === 'superieur' && config.categories) {
-            if (selectedCategory) {
-                const category = config.categories.find(c => c.key === selectedCategory);
-                return category?.levels || [];
-            }
-            return [];
-        }
-
-        return config.levels || [];
-    };
-
-    // Obtenir les filières disponibles
-    const getAvailableTracks = () => {
-        if (!levelsConfig || !selectedCycle) return [];
-        const config = levelsConfig[selectedCycle];
-        if (!config) return [];
-
-        if (selectedCycle === 'superieur' && config.categories && selectedCategory) {
-            const category = config.categories.find(c => c.key === selectedCategory);
-            return category?.tracks || [];
-        }
-
-        // Pour le lycée, retourne les filières selon le niveau
-        if (selectedCycle === 'lycee' && selectedLevel) {
-            if (selectedLevel === '2nde') {
-                return []; // Pas de filière en 2nde
-            }
-            if (selectedTrack) {
-                // Si une filière est sélectionnée, retourne les options de cette filière
-                if (selectedTrack === 'generale') {
-                    return config.specialities || [];
-                }
-            }
-        }
-
-        return config.tracks || [];
-    };
-
-    // Obtenir les spécialités disponibles (pour lycée général)
-    const getAvailableSpecialities = () => {
-        if (!levelsConfig || selectedCycle !== 'lycee') return [];
-        const config = levelsConfig['lycee'];
-        if (!config || selectedLevel === '2nde') return [];
-        if (selectedTrack !== 'generale') return [];
-        return config.specialities || [];
-    };
-
-    // Rendu des sélecteurs de niveau
-    const renderAcademicSelectors = () => {
-        if (!levelsConfig) {
-            return (
-                <div className="text-sm text-gray-500 py-2">
-                    Chargement des options...
-                </div>
-            );
-        }
-
-        return (
-            <div className="space-y-3 border-t pt-4 mt-4">
-                <h4 className="text-sm font-medium text-gray-700 flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center text-xs font-bold">+</span>
-                    Mon parcours scolaire <span className="text-xs text-gray-400 font-normal">(optionnel)</span>
-                </h4>
-
-                {/* Sélection du cycle */}
-                <select
-                    value={selectedCycle}
-                    onChange={(e) => setSelectedCycle(e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
-                >
-                    <option value="">Je suis en... (optionnel)</option>
-                    <option value="cycle3">Collège (6ème)</option>
-                    <option value="cycle4">Collège (5ème - 4ème - 3ème)</option>
-                    <option value="lycee">Lycée</option>
-                    <option value="superieur">Études Supérieures</option>
-                </select>
-
-                {/* Pour le supérieur : sélection de la catégorie */}
-                {selectedCycle === 'superieur' && levelsConfig.superieur?.categories && (
-                    <select
-                        value={selectedCategory}
-                        onChange={(e) => setSelectedCategory(e.target.value)}
-                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
-                    >
-                        <option value="">Type de formation...</option>
-                        {levelsConfig.superieur.categories.map((cat) => (
-                            <option key={cat.key} value={cat.key}>
-                                {cat.label}
-                            </option>
-                        ))}
-                    </select>
-                )}
-
-                {/* Sélection du niveau précis */}
-                {selectedCycle && (selectedCycle !== 'superieur' || selectedCategory) && (
-                    <select
-                        value={selectedLevel}
-                        onChange={(e) => setSelectedLevel(e.target.value)}
-                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
-                    >
-                        <option value="">Niveau précis...</option>
-                        {getAvailableLevels().map((level) => (
-                            <option key={level.value} value={level.value}>
-                                {level.label}
-                            </option>
-                        ))}
-                    </select>
-                )}
-
-                {/* Pour le lycée : sélection de la filière */}
-                {selectedCycle === 'lycee' && selectedLevel && selectedLevel !== '2nde' && (
-                    <select
-                        value={selectedTrack}
-                        onChange={(e) => {
-                            setSelectedTrack(e.target.value);
-                            setSelectedSpecialities([]);
-                        }}
-                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
-                    >
-                        <option value="">Filière...</option>
-                        {levelsConfig?.lycee?.tracks?.map((track) => (
-                            <option key={track.value} value={track.value}>
-                                {track.label}
-                            </option>
-                        ))}
-                    </select>
-                )}
-
-                {/* Pour le lycée général : sélection des spécialités */}
-                {selectedCycle === 'lycee' && selectedTrack === 'generale' && selectedLevel !== '2nde' && (
-                    <div className="space-y-2">
-                        <label className="text-xs text-gray-500">
-                            Spécialités {selectedLevel === 'terminale' ? '(actuelles)' : ''}
-                        </label>
-                        <div className="max-h-40 overflow-y-auto border border-gray-200 rounded-lg p-2 space-y-1">
-                            {getAvailableSpecialities().map((spec) => (
-                                <label
-                                    key={spec.value}
-                                    className="flex items-center gap-2 p-1.5 hover:bg-gray-50 rounded cursor-pointer"
-                                >
-                                    <input
-                                        type="checkbox"
-                                        value={spec.value}
-                                        checked={selectedSpecialities.includes(spec.value)}
-                                        onChange={(e) => {
-                                            if (e.target.checked) {
-                                                // Limite à 3 spécialités
-                                                if (selectedSpecialities.length < 3) {
-                                                    setSelectedSpecialities([...selectedSpecialities, spec.value]);
-                                                }
-                                            } else {
-                                                setSelectedSpecialities(selectedSpecialities.filter(s => s !== spec.value));
-                                            }
-                                        }}
-                                        className="rounded border-gray-300 text-orange-500 focus:ring-orange-500"
-                                    />
-                                    <span className="text-sm text-gray-700">{spec.label}</span>
-                                </label>
-                            ))}
-                        </div>
-                        {selectedSpecialities.length > 0 && (
-                            <p className="text-xs text-gray-500">
-                                {selectedSpecialities.length} spécialité(s) sélectionnée(s)
-                                {selectedLevel !== 'terminale' && " (maximum 3)"}
-                            </p>
-                        )}
-                    </div>
-                )}
-
-                {/* Pour le lycée technologique : sélection de la série */}
-                {selectedCycle === 'lycee' && selectedTrack === 'technologique' && (
-                    <select
-                        value={selectedSpecialities[0] || ''}
-                        onChange={(e) => setSelectedSpecialities([e.target.value])}
-                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
-                    >
-                        <option value="">Série technologique...</option>
-                        {levelsConfig?.lycee?.techTracks?.map((track) => (
-                            <option key={track.value} value={track.value}>
-                                {track.label}
-                            </option>
-                        ))}
-                    </select>
-                )}
-
-                {/* Pour le lycée professionnel */}
-                {selectedCycle === 'lycee' && selectedTrack === 'professionnelle' && (
-                    <select
-                        value={selectedSpecialities[0] || ''}
-                        onChange={(e) => setSelectedSpecialities([e.target.value])}
-                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
-                    >
-                        <option value="">Filière professionnelle...</option>
-                        {levelsConfig?.lycee?.proTracks?.map((track) => (
-                            <option key={track.value} value={track.value}>
-                                {track.label}
-                            </option>
-                        ))}
-                    </select>
-                )}
-
-                {/* Pour le supérieur : sélection de la filière spécifique */}
-                {selectedCycle === 'superieur' && selectedCategory && (
-                    <select
-                        value={selectedTrack}
-                        onChange={(e) => setSelectedTrack(e.target.value)}
-                        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500"
-                    >
-                        <option value="">Filière...</option>
-                        {getAvailableTracks().map((track) => (
-                            <option key={track.value} value={track.value}>
-                                {track.label}
-                            </option>
-                        ))}
-                    </select>
-                )}
-
-                {/* Récapitulatif visuel */}
-                {(selectedCycle || selectedLevel) && (
-                    <div className="bg-orange-50 border border-orange-200 rounded-lg p-3 text-sm">
-                        <p className="font-medium text-orange-800 mb-1">Récapitulatif :</p>
-                        <p className="text-orange-700">
-                            {levelsConfig[selectedCycle]?.label}
-                            {selectedLevel && ` • ${getAvailableLevels().find(l => l.value === selectedLevel)?.label}`}
-                            {selectedTrack && ` • ${getAvailableTracks().find(t => t.value === selectedTrack)?.label || selectedTrack}`}
-                            {selectedSpecialities.length > 0 && selectedCycle === 'lycee' && selectedTrack === 'generale' && (
-                                <span className="block mt-1 text-xs">
-                                    Spécialités : {selectedSpecialities.map(s => 
-                                        levelsConfig?.lycee?.specialities?.find(sp => sp.value === s)?.label
-                                    ).filter(Boolean).join(', ')}
-                                </span>
-                            )}
-                        </p>
-                    </div>
-                )}
-            </div>
-        );
+        if (hasConsented) setShowPrivacyError(false);
     };
 
     const handleRegister = async (e: React.FormEvent) => {
@@ -391,32 +282,18 @@ export default function AuthPage() {
         const validation = validateUsername(normalizedUsername);
         if (!validation.isValid) {
             setUsernameError(validation.error || "");
+            document.getElementById("username")?.focus();
             return;
         }
 
         if (!hasAcceptedPrivacyPolicy) {
-            setMessage("Vous devez accepter la politique de confidentialité pour continuer.");
+            setShowPrivacyError(true);
+            document.getElementById("privacy-consent")?.focus();
             return;
         }
 
-        // Validation des champs académiques seulement si un cycle est sélectionné
-        if (selectedCycle) {
-            if (!selectedLevel) {
-                setMessage("Veuillez indiquer votre niveau précis.");
-                return;
-            }
-            if (selectedCycle === 'lycee' && selectedLevel !== '2nde' && !selectedTrack) {
-                setMessage("Veuillez sélectionner votre filière.");
-                return;
-            }
-            if (selectedCycle === 'superieur' && (!selectedCategory || !selectedTrack)) {
-                setMessage("Veuillez compléter votre formation.");
-                return;
-            }
-        }
-
         setIsLoading(true);
-        setMessage("");
+        setNotice(null);
         setUsernameSuggestions([]);
 
         try {
@@ -429,38 +306,33 @@ export default function AuthPage() {
                     email,
                     password,
                     hasAcceptedPrivacyPolicy,
-                    // Données académiques (optionnel)
-                    ...(selectedCycle && selectedLevel ? {
-                        academicProfile: {
-                            currentGrade: selectedLevel,
-                            cycle: selectedCycle,
-                            track: selectedTrack || undefined,
-                            specialities: selectedSpecialities.length > 0 ? selectedSpecialities : undefined,
-                            options: selectedCategory ? [selectedCategory] : undefined,
-                        }
-                    } : {}),
+                    // Profil et parcours scolaire : demandés à l'étape suivante, une fois le compte créé
                 }),
             });
 
-            const data = await res.json();
+            const data = await res.json().catch(() => ({}));
 
-            if (res.ok) {
-                setMessage("Inscription réussie !");
-                setTimeout(() => {
-                    window.location.reload();
-                }, 1500);
-            } else {
+            if (!res.ok) {
                 setMessage(data.message || "L'inscription a échoué.");
-
-                // Affiche les suggestions si le username est pris
                 if (data.suggestions && data.suggestions.length > 0) {
                     setUsernameSuggestions(data.suggestions);
                 }
+                setIsLoading(false);
+                return;
             }
+
+            // Compte créé : on montre les points pendant qu'on connecte l'élève en arrière-plan
+            setRegistered({ status: "pending" });
+            try {
+                const login = await signIn("credentials", { email, password, redirect: false });
+                setRegistered({ status: login?.ok ? "ok" : "failed" });
+            } catch {
+                setRegistered({ status: "failed" });
+            }
+            setIsLoading(false);
         } catch (error) {
             console.error("Erreur lors de l'inscription:", error);
-            setMessage("Erreur de connexion au serveur.");
-        } finally {
+            setMessage("Impossible de joindre le serveur. Vérifie ta connexion et réessaie.");
             setIsLoading(false);
         }
     };
@@ -468,7 +340,7 @@ export default function AuthPage() {
     const handleLogin = async (e: React.FormEvent) => {
         e.preventDefault();
         setIsLoading(true);
-        setMessage("");
+        setNotice(null);
 
         try {
             const result = await signIn("credentials", {
@@ -478,28 +350,25 @@ export default function AuthPage() {
             });
 
             if (result?.ok) {
-                setMessage("Connexion réussie !");
-                setTimeout(() => {
-                    window.location.reload();
-                }, 1000);
-            } else {
-                setMessage("Email ou mot de passe incorrect.");
+                setMessage("Connexion réussie, à tout de suite…", "success");
+                // Pas d'attente artificielle : on recharge tout de suite
+                window.location.reload();
+                return;
             }
+            setMessage("E-mail ou mot de passe incorrect.");
         } catch (error) {
             console.error("Erreur lors de la connexion:", error);
-            setMessage("Erreur de connexion.");
-        } finally {
-            setIsLoading(false);
+            setMessage("Impossible de joindre le serveur. Vérifie ta connexion et réessaie.");
         }
+        setIsLoading(false);
     };
 
     const handleForgotPassword = async (e: React.FormEvent) => {
         e.preventDefault();
-
         if (isLoading) return;
 
         setIsLoading(true);
-        setMessage("");
+        setNotice(null);
 
         try {
             const res = await fetch("/api/auth/reset", {
@@ -507,227 +376,280 @@ export default function AuthPage() {
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ email }),
             });
+            const data = await res.json().catch(() => ({}));
 
             if (res.ok) {
-                const data = await res.json();
-                setMessage(data.message || "Un email de réinitialisation a été envoyé.");
+                setMessage(data.message || "Un e-mail de réinitialisation a été envoyé.", "success");
             } else {
-                const errorData = await res.json();
-                setMessage(errorData.error || "Une erreur est survenue.");
+                setMessage(data.error || "Une erreur est survenue.");
             }
         } catch (error) {
             console.error(error);
-            setMessage("Impossible de se connecter au serveur.");
+            setMessage("Impossible de joindre le serveur. Vérifie ta connexion et réessaie.");
         } finally {
             setIsLoading(false);
         }
     };
 
     const handleDiscordSignIn = async () => {
+        setIsLoading(true);
         await signIn("discord", { callbackUrl: "/" });
     };
 
+    if (registered) {
+        return (
+            <div className="px-1 pb-1 sm:px-2 bg-white text-black">
+                <SignupReward
+                    name={name}
+                    status={registered.status}
+                    onRetryLogin={() => {
+                        // Connexion auto ratée (rare) : formulaire de connexion, e-mail déjà rempli
+                        setRegistered(null);
+                        switchMode("login");
+                    }}
+                >
+                    {/* Étape 2 : facultative, le compte existe déjà */}
+                    <OnboardingStep onDone={() => window.location.reload()} />
+                </SignupReward>
+            </div>
+        );
+    }
+
+    const noticeEl = notice && (
+        <p
+            role={notice.kind === "error" ? "alert" : "status"}
+            className={`wk-auth-in rounded-xl px-3 py-2.5 text-sm ${
+                notice.kind === "success"
+                    ? "bg-green-50 text-green-800 ring-1 ring-green-200"
+                    : "bg-red-50 text-red-700 ring-1 ring-red-200"
+            }`}
+        >
+            {notice.text}
+        </p>
+    );
+
+    const submitLabel = (idle: string, busy: string) =>
+        isLoading ? <><Loader2 className="h-4 w-4 animate-spin" /> {busy}</> : idle;
+
+    const SUBMIT_CLASS = "wk-btn-ink wk-press w-full justify-center !py-3 disabled:opacity-60 disabled:pointer-events-none";
+
+    const emailField = (
+        <Field label="E-mail" htmlFor="email">
+            <Input
+                id="email"
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                disabled={isLoading}
+                className={INPUT_CLASS}
+            />
+        </Field>
+    );
+
     return (
-        <div className="p-6 flex flex-col space-y-4 bg-white text-black">
-            {/* Foxy accueille : coucou à l'inscription, il réfléchit avec toi pour un mot de passe oublié */}
-            <Foxy pose={isForgotPassword ? "reflechit" : "bonjour"} size={92} eager className="mx-auto -mb-2" />
-            {!isForgotPassword && (
-                <div className="flex justify-center space-x-4">
-                    <button
-                        className={`text-lg font-semibold ${
-                            !isRegister ? "text-primary border-b-2 border-primary" : "text-gray-500"
-                        }`}
-                        onClick={() => {
-                            setIsRegister(false);
-                            setUsernameSuggestions([]);
-                            setUsernameError("");
-                        }}
-                    >
-                        Connexion
-                    </button>
-                    <button
-                        className={`text-lg font-semibold ${
-                            isRegister ? "text-primary border-b-2 border-primary" : "text-gray-500"
-                        }`}
-                        onClick={() => setIsRegister(true)}
-                    >
-                        Inscription
-                    </button>
+        <div className="px-1 pb-1 sm:px-2 flex flex-col gap-5 bg-white text-black">
+            <div className="flex flex-col items-center gap-1 text-center">
+                {/* Foxy accueille : coucou à l'arrivée, il réfléchit avec toi pour un mot de passe oublié */}
+                <Foxy pose={mode === "forgot" ? "reflechit" : "bonjour"} size={84} eager />
+                <h2 className="font-serif-display text-2xl text-gray-900">
+                    {mode === "login" && "Content de te revoir"}
+                    {mode === "register" && "Rejoins Workyt"}
+                    {mode === "forgot" && "Mot de passe oublié"}
+                </h2>
+                <p className="text-sm text-gray-500">
+                    {mode === "login" && "Connecte-toi pour retrouver tes cours et ta progression."}
+                    {mode === "register" && <>C&apos;est gratuit, et tu reçois <strong className="text-orange-600">{SIGNUP_POINTS} points</strong> pour démarrer.</>}
+                    {mode === "forgot" && "On t'envoie un lien pour en choisir un nouveau."}
+                </p>
+            </div>
+
+            {mode !== "forgot" && (
+                <div role="tablist" aria-label="Connexion ou inscription" className="relative grid grid-cols-2 rounded-full bg-[var(--wk-paper-2)] p-1">
+                    <span
+                        aria-hidden
+                        className="absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-white shadow-sm ring-1 ring-black/5"
+                        style={{ transform: isRegister ? "translateX(100%)" : "translateX(0)", transition: "transform 200ms var(--wk-ease-out)" }}
+                    />
+                    {([["login", "Connexion"], ["register", "Inscription"]] as const).map(([key, label]) => (
+                        <button
+                            key={key}
+                            type="button"
+                            role="tab"
+                            aria-selected={mode === key}
+                            onClick={() => switchMode(key)}
+                            className={`relative z-10 h-9 rounded-full text-sm font-semibold transition-colors ${
+                                mode === key ? "text-gray-900" : "text-gray-500 hover:text-gray-800"
+                            }`}
+                        >
+                            {label}
+                        </button>
+                    ))}
                 </div>
             )}
 
-            {isForgotPassword ? (
-                <form onSubmit={handleForgotPassword} className="flex flex-col space-y-4">
-                    <Input
-                        id="email"
-                        type="email"
-                        placeholder="Votre email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
-                        disabled={isLoading}
-                    />
-                    <Button type="submit" disabled={isLoading}>
-                        {isLoading ? "Envoi en cours..." : "Envoyer un email de réinitialisation"}
-                    </Button>
+            {mode !== "forgot" && (
+                <>
                     <button
                         type="button"
-                        className="text-sm text-gray-500 underline"
-                        onClick={() => setIsForgotPassword(false)}
+                        onClick={handleDiscordSignIn}
                         disabled={isLoading}
+                        className="wk-press flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#5865F2] text-sm font-semibold text-white hover:bg-[#4752C4] transition-colors disabled:opacity-60"
                     >
-                        Retour à la connexion
+                        <FaDiscord className="h-5 w-5" />
+                        {isRegister ? "S'inscrire avec Discord" : "Continuer avec Discord"}
                     </button>
-                </form>
-            ) : isRegister ? (
-                <form onSubmit={handleRegister} className="flex flex-col space-y-4">
-                    <Input
-                        id="name"
-                        type="text"
-                        placeholder="Votre prénom"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        required
-                        disabled={isLoading}
-                    />
-
-                    <div className="relative">
-                        <Input
-                            id="username"
-                            type="text"
-                            placeholder="Votre nom d'utilisateur"
-                            value={username}
-                            onChange={handleUsernameChange}
-                            required
-                            disabled={isLoading}
-                            className={usernameError ? "border-red-500" : ""}
-                        />
-
-                        {/* Aperçu du username normalisé */}
-                        {username && normalizedUsername !== username && (
-                            <div className="text-xs text-gray-500 mt-1">
-                                Sera sauvegardé comme: <span className="font-mono bg-gray-100 px-1 rounded">{normalizedUsername}</span>
-                            </div>
-                        )}
-
-                        {/* Erreur de validation */}
-                        {usernameError && (
-                            <div className="text-xs text-red-500 mt-1">
-                                {usernameError}
-                            </div>
-                        )}
-
-                        {/* Suggestions */}
-                        {usernameSuggestions.length > 0 && (
-                            <div className="mt-2 p-2 bg-gray-50 rounded border">
-                                <div className="text-xs text-gray-600 mb-2">Suggestions disponibles :</div>
-                                <div className="flex flex-wrap gap-2">
-                                    {usernameSuggestions.map((suggestion, index) => (
-                                        <button
-                                            key={index}
-                                            type="button"
-                                            onClick={() => handleSuggestionClick(suggestion)}
-                                            className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded hover:bg-blue-200 transition-colors"
-                                        >
-                                            {suggestion}
-                                        </button>
-                                    ))}
-                                </div>
-                            </div>
-                        )}
+                    <div className="flex items-center gap-3 text-xs text-gray-400">
+                        <span className="h-px flex-1 bg-gray-200" />
+                        ou avec ton e-mail
+                        <span className="h-px flex-1 bg-gray-200" />
                     </div>
+                </>
+            )}
 
-                    <Input
-                        id="email"
-                        type="email"
-                        placeholder="Votre email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
-                        disabled={isLoading}
-                    />
+            <div key={mode} className="wk-auth-in">
+                {mode === "forgot" ? (
+                    <form onSubmit={handleForgotPassword} className="flex flex-col gap-4">
+                        {emailField}
+                        {noticeEl}
+                        <button type="submit" disabled={isLoading} className={SUBMIT_CLASS}>
+                            {submitLabel("Envoyer le lien", "Envoi en cours…")}
+                        </button>
+                        <button
+                            type="button"
+                            className="mx-auto inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-800"
+                            onClick={() => switchMode("login")}
+                            disabled={isLoading}
+                        >
+                            <ArrowLeft className="h-4 w-4" /> Retour à la connexion
+                        </button>
+                    </form>
+                ) : isRegister ? (
+                    <form onSubmit={handleRegister} className="flex flex-col gap-4">
+                        <Field label="Prénom" htmlFor="name">
+                            <Input
+                                id="name"
+                                type="text"
+                                autoComplete="given-name"
+                                value={name}
+                                onChange={(e) => {
+                                    setName(e.target.value);
+                                    if (!usernameTouched) setUsername(normalizeUsername(e.target.value));
+                                }}
+                                required
+                                disabled={isLoading}
+                                className={INPUT_CLASS}
+                            />
+                        </Field>
 
-                    <Input
-                        id="password"
-                        type="password"
-                        placeholder="Votre mot de passe (min. 6 caractères)"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
-                        minLength={6}
-                        disabled={isLoading}
-                    />
+                        <Field
+                            label="Nom d'utilisateur"
+                            htmlFor="username"
+                            error={usernameError}
+                            hint={username && normalizedUsername !== username
+                                ? <>Sera enregistré comme <span className="font-mono rounded bg-gray-100 px-1">{normalizedUsername}</span></>
+                                : "Visible par la communauté. Lettres, chiffres et _."}
+                        >
+                            <Input
+                                id="username"
+                                type="text"
+                                autoComplete="username"
+                                autoCapitalize="none"
+                                spellCheck={false}
+                                value={username}
+                                onChange={handleUsernameChange}
+                                required
+                                disabled={isLoading}
+                                aria-invalid={!!usernameError}
+                                className={`${INPUT_CLASS} ${usernameError ? "border-red-400 focus-visible:border-red-500 focus-visible:ring-red-500/20" : ""}`}
+                            />
+                        </Field>
 
-                    {/* Sélecteurs de niveau scolaire */}
-                    {renderAcademicSelectors()}
+                        {usernameSuggestions.length > 0 && (
+                            <div className="wk-auth-in -mt-2 flex flex-wrap items-center gap-2">
+                                <span className="text-xs text-gray-500">Libres :</span>
+                                {usernameSuggestions.map((suggestion) => (
+                                    <button
+                                        key={suggestion}
+                                        type="button"
+                                        onClick={() => handleSuggestionClick(suggestion)}
+                                        className="wk-press rounded-full bg-orange-50 px-2.5 py-1 font-mono text-xs text-orange-700 ring-1 ring-orange-200 hover:bg-orange-100"
+                                    >
+                                        {suggestion}
+                                    </button>
+                                ))}
+                            </div>
+                        )}
 
-                    {/* Consentement à la politique de confidentialité */}
-                    <div className="border-t pt-4">
+                        {emailField}
+
+                        <Field
+                            label="Mot de passe"
+                            htmlFor="password"
+                            hint={password.length > 0 && password.length < 6
+                                ? `Encore ${6 - password.length} caractère${6 - password.length > 1 ? "s" : ""}`
+                                : "6 caractères minimum"}
+                        >
+                            <PasswordInput
+                                id="password"
+                                value={password}
+                                onChange={setPassword}
+                                autoComplete="new-password"
+                                minLength={6}
+                                disabled={isLoading}
+                            />
+                        </Field>
+
                         <PrivacyConsent
                             onConsentChange={handlePrivacyConsent}
                             required={true}
+                            showError={showPrivacyError}
                         />
-                    </div>
 
-                    <Button
-                        type="submit"
-                        disabled={isLoading || !!usernameError || !hasAcceptedPrivacyPolicy}
-                    >
-                        {isLoading ? "Inscription en cours..." : "S'inscrire"}
-                    </Button>
-                </form>
-            ) : (
-                <form onSubmit={handleLogin} className="flex flex-col space-y-4">
-                    <Input
-                        id="email"
-                        type="email"
-                        placeholder="Votre email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
-                        disabled={isLoading}
-                    />
-                    <Input
-                        id="password"
-                        type="password"
-                        placeholder="Votre mot de passe"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
-                        disabled={isLoading}
-                    />
-                    <Button type="submit" disabled={isLoading}>
-                        {isLoading ? "Connexion en cours..." : "Se connecter"}
-                    </Button>
-                    <button
-                        type="button"
-                        className="text-sm text-gray-500 underline"
-                        onClick={() => setIsForgotPassword(true)}
-                        disabled={isLoading}
-                    >
-                        Mot de passe oublié ?
-                    </button>
-                </form>
-            )}
+                        {noticeEl}
 
-            <div className="flex justify-center mt-4">
-                <Button
-                    onClick={handleDiscordSignIn}
-                    className="flex items-center space-x-2 bg-[#5865F2] hover:bg-[#4752C4] text-white"
-                    disabled={isLoading}
-                >
-                    <FaDiscord />
-                    <span>{isRegister ? "S'inscrire avec Discord" : "Se connecter avec Discord"}</span>
-                </Button>
+                        <button
+                            type="submit"
+                            disabled={isLoading || !!usernameError}
+                            className={SUBMIT_CLASS}
+                        >
+                            {submitLabel("Créer mon compte", "Création du compte…")}
+                        </button>
+                    </form>
+                ) : (
+                    <form onSubmit={handleLogin} className="flex flex-col gap-4">
+                        {emailField}
+                        <Field
+                            label="Mot de passe"
+                            htmlFor="password"
+                            aside={
+                                <button
+                                    type="button"
+                                    className="text-xs font-medium text-orange-600 hover:text-orange-700"
+                                    onClick={() => switchMode("forgot")}
+                                    disabled={isLoading}
+                                >
+                                    Mot de passe oublié ?
+                                </button>
+                            }
+                        >
+                            <PasswordInput
+                                id="password"
+                                value={password}
+                                onChange={setPassword}
+                                autoComplete="current-password"
+                                disabled={isLoading}
+                            />
+                        </Field>
+                        {noticeEl}
+                        <button type="submit" disabled={isLoading} className={SUBMIT_CLASS}>
+                            {submitLabel("Se connecter", "Connexion…")}
+                        </button>
+                    </form>
+                )}
             </div>
-
-            {message && (
-                <p className={`text-center text-sm mt-4 ${
-                    message.includes("réussie") ? "text-green-600" : "text-red-600"
-                }`}>
-                    {message}
-                </p>
-            )}
         </div>
     );
 }

@@ -11,8 +11,8 @@ const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, onAccep
     return (
         <Dialog.Root open={isOpen} onOpenChange={() => {}}>
             <Dialog.Portal>
-                <Dialog.Overlay className="bg-black bg-opacity-50 fixed inset-0 z-50" />
-                <Dialog.Content className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white p-6 rounded-lg shadow-lg max-w-4xl max-h-[90vh] overflow-y-auto z-50">
+                <Dialog.Overlay className="bg-black bg-opacity-50 fixed inset-0 z-[120]" />
+                <Dialog.Content className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white p-6 rounded-lg shadow-lg max-w-4xl max-h-[90vh] overflow-y-auto z-[120]">
                     <Dialog.Title className="text-2xl font-bold mb-6 text-center" style={{ color: "black" }}>
                         Politique de Confidentialité - Workyt
                     </Dialog.Title>

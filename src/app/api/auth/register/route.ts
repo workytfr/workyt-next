@@ -1,18 +1,28 @@
 import bcrypt from "bcryptjs";
 import { NextRequest, NextResponse } from "next/server";
 import connectDB from "@/lib/mongodb";
-import User from "@/models/User";
+import User, { PROFILE_TYPES } from "@/models/User";
 import StudentAcademicProfile from "@/models/StudentAcademicProfile";
 import nodemailer from "nodemailer";
 import { rateLimit, getIP, rateLimitResponse } from '@/lib/rateLimit';
 import { escapeHtml } from '@/lib/escapeHtml';
+import { SIGNUP_POINTS } from '@/lib/signupPoints';
 
 export async function POST(req: NextRequest) {
     // Rate limit: 3 inscriptions par 30 min par IP
     const rl = rateLimit(`register:${getIP(req)}`, 3, 1_800_000);
     if (!rl.success) return rateLimitResponse(rl.retryAfterMs);
 
-    const { name, email, password, username, hasAcceptedPrivacyPolicy, academicProfile } = await req.json();
+    const body = await req.json();
+    const { name, email, password, username, hasAcceptedPrivacyPolicy, profileType: rawProfileType } = body;
+    let academicProfile = body.academicProfile;
+
+    // Profil déclaré (facultatif) : toute valeur inconnue est ignorée
+    const profileType = (PROFILE_TYPES as readonly string[]).includes(rawProfileType) ? rawProfileType : undefined;
+    // Le parcours scolaire ne concerne que les élèves
+    if (profileType && profileType !== "eleve") academicProfile = undefined;
+    // Sans réponse, on considère un élève (cas le plus courant sur Workyt)
+    const isStudent = !profileType || profileType === "eleve";
 
     // Chaînes obligatoires (un objet passerait tel quel dans les filtres Mongo)
     if ([name, email, password, username].some((v) => typeof v !== "string" || !v)) {
@@ -52,11 +62,12 @@ export async function POST(req: NextRequest) {
             username: username.trim(),
             password: hashedPassword,
             role: "Apprenti",
-            points: 20,
+            points: SIGNUP_POINTS,
             badges: [],
             isAdmin: false,
             bio: "",
             hasAcceptedPrivacyPolicy: hasAcceptedPrivacyPolicy || false,
+            ...(profileType ? { profileType } : {}),
         });
 
         // Sauvegarde avec validation automatique
@@ -142,16 +153,16 @@ export async function POST(req: NextRequest) {
                         ${academicProfile.track ? `<p style="margin: 5px 0;"><strong>Filière :</strong> ${academicProfile.track}</p>` : ''}
                         ${academicProfile.specialities && academicProfile.specialities.length > 0 ? `<p style="margin: 5px 0;"><strong>Spécialités :</strong> ${academicProfile.specialities.join(', ')}</p>` : ''}
                     </div>
-                    ` : `
+                    ` : !isStudent ? "" : `
                     <div style="background-color: #fff3e0; padding: 15px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #f97316;">
                         <h4 style="color: #e65100; margin-top: 0;">Complétez votre profil scolaire</h4>
                         <p>Indiquez votre niveau pour débloquer votre grille de compétences personnalisée !</p>
                     </div>
                     `}
                     <p style="text-align: center; margin-top: 30px;">
-                        <a href="${process.env.NEXT_PUBLIC_APP_URL}/${academicProfile?.cycle ? 'progression' : 'compte/profil-scolaire'}"
+                        <a href="${process.env.NEXT_PUBLIC_APP_URL}/${academicProfile?.cycle ? 'progression' : isStudent ? 'compte/profil-scolaire' : ''}"
                            style="background-color: #f97316; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block;">
-                            ${academicProfile?.cycle ? 'Voir ma progression' : 'Compléter mon profil'}
+                            ${academicProfile?.cycle ? 'Voir ma progression' : isStudent ? 'Compléter mon profil' : 'Découvrir Workyt'}
                         </a>
                     </p>
                     <p style="text-align: center; margin-top: 30px;">
@@ -162,20 +173,32 @@ export async function POST(req: NextRequest) {
             `,
         };
 
-        await transporter.sendMail(mailOptions);
+        // Le compte existe déjà à ce stade : un échec d'envoi ne doit pas
+        // faire croire à l'utilisateur que l'inscription a échoué.
+        let emailSent = true;
+        try {
+            await transporter.sendMail(mailOptions);
+        } catch (mailError) {
+            emailSent = false;
+            console.error("Erreur envoi email de bienvenue:", mailError);
+        }
 
         return NextResponse.json({
-            message: "Utilisateur créé avec succès et email envoyé",
+            message: emailSent
+                ? "Utilisateur créé avec succès et email envoyé"
+                : "Utilisateur créé (l'email de bienvenue n'a pas pu être envoyé)",
             user: {
                 name: newUser.name,
                 email: newUser.email,
                 username: newUser.username,
                 role: newUser.role,
                 points: newUser.points,
-                academicProfile: {
-                    cycle: academicProfile.cycle,
-                    currentGrade: academicProfile.currentGrade,
-                }
+                academicProfile: academicProfile?.cycle
+                    ? {
+                        cycle: academicProfile.cycle,
+                        currentGrade: academicProfile.currentGrade,
+                    }
+                    : null,
             }
         }, { status: 201 });
 
@@ -235,17 +258,6 @@ export async function POST(req: NextRequest) {
                     }, { status: 400 });
                 }
             }
-        }
-
-        // Erreur d'envoi email
-        if (error.message && error.message.includes('Mail')) {
-            console.error("Erreur envoi email:", error);
-            return NextResponse.json({
-                message: "Utilisateur créé mais erreur lors de l'envoi de l'email de confirmation",
-                user: {
-                    username: username.toLowerCase().trim()
-                }
-            }, { status: 201 }); // 201 car l'utilisateur a été créé
         }
 
         return NextResponse.json({
