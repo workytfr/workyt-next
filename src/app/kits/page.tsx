@@ -55,7 +55,6 @@ export default function KitsPage() {
                     <h1 className="font-serif-display mt-5 text-[clamp(2.6rem,7vw,5rem)] leading-[0.92]">
                         Des outils pour réviser,{" "}
                         <span className="italic text-[rgba(26,21,18,0.45)]">sans prise de tête</span>
-                        <span className="text-[var(--wk-accent)]">.</span>
                     </h1>
                     <p className="mt-7 max-w-[52ch] text-lg leading-relaxed text-[rgba(26,21,18,0.68)]">
                         Gratuits, sans publicité, utilisables sans compte. Connecte-toi pour garder l&apos;historique

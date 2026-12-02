@@ -70,7 +70,6 @@ export default function Hero2026() {
                                         />
                                     </svg>
                                 </span>
-                                <span className="text-[var(--wk-accent)]">.</span>
                             </span>
                         </h1>
 

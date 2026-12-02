@@ -18,7 +18,7 @@ export default function GemsPageClient() {
                         <div className="lg:col-span-8">
                             <Eyebrow>Boutique</Eyebrow>
                             <h1 className="font-serif-display mt-3 text-[clamp(2.2rem,5vw,3.75rem)] leading-[0.95]">
-                                Gemmes &amp; personnalisation<span className="text-[var(--wk-accent)]">.</span>
+                                Gemmes &amp; personnalisation
                             </h1>
                             <p className="mt-5 max-w-[58ch] text-lg leading-relaxed text-[rgba(26,21,18,0.68)]">
                                 Transforme tes points en gemmes, puis donne à ton profil le style qui te ressemble :

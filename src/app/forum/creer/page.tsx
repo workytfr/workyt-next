@@ -291,7 +291,7 @@ export default function ForumPostPage() {
                             <Sparkles size={13} /> Demander de l&apos;aide
                         </div>
                         <h1 className="font-serif-display mt-5 text-[clamp(2.4rem,5.5vw,4.25rem)] leading-[0.95]">
-                            Poser une question<span className="text-[var(--wk-accent)]">.</span>
+                            Poser une question
                         </h1>
                         <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-[rgba(26,21,18,0.68)]">
                             Plus ta question est claire, plus tu auras de réponses utiles et rapides.

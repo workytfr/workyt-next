@@ -82,7 +82,7 @@ function Hero() {
                             className="wk-rise block text-[clamp(2.75rem,8vw,5.75rem)] italic leading-[0.9] text-[rgba(233,220,203,0.45)]"
                             style={{ animationDelay: "0.19s" }}
                         >
-                            et le renard<span className="not-italic text-[var(--wk-accent)]">.</span>
+                            et le renard
                         </span>
                     </h1>
 

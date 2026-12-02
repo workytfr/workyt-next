@@ -223,7 +223,7 @@ export default function UploadForm() {
                         <Sparkles size={13} /> Partage tes notes avec la communauté
                     </div>
                     <h1 className="font-serif-display mt-5 text-[clamp(2.4rem,5.5vw,4.25rem)] leading-[0.95]">
-                        Publier une fiche<span className="text-[var(--wk-accent)]">.</span>
+                        Publier une fiche
                     </h1>
                     <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-[rgba(26,21,18,0.68)]">
                         Rédige une courte présentation, puis ajoute ta fiche en pièce jointe :

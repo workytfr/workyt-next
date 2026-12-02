@@ -496,7 +496,7 @@ export default function AwardPageClient() {
                         <div className="lg:col-span-8">
                             <Eyebrow>Workyt Award</Eyebrow>
                             <h1 className="font-serif-display mt-3 text-[clamp(2.2rem,5vw,3.75rem)] leading-[0.95]">
-                                Ton travail te fait économiser<span className="text-[var(--wk-accent)]">.</span>
+                                Ton travail te fait économiser
                             </h1>
                             <p className="mt-5 max-w-[58ch] text-lg leading-relaxed text-[rgba(26,21,18,0.68)]">
                                 Réviser sur Workyt rapporte des points, les points deviennent des gemmes, et les gemmes
@@ -664,7 +664,7 @@ export default function AwardPageClient() {
                             <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50">
                                 <CheckCircle className="h-7 w-7 text-emerald-600" />
                             </span>
-                            <h3 className="font-serif-display mt-4 text-2xl">Code attribué<span className="text-[var(--wk-accent)]">.</span></h3>
+                            <h3 className="font-serif-display mt-4 text-2xl">Code attribué</h3>
                             <p className="mt-1 text-sm text-[rgba(26,21,18,0.62)]">
                                 Ton code personnel chez <b className="text-[var(--wk-ink)]">{successPartner.name}</b>
                             </p>
