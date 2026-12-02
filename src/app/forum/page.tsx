@@ -90,7 +90,6 @@ function ForumServerFallback({ questions }: { questions: ForumQuestion[] }) {
                         Une question ?
                         <br />
                         <span className="italic text-[rgba(26,21,18,0.45)]">La communauté répond</span>
-                        <span className="text-[var(--wk-accent)]">.</span>
                     </h1>
                     <p className="mt-6 max-w-[54ch] text-lg leading-relaxed text-[rgba(26,21,18,0.68)]">
                         Pose ta question, aide les autres et gagne des points. Et si tu bloques souvent, un

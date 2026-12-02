@@ -55,7 +55,7 @@ export default function BoardComposerModal({
                 setError("Dessine quelque chose avant de joindre le tableau.");
                 return;
             }
-            const stamp = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "");
+            const stamp = new Date().toISOString().slice(0, 16).replace(/\D/g, ""); // \D : l'ancienne classe de caractères entre crochets était lue par Tailwind comme une classe CSS et cassait la feuille
             onAttach(new File([png], `tableau-${stamp}.png`, { type: "image/png" }), board.getDoc());
         } catch {
             setError("Le tableau n'a pas pu être converti en image.");
@@ -69,7 +69,7 @@ export default function BoardComposerModal({
             <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[rgba(26,21,18,0.08)] px-4 py-2">
                 <div className="min-w-0">
                     <p className="font-semibold">
-                        Tableau blanc<span className="text-[var(--wk-accent)]">.</span>
+                        Tableau blanc
                     </p>
                     <p className="truncate text-xs text-[rgba(26,21,18,0.55)]">Dessine, puis joins le tableau à ton message : il part comme une image.</p>
                 </div>

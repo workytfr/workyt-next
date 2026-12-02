@@ -2,6 +2,10 @@ import mongoose, { Schema, Document, Model, Types } from 'mongoose';
 import crypto from 'crypto';
 import { escapeRegex } from '../utils/escapeRegex';
 
+/** Profil déclaré à l'inscription. Seuls les élèves ont un parcours scolaire. */
+export const PROFILE_TYPES = ['eleve', 'parent', 'enseignant', 'benevole', 'autre'] as const;
+export type ProfileType = (typeof PROFILE_TYPES)[number];
+
 /**
  * Interface représentant un utilisateur
  */
@@ -18,6 +22,10 @@ export interface IUser extends Document {
     selectedBadge: string | null;
     isAdmin: boolean;
     bio: string;
+    /** Qui s'inscrit : élève, parent, prof… (déclaratif, facultatif). Ne donne aucun droit. */
+    profileType?: ProfileType;
+    /** Étape « Dis-nous qui tu es » vue (remplie ou passée) : on ne la repropose plus */
+    onboardingDoneAt?: Date;
     discordId?: string;
     verified: boolean;
     newsletterOptIn: boolean;
@@ -153,6 +161,15 @@ const UserSchema = new Schema<IUser>({
         maxlength: [500, 'La bio ne peut pas dépasser 500 caractères'],
         trim: true,
         default: ""
+    },
+    profileType: {
+        type: String,
+        enum: PROFILE_TYPES,
+        required: false,
+    },
+    onboardingDoneAt: {
+        type: Date,
+        required: false,
     },
     /**
      * Abonnement à la newsletter.

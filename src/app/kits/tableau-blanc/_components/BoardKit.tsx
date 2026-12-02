@@ -68,7 +68,7 @@ export default function BoardKit() {
         <div className="flex h-[calc(100dvh-88px)] min-h-[520px] flex-col sm:h-[calc(100dvh-96px)]">
             <div className="flex items-center justify-between gap-3 border-b border-[rgba(26,21,18,0.08)] bg-white px-4 py-2">
                 <h1 className="font-serif-display text-xl">
-                    Tableau blanc<span className="text-[var(--wk-accent)]">.</span>
+                    Tableau blanc
                 </h1>
                 <div className="flex items-center gap-3">
                     {notice && <span className="text-xs text-[rgba(26,21,18,0.6)]">{notice}</span>}

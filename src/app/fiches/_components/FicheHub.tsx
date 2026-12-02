@@ -35,7 +35,6 @@ export default function FicheHub({ kind, label, fiches }: { kind: "matiere" | "n
                             <h1 className="font-serif-display mt-5 text-[clamp(2.4rem,5.5vw,4.25rem)] leading-[0.95]">
                                 Fiches de révision{" "}
                                 <span className="italic text-[rgba(26,21,18,0.45)]">{isSubject ? label : `niveau ${label}`}</span>
-                                <span className="text-[var(--wk-accent)]">.</span>
                             </h1>
                             <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-[rgba(26,21,18,0.68)]">
                                 {isSubject ? (

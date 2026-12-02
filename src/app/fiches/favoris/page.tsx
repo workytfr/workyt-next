@@ -258,7 +258,7 @@ export default function FavorisPage() {
                         <span>Retour aux fiches</span>
                     </Link>
                     <h1 className="font-serif-display mt-6 text-[clamp(2.4rem,5.5vw,4.25rem)] leading-[0.95]">
-                        Mes favoris<span className="text-[var(--wk-accent)]">.</span>
+                        Mes favoris
                     </h1>
                     <p className="mt-4 text-lg text-[rgba(26,21,18,0.65)]">
                         {totalBookmarks} élément{totalBookmarks > 1 ? "s" : ""} sauvegardé{totalBookmarks > 1 ? "s" : ""}

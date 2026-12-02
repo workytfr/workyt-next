@@ -87,7 +87,6 @@ export default function SuiviHome() {
                             Un bénévole,
                             <br />
                             <span className="italic text-[rgba(26,21,18,0.45)]">rien que pour toi</span>
-                            <span className="text-[var(--wk-accent)]">.</span>
                         </h1>
                         <p className="mt-7 max-w-[52ch] text-lg leading-relaxed text-[rgba(26,21,18,0.68)]">
                             Quand un exercice ne suffit plus et que c&apos;est tout un chapitre qui coince, un

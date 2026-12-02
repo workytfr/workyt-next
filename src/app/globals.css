@@ -399,6 +399,55 @@
 }
 .wk-drop-in { animation: wk-drop-in 0.4s ease-out both; }
 
+/* ==========================================
+   Connexion / inscription
+   ========================================== */
+:root {
+  --wk-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Changement d'onglet : le contenu arrive doucement au lieu de sauter */
+@keyframes wk-auth-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.wk-auth-in { animation: wk-auth-in 220ms var(--wk-ease-out) both; }
+
+/* Le champ mot de passe a son propre bouton « afficher » : on masque celui d'Edge */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear { display: none; }
+
+/* Retour au toucher sur tout ce qui se presse */
+.wk-press { transition: transform 160ms var(--wk-ease-out); }
+.wk-press:active:not(:disabled) { transform: scale(0.97); }
+
+/* Écran de bienvenue : vu une seule fois, il peut se permettre un peu de fête */
+@keyframes wk-reward-pop {
+  0% { opacity: 0; transform: scale(0.8) translateY(8px); }
+  60% { opacity: 1; transform: scale(1.06) translateY(0); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes wk-coin-fly {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.6) rotate(0deg); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--rot)); }
+}
+@keyframes wk-ring {
+  from { opacity: 0.55; transform: scale(0.7); }
+  to { opacity: 0; transform: scale(1.6); }
+}
+.wk-reward-pop { animation: wk-reward-pop 520ms var(--wk-ease-out) both; }
+.wk-reward-ring { animation: wk-ring 900ms var(--wk-ease-out) 200ms both; }
+.wk-coin-fly { animation: wk-coin-fly 900ms var(--wk-ease-out) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wk-auth-in,
+  .wk-reward-pop { animation: wk-fade-in 200ms ease both; }
+  .wk-reward-ring,
+  .wk-coin-fly { display: none; }
+  .wk-press:active:not(:disabled) { transform: none; }
+}
+
 /* Marqueur maison — trait tracé à la main sous un mot clé.
    Remplace les numéros 01/02/03 : même rôle de repère, mais c'est notre écriture. */
 .wk-underline {

@@ -29,6 +29,8 @@ export default function ContributionGraph({ userId }: ContributionGraphProps) {
     const [stats, setStats] = useState<ContributionStats | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+    // Graphe réservé aux membres connectés (l'API répond 401 aux visiteurs) : on le masque sans erreur
+    const [hidden, setHidden] = useState(false);
     const scrollRef = useRef<HTMLDivElement>(null);
 
     // Sur petit écran, on ouvre le graphique sur les semaines les plus récentes
@@ -43,6 +45,10 @@ export default function ContributionGraph({ userId }: ContributionGraphProps) {
                 setLoading(true);
                 const response = await fetch(`/api/user/${userId}/contributions`);
 
+                if (response.status === 401) {
+                    setHidden(true);
+                    return;
+                }
                 if (!response.ok) {
                     throw new Error('Erreur lors du chargement des contributions');
                 }
@@ -99,12 +105,13 @@ export default function ContributionGraph({ userId }: ContributionGraphProps) {
         );
     }
 
+    if (hidden) return null;
+
     if (error) {
         return (
-            <div className="text-center py-6 text-gray-400 text-sm">
-                <p>Erreur lors du chargement des contributions</p>
-                <p className="text-xs mt-1">{error}</p>
-            </div>
+            <p className="text-center py-6 text-gray-400 text-sm">
+                Impossible de charger les contributions pour le moment.
+            </p>
         );
     }
 

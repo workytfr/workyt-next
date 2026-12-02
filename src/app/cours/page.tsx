@@ -111,7 +111,6 @@ export default async function CoursesPage() {
                             Cours gratuits,
                             <br />
                             <span className="italic text-[rgba(26,21,18,0.45)]">du collège au supérieur</span>
-                            <span className="text-[var(--wk-accent)]">.</span>
                         </h1>
                         <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-[rgba(26,21,18,0.68)]">
                             Rédigés et relus par les bénévoles de l&apos;association, structurés en chapitres avec leçons,

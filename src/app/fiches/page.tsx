@@ -107,7 +107,6 @@ export default async function FichesPage() {
                             Fiches de révision
                             <br />
                             <span className="italic text-[rgba(26,21,18,0.45)]">gratuites</span>
-                            <span className="text-[var(--wk-accent)]">.</span>
                         </h1>
                         <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-[rgba(26,21,18,0.68)]">
                             Synthèses, méthodes, formules : tout ce qu&apos;il faut pour le Brevet, le Bac et les examens du

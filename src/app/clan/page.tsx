@@ -354,7 +354,6 @@ export default function ClanPage() {
             <ThemeBadge theme={theme} />
             <h1 className="font-serif-display mt-3 max-w-[20ch] text-[clamp(2.2rem,5vw,3.75rem)] leading-[0.95]">
               {data?.reason === 'event_week' ? 'Guerre suspendue' : "Tu n'es pas encore enrôlé"}
-              <span className="text-[var(--wk-accent)]">.</span>
             </h1>
             <p className="mt-5 max-w-[58ch] text-lg leading-relaxed text-[rgba(26,21,18,0.68)]">
               {data?.reason === 'event_week'
@@ -395,7 +394,7 @@ export default function ClanPage() {
             <Eyebrow>Guerre des Clans · Jour {data.day ?? 1} sur 7</Eyebrow>
             <ThemeBadge theme={theme} />
             <h1 className="font-serif-display mt-3 text-[clamp(2.2rem,5vw,3.75rem)] leading-[0.95]">
-              {clan.tierName}<span className="text-[var(--wk-accent)]">.</span>
+              {clan.tierName}
             </h1>
             <p className="mt-5 max-w-[58ch] text-lg leading-relaxed text-[rgba(26,21,18,0.68)]">
               <b className="text-[var(--wk-ink)]">{clan.name}</b> affronte{' '}
@@ -1308,7 +1307,7 @@ function Empty({ title, text, cta }: { title: string; text: string; cta?: React.
     <div className="min-h-screen bg-[var(--wk-paper)] p-4">
       <div className="mx-auto max-w-lg pt-24 text-center">
         <ShieldQuestion className="mx-auto h-12 w-12 text-[rgba(26,21,18,0.25)]" />
-        <h1 className="font-serif-display mt-4 text-3xl">{title}<span className="text-[var(--wk-accent)]">.</span></h1>
+        <h1 className="font-serif-display mt-4 text-3xl">{title}</h1>
         <p className="mt-2 text-[rgba(26,21,18,0.62)]">{text}</p>
         {cta && <div className="mt-6">{cta}</div>}
       </div>

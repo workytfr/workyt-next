@@ -84,7 +84,7 @@ export default function DrawModal({ open, initialSnapshotUrl, onClose, onSave, i
             <div className="flex w-full max-w-7xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
                 <div className="flex items-center justify-between border-b bg-white px-4 py-2">
                     <h2 className="font-semibold">
-                        Tableau blanc<span className="text-[var(--wk-accent,#ff6a1a)]">.</span>
+                        Tableau blanc
                     </h2>
                     <div className="flex items-center gap-2">
                         {error && <span className="text-sm text-red-600">{error}</span>}

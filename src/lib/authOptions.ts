@@ -7,6 +7,7 @@ import connectDB from "@/lib/mongodb";
 import User from "@/models/User";
 import jwt from "jsonwebtoken";
 import { rateLimit, getIPFromHeaders } from "@/lib/rateLimit";
+import { SIGNUP_POINTS } from "@/lib/signupPoints";
 
 // Fonction pour générer un JWT
 function generateJWT(user: any) {
@@ -129,7 +130,7 @@ export const authOptions: NextAuthOptions = {
                             username: finalUsername,
                             discordId: account.providerAccountId,
                             role: 'Apprenti',
-                            points: 0,
+                            points: SIGNUP_POINTS, // même bonus de bienvenue qu'une inscription par e-mail
                             badges: [],
                             bio: '',
                             isAdmin: false,

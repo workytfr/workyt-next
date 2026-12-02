@@ -51,6 +51,8 @@ import {
 // (seulement si session). Sinon tout finit dans le chunk du layout, payé par
 // chaque visiteur anonyme sur chaque page.
 const AuthPage = dynamic(() => import("@/components/forms/RegisterForm"), { ssr: false });
+// Chargé seulement une fois connecté : propose « Dis-nous qui tu es » aux nouveaux comptes (Discord…)
+const OnboardingPrompt = dynamic(() => import("@/components/forms/OnboardingPrompt"), { ssr: false });
 const SearchCommandPalette = dynamic(() => import("@/components/SearchCommandPalette"), { ssr: false });
 const QuestsPanel = dynamic(() => import("@/components/quests/QuestsPanel"), { ssr: false });
 const StatusCluster = dynamic(() => import("@/components/navbar/StatusCluster"), { ssr: false });
@@ -717,13 +719,17 @@ export default function Navbar() {
 
             {/* Auth Dialog */}
             <Dialog open={isAuthOpen} onOpenChange={setIsAuthOpen}>
-                <DialogContent className="sm:max-w-md">
-                    <DialogHeader>
+                {/* z au-dessus de l'en-tête collant (z-[100]) et du menu mobile, sinon il couvre le haut du formulaire */}
+                <DialogContent className="z-[110] sm:max-w-md" overlayClassName="z-[110]">
+                    {/* Le formulaire porte déjà son propre titre : celui-ci reste pour les lecteurs d'écran */}
+                    <DialogHeader className="sr-only">
                         <DialogTitle>Connexion / Inscription</DialogTitle>
                     </DialogHeader>
                     <AuthPage />
                 </DialogContent>
             </Dialog>
+
+            {session && <OnboardingPrompt />}
 
             {session && questsMounted && (
                 <QuestsPanel externalOpen={isQuestsOpen} onOpenChange={setIsQuestsOpen} />
