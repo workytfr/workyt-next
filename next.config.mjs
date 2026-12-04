@@ -102,8 +102,10 @@ const nextConfig = {
         "@uploadthing/shared",
         "uploadthing",
     ],
-    // pdf.js (pdfjs-dist 5) arrive déjà empaqueté par webpack : ses variables
-    // internes entrent en conflit avec les nôtres en dev (voir le loader).
+    // Le site compile avec Turbopack. Ce réglage ne sert que si l'on repasse en
+    // webpack (`next dev --webpack`) : pdf.js (pdfjs-dist 5) arrive déjà
+    // empaqueté par webpack et ses variables internes entrent en conflit avec
+    // les nôtres en dev (voir le loader).
     webpack: (config) => {
         config.module.rules.push({
             test: /pdfjs-dist[\\/]build[\\/]pdf\.mjs$/,
