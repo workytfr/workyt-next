@@ -1,0 +1,766 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "1ere",
+  "track": "generale",
+  "subject": "physique-chimie",
+  "sourceReference": "Programme d'enseignement de spécialité de physique-chimie de la classe de première de la voie générale — arrêté du 17-1-2019, BO spécial n° 1 du 22 janvier 2019 (NOR MENE1901635A), en vigueur depuis la rentrée 2019.",
+  "themes": [
+    {
+      "name": "Constitution et transformations de la matière",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Composition d'un système : quantité de matière, concentration et absorbance",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-PC-MAT-01-01",
+              "description": "Déterminer la masse molaire d'une espèce et la quantité de matière d'un échantillon de corps pur à partir de sa masse.",
+              "difficulty": 2,
+              "keywords": [
+                "masse molaire",
+                "quantité de matière",
+                "mole"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MAT-01-02",
+              "description": "Utiliser le volume molaire d'un gaz pour déterminer une quantité de matière.",
+              "difficulty": 2,
+              "keywords": [
+                "volume molaire",
+                "gaz",
+                "quantité de matière"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MAT-01-03",
+              "description": "Déterminer la quantité de matière d'un soluté à partir de sa concentration en masse ou en quantité de matière et du volume de solution.",
+              "difficulty": 2,
+              "keywords": [
+                "concentration",
+                "soluté",
+                "solution"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MAT-01-04",
+              "description": "Expliquer ou prévoir la couleur d'une espèce en solution à partir de son spectre UV-visible.",
+              "difficulty": 3,
+              "keywords": [
+                "spectre uv-visible",
+                "couleur",
+                "absorbance"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MAT-01-05",
+              "description": "Déterminer la concentration d'une espèce colorée à partir de mesures d'absorbance et de la loi de Beer-Lambert (gamme étalon).",
+              "difficulty": 3,
+              "keywords": [
+                "loi de beer-lambert",
+                "gamme étalon",
+                "absorbance"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Oxydo-réduction et avancement d'une réaction",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-PC-MAT-02-01",
+              "description": "Identifier le transfert d'électrons entre deux réactifs et le modéliser par des demi-équations électroniques.",
+              "difficulty": 3,
+              "keywords": [
+                "oxydant",
+                "réducteur",
+                "demi-équation"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MAT-02-02",
+              "description": "Établir l'équation d'une réaction d'oxydo-réduction, les couples oxydant-réducteur étant donnés.",
+              "difficulty": 3,
+              "keywords": [
+                "oxydo-réduction",
+                "couple",
+                "équation de réaction"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MAT-02-03",
+              "description": "Établir le tableau d'avancement d'une transformation à partir de l'équation de réaction et des quantités initiales.",
+              "difficulty": 3,
+              "keywords": [
+                "tableau d'avancement",
+                "avancement",
+                "réactif limitant"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MAT-02-04",
+              "description": "Déterminer la composition de l'état final pour une transformation totale et comparer avancement final et avancement maximal.",
+              "difficulty": 4,
+              "keywords": [
+                "état final",
+                "avancement maximal",
+                "transformation totale"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MAT-02-05",
+              "description": "Déterminer la composition de l'état final d'un système à l'aide d'un langage de programmation.",
+              "difficulty": 4,
+              "keywords": [
+                "python",
+                "état final",
+                "programmation"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Titrage avec suivi colorimétrique",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-PC-MAT-03-01",
+              "description": "Relier l'évolution des quantités de matière de réactifs et de produits au volume de solution titrante ajoutée.",
+              "difficulty": 3,
+              "keywords": [
+                "titrage",
+                "solution titrante",
+                "quantité de matière"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MAT-03-02",
+              "description": "Relier l'équivalence au changement de réactif limitant et à l'introduction des réactifs en proportions stœchiométriques.",
+              "difficulty": 3,
+              "keywords": [
+                "équivalence",
+                "stœchiométrie",
+                "réactif limitant"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MAT-03-03",
+              "description": "Établir la relation entre les quantités de matière de réactifs introduites à l'équivalence.",
+              "difficulty": 4,
+              "keywords": [
+                "équivalence",
+                "relation",
+                "dosage"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MAT-03-04",
+              "description": "Expliquer ou prévoir le changement de couleur observé à l'équivalence et réaliser un titrage direct.",
+              "difficulty": 3,
+              "keywords": [
+                "repérage colorimétrique",
+                "titrage direct",
+                "changement de couleur"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Structure des entités : schéma de Lewis, géométrie et polarité",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-PC-MAT-04-01",
+              "description": "Établir le schéma de Lewis de molécules et d'ions mono ou polyatomiques à partir du tableau périodique.",
+              "difficulty": 3,
+              "keywords": [
+                "schéma de lewis",
+                "doublet",
+                "lacune électronique"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MAT-04-02",
+              "description": "Interpréter la géométrie d'une entité à partir de son schéma de Lewis.",
+              "difficulty": 3,
+              "keywords": [
+                "géométrie",
+                "molécule",
+                "modèle moléculaire"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MAT-04-03",
+              "description": "Déterminer le caractère polaire d'une liaison à partir de l'électronégativité des atomes.",
+              "difficulty": 2,
+              "keywords": [
+                "électronégativité",
+                "liaison polarisée",
+                "tableau périodique"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MAT-04-04",
+              "description": "Déterminer le caractère polaire ou apolaire d'une molécule à partir de sa géométrie et de la polarité de ses liaisons.",
+              "difficulty": 3,
+              "keywords": [
+                "polarité",
+                "molécule polaire",
+                "apolaire"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Cohésion, dissolution, solubilité et extraction",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-PC-MAT-05-01",
+              "description": "Expliquer la cohésion des solides ioniques et moléculaires par les interactions entre entités, dont le pont hydrogène.",
+              "difficulty": 3,
+              "keywords": [
+                "cohésion",
+                "interactions",
+                "pont hydrogène"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MAT-05-02",
+              "description": "Modéliser la dissolution d'un composé ionique dans l'eau par une équation de réaction et calculer la concentration des ions.",
+              "difficulty": 3,
+              "keywords": [
+                "dissolution",
+                "solvatation",
+                "concentration des ions"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MAT-05-03",
+              "description": "Expliquer ou prévoir la solubilité d'une espèce dans un solvant et la miscibilité de deux liquides.",
+              "difficulty": 3,
+              "keywords": [
+                "solubilité",
+                "miscibilité",
+                "solvant"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MAT-05-04",
+              "description": "Interpréter et mettre en œuvre un protocole d'extraction liquide-liquide.",
+              "difficulty": 3,
+              "keywords": [
+                "extraction",
+                "ampoule à décanter",
+                "solvant"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MAT-05-05",
+              "description": "Expliquer le caractère amphiphile et les propriétés lavantes d'un savon.",
+              "difficulty": 3,
+              "keywords": [
+                "savon",
+                "amphiphile",
+                "tensioactif"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Chimie organique : structure des molécules et synthèses",
+          "order": 6,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-PC-MAT-06-01",
+              "description": "Identifier les groupes caractéristiques des familles alcool, aldéhyde, cétone et acide carboxylique.",
+              "difficulty": 2,
+              "keywords": [
+                "groupe caractéristique",
+                "famille fonctionnelle",
+                "formule semi-développée"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MAT-06-02",
+              "description": "Justifier le nom associé à la formule semi-développée d'une molécule simple et inversement.",
+              "difficulty": 3,
+              "keywords": [
+                "nomenclature",
+                "formule semi-développée",
+                "chimie organique"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MAT-06-03",
+              "description": "Exploiter un spectre d'absorption infrarouge à partir de valeurs de référence.",
+              "difficulty": 3,
+              "keywords": [
+                "spectroscopie infrarouge",
+                "spectre ir",
+                "identification"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MAT-06-04",
+              "description": "Identifier les étapes d'un protocole de synthèse et justifier le choix des méthodes d'isolement, de purification et d'analyse.",
+              "difficulty": 3,
+              "keywords": [
+                "synthèse",
+                "purification",
+                "montage à reflux"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MAT-06-05",
+              "description": "Déterminer le rendement d'une synthèse.",
+              "difficulty": 3,
+              "keywords": [
+                "rendement",
+                "synthèse",
+                "quantité de matière"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Combustions et énergie stockée dans la matière organique",
+          "order": 7,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-PC-MAT-07-01",
+              "description": "Écrire l'équation de la combustion complète d'un alcane et d'un alcool.",
+              "difficulty": 2,
+              "keywords": [
+                "combustion",
+                "alcane",
+                "alcool"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MAT-07-02",
+              "description": "Estimer l'énergie molaire de réaction en phase gazeuse à partir des énergies de liaison.",
+              "difficulty": 4,
+              "keywords": [
+                "énergie de liaison",
+                "énergie molaire",
+                "réaction"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MAT-07-03",
+              "description": "Estimer le pouvoir calorifique d'un combustible.",
+              "difficulty": 3,
+              "keywords": [
+                "pouvoir calorifique",
+                "combustible",
+                "énergie libérée"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MAT-07-04",
+              "description": "Citer des applications des combustions, leurs risques et des pistes s'inscrivant dans le développement durable.",
+              "difficulty": 2,
+              "keywords": [
+                "combustibles",
+                "risques",
+                "développement durable"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mouvement et interactions",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Interactions fondamentales et notion de champ",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-PC-MVT-01-01",
+              "description": "Interpréter des expériences d'interaction électrostatique et utiliser la loi de Coulomb.",
+              "difficulty": 3,
+              "keywords": [
+                "loi de coulomb",
+                "électrostatique",
+                "charge"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MVT-01-02",
+              "description": "Citer les analogies entre la loi de Coulomb et la loi d'interaction gravitationnelle.",
+              "difficulty": 2,
+              "keywords": [
+                "gravitation",
+                "analogie",
+                "interaction"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MVT-01-03",
+              "description": "Utiliser les expressions vectorielles de la force et du champ de gravitation et électrostatique.",
+              "difficulty": 4,
+              "keywords": [
+                "champ de gravitation",
+                "champ électrostatique",
+                "vecteur"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MVT-01-04",
+              "description": "Caractériser localement une ligne de champ électrostatique ou de gravitation.",
+              "difficulty": 3,
+              "keywords": [
+                "ligne de champ",
+                "champ",
+                "cartographie"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Description d'un fluide au repos",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-PC-MVT-02-01",
+              "description": "Expliquer le lien entre les grandeurs macroscopiques d'un fluide (masse volumique, pression, température) et le comportement microscopique des entités.",
+              "difficulty": 2,
+              "keywords": [
+                "pression",
+                "fluide",
+                "masse volumique"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MVT-02-02",
+              "description": "Utiliser et tester la loi de Mariotte.",
+              "difficulty": 3,
+              "keywords": [
+                "loi de mariotte",
+                "gaz",
+                "pression"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MVT-02-03",
+              "description": "Exploiter la relation F = P.S pour déterminer une force pressante.",
+              "difficulty": 2,
+              "keywords": [
+                "force pressante",
+                "pression",
+                "surface"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MVT-02-04",
+              "description": "Utiliser la loi fondamentale de la statique des fluides pour un fluide incompressible au repos.",
+              "difficulty": 4,
+              "keywords": [
+                "statique des fluides",
+                "profondeur",
+                "pression"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mouvement d'un système et deuxième loi de Newton approchée",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-PC-MVT-03-01",
+              "description": "Construire les vecteurs variation de vitesse à partir d'une chronophotographie ou d'une vidéo.",
+              "difficulty": 3,
+              "keywords": [
+                "variation de vitesse",
+                "chronophotographie",
+                "vecteur"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MVT-03-02",
+              "description": "Utiliser la relation approchée entre la variation du vecteur vitesse et la somme des forces pour estimer une variation de vitesse.",
+              "difficulty": 4,
+              "keywords": [
+                "deuxième loi de newton",
+                "forces",
+                "vitesse"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MVT-03-03",
+              "description": "Estimer les forces appliquées à un système à partir de son comportement cinématique et expliquer le rôle de la masse.",
+              "difficulty": 4,
+              "keywords": [
+                "forces",
+                "masse",
+                "cinématique"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-MVT-03-04",
+              "description": "Étudier cette relation à l'aide d'un langage de programmation.",
+              "difficulty": 4,
+              "keywords": [
+                "python",
+                "simulation",
+                "mouvement"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "L'énergie : conversions et transferts",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Aspects énergétiques des phénomènes électriques",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-PC-ENE-01-01",
+              "description": "Relier l'intensité d'un courant continu et le débit de charges.",
+              "difficulty": 2,
+              "keywords": [
+                "intensité",
+                "débit de charges",
+                "courant"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-ENE-01-02",
+              "description": "Modéliser une source réelle de tension par une source idéale associée à une résistance à partir de sa caractéristique.",
+              "difficulty": 3,
+              "keywords": [
+                "source réelle",
+                "résistance interne",
+                "caractéristique"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-ENE-01-03",
+              "description": "Réaliser un bilan de puissance dans un circuit et expliquer l'effet Joule.",
+              "difficulty": 3,
+              "keywords": [
+                "puissance",
+                "effet joule",
+                "bilan"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-ENE-01-04",
+              "description": "Citer des ordres de grandeur de puissances et évaluer le rendement d'un convertisseur.",
+              "difficulty": 2,
+              "keywords": [
+                "rendement",
+                "convertisseur",
+                "puissance"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Aspects énergétiques des phénomènes mécaniques",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-PC-ENE-02-01",
+              "description": "Utiliser l'expression de l'énergie cinétique d'un système modélisé par un point matériel.",
+              "difficulty": 2,
+              "keywords": [
+                "énergie cinétique",
+                "vitesse",
+                "masse"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-ENE-02-02",
+              "description": "Calculer le travail d'une force constante et d'une force de frottement d'intensité constante.",
+              "difficulty": 3,
+              "keywords": [
+                "travail",
+                "force",
+                "produit scalaire"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-ENE-02-03",
+              "description": "Énoncer et exploiter le théorème de l'énergie cinétique.",
+              "difficulty": 4,
+              "keywords": [
+                "théorème de l'énergie cinétique",
+                "travail",
+                "bilan"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-ENE-02-04",
+              "description": "Établir et utiliser l'expression de l'énergie potentielle de pesanteur.",
+              "difficulty": 2,
+              "keywords": [
+                "énergie potentielle",
+                "pesanteur",
+                "altitude"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-ENE-02-05",
+              "description": "Identifier les situations de conservation ou de non-conservation de l'énergie mécanique et exploiter sa variation.",
+              "difficulty": 4,
+              "keywords": [
+                "énergie mécanique",
+                "conservation",
+                "frottements"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ondes et signaux",
+      "order": 4,
+      "chapters": [
+        {
+          "name": "Ondes mécaniques",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-PC-OND-01-01",
+              "description": "Décrire la propagation d'une perturbation mécanique dans un milieu (houle, ondes sismiques, ondes sonores).",
+              "difficulty": 2,
+              "keywords": [
+                "onde mécanique",
+                "propagation",
+                "perturbation"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-OND-01-02",
+              "description": "Exploiter la relation entre durée de propagation, distance parcourue et célérité, notamment pour localiser une source.",
+              "difficulty": 3,
+              "keywords": [
+                "célérité",
+                "retard",
+                "distance"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-OND-01-03",
+              "description": "Distinguer périodicité spatiale et temporelle et exploiter la relation entre période, longueur d'onde et célérité.",
+              "difficulty": 3,
+              "keywords": [
+                "longueur d'onde",
+                "période",
+                "onde périodique"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-OND-01-04",
+              "description": "Déterminer les caractéristiques d'une onde périodique à partir de représentations spatiales ou temporelles.",
+              "difficulty": 3,
+              "keywords": [
+                "onde sinusoïdale",
+                "représentation",
+                "fréquence"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La lumière : images, couleurs, modèles ondulatoire et particulaire",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-PC-OND-02-01",
+              "description": "Exploiter les relations de conjugaison et de grandissement pour déterminer la position et la taille de l'image formée par une lentille mince convergente.",
+              "difficulty": 4,
+              "keywords": [
+                "lentille convergente",
+                "relation de conjugaison",
+                "grandissement"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-OND-02-02",
+              "description": "Choisir le modèle de la synthèse additive ou soustractive et interpréter la couleur perçue d'un objet.",
+              "difficulty": 3,
+              "keywords": [
+                "synthèse additive",
+                "synthèse soustractive",
+                "couleur"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-OND-02-03",
+              "description": "Prévoir le résultat de la superposition de lumières colorées et l'effet de filtres colorés.",
+              "difficulty": 2,
+              "keywords": [
+                "filtres",
+                "lumières colorées",
+                "couleurs complémentaires"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-OND-02-04",
+              "description": "Identifier un domaine spectral et citer les ordres de grandeur des longueurs d'onde des ondes électromagnétiques utilisées.",
+              "difficulty": 2,
+              "keywords": [
+                "ondes électromagnétiques",
+                "domaine spectral",
+                "longueur d'onde"
+              ]
+            },
+            {
+              "id": "LYC-1RE-PC-OND-02-05",
+              "description": "Utiliser l'expression de l'énergie d'un photon et exploiter un diagramme de niveaux d'énergie.",
+              "difficulty": 4,
+              "keywords": [
+                "photon",
+                "niveaux d'énergie",
+                "spectre"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

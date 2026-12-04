@@ -1,0 +1,738 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "terminale",
+  "track": "generale",
+  "subject": "ses",
+  "sourceReference": "Programme d'enseignement de spécialité de sciences économiques et sociales de la classe terminale de la voie générale — arrêté du 19-7-2019 (NOR MENE1921253A), BO spécial n° 8 du 25 juillet 2019, annexe ; en vigueur depuis la rentrée 2020, applicable en 2026-2027.",
+  "themes": [
+    {
+      "name": "Science économique",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Quels sont les sources et les défis de la croissance économique ?",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-SES-ECO-01-01",
+              "description": "Expliquer le processus de croissance économique par l'accumulation des facteurs et l'accroissement de la productivité globale des facteurs.",
+              "difficulty": 3,
+              "keywords": [
+                "croissance",
+                "facteurs de production",
+                "productivité globale"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-ECO-01-02",
+              "description": "Relier le progrès technique à la productivité globale des facteurs et montrer qu'il est endogène et résulte notamment de l'innovation.",
+              "difficulty": 3,
+              "keywords": [
+                "progrès technique",
+                "innovation",
+                "croissance endogène"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-ECO-01-03",
+              "description": "Expliquer comment les institutions, notamment les droits de propriété, influent sur la croissance en affectant l'incitation à investir et à innover.",
+              "difficulty": 3,
+              "keywords": [
+                "institutions",
+                "droits de propriété",
+                "incitations"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-ECO-01-04",
+              "description": "Illustrer le processus de destruction créatrice qui accompagne l'innovation.",
+              "difficulty": 2,
+              "keywords": [
+                "destruction créatrice",
+                "innovation",
+                "schumpeter"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-ECO-01-05",
+              "description": "Expliquer comment le progrès technique peut engendrer des inégalités de revenus.",
+              "difficulty": 3,
+              "keywords": [
+                "progrès technique",
+                "inégalités",
+                "revenus"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-ECO-01-06",
+              "description": "Montrer qu'une croissance soutenable se heurte à des limites écologiques (épuisement des ressources, pollution, réchauffement climatique) que l'innovation peut aider à reculer.",
+              "difficulty": 3,
+              "keywords": [
+                "croissance soutenable",
+                "limites écologiques",
+                "climat"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Quels sont les fondements du commerce international et de l'internationalisation de la production ?",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-SES-ECO-02-01",
+              "description": "Expliquer le rôle des dotations factorielles et technologiques (avantages comparatifs) dans les échanges et la spécialisation internationale.",
+              "difficulty": 3,
+              "keywords": [
+                "avantages comparatifs",
+                "dotations factorielles",
+                "spécialisation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-ECO-02-02",
+              "description": "Expliquer le commerce entre pays comparables par la différenciation et la qualité des produits et la fragmentation de la chaîne de valeur.",
+              "difficulty": 3,
+              "keywords": [
+                "commerce intra-branche",
+                "différenciation",
+                "chaîne de valeur"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-ECO-02-03",
+              "description": "Montrer que la productivité des firmes sous-tend la compétitivité d'un pays, c'est-à-dire son aptitude à exporter.",
+              "difficulty": 2,
+              "keywords": [
+                "compétitivité",
+                "productivité",
+                "exportations"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-ECO-02-04",
+              "description": "Décrire et illustrer l'internationalisation de la chaîne de valeur.",
+              "difficulty": 2,
+              "keywords": [
+                "chaîne de valeur mondiale",
+                "firmes multinationales",
+                "fragmentation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-ECO-02-05",
+              "description": "Analyser les effets du commerce international (baisse des prix, inégalités entre pays et au sein des pays) et présenter les termes du débat entre libre-échange et protectionnisme.",
+              "difficulty": 4,
+              "keywords": [
+                "libre-échange",
+                "protectionnisme",
+                "inégalités"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Comment lutter contre le chômage ?",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-SES-ECO-03-01",
+              "description": "Définir le chômage et le sous-emploi et utiliser les indicateurs de taux de chômage et de taux d'emploi.",
+              "difficulty": 1,
+              "keywords": [
+                "chômage",
+                "sous-emploi",
+                "taux d'emploi"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-ECO-03-02",
+              "description": "Expliquer que les problèmes d'appariement (frictions, inadéquations spatiales et de qualifications) et les asymétries d'information (salaire d'efficience) sont des sources de chômage structurel.",
+              "difficulty": 4,
+              "keywords": [
+                "chômage structurel",
+                "appariement",
+                "salaire d'efficience"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-ECO-03-03",
+              "description": "Analyser les effets positifs ou négatifs des institutions, notamment le salaire minimum et les règles de protection de l'emploi, sur le chômage structurel.",
+              "difficulty": 3,
+              "keywords": [
+                "salaire minimum",
+                "protection de l'emploi",
+                "institutions"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-ECO-03-04",
+              "description": "Expliquer les effets des fluctuations de l'activité économique sur le chômage conjoncturel.",
+              "difficulty": 2,
+              "keywords": [
+                "chômage conjoncturel",
+                "fluctuations",
+                "demande globale"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-ECO-03-05",
+              "description": "Présenter les principales politiques de lutte contre le chômage : soutien de la demande globale, allègement du coût du travail, formation et flexibilisation du marché du travail.",
+              "difficulty": 3,
+              "keywords": [
+                "politiques de l'emploi",
+                "coût du travail",
+                "flexibilité"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Comment expliquer les crises financières et réguler le système financier ?",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-SES-ECO-04-01",
+              "description": "Présenter les principales caractéristiques des crises financières des années 1930 et de 2008 (effondrement boursier, faillites en chaîne, chute du PIB, hausse du chômage).",
+              "difficulty": 2,
+              "keywords": [
+                "crise de 1929",
+                "crise de 2008",
+                "krach"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-ECO-04-02",
+              "description": "Expliquer et illustrer la formation et l'éclatement d'une bulle spéculative (comportements mimétiques, prophéties autoréalisatrices).",
+              "difficulty": 3,
+              "keywords": [
+                "bulle spéculative",
+                "mimétisme",
+                "prophétie autoréalisatrice"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-ECO-04-03",
+              "description": "Expliquer les phénomènes de panique bancaire et de faillites bancaires en chaîne.",
+              "difficulty": 3,
+              "keywords": [
+                "panique bancaire",
+                "faillites",
+                "risque systémique"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-ECO-04-04",
+              "description": "Décrire les canaux de transmission d'une crise financière à l'économie réelle : effets de richesse négatifs, baisse du prix du collatéral et ventes forcées, contraction du crédit.",
+              "difficulty": 4,
+              "keywords": [
+                "effet de richesse",
+                "collatéral",
+                "contraction du crédit"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-ECO-04-05",
+              "description": "Présenter les instruments de régulation bancaire et financière qui réduisent l'aléa moral des banques : supervision par la banque centrale, ratio de solvabilité.",
+              "difficulty": 3,
+              "keywords": [
+                "régulation",
+                "aléa moral",
+                "ratio de solvabilité"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Quelles politiques économiques dans le cadre européen ?",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-SES-ECO-05-01",
+              "description": "Présenter les grandes caractéristiques de l'intégration européenne (marché unique, zone euro) et expliquer les effets du marché unique sur la croissance.",
+              "difficulty": 2,
+              "keywords": [
+                "intégration européenne",
+                "marché unique",
+                "zone euro"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-ECO-05-02",
+              "description": "Expliquer les objectifs, les modalités et les limites de la politique européenne de la concurrence.",
+              "difficulty": 3,
+              "keywords": [
+                "politique de la concurrence",
+                "union européenne",
+                "concurrence"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-ECO-05-03",
+              "description": "Expliquer comment la politique monétaire et la politique budgétaire agissent sur la conjoncture.",
+              "difficulty": 3,
+              "keywords": [
+                "politique monétaire",
+                "politique budgétaire",
+                "conjoncture"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-ECO-05-04",
+              "description": "Analyser les difficultés liées à une politique monétaire unique conduite par la BCE face à des politiques budgétaires nationales contraintes par les traités (défaut de coordination, chocs asymétriques).",
+              "difficulty": 4,
+              "keywords": [
+                "bce",
+                "chocs asymétriques",
+                "coordination"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sociologie et science politique",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Comment est structurée la société française actuelle ?",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-SES-SOC-01-01",
+              "description": "Identifier les multiples facteurs de structuration et de hiérarchisation de l'espace social (PCS, revenu, diplôme, ménage, âge, sexe, lieu de résidence).",
+              "difficulty": 2,
+              "keywords": [
+                "espace social",
+                "stratification",
+                "pcs"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-SOC-01-02",
+              "description": "Décrire les principales évolutions de la structure socioprofessionnelle en France depuis la seconde moitié du XXe siècle (salarisation, tertiarisation, qualification, féminisation).",
+              "difficulty": 2,
+              "keywords": [
+                "structure socioprofessionnelle",
+                "salarisation",
+                "tertiarisation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-SOC-01-03",
+              "description": "Présenter les théories des classes et de la stratification sociale de Marx et de Weber.",
+              "difficulty": 3,
+              "keywords": [
+                "classes sociales",
+                "marx",
+                "weber"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-SOC-01-04",
+              "description": "Discuter la pertinence d'une approche en termes de classes sociales pour la société française (distances inter- et intra-classes, genre, identifications subjectives, individualisation).",
+              "difficulty": 4,
+              "keywords": [
+                "classes sociales",
+                "débat",
+                "individualisation"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Quelle est l'action de l'École sur les destins individuels et sur l'évolution de la société ?",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-SES-SOC-02-01",
+              "description": "Expliquer que, dans les sociétés démocratiques, l'École transmet des savoirs et vise à favoriser l'égalité des chances.",
+              "difficulty": 1,
+              "keywords": [
+                "école",
+                "égalité des chances",
+                "socialisation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-SOC-02-02",
+              "description": "Analyser l'évolution depuis les années 1950 des indicateurs d'accès à l'école et au supérieur en distinguant massification et démocratisation.",
+              "difficulty": 3,
+              "keywords": [
+                "massification",
+                "démocratisation",
+                "taux de scolarisation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-SOC-02-03",
+              "description": "Expliquer la multiplicité des facteurs d'inégalités de réussite scolaire (rôle de l'École, capital culturel, investissements familiaux, socialisation selon le genre, stratégies des ménages).",
+              "difficulty": 3,
+              "keywords": [
+                "inégalités scolaires",
+                "capital culturel",
+                "stratégies familiales"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Quels sont les caractéristiques contemporaines et les facteurs de la mobilité sociale ?",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-SES-SOC-03-01",
+              "description": "Distinguer la mobilité sociale intergénérationnelle des autres formes de mobilité (géographique, professionnelle).",
+              "difficulty": 1,
+              "keywords": [
+                "mobilité sociale",
+                "intergénérationnelle",
+                "mobilité professionnelle"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-SOC-03-02",
+              "description": "Expliquer les principes de construction, les intérêts et les limites des tables de mobilité.",
+              "difficulty": 3,
+              "keywords": [
+                "tables de mobilité",
+                "destinée",
+                "recrutement"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-SOC-03-03",
+              "description": "Distinguer mobilité observée, mobilité structurelle et fluidité sociale.",
+              "difficulty": 4,
+              "keywords": [
+                "mobilité structurelle",
+                "fluidité sociale",
+                "mobilité observée"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-SOC-03-04",
+              "description": "Mettre en évidence, à partir des tables de mobilité, des situations de mobilité ascendante, de reproduction sociale et de déclassement, ainsi que les spécificités de la mobilité des hommes et des femmes.",
+              "difficulty": 3,
+              "keywords": [
+                "reproduction sociale",
+                "déclassement",
+                "genre"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-SOC-03-05",
+              "description": "Expliquer comment la structure socioprofessionnelle, les niveaux de formation et les ressources et configurations familiales contribuent à la mobilité sociale.",
+              "difficulty": 3,
+              "keywords": [
+                "facteurs de mobilité",
+                "formation",
+                "famille"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Quelles mutations du travail et de l'emploi ?",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-SES-SOC-04-01",
+              "description": "Distinguer travail, activité, statut d'emploi et chômage, et montrer que les frontières entre emploi, chômage et inactivité deviennent incertaines.",
+              "difficulty": 2,
+              "keywords": [
+                "emploi",
+                "activité",
+                "halo du chômage"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-SOC-04-02",
+              "description": "Utiliser les principaux descripteurs de la qualité des emplois (conditions de travail, salaire, sécurité, carrière, formation, variété des tâches).",
+              "difficulty": 2,
+              "keywords": [
+                "qualité de l'emploi",
+                "conditions de travail",
+                "salaire"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-SOC-04-03",
+              "description": "Caractériser les modèles d'organisation taylorien et post-taylorien et leurs effets sur les conditions de travail.",
+              "difficulty": 3,
+              "keywords": [
+                "taylorisme",
+                "post-taylorisme",
+                "organisation du travail"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-SOC-04-04",
+              "description": "Expliquer comment le numérique brouille les frontières du travail, transforme les relations d'emploi et accroît les risques de polarisation des emplois.",
+              "difficulty": 3,
+              "keywords": [
+                "numérique",
+                "télétravail",
+                "polarisation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-SOC-04-05",
+              "description": "Montrer que le travail est source d'intégration sociale et que certaines évolutions de l'emploi (précarisation, chômage persistant, polarisation) peuvent affaiblir ce pouvoir intégrateur.",
+              "difficulty": 3,
+              "keywords": [
+                "intégration sociale",
+                "précarisation",
+                "travail"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Comment expliquer l'engagement politique dans les sociétés démocratiques ?",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-SES-SOC-05-01",
+              "description": "Identifier les formes variées de l'engagement politique (vote, militantisme, engagement associatif, consommation engagée).",
+              "difficulty": 1,
+              "keywords": [
+                "engagement politique",
+                "militantisme",
+                "vote"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-SOC-05-02",
+              "description": "Expliquer pourquoi les individus s'engagent malgré le paradoxe de l'action collective (incitations sélectives, rétributions symboliques, structure des opportunités politiques).",
+              "difficulty": 4,
+              "keywords": [
+                "paradoxe de l'action collective",
+                "incitations sélectives",
+                "olson"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-SOC-05-03",
+              "description": "Analyser l'influence des variables sociodémographiques (PCS, diplôme, âge et génération, sexe) sur l'engagement politique.",
+              "difficulty": 3,
+              "keywords": [
+                "variables sociodémographiques",
+                "participation",
+                "génération"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-SOC-05-04",
+              "description": "Décrire la diversité et les transformations des objets, des acteurs et des répertoires de l'action collective.",
+              "difficulty": 3,
+              "keywords": [
+                "action collective",
+                "répertoires",
+                "nouveaux mouvements sociaux"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Regards croisés",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Quelles inégalités sont compatibles avec les différentes conceptions de la justice sociale ?",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-SES-RC-01-01",
+              "description": "Décrire les grandes tendances d'évolution des inégalités économiques depuis le début du XXe siècle et leur caractère multiforme et cumulatif.",
+              "difficulty": 2,
+              "keywords": [
+                "inégalités",
+                "évolution",
+                "cumul"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-RC-01-02",
+              "description": "Interpréter les outils de mesure statique (rapport inter-quantiles, courbe de Lorenz, coefficient de Gini, top 1 %) et dynamique (corrélation de revenu parents-enfants) des inégalités.",
+              "difficulty": 3,
+              "keywords": [
+                "courbe de lorenz",
+                "coefficient de gini",
+                "rapport inter-quantiles"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-RC-01-03",
+              "description": "Relier les formes d'égalité (droits, chances, situations) aux conceptions de la justice sociale : utilitarisme, libertarisme, égalitarisme libéral, égalitarisme strict.",
+              "difficulty": 4,
+              "keywords": [
+                "justice sociale",
+                "égalité des chances",
+                "rawls"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-RC-01-04",
+              "description": "Analyser l'action des pouvoirs publics en matière de justice sociale (fiscalité, protection sociale, services collectifs, lutte contre les discriminations) et les débats qu'elle suscite (efficacité, légitimité, effets pervers).",
+              "difficulty": 4,
+              "keywords": [
+                "redistribution",
+                "protection sociale",
+                "désincitations"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Quelle action publique pour l'environnement ?",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-SES-RC-02-01",
+              "description": "Identifier les acteurs (pouvoirs publics, ONG, entreprises, experts, partis, mouvements citoyens) qui construisent les questions environnementales comme problème public et les mettent à l'agenda politique.",
+              "difficulty": 3,
+              "keywords": [
+                "problème public",
+                "mise à l'agenda",
+                "acteurs"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-RC-02-02",
+              "description": "Montrer que l'action publique pour l'environnement articule les échelles locale, nationale, européenne et mondiale.",
+              "difficulty": 2,
+              "keywords": [
+                "échelles",
+                "action publique",
+                "environnement"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-RC-02-03",
+              "description": "Présenter les instruments face aux externalités négatives (réglementation, marchés de quotas d'émission, taxation, subvention à l'innovation verte) et leurs avantages et limites, à partir du changement climatique.",
+              "difficulty": 4,
+              "keywords": [
+                "externalités",
+                "quotas d'émission",
+                "taxe carbone"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-RC-02-04",
+              "description": "Expliquer que les négociations internationales sur un bien commun sont contraintes par les stratégies de passager clandestin et les inégalités de développement.",
+              "difficulty": 4,
+              "keywords": [
+                "bien commun",
+                "passager clandestin",
+                "négociations climatiques"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Données quantitatives et représentations graphiques",
+      "order": 4,
+      "chapters": [
+        {
+          "name": "Calculer, lire et interpréter des données quantitatives",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-SES-QUANT-01-01",
+              "description": "Calculer et interpréter des proportions et pourcentages de répartition, notamment pour transformer une table de mobilité en tables de destinée et de recrutement.",
+              "difficulty": 2,
+              "keywords": [
+                "pourcentage de répartition",
+                "tables de mobilité",
+                "proportion"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-QUANT-01-02",
+              "description": "Calculer et interpréter un taux de variation, un taux de variation cumulé, un coefficient multiplicateur et un indice simple.",
+              "difficulty": 2,
+              "keywords": [
+                "taux de variation",
+                "coefficient multiplicateur",
+                "indice"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-QUANT-01-03",
+              "description": "Calculer et interpréter une moyenne arithmétique simple et pondérée ; lire une médiane, un écart et un rapport inter-quantile, un coefficient de Gini.",
+              "difficulty": 2,
+              "keywords": [
+                "moyenne",
+                "médiane",
+                "quantiles"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-QUANT-01-04",
+              "description": "Distinguer valeur nominale et valeur réelle, notamment taux d'intérêt nominal et réel, et interpréter un taux de variation moyen.",
+              "difficulty": 3,
+              "keywords": [
+                "valeur réelle",
+                "taux d'intérêt réel",
+                "taux de variation moyen"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-QUANT-01-05",
+              "description": "Distinguer corrélation et causalité.",
+              "difficulty": 2,
+              "keywords": [
+                "corrélation",
+                "causalité",
+                "raisonnement"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SES-QUANT-01-06",
+              "description": "Lire et interpréter tableaux à double entrée, séries chronologiques, courbe de Lorenz et représentations graphiques de fonctions simples (offre, demande, coût), y compris leurs pentes et déplacements.",
+              "difficulty": 3,
+              "keywords": [
+                "graphiques",
+                "courbe de lorenz",
+                "offre et demande"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

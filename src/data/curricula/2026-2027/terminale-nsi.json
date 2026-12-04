@@ -1,0 +1,726 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "terminale",
+  "track": "generale",
+  "subject": "nsi",
+  "sourceReference": "Programme de l'enseignement de spécialité de numérique et sciences informatiques de la classe terminale de la voie générale — arrêté du 19-7-2019 (JO du 23-7-2019), NOR MENE1921247A, BO spécial n° 8 du 25 juillet 2019 ; en vigueur depuis la rentrée 2020.",
+  "themes": [
+    {
+      "name": "Histoire de l'informatique",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Histoire de l'informatique",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-NSI-HIST-01-01",
+              "description": "Situer dans le temps les principaux événements de l'histoire de l'informatique et leurs protagonistes.",
+              "difficulty": 1,
+              "keywords": [
+                "histoire",
+                "repères",
+                "informatique"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-HIST-01-02",
+              "description": "Situer les grandes étapes fondatrices : machine universelle (1936), premiers ordinateurs (1948), réseau Internet (depuis 1969).",
+              "difficulty": 2,
+              "keywords": [
+                "machine universelle",
+                "ordinateur",
+                "internet"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-HIST-01-03",
+              "description": "Identifier l'évolution des rôles relatifs des logiciels et des matériels.",
+              "difficulty": 2,
+              "keywords": [
+                "logiciel",
+                "matériel",
+                "évolution"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Structures de données",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Interface, implémentation et programmation objet",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-NSI-SD-01-01",
+              "description": "Spécifier une structure de données par son interface et distinguer interface et implémentation.",
+              "difficulty": 3,
+              "keywords": [
+                "interface",
+                "implémentation",
+                "type abstrait"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-SD-01-02",
+              "description": "Écrire plusieurs implémentations d'une même structure de données (par exemple une file avec un tableau ou avec deux piles).",
+              "difficulty": 4,
+              "keywords": [
+                "implémentation",
+                "file",
+                "pile"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-SD-01-03",
+              "description": "Écrire la définition d'une classe (attributs, méthodes) et créer des objets.",
+              "difficulty": 2,
+              "keywords": [
+                "classe",
+                "objet",
+                "programmation objet"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-SD-01-04",
+              "description": "Accéder aux attributs et aux méthodes d'une classe.",
+              "difficulty": 2,
+              "keywords": [
+                "attribut",
+                "méthode",
+                "classe"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Listes, piles, files et dictionnaires",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-NSI-SD-02-01",
+              "description": "Distinguer listes, piles et files par le jeu des méthodes qui les caractérisent (modes LIFO et FIFO).",
+              "difficulty": 2,
+              "keywords": [
+                "pile",
+                "file",
+                "lifo"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-SD-02-02",
+              "description": "Choisir une structure de données adaptée à la situation à modéliser.",
+              "difficulty": 3,
+              "keywords": [
+                "structure de données",
+                "modélisation",
+                "choix"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-SD-02-03",
+              "description": "Utiliser un dictionnaire (index et clé) et distinguer la recherche d'une valeur dans une liste et dans un dictionnaire.",
+              "difficulty": 2,
+              "keywords": [
+                "dictionnaire",
+                "clé",
+                "recherche"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Arbres et arbres binaires de recherche",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-NSI-SD-03-01",
+              "description": "Identifier des situations nécessitant une structure de données arborescente et utiliser le vocabulaire des arbres binaires (nœud, racine, feuille, sous-arbres gauche et droit).",
+              "difficulty": 2,
+              "keywords": [
+                "arbre binaire",
+                "nœud",
+                "feuille"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-SD-03-02",
+              "description": "Calculer la taille et la hauteur d'un arbre et évaluer quelques mesures des arbres binaires (encadrement de la hauteur).",
+              "difficulty": 3,
+              "keywords": [
+                "taille",
+                "hauteur",
+                "arbre binaire"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-SD-03-03",
+              "description": "Parcourir un arbre de différentes façons : ordres infixe, préfixe, suffixe et en largeur d'abord.",
+              "difficulty": 3,
+              "keywords": [
+                "parcours",
+                "infixe",
+                "largeur d'abord"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-SD-03-04",
+              "description": "Rechercher une clé dans un arbre binaire de recherche et y insérer une clé.",
+              "difficulty": 4,
+              "keywords": [
+                "arbre binaire de recherche",
+                "insertion",
+                "recherche"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Graphes",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-NSI-SD-04-01",
+              "description": "Modéliser des situations sous forme de graphes (sommets, arcs, arêtes, graphes orientés ou non).",
+              "difficulty": 2,
+              "keywords": [
+                "graphe",
+                "sommet",
+                "arête"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-SD-04-02",
+              "description": "Écrire les implémentations d'un graphe (matrice d'adjacence, liste de successeurs ou de prédécesseurs) et passer d'une représentation à une autre.",
+              "difficulty": 3,
+              "keywords": [
+                "matrice d'adjacence",
+                "liste d'adjacence",
+                "implémentation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-SD-04-03",
+              "description": "Parcourir un graphe en profondeur d'abord et en largeur d'abord.",
+              "difficulty": 4,
+              "keywords": [
+                "parcours en profondeur",
+                "parcours en largeur",
+                "graphe"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-SD-04-04",
+              "description": "Repérer la présence d'un cycle dans un graphe.",
+              "difficulty": 4,
+              "keywords": [
+                "cycle",
+                "graphe",
+                "parcours"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-SD-04-05",
+              "description": "Chercher un chemin dans un graphe.",
+              "difficulty": 4,
+              "keywords": [
+                "chemin",
+                "graphe",
+                "labyrinthe"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bases de données",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Modèle relationnel et systèmes de gestion de bases de données",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-NSI-BDD-01-01",
+              "description": "Identifier les concepts définissant le modèle relationnel : relation, attribut, domaine, clé primaire, clé étrangère, schéma relationnel.",
+              "difficulty": 2,
+              "keywords": [
+                "modèle relationnel",
+                "clé primaire",
+                "clé étrangère"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-BDD-01-02",
+              "description": "Distinguer la structure d'une base de données de son contenu et exprimer les contraintes d'intégrité (domaine, relation, référence).",
+              "difficulty": 3,
+              "keywords": [
+                "schéma relationnel",
+                "contrainte d'intégrité",
+                "base de données"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-BDD-01-03",
+              "description": "Repérer des anomalies dans le schéma d'une base de données (redondances, anomalies d'insertion, de suppression, de mise à jour).",
+              "difficulty": 4,
+              "keywords": [
+                "anomalie",
+                "redondance",
+                "schéma"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-BDD-01-04",
+              "description": "Identifier les services rendus par un SGBD relationnel : persistance des données, gestion des accès concurrents, efficacité des requêtes, sécurisation des accès.",
+              "difficulty": 2,
+              "keywords": [
+                "sgbd",
+                "persistance",
+                "accès concurrents"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Langage SQL",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-NSI-BDD-02-01",
+              "description": "Identifier les composants d'une requête SQL.",
+              "difficulty": 1,
+              "keywords": [
+                "sql",
+                "requête",
+                "clause"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-BDD-02-02",
+              "description": "Construire des requêtes d'interrogation à l'aide des clauses SELECT, FROM, WHERE et JOIN.",
+              "difficulty": 3,
+              "keywords": [
+                "select",
+                "where",
+                "jointure"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-BDD-02-03",
+              "description": "Utiliser DISTINCT, ORDER BY et les fonctions d'agrégation dans une requête d'interrogation.",
+              "difficulty": 3,
+              "keywords": [
+                "order by",
+                "distinct",
+                "agrégation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-BDD-02-04",
+              "description": "Construire des requêtes d'insertion et de mise à jour à l'aide de INSERT, UPDATE et DELETE.",
+              "difficulty": 3,
+              "keywords": [
+                "insert",
+                "update",
+                "delete"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Architectures matérielles, systèmes d'exploitation et réseaux",
+      "order": 4,
+      "chapters": [
+        {
+          "name": "Systèmes sur puce et gestion des processus",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-NSI-ARCH-01-01",
+              "description": "Identifier les principaux composants d'un système sur puce sur un schéma de circuit et les avantages de leur intégration en termes de vitesse et de consommation.",
+              "difficulty": 2,
+              "keywords": [
+                "système sur puce",
+                "soc",
+                "composants"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-ARCH-01-02",
+              "description": "Décrire la création d'un processus par le système d'exploitation et observer les processus actifs ou en attente.",
+              "difficulty": 2,
+              "keywords": [
+                "processus",
+                "système d'exploitation",
+                "état"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-ARCH-01-03",
+              "description": "Décrire l'ordonnancement de plusieurs processus par le système d'exploitation.",
+              "difficulty": 3,
+              "keywords": [
+                "ordonnancement",
+                "processus",
+                "ressources"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-ARCH-01-04",
+              "description": "Mettre en évidence le risque d'interblocage (deadlock).",
+              "difficulty": 4,
+              "keywords": [
+                "interblocage",
+                "deadlock",
+                "ressources"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Réseaux : routage et sécurisation des communications",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-NSI-ARCH-02-01",
+              "description": "Identifier la route empruntée par un paquet selon le protocole RIP (nombre de sauts), les tables de routage étant données.",
+              "difficulty": 3,
+              "keywords": [
+                "routage",
+                "rip",
+                "table de routage"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-ARCH-02-02",
+              "description": "Identifier la route empruntée par un paquet selon le protocole OSPF (coût des routes) et faire le lien avec la recherche de chemin dans un graphe.",
+              "difficulty": 4,
+              "keywords": [
+                "ospf",
+                "coût",
+                "plus court chemin"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-ARCH-02-03",
+              "description": "Décrire les principes du chiffrement symétrique (clé partagée).",
+              "difficulty": 2,
+              "keywords": [
+                "chiffrement symétrique",
+                "clé",
+                "sécurité"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-ARCH-02-04",
+              "description": "Décrire les principes du chiffrement asymétrique (clé privée / clé publique).",
+              "difficulty": 3,
+              "keywords": [
+                "chiffrement asymétrique",
+                "clé publique",
+                "clé privée"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-ARCH-02-05",
+              "description": "Décrire l'échange d'une clé symétrique à l'aide d'un protocole asymétrique pour sécuriser une communication HTTPS.",
+              "difficulty": 4,
+              "keywords": [
+                "https",
+                "échange de clés",
+                "sécurisation"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Langages et programmation",
+      "order": 5,
+      "chapters": [
+        {
+          "name": "Calculabilité et décidabilité",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-NSI-LANG-01-01",
+              "description": "Comprendre que tout programme est aussi une donnée (interpréteur, compilateur, téléchargement de logiciel).",
+              "difficulty": 2,
+              "keywords": [
+                "programme",
+                "donnée",
+                "interpréteur"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-LANG-01-02",
+              "description": "Comprendre que la calculabilité ne dépend pas du langage de programmation utilisé.",
+              "difficulty": 3,
+              "keywords": [
+                "calculabilité",
+                "langage",
+                "universalité"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-LANG-01-03",
+              "description": "Montrer, sans formalisme théorique, que le problème de l'arrêt est indécidable.",
+              "difficulty": 5,
+              "keywords": [
+                "problème de l'arrêt",
+                "décidabilité",
+                "indécidable"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Récursivité",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-NSI-LANG-02-01",
+              "description": "Écrire un programme récursif.",
+              "difficulty": 3,
+              "keywords": [
+                "récursivité",
+                "fonction récursive",
+                "cas de base"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-LANG-02-02",
+              "description": "Analyser le fonctionnement d'un programme récursif.",
+              "difficulty": 3,
+              "keywords": [
+                "récursivité",
+                "appels récursifs",
+                "analyse"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-LANG-02-03",
+              "description": "Utiliser une approche récursive dans la résolution algorithmique de problèmes, notamment sur les arbres et les graphes.",
+              "difficulty": 4,
+              "keywords": [
+                "récursivité",
+                "arbre",
+                "algorithme"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Modularité, paradigmes et mise au point des programmes",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-NSI-LANG-03-01",
+              "description": "Utiliser des API ou des bibliothèques et exploiter leur documentation.",
+              "difficulty": 2,
+              "keywords": [
+                "api",
+                "bibliothèque",
+                "documentation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-LANG-03-02",
+              "description": "Créer des modules simples et les documenter.",
+              "difficulty": 2,
+              "keywords": [
+                "module",
+                "modularité",
+                "documentation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-LANG-03-03",
+              "description": "Distinguer sur des exemples les paradigmes impératif, fonctionnel et objet.",
+              "difficulty": 3,
+              "keywords": [
+                "paradigme",
+                "programmation fonctionnelle",
+                "programmation objet"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-LANG-03-04",
+              "description": "Choisir le paradigme de programmation selon le champ d'application d'un programme.",
+              "difficulty": 3,
+              "keywords": [
+                "paradigme",
+                "choix",
+                "programmation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-LANG-03-05",
+              "description": "Répondre aux causes typiques de bugs : typage, effets de bord, débordements de tableaux, conditionnelles non exhaustives, comparaisons de flottants, mauvais nommage.",
+              "difficulty": 3,
+              "keywords": [
+                "bug",
+                "débogage",
+                "tests"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Algorithmique",
+      "order": 6,
+      "chapters": [
+        {
+          "name": "Méthode « diviser pour régner »",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-NSI-ALGO-01-01",
+              "description": "Écrire un algorithme utilisant la méthode « diviser pour régner ».",
+              "difficulty": 4,
+              "keywords": [
+                "diviser pour régner",
+                "récursivité",
+                "algorithme"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-ALGO-01-02",
+              "description": "Mettre en œuvre le tri fusion et justifier son coût en n log2 n dans le pire des cas.",
+              "difficulty": 4,
+              "keywords": [
+                "tri fusion",
+                "complexité",
+                "n log n"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-ALGO-01-03",
+              "description": "Comparer le coût d'algorithmes (quadratique en n², en n log2 n, logarithmique) et l'intérêt de passer de l'un à l'autre.",
+              "difficulty": 3,
+              "keywords": [
+                "coût",
+                "complexité",
+                "logarithme"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Programmation dynamique",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-NSI-ALGO-02-01",
+              "description": "Utiliser la programmation dynamique pour écrire un algorithme.",
+              "difficulty": 4,
+              "keywords": [
+                "programmation dynamique",
+                "mémoïsation",
+                "algorithme"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-ALGO-02-02",
+              "description": "Résoudre par programmation dynamique un problème comme le rendu de monnaie ou l'alignement de séquences.",
+              "difficulty": 4,
+              "keywords": [
+                "rendu de monnaie",
+                "alignement de séquences",
+                "optimisation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-ALGO-02-03",
+              "description": "Discuter le coût en mémoire d'un algorithme de programmation dynamique.",
+              "difficulty": 4,
+              "keywords": [
+                "coût en mémoire",
+                "programmation dynamique",
+                "complexité"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Recherche textuelle",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-NSI-ALGO-03-01",
+              "description": "Étudier l'algorithme de Boyer-Moore pour la recherche d'un motif dans un texte.",
+              "difficulty": 4,
+              "keywords": [
+                "boyer-moore",
+                "recherche textuelle",
+                "motif"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-ALGO-03-02",
+              "description": "Expliquer l'intérêt du prétraitement du motif dans l'algorithme de Boyer-Moore.",
+              "difficulty": 4,
+              "keywords": [
+                "prétraitement",
+                "table de sauts",
+                "motif"
+              ]
+            },
+            {
+              "id": "LYC-TLE-NSI-ALGO-03-03",
+              "description": "Programmer la recherche d'un motif dans un texte.",
+              "difficulty": 3,
+              "keywords": [
+                "recherche de motif",
+                "chaîne de caractères",
+                "python"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

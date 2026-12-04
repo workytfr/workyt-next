@@ -1,0 +1,124 @@
+{
+  "version": "2026-2027",
+  "cycle": "cycle4",
+  "level": "4eme",
+  "subject": "espagnol",
+  "sourceReference": "Programme du cycle 4, langues vivantes (étrangères ou régionales) — annexe 3 de l'arrêté du 9-11-2015 modifié, version issue de l'arrêté du 17-7-2020 (NOR MENE2018714A), BO n° 31 du 30 juillet 2020 ; toujours applicable en 4e en 2026-2027 (le programme fixé par l'arrêté du 5-5-2025, BO n° 22 du 29 mai 2025, ne s'applique en 4e qu'à la rentrée 2027-2028). Objectif LV2 en fin de cycle 4 : niveau A2 du CECRL dans au moins deux activités langagières. Le programme n'étant pas découpé par année ni par langue, la répartition 4e (repères A1 vers A2 ; thèmes « Langages » et « École et société ») / 3e (repères A2 ; thèmes « Voyages et migrations » et « Rencontres avec d'autres cultures ») est un choix de Workyt.",
+  "themes": [
+    {
+      "name": "Activités langagières",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Écouter et comprendre",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-4E-ESP-ACT-01-01", "description": "Repérer des indices sonores simples et isoler des informations très simples dans un message oral.", "difficulty": 1, "keywords": ["compréhension orale", "indices sonores"]},
+            {"id": "C4-4E-ESP-ACT-01-02", "description": "Comprendre les points essentiels d'un message oral simple pour répondre à des besoins concrets ou réaliser une tâche.", "difficulty": 2, "keywords": ["compréhension orale", "message simple"]},
+            {"id": "C4-4E-ESP-ACT-01-03", "description": "Identifier le sujet d'une conversation.", "difficulty": 2, "keywords": ["conversation", "sujet"]},
+            {"id": "C4-4E-ESP-ACT-01-04", "description": "S'appuyer sur des indices extralinguistiques et sur les schémas prosodiques pour émettre des hypothèses sur le sens d'un document.", "difficulty": 2, "keywords": ["indices", "hypothèses", "prosodie"]}
+          ]
+        },
+        {
+          "name": "Lire et comprendre",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-4E-ESP-ACT-02-01", "description": "Repérer des indices textuels élémentaires et isoler des informations simples dans un court texte narratif ou informatif.", "difficulty": 1, "keywords": ["lecture", "informations", "indices"]},
+            {"id": "C4-4E-ESP-ACT-02-02", "description": "Comprendre des messages simples et brefs, par exemple sur une carte postale.", "difficulty": 1, "keywords": ["lecture", "message bref"]},
+            {"id": "C4-4E-ESP-ACT-02-03", "description": "Se faire une idée du contenu d'un texte informatif assez simple, surtout s'il est accompagné d'un document visuel.", "difficulty": 2, "keywords": ["texte informatif", "document visuel"]},
+            {"id": "C4-4E-ESP-ACT-02-04", "description": "Suivre des indications brèves et simples et comprendre des consignes écrites pour réaliser une tâche.", "difficulty": 2, "keywords": ["consignes", "lecture"]}
+          ]
+        },
+        {
+          "name": "Parler en continu",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-4E-ESP-ACT-03-01", "description": "Lire à haute voix et de manière expressive un texte bref après répétition.", "difficulty": 1, "keywords": ["lecture à voix haute", "expression orale"]},
+            {"id": "C4-4E-ESP-ACT-03-02", "description": "Reproduire un modèle oral avec une prononciation compréhensible.", "difficulty": 1, "keywords": ["modèle oral", "prononciation"]},
+            {"id": "C4-4E-ESP-ACT-03-03", "description": "Se présenter et se décrire, décrire des personnes, des objets ou des animaux et ses activités préférées, parler de ses intentions.", "difficulty": 2, "keywords": ["se présenter", "décrire", "activités"]},
+            {"id": "C4-4E-ESP-ACT-03-04", "description": "Raconter une histoire courte en juxtaposant des phrases simples et en s'aidant d'images.", "difficulty": 3, "keywords": ["raconter", "récit", "images"]}
+          ]
+        },
+        {
+          "name": "Écrire",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-4E-ESP-ACT-04-01", "description": "Copier et écrire sous la dictée.", "difficulty": 1, "keywords": ["copier", "dictée"]},
+            {"id": "C4-4E-ESP-ACT-04-02", "description": "Indiquer quelques renseignements personnels en répondant à un questionnaire simple.", "difficulty": 1, "keywords": ["questionnaire", "renseignements"]},
+            {"id": "C4-4E-ESP-ACT-04-03", "description": "Écrire un message simple et rédiger un texte guidé sur soi-même ou sur des personnages imaginaires : où ils vivent, ce qu'ils font.", "difficulty": 2, "keywords": ["texte guidé", "écrire sur soi"]},
+            {"id": "C4-4E-ESP-ACT-04-04", "description": "Produire de façon autonome quelques phrases.", "difficulty": 3, "keywords": ["production écrite", "autonomie"]}
+          ]
+        },
+        {
+          "name": "Réagir et dialoguer",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-4E-ESP-ACT-05-01", "description": "Établir un contact social : saluer, se présenter, prendre congé.", "difficulty": 1, "keywords": ["contact social", "salutations"]},
+            {"id": "C4-4E-ESP-ACT-05-02", "description": "Gérer la communication non verbale élémentaire et épeler des mots familiers.", "difficulty": 1, "keywords": ["non verbal", "épeler"]},
+            {"id": "C4-4E-ESP-ACT-05-03", "description": "Demander et donner des informations sur des sujets familiers et des besoins immédiats : situation dans l'espace, goûts, possession, heure, prix, temps qu'il fait.", "difficulty": 2, "keywords": ["questions", "informations", "besoins"]},
+            {"id": "C4-4E-ESP-ACT-05-04", "description": "Poser des questions et répondre à des questions sur des sujets familiers dans de courtes conversations.", "difficulty": 2, "keywords": ["dialogue", "questions-réponses"]}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Connaissances culturelles",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Langages",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-4E-ESP-CULT-01-01", "description": "Découvrir des langages artistiques des pays hispanophones : peinture, musique et chansons, poésie, cinéma, théâtre, bande dessinée.", "difficulty": 2, "keywords": ["langages artistiques", "chansons", "cinéma"]},
+            {"id": "C4-4E-ESP-CULT-01-02", "description": "Mémoriser et dire un poème ou une chanson.", "difficulty": 2, "keywords": ["poème", "chanson", "mémoriser"]},
+            {"id": "C4-4E-ESP-CULT-01-03", "description": "Lire des graphiques, schémas, cartes et logos et repérer des codes socio-culturels des pays hispanophones.", "difficulty": 2, "keywords": ["codes socio-culturels", "cartes", "logos"]},
+            {"id": "C4-4E-ESP-CULT-01-04", "description": "Découvrir les médias, les modes de communication, les réseaux sociaux et la publicité dans les pays hispanophones.", "difficulty": 3, "keywords": ["médias", "réseaux sociaux", "publicité"]}
+          ]
+        },
+        {
+          "name": "École et société",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-4E-ESP-CULT-02-01", "description": "Comparer le système scolaire des pays hispanophones avec le système français.", "difficulty": 2, "keywords": ["système scolaire", "comparaison"]},
+            {"id": "C4-4E-ESP-CULT-02-02", "description": "Présenter des activités scolaires et extrascolaires, dont des loisirs écoresponsables.", "difficulty": 2, "keywords": ["activités extrascolaires", "loisirs"]},
+            {"id": "C4-4E-ESP-CULT-02-03", "description": "Décrire la place de l'environnement dans le quotidien des élèves : eau, espaces verts, déchets et recyclage, économies d'énergie, consommation responsable.", "difficulty": 3, "keywords": ["environnement", "recyclage", "quotidien"]},
+            {"id": "C4-4E-ESP-CULT-02-04", "description": "Découvrir le monde du travail à l'aide de fiches métier, notamment des métiers liés à l'environnement.", "difficulty": 3, "keywords": ["métiers", "monde du travail"]}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Connaissances linguistiques",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Grammaire et prononciation",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-4E-ESP-LING-01-01", "description": "Utiliser le genre des noms, les articles et les quantifieurs en espagnol.", "difficulty": 2, "keywords": ["genre", "articles", "quantifieurs"]},
+            {"id": "C4-4E-ESP-LING-01-02", "description": "Utiliser les pronoms personnels compléments et réfléchis.", "difficulty": 3, "keywords": ["pronoms", "pronoms réfléchis"]},
+            {"id": "C4-4E-ESP-LING-01-03", "description": "Exprimer le présent et le passé en espagnol et employer les verbes de modalité.", "difficulty": 3, "keywords": ["présent", "passé", "modaux"]},
+            {"id": "C4-4E-ESP-LING-01-04", "description": "Relier des phrases simples par la coordination et des connecteurs simples.", "difficulty": 2, "keywords": ["coordination", "connecteurs"]},
+            {"id": "C4-4E-ESP-LING-01-05", "description": "Prendre conscience des régularités de la langue orale pour une prononciation fluide et intelligible, sans viser « l'accent natif ».", "difficulty": 2, "keywords": ["phonologie", "prononciation"]}
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "version": "2026-2027",
+  "cycle": "cycle4",
+  "level": "4eme",
+  "subject": "emc",
+  "sourceReference": "Programme d'enseignement moral et civique du CP à la terminale (annexe), arrêté du 29 mai 2024 (JO du 12 juin 2024), NOR MENE2413934A, BO n°24 du 13 juin 2024 ; applicable en 4e depuis la rentrée 2025 (article 3), donc en vigueur en 2026-2027. Partie « Quatrième : Défendre les droits et les libertés ».",
+  "themes": [
+    {
+      "name": "L'État de droit et les libertés",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Les libertés individuelles et collectives",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-4E-EMC-DRT-01-01",
+              "description": "Distinguer les libertés individuelles (circulation, opinion, conscience, expression) et les libertés collectives (réunion, association, manifestation, droit syndical, presse).",
+              "difficulty": 2,
+              "keywords": [
+                "libertés individuelles",
+                "libertés collectives",
+                "droits fondamentaux"
+              ]
+            },
+            {
+              "id": "C4-4E-EMC-DRT-01-02",
+              "description": "Identifier les droits et libertés garantis par la DDHC, la Déclaration universelle des droits de l'homme et la Convention internationale des droits de l'enfant.",
+              "difficulty": 2,
+              "keywords": [
+                "ddhc",
+                "dudh",
+                "cide"
+              ]
+            },
+            {
+              "id": "C4-4E-EMC-DRT-01-03",
+              "description": "Étudier la liberté d'expression et la liberté de la presse : définition, fondement en droit, enjeux, menaces et limites, y compris en ligne.",
+              "difficulty": 3,
+              "keywords": [
+                "liberté d'expression",
+                "liberté de la presse",
+                "en ligne"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Les limites des libertés et l'ordre public",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-4E-EMC-DRT-02-01",
+              "description": "Expliquer que nos libertés sont limitées par celles des autres (article 4 de la DDHC).",
+              "difficulty": 2,
+              "keywords": [
+                "limites",
+                "liberté d'autrui",
+                "ddhc"
+              ]
+            },
+            {
+              "id": "C4-4E-EMC-DRT-02-02",
+              "description": "Définir l'ordre public : sécurité, tranquillité, salubrité et respect de la dignité de la personne humaine.",
+              "difficulty": 2,
+              "keywords": [
+                "ordre public",
+                "sécurité",
+                "dignité"
+              ]
+            },
+            {
+              "id": "C4-4E-EMC-DRT-02-03",
+              "description": "Montrer, à partir de la lutte contre les dérives sectaires, comment la loi protège l'ordre public tout en respectant la liberté de croyance.",
+              "difficulty": 3,
+              "keywords": [
+                "dérives sectaires",
+                "liberté de croyance",
+                "loi"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L'État de droit et la hiérarchie des normes",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-4E-EMC-DRT-03-01",
+              "description": "Définir l'État de droit et la hiérarchie des normes.",
+              "difficulty": 3,
+              "keywords": [
+                "état de droit",
+                "hiérarchie des normes",
+                "constitution"
+              ]
+            },
+            {
+              "id": "C4-4E-EMC-DRT-03-02",
+              "description": "Expliquer que les libertés figurent dans le bloc de constitutionnalité reconnu par le Conseil constitutionnel.",
+              "difficulty": 3,
+              "keywords": [
+                "bloc de constitutionnalité",
+                "conseil constitutionnel",
+                "libertés"
+              ]
+            },
+            {
+              "id": "C4-4E-EMC-DRT-03-03",
+              "description": "Montrer que l'action de l'État est elle-même soumise à la justice et ne peut violer les droits du citoyen.",
+              "difficulty": 3,
+              "keywords": [
+                "état",
+                "justice",
+                "droits du citoyen"
+              ]
+            },
+            {
+              "id": "C4-4E-EMC-DRT-03-04",
+              "description": "Savoir que les droits et libertés sont garantis par des traités internationaux contrôlés par des cours supranationales, comme la Cour européenne des droits de l'homme.",
+              "difficulty": 3,
+              "keywords": [
+                "traités internationaux",
+                "cedh",
+                "cours supranationales"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La justice et les institutions judiciaires",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-4E-EMC-DRT-04-01",
+              "description": "Expliquer que l'indépendance de la justice est une condition de l'État de droit.",
+              "difficulty": 2,
+              "keywords": [
+                "indépendance de la justice",
+                "état de droit",
+                "justiciables"
+              ]
+            },
+            {
+              "id": "C4-4E-EMC-DRT-04-02",
+              "description": "Présenter la dualité des ordres de juridiction et distinguer première instance, appel et cassation.",
+              "difficulty": 3,
+              "keywords": [
+                "ordres de juridiction",
+                "appel",
+                "cassation"
+              ]
+            },
+            {
+              "id": "C4-4E-EMC-DRT-04-03",
+              "description": "Identifier le rôle des cours suprêmes : le Conseil d'État et la Cour de cassation.",
+              "difficulty": 3,
+              "keywords": [
+                "conseil d'état",
+                "cour de cassation",
+                "cours suprêmes"
+              ]
+            },
+            {
+              "id": "C4-4E-EMC-DRT-04-04",
+              "description": "Décrire le rôle des jurys populaires et les principes de la justice des mineurs.",
+              "difficulty": 2,
+              "keywords": [
+                "jurys populaires",
+                "justice des mineurs",
+                "audience"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Défendre le cadre démocratique : sécurité et défense nationale",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "La sûreté et la sécurité intérieure",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-4E-EMC-DEF-01-01",
+              "description": "Expliquer que la sûreté est un droit affirmé par la DDHC (article 2).",
+              "difficulty": 2,
+              "keywords": [
+                "sûreté",
+                "ddhc",
+                "droits"
+              ]
+            },
+            {
+              "id": "C4-4E-EMC-DEF-01-02",
+              "description": "Identifier les missions des forces de sécurité intérieure : police, gendarmerie, pompiers et douanes.",
+              "difficulty": 1,
+              "keywords": [
+                "police",
+                "gendarmerie",
+                "pompiers"
+              ]
+            },
+            {
+              "id": "C4-4E-EMC-DEF-01-03",
+              "description": "Analyser un exemple de dispositif de sécurité (plan Vigipirate, gestion d'une crise, lutte contre les incendies de forêt).",
+              "difficulty": 2,
+              "keywords": [
+                "vigipirate",
+                "sécurité civile",
+                "incendies"
+              ]
+            },
+            {
+              "id": "C4-4E-EMC-DEF-01-04",
+              "description": "Expliquer le rôle de la police de l'environnement dans la protection du droit à un environnement sain et équilibré.",
+              "difficulty": 2,
+              "keywords": [
+                "police de l'environnement",
+                "environnement",
+                "biodiversité"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La défense nationale et ses nouveaux enjeux",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-4E-EMC-DEF-02-01",
+              "description": "Expliquer que les forces armées ont vocation à défendre la souveraineté nationale.",
+              "difficulty": 2,
+              "keywords": [
+                "forces armées",
+                "souveraineté nationale",
+                "défense"
+              ]
+            },
+            {
+              "id": "C4-4E-EMC-DEF-02-02",
+              "description": "Présenter les missions des armées engagées dans une opération internationale, au titre de traités ou de l'ONU.",
+              "difficulty": 3,
+              "keywords": [
+                "opération internationale",
+                "onu",
+                "armées"
+              ]
+            },
+            {
+              "id": "C4-4E-EMC-DEF-02-03",
+              "description": "Comprendre les mécanismes et les enjeux de la guerre informationnelle à partir d'ingérences étrangères repérées par Viginum.",
+              "difficulty": 3,
+              "keywords": [
+                "guerre informationnelle",
+                "viginum",
+                "ingérences"
+              ]
+            },
+            {
+              "id": "C4-4E-EMC-DEF-02-04",
+              "description": "Identifier la cyberdéfense comme un nouvel enjeu de la défense.",
+              "difficulty": 3,
+              "keywords": [
+                "cyberdéfense",
+                "cybersécurité",
+                "défense"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

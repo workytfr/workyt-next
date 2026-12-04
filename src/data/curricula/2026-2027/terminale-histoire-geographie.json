@@ -1,0 +1,819 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "terminale",
+  "subject": "histoire-geographie",
+  "sourceReference": "Programme d'histoire-géographie de terminale générale (annexe 1) — arrêté du 19-7-2019 (JO du 23-7-2019), NOR MENE1921243A, BO spécial n° 8 du 25 juillet 2019, en vigueur depuis la rentrée 2020 et toujours applicable en 2026-2027. Enseignement moral et civique : programme du CP à la terminale fixé par l'arrêté du 29-5-2024 (JO du 12-6-2024), NOR MENE2413934A, BO n° 24 du 13 juin 2024, applicable en terminale à la rentrée 2026-2027 (abroge l'arrêté du 19-7-2019 pour l'EMC de terminale).",
+  "themes": [
+    {
+      "name": "Histoire : les relations entre les puissances et l'opposition des modèles politiques, des années 1930 à nos jours",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "L'impact de la crise de 1929 : déséquilibres économiques et sociaux",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HG-HIST-01-01",
+              "description": "Expliquer les causes de la crise de 1929 et son passage d'une crise américaine à une crise mondiale.",
+              "difficulty": 3,
+              "keywords": [
+                "crise de 1929",
+                "krach",
+                "crise mondiale"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-01-02",
+              "description": "Décrire l'émergence d'un chômage de masse et l'impact de la crise sur les sociétés et les équilibres politiques.",
+              "difficulty": 2,
+              "keywords": [
+                "chômage de masse",
+                "sociétés",
+                "démocraties"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-01-03",
+              "description": "Présenter le New Deal mis en place par F. D. Roosevelt à partir de 1933.",
+              "difficulty": 2,
+              "keywords": [
+                "new deal",
+                "roosevelt",
+                "états-unis"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-01-04",
+              "description": "Analyser les accords Matignon de juin 1936 et les conséquences de la crise en Amérique latine.",
+              "difficulty": 3,
+              "keywords": [
+                "accords matignon",
+                "front populaire",
+                "amérique latine"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Les régimes totalitaires",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HG-HIST-02-01",
+              "description": "Caractériser les régimes totalitaires : idéologie, formes et degrés d'adhésion, usage de la violence et de la terreur.",
+              "difficulty": 3,
+              "keywords": [
+                "totalitarisme",
+                "idéologie",
+                "terreur"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-02-02",
+              "description": "Comparer le régime soviétique, le fascisme italien et le national-socialisme allemand.",
+              "difficulty": 4,
+              "keywords": [
+                "stalinisme",
+                "fascisme",
+                "nazisme"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-02-03",
+              "description": "Analyser la Grande Terreur en URSS (1937-1938) et la nuit de Cristal (9-10 novembre 1938).",
+              "difficulty": 3,
+              "keywords": [
+                "grande terreur",
+                "nuit de cristal",
+                "violence"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-02-04",
+              "description": "Expliquer la géopolitique des totalitarismes à travers les interventions étrangères dans la guerre civile espagnole (1936-1938).",
+              "difficulty": 4,
+              "keywords": [
+                "guerre d'espagne",
+                "géopolitique",
+                "ordre européen"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La Seconde Guerre mondiale",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HG-HIST-03-01",
+              "description": "Présenter les protagonistes, les phases et les théâtres d'opération d'un conflit mondial.",
+              "difficulty": 2,
+              "keywords": [
+                "seconde guerre mondiale",
+                "phases",
+                "théâtres d'opération"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-03-02",
+              "description": "Expliquer le processus menant au génocide des Juifs d'Europe et au génocide des Tsiganes, et distinguer crimes de guerre et crimes de masse.",
+              "difficulty": 4,
+              "keywords": [
+                "shoah",
+                "génocide",
+                "crimes de masse"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-03-03",
+              "description": "Expliquer les conséquences de la défaite de 1940 pour la France : occupation, collaboration, régime de Vichy, Résistance et France libre.",
+              "difficulty": 3,
+              "keywords": [
+                "vichy",
+                "résistance",
+                "france libre"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-03-04",
+              "description": "Caractériser la guerre d'anéantissement menée sur le front de l'Est.",
+              "difficulty": 3,
+              "keywords": [
+                "front de l'est",
+                "guerre d'anéantissement",
+                "urss"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-03-05",
+              "description": "Situer et expliquer le débarquement en Normandie et l'opération Bagration (juin 1944) ainsi que les bombardements d'Hiroshima et de Nagasaki (août 1945).",
+              "difficulty": 2,
+              "keywords": [
+                "débarquement",
+                "bagration",
+                "hiroshima"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La fin de la Seconde Guerre mondiale, la bipolarisation et l'émergence du tiers-monde",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HG-HIST-04-01",
+              "description": "Dresser le bilan matériel, humain et moral de la Seconde Guerre mondiale.",
+              "difficulty": 2,
+              "keywords": [
+                "bilan",
+                "reconstruction",
+                "1945"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-04-02",
+              "description": "Présenter les bases d'un nouvel ordre international (ONU, procès de Nuremberg et de Tokyo, accords de Bretton Woods) et de l'État-providence (programme du CNR, 15 mars 1944).",
+              "difficulty": 3,
+              "keywords": [
+                "nations unies",
+                "nuremberg",
+                "état-providence"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-04-03",
+              "description": "Expliquer la bipolarisation entre les modèles des deux superpuissances, du coup de Prague (1948) à la crise des missiles de Cuba (1962).",
+              "difficulty": 3,
+              "keywords": [
+                "guerre froide",
+                "bipolarisation",
+                "crise de cuba"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-04-04",
+              "description": "Expliquer comment la bipolarisation interfère avec la décolonisation et fait émerger de nouveaux États et le tiers-monde (guerres d'Indochine et du Vietnam).",
+              "difficulty": 4,
+              "keywords": [
+                "décolonisation",
+                "tiers-monde",
+                "vietnam"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-04-05",
+              "description": "Présenter l'affirmation de la Chine de Mao et les conflits du Proche et du Moyen-Orient depuis la naissance de l'État d'Israël (1948).",
+              "difficulty": 4,
+              "keywords": [
+                "chine de mao",
+                "israël",
+                "proche-orient"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-04-06",
+              "description": "Analyser l'année 1968 dans le monde.",
+              "difficulty": 3,
+              "keywords": [
+                "1968",
+                "contestation",
+                "monde"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La France : une nouvelle place dans le monde",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HG-HIST-05-01",
+              "description": "Présenter la IVe République entre décolonisation, guerre froide et construction européenne.",
+              "difficulty": 3,
+              "keywords": [
+                "ive république",
+                "décolonisation",
+                "construction européenne"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-05-02",
+              "description": "Expliquer la crise algérienne de la République et la naissance de la Ve République à travers la Constitution de 1958.",
+              "difficulty": 3,
+              "keywords": [
+                "crise algérienne",
+                "ve république",
+                "constitution de 1958"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-05-03",
+              "description": "Analyser la guerre d'Algérie et ses mémoires.",
+              "difficulty": 4,
+              "keywords": [
+                "guerre d'algérie",
+                "mémoires",
+                "décolonisation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-05-04",
+              "description": "Comparer les conceptions de la République de Charles de Gaulle et de Pierre Mendès France.",
+              "difficulty": 4,
+              "keywords": [
+                "de gaulle",
+                "mendès france",
+                "république"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-05-05",
+              "description": "Expliquer le projet des débuts de la Ve République, qui lie volonté d'indépendance nationale et modernisation du pays.",
+              "difficulty": 3,
+              "keywords": [
+                "indépendance nationale",
+                "modernisation",
+                "de gaulle"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La modification des grands équilibres économiques et politiques mondiaux (1970-1991)",
+          "order": 6,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HG-HIST-06-01",
+              "description": "Expliquer les conséquences sociales, économiques et géopolitiques des chocs pétroliers de 1973 et 1979.",
+              "difficulty": 3,
+              "keywords": [
+                "chocs pétroliers",
+                "crise économique",
+                "1973"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-06-02",
+              "description": "Caractériser la libéralisation et la dérégulation à travers Ronald Reagan et Deng Xiaoping.",
+              "difficulty": 3,
+              "keywords": [
+                "libéralisation",
+                "reagan",
+                "deng xiaoping"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-06-03",
+              "description": "Expliquer la révolution islamique d'Iran et le rejet du modèle occidental.",
+              "difficulty": 3,
+              "keywords": [
+                "révolution iranienne",
+                "islamisme",
+                "1979"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-06-04",
+              "description": "Décrire la démocratisation de l'Europe méridionale (Grèce, Portugal, Espagne) et les élargissements de la CEE.",
+              "difficulty": 2,
+              "keywords": [
+                "démocratisation",
+                "europe du sud",
+                "cee"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-06-05",
+              "description": "Expliquer l'effondrement du bloc soviétique et de l'URSS, notamment à travers l'année 1989 dans le monde.",
+              "difficulty": 3,
+              "keywords": [
+                "chute du mur",
+                "1989",
+                "fin de l'urss"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Un tournant social, politique et culturel : la France de 1974 à 1988",
+          "order": 7,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HG-HIST-07-01",
+              "description": "Expliquer l'alternance politique avec l'élection de François Mitterrand en 1981.",
+              "difficulty": 2,
+              "keywords": [
+                "alternance",
+                "mitterrand",
+                "1981"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-07-02",
+              "description": "Décrire les mutations de la société : place et droits des femmes, place des jeunes, démocratisation de l'enseignement, immigration et intégration.",
+              "difficulty": 3,
+              "keywords": [
+                "société",
+                "droits des femmes",
+                "immigration"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-07-03",
+              "description": "Expliquer la portée de la légalisation de l'interruption volontaire de grossesse (1975) et de l'abolition de la peine de mort (1981).",
+              "difficulty": 3,
+              "keywords": [
+                "loi veil",
+                "peine de mort",
+                "droits"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-07-04",
+              "description": "Analyser l'épidémie de sida en France : recherche, prévention et luttes politiques.",
+              "difficulty": 3,
+              "keywords": [
+                "sida",
+                "prévention",
+                "santé publique"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-07-05",
+              "description": "Présenter les transformations du paysage audiovisuel, de la politique culturelle et des formes de la culture populaire.",
+              "difficulty": 2,
+              "keywords": [
+                "audiovisuel",
+                "politique culturelle",
+                "culture populaire"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Nouveaux rapports de puissance et enjeux mondiaux depuis les années 1990",
+          "order": 8,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HG-HIST-08-01",
+              "description": "Analyser le jeu et la hiérarchie des puissances dans un monde devenu progressivement multipolaire.",
+              "difficulty": 4,
+              "keywords": [
+                "multipolarité",
+                "puissances",
+                "géopolitique"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-08-02",
+              "description": "Caractériser les nouvelles formes de conflits : terrorisme (11 septembre 2001), conflits asymétriques et renouvellement de l'affrontement des puissances.",
+              "difficulty": 3,
+              "keywords": [
+                "terrorisme",
+                "11 septembre",
+                "conflits asymétriques"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-08-03",
+              "description": "Expliquer les crimes de masse et les génocides des années 1990 (guerres en ex-Yougoslavie, génocide des Tutsi).",
+              "difficulty": 4,
+              "keywords": [
+                "génocide des tutsi",
+                "ex-yougoslavie",
+                "crimes de masse"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-08-04",
+              "description": "Présenter les efforts de gouvernance mondiale (justice internationale, réfugiés, environnement) et la fin de l'apartheid en Afrique du Sud.",
+              "difficulty": 3,
+              "keywords": [
+                "gouvernance mondiale",
+                "justice internationale",
+                "apartheid"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La construction européenne et la République française depuis les années 1990",
+          "order": 9,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HG-HIST-09-01",
+              "description": "Expliquer le passage de la CEE à l'Union européenne et les élargissements successifs.",
+              "difficulty": 2,
+              "keywords": [
+                "union européenne",
+                "élargissements",
+                "maastricht"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-09-02",
+              "description": "Analyser le débat entre Europe des États et Europe des citoyens à travers les référendums et les traités (Maastricht, traité constitutionnel de 2005, traité de Lisbonne).",
+              "difficulty": 4,
+              "keywords": [
+                "traités",
+                "référendum",
+                "citoyenneté européenne"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-09-03",
+              "description": "Présenter l'euro (genèse, mise en place, débats) et le tunnel sous la Manche.",
+              "difficulty": 2,
+              "keywords": [
+                "euro",
+                "tunnel sous la manche",
+                "intégration"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-09-04",
+              "description": "Expliquer les réformes institutionnelles de la Ve République et l'approfondissement de la décentralisation.",
+              "difficulty": 3,
+              "keywords": [
+                "ve république",
+                "réformes",
+                "décentralisation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-HIST-09-05",
+              "description": "Analyser la réaffirmation du principe de laïcité (2004) et l'évolution du droit en faveur de nouveaux droits (parité, PACS, évolution du mariage).",
+              "difficulty": 3,
+              "keywords": [
+                "laïcité",
+                "parité",
+                "nouveaux droits"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Géographie : les territoires dans la mondialisation, entre intégrations et rivalités",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Mers et océans : au cœur de la mondialisation",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HG-GEO-01-01",
+              "description": "Expliquer le rôle des mers et des océans dans la mondialisation : maritimisation des économies, ressources, routes maritimes et câbles sous-marins.",
+              "difficulty": 2,
+              "keywords": [
+                "maritimisation",
+                "route maritime",
+                "mondialisation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-GEO-01-02",
+              "description": "Localiser les principaux axes, ports, canaux et détroits et expliquer les rivalités de puissance qui s'y jouent.",
+              "difficulty": 3,
+              "keywords": [
+                "détroits",
+                "canaux",
+                "ports"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-GEO-01-03",
+              "description": "Expliquer les tensions entre liberté de circulation, appropriation et protection des espaces maritimes (zones économiques exclusives, haute mer).",
+              "difficulty": 4,
+              "keywords": [
+                "zone économique exclusive",
+                "haute mer",
+                "tensions"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-GEO-01-04",
+              "description": "Étudier un espace maritime stratégique (golfe Arabo-Persique, mer de Chine méridionale, océan Indien ou détroit de Malacca).",
+              "difficulty": 3,
+              "keywords": [
+                "étude de cas",
+                "mer de chine",
+                "détroit de malacca"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-GEO-01-05",
+              "description": "Discuter si la France, qui contrôle la deuxième zone économique exclusive mondiale, est une puissance maritime.",
+              "difficulty": 3,
+              "keywords": [
+                "france",
+                "puissance maritime",
+                "outre-mer"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Dynamiques territoriales, coopérations et tensions dans la mondialisation",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HG-GEO-02-01",
+              "description": "Expliquer l'inégale intégration des territoires (États, régions, métropoles) dans la mondialisation.",
+              "difficulty": 3,
+              "keywords": [
+                "intégration territoriale",
+                "métropoles",
+                "inégalités"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-GEO-02-02",
+              "description": "Décrire la hiérarchie évolutive des centres de décision mondiaux et l'effet de la distance et des barrières sur les échanges.",
+              "difficulty": 3,
+              "keywords": [
+                "centres de décision",
+                "échanges",
+                "protectionnisme"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-GEO-02-03",
+              "description": "Analyser coopérations, tensions et régulations aux échelles mondiale, régionale et locale, notamment les accords régionaux (ASEAN, ALENA, MERCOSUR).",
+              "difficulty": 4,
+              "keywords": [
+                "coopérations",
+                "accords régionaux",
+                "régulation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-GEO-02-04",
+              "description": "Étudier un territoire inégalement intégré (Caraïbe, Russie, corridors de développement en Amérique latine ou Asie du Sud-Est).",
+              "difficulty": 3,
+              "keywords": [
+                "étude de cas",
+                "russie",
+                "asie du sud-est"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-GEO-02-05",
+              "description": "Analyser le rayonnement international différencié et l'inégale attractivité de la France dans la mondialisation.",
+              "difficulty": 3,
+              "keywords": [
+                "france",
+                "rayonnement",
+                "attractivité"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L'Union européenne dans la mondialisation : des dynamiques complexes",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HG-GEO-03-01",
+              "description": "Expliquer les politiques européennes entre compétitivité et cohésion des territoires.",
+              "difficulty": 3,
+              "keywords": [
+                "politique de cohésion",
+                "compétitivité",
+                "inégalités territoriales"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-GEO-03-02",
+              "description": "Expliquer pourquoi l'Union européenne, premier pôle commercial mondial, est un espace plus ou moins ouvert et peine à s'affirmer comme puissance.",
+              "difficulty": 4,
+              "keywords": [
+                "union européenne",
+                "pôle commercial",
+                "puissance"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-GEO-03-03",
+              "description": "Étudier un exemple de dynamique européenne (Allemagne, transports, politique agricole commune ou agglomération industrielle ou technologique en France).",
+              "difficulty": 3,
+              "keywords": [
+                "étude de cas",
+                "pac",
+                "cluster"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-GEO-03-04",
+              "description": "Analyser les dynamiques différenciées des territoires transfrontaliers français et le rôle de l'Union européenne dans les coopérations transfrontalières.",
+              "difficulty": 3,
+              "keywords": [
+                "territoire transfrontalier",
+                "coopération",
+                "mobilités"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La France et ses régions dans l'Union européenne et dans la mondialisation",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HG-GEO-04-01",
+              "description": "Identifier les lignes de force du territoire français.",
+              "difficulty": 2,
+              "keywords": [
+                "territoire français",
+                "lignes de force",
+                "repères"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-GEO-04-02",
+              "description": "Analyser les recompositions territoriales à toutes les échelles, entre attractivité, concurrence et inégalités.",
+              "difficulty": 4,
+              "keywords": [
+                "recompositions",
+                "attractivité",
+                "inégalités"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-GEO-04-03",
+              "description": "Expliquer le rôle des acteurs (État, collectivités territoriales, régions, Union européenne) dans l'aménagement des territoires.",
+              "difficulty": 3,
+              "keywords": [
+                "aménagement",
+                "collectivité territoriale",
+                "région"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-GEO-04-04",
+              "description": "Appliquer les connaissances acquises sur la France à l'étude de la région du lycée.",
+              "difficulty": 3,
+              "keywords": [
+                "région",
+                "territoire de proximité",
+                "échelles"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-GEO-04-05",
+              "description": "Réaliser un croquis de synthèse, notamment en transposant un texte en croquis.",
+              "difficulty": 4,
+              "keywords": [
+                "croquis",
+                "cartographie",
+                "synthèse"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Enseignement moral et civique",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "La vie démocratique : débat, délibération et prise de décision",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HG-EMC-01-01",
+              "description": "Expliquer comment la République garantit le débat démocratique et le pluralisme, et le rôle des partis politiques (article 4 de la Constitution).",
+              "difficulty": 2,
+              "keywords": [
+                "débat démocratique",
+                "partis politiques",
+                "pluralisme"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-EMC-01-02",
+              "description": "Analyser comment l'opinion publique s'exprime et est mesurée (élections, référendums, sondages, médias, pétitions, manifestations).",
+              "difficulty": 3,
+              "keywords": [
+                "opinion publique",
+                "sondages",
+                "médias"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-EMC-01-03",
+              "description": "Évaluer la fiabilité d'une source et la place des discours experts ou scientifiques dans les débats sur les réseaux sociaux.",
+              "difficulty": 3,
+              "keywords": [
+                "fiabilité",
+                "réseaux sociaux",
+                "esprit critique"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-EMC-01-04",
+              "description": "Présenter les espaces de démocratie participative (conseils de quartier, budgets participatifs, CESE, conventions citoyennes, démocratie scolaire) et les voies de l'engagement.",
+              "difficulty": 2,
+              "keywords": [
+                "démocratie participative",
+                "engagement",
+                "citoyenneté active"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-EMC-01-05",
+              "description": "Expliquer comment une délibération aboutit à une décision légitime (élection, majorité ou consensus) et décrire le parcours d'élaboration de la loi, y compris les procédures de résolution de blocage.",
+              "difficulty": 4,
+              "keywords": [
+                "délibération",
+                "légitimité",
+                "loi"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HG-EMC-01-06",
+              "description": "Analyser la délibération aux échelles européenne et internationale (directives, subsidiarité, ONU, conférences sur le climat).",
+              "difficulty": 4,
+              "keywords": [
+                "union européenne",
+                "onu",
+                "subsidiarité"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

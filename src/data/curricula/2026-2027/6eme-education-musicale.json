@@ -1,0 +1,115 @@
+{
+  "version": "2026-2027",
+  "cycle": "cycle3",
+  "level": "6eme",
+  "subject": "education-musicale",
+  "sourceReference": "Programme du cycle 3, enseignements artistiques (éducation musicale) — annexe 2 de l'arrêté du 9-11-2015 modifié, version issue de l'arrêté du 17-7-2020 (NOR MENE2018714A), BO n° 31 du 30 juillet 2020 ; toujours applicable en 6e en 2026-2027 (aucun nouveau programme publié au BO à cette date). Le programme couvre le cycle CM1-CM2-6e sans découpage annuel ; chaque année, au moins quatre chants appris et au moins six œuvres ou extraits découverts.",
+  "themes": [
+    {
+      "name": "Chanter et interpréter",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Chanter juste et par cœur",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C3-6E-MUS-CHA-01-01", "description": "Reproduire et interpréter un modèle mélodique et rythmique.", "difficulty": 1, "keywords": ["chant", "mélodie", "rythme"]},
+            {"id": "C3-6E-MUS-CHA-01-02", "description": "Chanter une mélodie simple avec une intonation juste et une intention expressive.", "difficulty": 2, "keywords": ["chant", "justesse"]},
+            {"id": "C3-6E-MUS-CHA-01-03", "description": "Mémoriser et chanter par cœur un chant appris par imitation et soutenir un bref moment de chant en solo.", "difficulty": 2, "keywords": ["mémoriser", "solo"]},
+            {"id": "C3-6E-MUS-CHA-01-04", "description": "Identifier les difficultés rencontrées dans l'interprétation d'un chant.", "difficulty": 2, "keywords": ["interprétation", "difficultés"]}
+          ]
+        },
+        {
+          "name": "Interpréter avec expressivité",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C3-6E-MUS-CHA-02-01", "description": "Interpréter un chant avec expressivité en respectant des choix et contraintes indiqués (timbre, intensité, tempo, hauteur).", "difficulty": 2, "keywords": ["interprétation", "paramètres du son"]},
+            {"id": "C3-6E-MUS-CHA-02-02", "description": "Utiliser le vocabulaire de l'expression : quelques nuances simples, tempo, caractère.", "difficulty": 2, "keywords": ["nuances", "tempo", "caractère"]},
+            {"id": "C3-6E-MUS-CHA-02-03", "description": "Tenir sa partie dans un bref moment de polyphonie.", "difficulty": 3, "keywords": ["polyphonie", "chant collectif"]},
+            {"id": "C3-6E-MUS-CHA-02-04", "description": "Mobiliser son corps pour interpréter, le cas échéant avec des instruments.", "difficulty": 1, "keywords": ["corps", "instruments"]}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Écouter, comparer et commenter",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Décrire et comparer des musiques",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C3-6E-MUS-ECO-01-01", "description": "Décrire des éléments sonores issus de la biodiversité, de contextes musicaux et d'aires géographiques ou culturelles différents.", "difficulty": 2, "keywords": ["écoute", "décrire", "sons"]},
+            {"id": "C3-6E-MUS-ECO-01-02", "description": "Identifier et nommer ressemblances et différences entre deux extraits musicaux.", "difficulty": 2, "keywords": ["comparer", "extraits"]},
+            {"id": "C3-6E-MUS-ECO-01-03", "description": "Utiliser un vocabulaire simple pour décrire la musique et comparer plusieurs interprétations d'une œuvre.", "difficulty": 2, "keywords": ["vocabulaire", "interprétations"]}
+          ]
+        },
+        {
+          "name": "Repérer l'organisation d'une musique",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C3-6E-MUS-ECO-02-01", "description": "Repérer et nommer une organisation simple dans un extrait : répétition d'une mélodie, d'un motif rythmique, d'un thème.", "difficulty": 2, "keywords": ["répétition", "motif", "thème"]},
+            {"id": "C3-6E-MUS-ECO-02-02", "description": "En déduire une forme simple (couplet/refrain, ABA).", "difficulty": 3, "keywords": ["forme", "couplet refrain", "aba"]},
+            {"id": "C3-6E-MUS-ECO-02-03", "description": "Coder ou schématiser un bref extrait musical pour le comparer à d'autres.", "difficulty": 3, "keywords": ["codage", "schéma"]}
+          ]
+        },
+        {
+          "name": "Repères culturels et grandes œuvres",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C3-6E-MUS-ECO-03-01", "description": "Identifier quelques caractéristiques qui inscrivent une œuvre musicale dans une aire géographique ou culturelle et dans un temps historique.", "difficulty": 3, "keywords": ["repères", "époques", "cultures"]},
+            {"id": "C3-6E-MUS-ECO-03-02", "description": "Connaître quelques grandes œuvres du patrimoine musical.", "difficulty": 2, "keywords": ["patrimoine", "œuvres"]},
+            {"id": "C3-6E-MUS-ECO-03-03", "description": "Reconnaître les principales caractéristiques de l'orchestre symphonique et différentes formes de production (vocale, instrumentale, soliste).", "difficulty": 2, "keywords": ["orchestre symphonique", "instruments", "voix"]},
+            {"id": "C3-6E-MUS-ECO-03-04", "description": "Associer une œuvre musicale à des connaissances d'autres domaines (image fixe ou animée, danse, cinéma).", "difficulty": 3, "keywords": ["musique et image", "cinéma", "danse"]}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Explorer, imaginer et créer",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Explorer les sons et inventer",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C3-6E-MUS-CRE-01-01", "description": "Expérimenter les paramètres du son (hauteur, timbre, durée, intensité) et en imaginer des utilisations.", "difficulty": 2, "keywords": ["paramètres du son", "timbre", "intensité"]},
+            {"id": "C3-6E-MUS-CRE-01-02", "description": "Imaginer une représentation graphique (partition graphique) pour organiser une succession de sons.", "difficulty": 3, "keywords": ["partition graphique", "codage"]},
+            {"id": "C3-6E-MUS-CRE-01-03", "description": "Inventer une organisation simple à partir de sources sonores sélectionnées, dont la voix, et l'interpréter.", "difficulty": 3, "keywords": ["création", "sources sonores"]},
+            {"id": "C3-6E-MUS-CRE-01-04", "description": "Manipuler des objets sonores à l'aide d'outils numériques appropriés.", "difficulty": 2, "keywords": ["numérique", "objets sonores"]}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Échanger, partager et argumenter",
+      "order": 4,
+      "chapters": [
+        {
+          "name": "Exprimer et argumenter un avis",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C3-6E-MUS-ARG-01-01", "description": "Exprimer ses goûts au-delà de son ressenti immédiat.", "difficulty": 1, "keywords": ["goûts", "avis"]},
+            {"id": "C3-6E-MUS-ARG-01-02", "description": "Argumenter un jugement sur une musique en respectant le point de vue et la sensibilité des autres.", "difficulty": 3, "keywords": ["argumenter", "respect", "jugement"]},
+            {"id": "C3-6E-MUS-ARG-01-03", "description": "Argumenter un choix dans la perspective d'une interprétation collective.", "difficulty": 3, "keywords": ["interprétation collective", "choix"]},
+            {"id": "C3-6E-MUS-ARG-01-04", "description": "Critiquer l'enregistrement d'une production vocale de la classe pour améliorer son interprétation.", "difficulty": 3, "keywords": ["enregistrement", "autoévaluation"]}
+          ]
+        }
+      ]
+    }
+  ]
+}

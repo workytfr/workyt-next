@@ -1,0 +1,656 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "terminale",
+  "track": "generale",
+  "subject": "hggsp",
+  "sourceReference": "Programme d'enseignement de spécialité d'histoire-géographie, géopolitique et sciences politiques de la classe terminale de la voie générale — arrêté du 19-7-2019 (NOR MENE1921254A), BO spécial n° 8 du 25 juillet 2019, annexe ; en vigueur depuis la rentrée 2020, applicable en 2026-2027.",
+  "themes": [
+    {
+      "name": "Thème 1 – De nouveaux espaces de conquête",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Océan et espace : conquêtes, affirmations de puissance et rivalités",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HGGSP-T1-01-01",
+              "description": "Expliquer les spécificités de l'océan et de l'espace : une connaissance et une maîtrise en constante évolution, des « dernières frontières ».",
+              "difficulty": 2,
+              "keywords": [
+                "océan",
+                "espace",
+                "frontières"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T1-01-02",
+              "description": "Analyser les enjeux géopolitiques de la course à l'espace depuis les années 1950 jusqu'à l'arrivée de nouveaux acteurs (Chine, Inde, entreprises privées).",
+              "difficulty": 3,
+              "keywords": [
+                "course à l'espace",
+                "guerre froide",
+                "new space"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T1-01-03",
+              "description": "Expliquer comment un État affirme sa puissance à partir des mers et des océans : dissuasion nucléaire et forces de projection maritimes.",
+              "difficulty": 3,
+              "keywords": [
+                "dissuasion nucléaire",
+                "puissance navale",
+                "projection"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Enjeux diplomatiques et coopérations ; la Chine à la conquête de l'espace, des mers et des océans",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HGGSP-T1-02-01",
+              "description": "Présenter la station spatiale internationale comme exemple de coopération pour développer la recherche.",
+              "difficulty": 2,
+              "keywords": [
+                "iss",
+                "coopération spatiale",
+                "recherche"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T1-02-02",
+              "description": "Analyser rivalités et coopérations dans le partage, l'exploitation et la préservation des ressources marines, des ZEE (convention de Montego Bay) à la gestion commune de la biodiversité (BBNJ).",
+              "difficulty": 4,
+              "keywords": [
+                "zee",
+                "montego bay",
+                "haute mer"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T1-02-03",
+              "description": "Analyser la volonté politique d'affirmation de la Chine dans l'espace et sur les mers (discours, investissements, appropriations) et ses enjeux économiques et géopolitiques.",
+              "difficulty": 3,
+              "keywords": [
+                "chine",
+                "puissance",
+                "mer de chine"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Thème 2 – Faire la guerre, faire la paix : formes de conflits et modes de résolution",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "La dimension politique de la guerre : des conflits interétatiques aux enjeux transnationaux",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HGGSP-T2-01-01",
+              "description": "Dresser un panorama des conflits armés actuels et proposer une typologie selon leur nature, leurs acteurs et leurs modes de résolution.",
+              "difficulty": 3,
+              "keywords": [
+                "conflits armés",
+                "typologie",
+                "acteurs"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T2-01-02",
+              "description": "Expliquer la guerre comme « continuation de la politique par d'autres moyens » (Clausewitz) de la guerre de Sept Ans aux guerres napoléoniennes.",
+              "difficulty": 3,
+              "keywords": [
+                "clausewitz",
+                "guerre interétatique",
+                "guerres napoléoniennes"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T2-01-03",
+              "description": "Montrer les limites du modèle de Clausewitz face aux « guerres irrégulières », d'Al-Qaïda à Daech.",
+              "difficulty": 4,
+              "keywords": [
+                "terrorisme",
+                "guerre irrégulière",
+                "daech"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Le défi de la construction de la paix ; le Moyen-Orient",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HGGSP-T2-02-01",
+              "description": "Expliquer comment les traités de Westphalie (1648) font la paix par les traités.",
+              "difficulty": 2,
+              "keywords": [
+                "westphalie",
+                "traités",
+                "souveraineté"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T2-02-02",
+              "description": "Analyser la paix par la sécurité collective à travers les actions de l'ONU sous les mandats de Kofi Annan (1997-2006).",
+              "difficulty": 3,
+              "keywords": [
+                "onu",
+                "sécurité collective",
+                "kofi annan"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T2-02-03",
+              "description": "Retracer les tentatives de résolution du conflit israélo-arabe puis israélo-palestinien, de la création de l'État d'Israël à nos jours.",
+              "difficulty": 3,
+              "keywords": [
+                "conflit israélo-palestinien",
+                "processus de paix",
+                "moyen-orient"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T2-02-04",
+              "description": "Expliquer comment les deux guerres du Golfe (1991 et 2003) et leurs prolongements passent d'une guerre interétatique à un conflit asymétrique.",
+              "difficulty": 3,
+              "keywords": [
+                "guerres du golfe",
+                "irak",
+                "conflit asymétrique"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Thème 3 – Histoire et mémoires",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Histoire et mémoires des conflits",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HGGSP-T3-01-01",
+              "description": "Distinguer histoire et mémoire, et histoire et justice.",
+              "difficulty": 2,
+              "keywords": [
+                "histoire",
+                "mémoire",
+                "justice"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T3-01-02",
+              "description": "Définir les notions de crime contre l'humanité et de génocide et le contexte de leur élaboration.",
+              "difficulty": 3,
+              "keywords": [
+                "génocide",
+                "crime contre l'humanité",
+                "droit international"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T3-01-03",
+              "description": "Analyser un débat historique et ses implications politiques : les causes de la Première Guerre mondiale.",
+              "difficulty": 3,
+              "keywords": [
+                "première guerre mondiale",
+                "responsabilités",
+                "historiographie"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T3-01-04",
+              "description": "Analyser les mémoires et l'histoire de la guerre d'Algérie.",
+              "difficulty": 3,
+              "keywords": [
+                "guerre d'algérie",
+                "mémoires",
+                "histoire"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Histoire, mémoire et justice ; le génocide des Juifs et des Tsiganes",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HGGSP-T3-02-01",
+              "description": "Expliquer le rôle de la justice à l'échelle locale à travers les tribunaux gacaca face au génocide des Tutsis.",
+              "difficulty": 3,
+              "keywords": [
+                "gacaca",
+                "rwanda",
+                "génocide des tutsis"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T3-02-02",
+              "description": "Retracer la construction d'une justice pénale internationale face aux crimes de masse à travers le TPIY.",
+              "difficulty": 3,
+              "keywords": [
+                "tpiy",
+                "justice pénale internationale",
+                "ex-yougoslavie"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T3-02-03",
+              "description": "Présenter les lieux de mémoire du génocide des Juifs et des Tsiganes.",
+              "difficulty": 2,
+              "keywords": [
+                "lieux de mémoire",
+                "shoah",
+                "tsiganes"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T3-02-04",
+              "description": "Expliquer comment les crimes nazis ont été jugés après Nuremberg.",
+              "difficulty": 3,
+              "keywords": [
+                "nuremberg",
+                "procès",
+                "crimes nazis"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T3-02-05",
+              "description": "Analyser la place du génocide dans la littérature et le cinéma.",
+              "difficulty": 3,
+              "keywords": [
+                "littérature",
+                "cinéma",
+                "génocide"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Thème 4 – Identifier, protéger et valoriser le patrimoine : enjeux géopolitiques",
+      "order": 4,
+      "chapters": [
+        {
+          "name": "Usages sociaux et politiques du patrimoine",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HGGSP-T4-01-01",
+              "description": "Retracer la construction et l'élargissement de la notion de patrimoine, de la transmission entre individus à l'héritage de l'humanité.",
+              "difficulty": 2,
+              "keywords": [
+                "patrimoine",
+                "héritage",
+                "notion"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T4-01-02",
+              "description": "Analyser le « patrimoine mondial » de l'Unesco comme construction des États et de la communauté internationale, diversifiée mais spatialement concentrée.",
+              "difficulty": 3,
+              "keywords": [
+                "unesco",
+                "patrimoine mondial",
+                "répartition"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T4-01-03",
+              "description": "Étudier les usages de Versailles de l'Empire à nos jours comme réaménagement de la mémoire.",
+              "difficulty": 2,
+              "keywords": [
+                "versailles",
+                "mémoire",
+                "usages politiques"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T4-01-04",
+              "description": "Analyser un conflit de patrimoine : les frises du Parthénon depuis le XIXe siècle.",
+              "difficulty": 3,
+              "keywords": [
+                "parthénon",
+                "restitution",
+                "conflit patrimonial"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Le patrimoine entre tensions et concurrences ; la France et le patrimoine",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HGGSP-T4-02-01",
+              "description": "Analyser les tensions entre urbanisation, développement économique et préservation du patrimoine (Paris entre protection et nouvel urbanisme).",
+              "difficulty": 3,
+              "keywords": [
+                "paris",
+                "urbanisme",
+                "préservation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T4-02-02",
+              "description": "Expliquer en quoi la destruction, la protection et la restauration du patrimoine sont un enjeu géopolitique (la question patrimoniale au Mali).",
+              "difficulty": 3,
+              "keywords": [
+                "mali",
+                "destruction",
+                "restauration"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T4-02-03",
+              "description": "Analyser le tourisme culturel entre valorisation et protection à travers l'exemple de Venise.",
+              "difficulty": 2,
+              "keywords": [
+                "venise",
+                "tourisme culturel",
+                "surtourisme"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T4-02-04",
+              "description": "Présenter les évolutions de la politique publique de gestion du patrimoine français et la patrimonialisation comme reconversion (bassin minier du Nord-Pas-de-Calais).",
+              "difficulty": 3,
+              "keywords": [
+                "politique patrimoniale",
+                "bassin minier",
+                "patrimonialisation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T4-02-05",
+              "description": "Montrer que le patrimoine est un facteur de rayonnement culturel de la France et un objet d'action diplomatique (le repas gastronomique des Français).",
+              "difficulty": 2,
+              "keywords": [
+                "soft power",
+                "patrimoine immatériel",
+                "diplomatie culturelle"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Thème 5 – L'environnement, entre exploitation et protection : un enjeu planétaire",
+      "order": 5,
+      "chapters": [
+        {
+          "name": "Exploiter, préserver et protéger",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HGGSP-T5-01-01",
+              "description": "Définir la notion d'environnement comme construction historique, sociale et politique et porter un regard sur l'histoire de l'environnement.",
+              "difficulty": 2,
+              "keywords": [
+                "environnement",
+                "définition",
+                "histoire environnementale"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T5-01-02",
+              "description": "Analyser l'exploitation et la protection d'une ressource « naturelle » : la forêt française depuis Colbert.",
+              "difficulty": 3,
+              "keywords": [
+                "forêt française",
+                "colbert",
+                "gestion des ressources"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T5-01-03",
+              "description": "Discuter si la « révolution néolithique » et la « révolution industrielle » constituent deux ruptures dans le rôle des sociétés sur l'évolution des milieux.",
+              "difficulty": 4,
+              "keywords": [
+                "révolution néolithique",
+                "révolution industrielle",
+                "anthropocène"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Le changement climatique : approches historique et géopolitique ; les États-Unis et l'environnement",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HGGSP-T5-02-01",
+              "description": "Décrire les fluctuations climatiques en Europe du Moyen Âge au XIXe siècle et leurs effets.",
+              "difficulty": 3,
+              "keywords": [
+                "fluctuations climatiques",
+                "petit âge glaciaire",
+                "europe"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T5-02-02",
+              "description": "Analyser le climat comme enjeu des relations internationales à travers les accords internationaux (Sommets de la Terre, COP).",
+              "difficulty": 3,
+              "keywords": [
+                "cop",
+                "sommets de la terre",
+                "accords climatiques"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T5-02-03",
+              "description": "Analyser l'environnement aux États-Unis depuis le XIXe siècle entre protection, exploitation et transformation des milieux, et les rôles respectifs de l'État fédéral et des États fédérés.",
+              "difficulty": 3,
+              "keywords": [
+                "états-unis",
+                "parcs nationaux",
+                "fédéralisme"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T5-02-04",
+              "description": "Analyser la place des États-Unis et de leurs acteurs (État, firmes transnationales, ONG) dans la question environnementale à l'échelle internationale.",
+              "difficulty": 3,
+              "keywords": [
+                "états-unis",
+                "firmes transnationales",
+                "ong"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Thème 6 – L'enjeu de la connaissance",
+      "order": 6,
+      "chapters": [
+        {
+          "name": "Produire et diffuser des connaissances",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HGGSP-T6-01-01",
+              "description": "Expliquer la notion de « société de la connaissance » (Peter Drucker, 1969), sa portée et les débats qu'elle suscite.",
+              "difficulty": 3,
+              "keywords": [
+                "société de la connaissance",
+                "drucker",
+                "savoir"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T6-01-02",
+              "description": "Définir la notion de communauté savante et identifier les acteurs et modalités de la circulation de la connaissance.",
+              "difficulty": 3,
+              "keywords": [
+                "communauté savante",
+                "circulation",
+                "science"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T6-01-03",
+              "description": "Retracer les grandes étapes de l'alphabétisation des femmes du XVIe siècle à nos jours dans le monde.",
+              "difficulty": 2,
+              "keywords": [
+                "alphabétisation",
+                "femmes",
+                "éducation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T6-01-04",
+              "description": "Analyser la production de la connaissance scientifique à travers les recherches et échanges sur la radioactivité de 1896 aux années 1950.",
+              "difficulty": 3,
+              "keywords": [
+                "radioactivité",
+                "marie curie",
+                "recherche scientifique"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La connaissance, enjeu politique et géopolitique ; le cyberespace",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HGGSP-T6-02-01",
+              "description": "Analyser le renseignement au service des États : les services secrets soviétiques et américains durant la guerre froide.",
+              "difficulty": 3,
+              "keywords": [
+                "renseignement",
+                "guerre froide",
+                "cia et kgb"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T6-02-02",
+              "description": "Expliquer les liens entre circulation des étudiants, transferts de technologie et puissance économique à travers l'exemple de l'Inde.",
+              "difficulty": 3,
+              "keywords": [
+                "inde",
+                "transferts de technologie",
+                "étudiants"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T6-02-03",
+              "description": "Décrire le cyberespace entre réseaux et territoires (infrastructures, acteurs, liberté ou contrôle des données).",
+              "difficulty": 3,
+              "keywords": [
+                "cyberespace",
+                "données",
+                "infrastructures"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-T6-02-04",
+              "description": "Analyser la cyberdéfense française entre coopération européenne et souveraineté nationale.",
+              "difficulty": 4,
+              "keywords": [
+                "cyberdéfense",
+                "souveraineté",
+                "union européenne"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Capacités et méthodes",
+      "order": 7,
+      "chapters": [
+        {
+          "name": "Capacités et méthodes de la spécialité",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HGGSP-METH-01-01",
+              "description": "Analyser, interroger et adopter une démarche réflexive en confrontant les points de vue et les approches disciplinaires (histoire, géographie, science politique, géopolitique).",
+              "difficulty": 4,
+              "keywords": [
+                "démarche réflexive",
+                "pluridisciplinarité",
+                "analyse"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-METH-01-02",
+              "description": "Se documenter de manière autonome et rédiger une fiche de lecture sur un ouvrage relatif à un thème étudié.",
+              "difficulty": 3,
+              "keywords": [
+                "documentation",
+                "fiche de lecture",
+                "autonomie"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-METH-01-03",
+              "description": "Travailler de manière autonome pour préparer un exposé, un dossier ou un projet.",
+              "difficulty": 2,
+              "keywords": [
+                "autonomie",
+                "projet",
+                "exposé"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HGGSP-METH-01-04",
+              "description": "S'exprimer à l'oral de façon construite et argumentée sur une durée longue, en vue de l'épreuve orale terminale.",
+              "difficulty": 3,
+              "keywords": [
+                "oral",
+                "argumentation",
+                "grand oral"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "version": "2026-2027",
+  "cycle": "cycle4",
+  "level": "5eme",
+  "subject": "espagnol",
+  "sourceReference": "Programme d'espagnol pour les classes de collège (annexe 9) — arrêté du 5-5-2025 (JO du 28-5-2025), NOR MENE2504621A, BO n° 22 du 29 mai 2025 ; applicable en 5e à la rentrée 2026-2027 (article 4). Partie « Classe de cinquième », colonne LVB : niveau visé en fin de 5e A1+ (LV2 débutée en 5e).",
+  "themes": [
+    {
+      "name": "Repères culturels",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Portrait, autoportrait",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-5E-ESP-CULT-01-01", "description": "Se présenter très simplement en espagnol en indiquant son nom, son âge, quelques précisions sur sa famille, sa nationalité, d'où l'on vient et où l'on habite.", "difficulty": 1, "keywords": ["se présenter", "identité", "famille"]},
+            {"id": "C4-5E-ESP-CULT-01-02", "description": "Présenter les membres de sa famille avec le lexique de la famille et les possessifs (mi hermano mayor, los tíos, mi prima).", "difficulty": 2, "keywords": ["famille", "possessifs"]},
+            {"id": "C4-5E-ESP-CULT-01-03", "description": "Décrire brièvement l'apparence physique, les vêtements et le caractère d'une personne ou d'un personnage (delgado, castaño, simpático, la gorra).", "difficulty": 2, "keywords": ["description physique", "caractère", "vêtements"]},
+            {"id": "C4-5E-ESP-CULT-01-04", "description": "Faire connaissance avec des personnes et personnages de l'aire hispanique à travers des portraits et des autoportraits.", "difficulty": 2, "keywords": ["portrait", "autoportrait", "aire hispanique"]}
+          ]
+        },
+        {
+          "name": "Le quotidien : lieux, rythmes, saisons",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-5E-ESP-CULT-02-01", "description": "Dire l'heure (heures entières, demi-heure, quart d'heure) et situer un moment de la journée (por la mañana, a mediodía, por la noche).", "difficulty": 1, "keywords": ["heure", "moments de la journée"]},
+            {"id": "C4-5E-ESP-CULT-02-02", "description": "Décrire sa routine quotidienne avec des verbes usuels (levantarse, despertarse, acostarse, ir a).", "difficulty": 2, "keywords": ["vie quotidienne", "routine", "verbes"]},
+            {"id": "C4-5E-ESP-CULT-02-03", "description": "Comparer les horaires et les rythmes de vie en Espagne et en France (« Oye, ¿qué hora es? »).", "difficulty": 2, "keywords": ["horaires", "rythmes de vie", "espagne"]},
+            {"id": "C4-5E-ESP-CULT-02-04", "description": "Nommer quelques paysages et zones géographiques d'Espagne et d'Amérique hispanophone (un puerto, la cordillera de los Andes, la selva amazónica, el desierto).", "difficulty": 2, "keywords": ["paysages", "géographie", "amérique latine"]}
+          ]
+        },
+        {
+          "name": "École et loisirs",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-5E-ESP-CULT-03-01", "description": "Comparer la place du temps scolaire et des loisirs dans la vie des adolescents des pays de langue espagnole.", "difficulty": 2, "keywords": ["école", "loisirs", "adolescents"]},
+            {"id": "C4-5E-ESP-CULT-03-02", "description": "Découvrir la variété des conditions d'accès à l'école et d'enseignement dans le monde hispanique (« Mil y una escuelas »).", "difficulty": 2, "keywords": ["école", "accès à l'école"]},
+            {"id": "C4-5E-ESP-CULT-03-03", "description": "Exprimer simplement ses goûts et ses préférences à propos des loisirs et des sports.", "difficulty": 1, "keywords": ["goûts", "préférences", "loisirs"]},
+            {"id": "C4-5E-ESP-CULT-03-04", "description": "Parler de ses loisirs en nommant des lieux et des activités (el polideportivo, la piscina al aire libre, ir a clase de dibujo, dar un paseo).", "difficulty": 2, "keywords": ["loisirs", "sports", "lieux"]}
+          ]
+        },
+        {
+          "name": "Le réel et l'imaginaire",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-5E-ESP-CULT-04-01", "description": "Présenter une fête traditionnelle du monde hispanique avec son lexique (las fiestas navideñas, la tarta, las velas, la piñata).", "difficulty": 2, "keywords": ["fêtes", "traditions"]},
+            {"id": "C4-5E-ESP-CULT-04-02", "description": "Présenter un héros ou une héroïne qui inspire, réel ou imaginaire.", "difficulty": 2, "keywords": ["héros", "héroïne"]},
+            {"id": "C4-5E-ESP-CULT-04-03", "description": "Restituer brièvement les éléments saillants d'un conte ou d'une légende découverts en classe, en s'appuyant sur des images.", "difficulty": 3, "keywords": ["contes", "légendes", "raconter"]},
+            {"id": "C4-5E-ESP-CULT-04-04", "description": "Utiliser le lexique des contes et légendes (la poción mágica, el veneno, misterioso, enamorar).", "difficulty": 2, "keywords": ["contes", "lexique", "merveilleux"]}
+          ]
+        },
+        {
+          "name": "Des langues, des lieux, des histoires",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-5E-ESP-CULT-05-01", "description": "Expliquer la place de l'espagnol dans le monde : deuxième langue maternelle par le nombre de locuteurs (près de 500 millions).", "difficulty": 2, "keywords": ["espagnol dans le monde", "locuteurs"]},
+            {"id": "C4-5E-ESP-CULT-05-02", "description": "Nommer des pays, des régions et des nationalités du monde hispanique (Andalucía, Cataluña, las Baleares, las islas Canarias, los gallegos).", "difficulty": 1, "keywords": ["pays", "régions", "nationalités"]},
+            {"id": "C4-5E-ESP-CULT-05-03", "description": "Repérer quelques influences d'autres langues dans la langue espagnole.", "difficulty": 3, "keywords": ["langue espagnole", "influences"]},
+            {"id": "C4-5E-ESP-CULT-05-04", "description": "Présenter un site ou un monument patrimonial qui porte les marques de l'histoire (« Las piedras hablan »).", "difficulty": 3, "keywords": ["patrimoine", "monuments", "histoire"]}
+          ]
+        },
+        {
+          "name": "Le Mexique, à la découverte d'un pays fascinant",
+          "order": 6,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-5E-ESP-CULT-06-01", "description": "Situer le Mexique et expliquer qu'il est le premier pays au monde par le nombre de locuteurs hispanophones.", "difficulty": 1, "keywords": ["mexique", "géographie"]},
+            {"id": "C4-5E-ESP-CULT-06-02", "description": "Présenter quelques éléments de la nature et du patrimoine mexicains.", "difficulty": 2, "keywords": ["mexique", "nature", "patrimoine"]},
+            {"id": "C4-5E-ESP-CULT-06-03", "description": "Présenter quelques saveurs et spécialités du Mexique et commenter un plat (las quesadillas, ¡Qué rico!).", "difficulty": 2, "keywords": ["gastronomie", "mexique"]},
+            {"id": "C4-5E-ESP-CULT-06-04", "description": "Expliquer ce qu'est la Fête des Morts (el Día de Muertos) et décrire ses traditions.", "difficulty": 2, "keywords": ["día de muertos", "fête", "traditions"]}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Repères linguistiques",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Comprendre l'oral et l'écrit",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-5E-ESP-LING-01-01", "description": "Comprendre et relier à un titre ou à un thème des expressions isolées dans des énoncés très simples, courts et concrets sur des sujets familiers.", "difficulty": 2, "keywords": ["compréhension", "thème", "énoncés simples"]},
+            {"id": "C4-5E-ESP-LING-01-02", "description": "Suivre des consignes et des instructions simples en situation prévisible, à l'oral si le débit est lent.", "difficulty": 1, "keywords": ["consignes", "compréhension orale"]},
+            {"id": "C4-5E-ESP-LING-01-03", "description": "S'appuyer sur la source, le titre, les images et les mots transparents ou familiers pour identifier la nature et le thème d'un document.", "difficulty": 2, "keywords": ["stratégies", "mots transparents", "indices"]},
+            {"id": "C4-5E-ESP-LING-01-04", "description": "Identifier quelques genres de textes écrits (bande dessinée, carte postale, publicité, article, page de site internet) grâce à leur mise en page.", "difficulty": 2, "keywords": ["genres de textes", "compréhension écrite"]},
+            {"id": "C4-5E-ESP-LING-01-05", "description": "Repérer les répétitions de mots, de locutions et le champ lexical dominant pour identifier le thème et les étapes d'un récit.", "difficulty": 3, "keywords": ["répétitions", "champ lexical", "récit"]}
+          ]
+        },
+        {
+          "name": "S'exprimer et interagir",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-5E-ESP-LING-02-01", "description": "Présenter, nommer, décrire et dénombrer très simplement des personnes, des objets, des lieux et des activités.", "difficulty": 1, "keywords": ["décrire", "expression orale"]},
+            {"id": "C4-5E-ESP-LING-02-02", "description": "Situer dans l'espace et dans le temps à l'aide de marqueurs très simples et fréquents (a la derecha, detrás de, hoy, mañana).", "difficulty": 2, "keywords": ["marqueurs spatiaux", "marqueurs temporels"]},
+            {"id": "C4-5E-ESP-LING-02-03", "description": "Raconter brièvement des évènements ou des expériences grâce à un répertoire mémorisé, en imitant et en reprenant des phrases simples.", "difficulty": 3, "keywords": ["raconter", "répertoire mémorisé"]},
+            {"id": "C4-5E-ESP-LING-02-04", "description": "Répondre à des questions simples et en poser, engager et clore une conversation de manière adaptée à son interlocuteur.", "difficulty": 2, "keywords": ["interaction", "questions", "conversation"]},
+            {"id": "C4-5E-ESP-LING-02-05", "description": "Signaler une difficulté de compréhension, vérifier si l'on a été compris et demander de l'aide.", "difficulty": 2, "keywords": ["interaction", "médiation", "demander de l'aide"]}
+          ]
+        },
+        {
+          "name": "Prononciation et grammaire",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-5E-ESP-LING-03-01", "description": "Reconnaître le schéma intonatif des phrases injonctive, exclamative et interrogative et respecter l'accent tonique.", "difficulty": 2, "keywords": ["prononciation", "accent tonique", "intonation"]},
+            {"id": "C4-5E-ESP-LING-03-02", "description": "Accorder en genre et en nombre noms, articles (el/la/los/las, un/una/unos/unas) et adjectifs, sans article devant les noms de pays (España, Guatemala).", "difficulty": 1, "keywords": ["accords", "articles", "genre"]},
+            {"id": "C4-5E-ESP-LING-03-03", "description": "Conjuguer au présent de l'indicatif les verbes réguliers en -ar/-er/-ir, des verbes à diphtongue (poder, empezar, volver), à alternance (decir, repetir) et ser, estar, ir, tener.", "difficulty": 3, "keywords": ["présent", "conjugaison", "diphtongue"]},
+            {"id": "C4-5E-ESP-LING-03-04", "description": "Employer le futur proche (Vamos a cantar), estar + gérondif et reconnaître l'impératif des consignes de classe (Repite la frase, Abrid los libros).", "difficulty": 3, "keywords": ["futur proche", "gérondif", "impératif"]},
+            {"id": "C4-5E-ESP-LING-03-05", "description": "Construire des phrases négatives et interrogatives avec quelques interrogatifs (quién, dónde, por qué, cuántos, qué) et comparer avec más/menos ... que.", "difficulty": 2, "keywords": ["négation", "interrogation", "comparatif"]}
+          ]
+        }
+      ]
+    }
+  ]
+}

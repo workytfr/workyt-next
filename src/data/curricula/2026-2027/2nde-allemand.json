@@ -1,0 +1,643 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "2nde",
+  "subject": "allemand",
+  "sourceReference": "Programme d'allemand pour les classes de lycée général et technologique (annexe 2), arrêté du 5 mai 2025 (JO du 28-5-2025), NOR MENE2504621A, BO n° 22 du 29 mai 2025 ; en application en classe de seconde depuis la rentrée 2025-2026 (cet arrêté abroge, pour les langues vivantes étrangères, l'arrêté du 17 janvier 2019). Niveaux visés en fin de seconde : A2+ en LVB, B1+ en LVA. Cinq axes sur six à traiter, dont obligatoirement l'axe 6.",
+  "themes": [
+    {
+      "name": "Repères culturels",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Axe 1. Représentation de soi et rapport à autrui",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ALL-CULT-01-01",
+              "description": "Analyser l'autoportrait comme art de se mettre en scène, de Dürer à Schiele.",
+              "difficulty": 3,
+              "keywords": [
+                "autoportrait",
+                "dürer",
+                "schiele"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-CULT-01-02",
+              "description": "Expliquer si le Tracht est le reflet d'une identité ou un phénomène de mode.",
+              "difficulty": 3,
+              "keywords": [
+                "tracht",
+                "vêtement traditionnel",
+                "identité"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-CULT-01-03",
+              "description": "Expliquer le rôle des emblèmes nationaux dans des pays fédéraux.",
+              "difficulty": 3,
+              "keywords": [
+                "emblèmes nationaux",
+                "fédéralisme",
+                "symboles"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-CULT-01-04",
+              "description": "Présenter une identité multiculturelle et l'écriture de soi (« Zweite Heimat ») en mobilisant le lexique de l'origine et de l'intégration.",
+              "difficulty": 3,
+              "keywords": [
+                "zweite heimat",
+                "migration",
+                "identité multiculturelle"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 2. Vivre entre générations",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ALL-CULT-02-01",
+              "description": "Présenter de nouvelles formes de vivre ensemble entre générations (Senioren-WGs, Mehrgenerationenhäuser).",
+              "difficulty": 2,
+              "keywords": [
+                "senioren-wg",
+                "mehrgenerationenhaus",
+                "cohabitation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-CULT-02-02",
+              "description": "Débattre des conflits intergénérationnels (« Kampf der Generationen ») : mythe ou réalité ?",
+              "difficulty": 3,
+              "keywords": [
+                "conflit",
+                "générations",
+                "débat"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-CULT-02-03",
+              "description": "Expliquer la révolte de la jeunesse de 1968 en Allemagne (« Traut keinem über 30! »).",
+              "difficulty": 3,
+              "keywords": [
+                "1968",
+                "jeunesse",
+                "contestation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-CULT-02-04",
+              "description": "Présenter ce que signifie grandir dans une dynastie d'artistes germanophones (familles Mann ou Bach).",
+              "difficulty": 3,
+              "keywords": [
+                "famille mann",
+                "bach",
+                "héritage"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 3. Le passé dans le présent",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ALL-CULT-03-01",
+              "description": "Présenter des traditions scolaires (Abiball, Maturaball) et s'interroger sur leur caractère intemporel.",
+              "difficulty": 2,
+              "keywords": [
+                "abiball",
+                "tradition",
+                "école"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-CULT-03-02",
+              "description": "Expliquer l'avenir des friches industrielles de la Ruhr ou de la Lusace.",
+              "difficulty": 3,
+              "keywords": [
+                "ruhr",
+                "friches industrielles",
+                "reconversion"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-CULT-03-03",
+              "description": "Expliquer comment la littérature s'empare du passé de la RDA (Ostromane, Ostalgie).",
+              "difficulty": 4,
+              "keywords": [
+                "rda",
+                "ostalgie",
+                "littérature"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-CULT-03-04",
+              "description": "Expliquer comment un État, un peuple ou un individu assume la responsabilité des crimes du régime national-socialiste (Aufarbeitung der Vergangenheit).",
+              "difficulty": 4,
+              "keywords": [
+                "mémoire",
+                "national-socialisme",
+                "vergangenheitsbewältigung"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 4. Défis et transitions",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ALL-CULT-04-01",
+              "description": "Expliquer quel avenir se dessine pour les stations de ski face au changement climatique.",
+              "difficulty": 2,
+              "keywords": [
+                "stations de ski",
+                "climat",
+                "tourisme"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-CULT-04-02",
+              "description": "Présenter les défis posés par la crise démographique allemande.",
+              "difficulty": 3,
+              "keywords": [
+                "démographie",
+                "vieillissement",
+                "allemagne"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-CULT-04-03",
+              "description": "Présenter l'éducation à la démocratie en Allemagne.",
+              "difficulty": 3,
+              "keywords": [
+                "démocratie",
+                "citoyenneté",
+                "éducation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-CULT-04-04",
+              "description": "Expliquer l'Energiewende : tournant des énergies renouvelables et sortie du nucléaire.",
+              "difficulty": 3,
+              "keywords": [
+                "energiewende",
+                "énergies renouvelables",
+                "nucléaire"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 5. Créer et recréer",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ALL-CULT-05-01",
+              "description": "Expliquer comment mythes et légendes (Siegfried) sont réutilisés, jusque dans le marketing.",
+              "difficulty": 3,
+              "keywords": [
+                "siegfried",
+                "mythe",
+                "marketing"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-CULT-05-02",
+              "description": "Présenter la Loreley, une histoire sans cesse revisitée.",
+              "difficulty": 2,
+              "keywords": [
+                "loreley",
+                "légende",
+                "réécriture"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-CULT-05-03",
+              "description": "Analyser la forêt comme lieu mythique, des contes de Grimm à la série Dark.",
+              "difficulty": 3,
+              "keywords": [
+                "grimm",
+                "forêt",
+                "contes"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-CULT-05-04",
+              "description": "Présenter la figure de Faust à travers les époques et les arts.",
+              "difficulty": 4,
+              "keywords": [
+                "faust",
+                "goethe",
+                "mythe"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 6. Les pays germanophones au carrefour de l'Europe",
+          "order": 6,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ALL-CULT-06-01",
+              "description": "Analyser le couple franco-allemand et sa place en Europe.",
+              "difficulty": 2,
+              "keywords": [
+                "couple franco-allemand",
+                "europe",
+                "coopération"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-CULT-06-02",
+              "description": "Présenter les relations de l'espace germanophone avec les pays de l'Est de l'Europe, nouveaux partenaires économiques, culturels et politiques.",
+              "difficulty": 3,
+              "keywords": [
+                "europe de l'est",
+                "partenariat",
+                "allemagne"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-CULT-06-03",
+              "description": "Expliquer en quoi la Hanse préfigure un espace économique intégré et la mondialisation.",
+              "difficulty": 3,
+              "keywords": [
+                "hanse",
+                "commerce",
+                "mondialisation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-CULT-06-04",
+              "description": "Débattre du rôle de l'Allemagne comme « locomotive » de l'Union européenne.",
+              "difficulty": 4,
+              "keywords": [
+                "union européenne",
+                "économie",
+                "allemagne"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Activités langagières",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Compréhension de l'oral et de l'écrit",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ALL-ACT-01-01",
+              "description": "Repérer et comprendre les informations principales de documents authentiques en allemand (textes, conversations, émissions) portant sur des sujets familiers.",
+              "difficulty": 2,
+              "keywords": [
+                "compréhension",
+                "document authentique",
+                "information"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-ACT-01-02",
+              "description": "Formuler des hypothèses sur le contenu d'un document à partir des indices paratextuels et du contexte, puis les confronter à ce qui a été compris.",
+              "difficulty": 2,
+              "keywords": [
+                "hypothèse",
+                "paratexte",
+                "stratégie"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-ACT-01-03",
+              "description": "Identifier le thème et la progression d'un récit grâce aux champs lexicaux, aux temps, aux marqueurs spatiotemporels et aux articulations logiques.",
+              "difficulty": 3,
+              "keywords": [
+                "champ lexical",
+                "récit",
+                "connecteur"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-ACT-01-04",
+              "description": "Distinguer dans un document ce qui relève de l'information et ce qui relève de la prise de position de l'auteur.",
+              "difficulty": 4,
+              "keywords": [
+                "opinion",
+                "point de vue",
+                "auteur"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-ACT-01-05",
+              "description": "Prendre des notes, classer et hiérarchiser des informations pour répondre à une problématique.",
+              "difficulty": 3,
+              "keywords": [
+                "prise de notes",
+                "problématique",
+                "hiérarchiser"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Expression orale et écrite",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ALL-ACT-02-01",
+              "description": "Présenter, décrire et caractériser des personnes, des lieux, des objets, des activités et des expériences personnelles.",
+              "difficulty": 2,
+              "keywords": [
+                "décrire",
+                "présenter",
+                "expression"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-ACT-02-02",
+              "description": "Raconter une histoire ou une expérience en lien avec les thématiques étudiées en situant les faits dans le temps et dans l'espace.",
+              "difficulty": 3,
+              "keywords": [
+                "raconter",
+                "récit",
+                "marqueurs temporels"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-ACT-02-03",
+              "description": "Exprimer ses goûts et ses préférences et justifier son opinion en faisant des comparaisons simples et directes.",
+              "difficulty": 2,
+              "keywords": [
+                "opinion",
+                "justifier",
+                "comparer"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-ACT-02-04",
+              "description": "Organiser son propos à l'aide de connecteurs logiques et chronologiques courants.",
+              "difficulty": 3,
+              "keywords": [
+                "connecteurs",
+                "organisation",
+                "cohérence"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-ACT-02-05",
+              "description": "Exprimer une intention, un projet ou une hypothèse à l'aide de quelques expressions simples de la condition.",
+              "difficulty": 3,
+              "keywords": [
+                "projet",
+                "hypothèse",
+                "condition"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Interaction orale et écrite, médiation",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ALL-ACT-03-01",
+              "description": "Poser des questions, y répondre et échanger des idées et des renseignements sur des sujets familiers.",
+              "difficulty": 2,
+              "keywords": [
+                "interaction",
+                "questions",
+                "échange"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-ACT-03-02",
+              "description": "Exprimer son accord ou son désaccord de manière variée et demander des précisions ou des clarifications.",
+              "difficulty": 3,
+              "keywords": [
+                "accord",
+                "désaccord",
+                "clarification"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-ACT-03-03",
+              "description": "Utiliser les formules de politesse et d'adresse pour saluer, remercier, ouvrir et clore un échange, y compris à l'écrit.",
+              "difficulty": 1,
+              "keywords": [
+                "politesse",
+                "formules",
+                "échange"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-ACT-03-04",
+              "description": "Transmettre les informations pertinentes d'un texte informatif court et simple (médiation), y compris des informations d'ordre culturel.",
+              "difficulty": 3,
+              "keywords": [
+                "médiation",
+                "transmettre",
+                "reformuler"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-ACT-03-05",
+              "description": "Compenser un manque de lexique par une reformulation, une périphrase ou le recours à son répertoire plurilingue.",
+              "difficulty": 3,
+              "keywords": [
+                "reformulation",
+                "périphrase",
+                "stratégie"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Outils linguistiques",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Phonologie et prosodie",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ALL-OUT-01-01",
+              "description": "Prononcer correctement le v ([f] à l'initiale) et le w.",
+              "difficulty": 1,
+              "keywords": [
+                "prononciation",
+                "v",
+                "w"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-OUT-01-02",
+              "description": "Prononcer correctement les finales, notamment [d], [t] et -er.",
+              "difficulty": 2,
+              "keywords": [
+                "finales",
+                "prononciation",
+                "consonnes"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-OUT-01-03",
+              "description": "Accentuer correctement les abréviations (EU, DDR, U-Bahn) et les noms dérivés de verbes (Nachteil, Zuwachs).",
+              "difficulty": 3,
+              "keywords": [
+                "accent",
+                "abréviations",
+                "accentuation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-OUT-01-04",
+              "description": "S'exprimer avec une prononciation, une accentuation et un rythme de plus en plus authentiques et expressifs.",
+              "difficulty": 3,
+              "keywords": [
+                "rythme",
+                "intonation",
+                "fluidité"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Le verbe : temps, subjonctif II et passif",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ALL-OUT-02-01",
+              "description": "Conjuguer au présent, au parfait et au prétérit les verbes forts et les verbes faibles irréguliers.",
+              "difficulty": 2,
+              "keywords": [
+                "parfait",
+                "prétérit",
+                "verbes forts"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-OUT-02-02",
+              "description": "Utiliser le subjonctif II présent (formes simples et würde + infinitif) et le subjonctif II passé pour exprimer le regret.",
+              "difficulty": 4,
+              "keywords": [
+                "subjonctif ii",
+                "würde",
+                "regret"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-OUT-02-03",
+              "description": "Employer le passif au présent et au prétérit avec le complément d'agent en von.",
+              "difficulty": 3,
+              "keywords": [
+                "passif",
+                "werden",
+                "complément d'agent"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-OUT-02-04",
+              "description": "Utiliser des verbes à rection casuelle ou prépositionnelle fréquents (jm helfen, sprechen über, sich erinnern an, Angst haben vor).",
+              "difficulty": 3,
+              "keywords": [
+                "rection",
+                "datif",
+                "prépositions"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Le groupe nominal, les pronoms et la phrase",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ALL-OUT-03-01",
+              "description": "Maîtriser le genre des noms courants, le retrouver d'après le suffixe, et repérer les principaux types de pluriel.",
+              "difficulty": 2,
+              "keywords": [
+                "genre",
+                "pluriel",
+                "suffixe"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-OUT-03-02",
+              "description": "Utiliser le génitif (complément du nom, après wegen, während, trotz) et décliner les déterminants aux quatre cas.",
+              "difficulty": 3,
+              "keywords": [
+                "génitif",
+                "déclinaison",
+                "cas"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-OUT-03-03",
+              "description": "Construire des subordonnées relatives au nominatif et à l'accusatif et utiliser les pronoms interrogatifs en wo-.",
+              "difficulty": 3,
+              "keywords": [
+                "relative",
+                "pronom relatif",
+                "wo-"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-OUT-03-04",
+              "description": "Placer correctement le verbe conjugué dans les propositions principales, coordonnées et subordonnées.",
+              "difficulty": 2,
+              "keywords": [
+                "place du verbe",
+                "subordonnée",
+                "syntaxe"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ALL-OUT-03-05",
+              "description": "Exprimer le but (um... zu, damit), l'opposition et la cause à l'aide de conjonctions et de connecteurs (während, nämlich, trotzdem, zwar... aber).",
+              "difficulty": 3,
+              "keywords": [
+                "but",
+                "connecteurs",
+                "subordination"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "version": "2026-2027",
+  "cycle": "cycle4",
+  "level": "4eme",
+  "subject": "education-musicale",
+  "sourceReference": "Programme du cycle 4, éducation musicale — annexe 3 de l'arrêté du 9-11-2015 modifié, version issue de l'arrêté du 17-7-2020 (NOR MENE2018714A), BO n° 31 du 30 juillet 2020 ; programme en application en 5e, 4e et 3e en 2026-2027 (Éduscol). Le programme est fixé pour le cycle sans découpage annuel : la répartition des six domaines de connaissances (timbre et espace, dynamique, temps et rythme, forme, successif et simultané, styles) et des compétences entre la 5e, la 4e et la 3e est un choix de Workyt.",
+  "themes": [
+    {
+      "name": "Réaliser des projets musicaux d'interprétation ou de création",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Interpréter et transformer une chanson",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-4E-MUS-INT-01-01", "description": "Réaliser des jeux de parodie, de pastiche ou de transformation en jouant sur les paramètres de la musique.", "difficulty": 3, "keywords": ["parodie", "pastiche"]},
+            {"id": "C4-4E-MUS-INT-01-02", "description": "Créer un nouveau texte sur une chanson préexistante en respectant la prosodie.", "difficulty": 3, "keywords": ["prosodie", "chanson"]},
+            {"id": "C4-4E-MUS-INT-01-03", "description": "Interpréter un projet devant d'autres élèves et présenter les choix artistiques effectués.", "difficulty": 2, "keywords": ["interprétation", "choix artistiques"]}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Écouter, comparer, construire une culture musicale et artistique",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Le temps et le rythme",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-4E-MUS-ECO-01-01", "description": "Décrire l'organisation temporelle d'une musique avec le lexique du temps et du rythme.", "difficulty": 2, "keywords": ["temps", "rythme"]},
+            {"id": "C4-4E-MUS-ECO-01-02", "description": "Reproduire ou interpréter des éléments rythmiques dans un projet musical.", "difficulty": 2, "keywords": ["rythme", "interprétation"]},
+            {"id": "C4-4E-MUS-ECO-01-03", "description": "Comparer le traitement du temps et du rythme dans des musiques de styles différents.", "difficulty": 3, "keywords": ["comparer", "rythme", "styles"]}
+          ]
+        },
+        {
+          "name": "La forme",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-4E-MUS-ECO-02-01", "description": "Mobiliser sa mémoire sur des objets musicaux longs et complexes.", "difficulty": 3, "keywords": ["mémoire", "écoute"]},
+            {"id": "C4-4E-MUS-ECO-02-02", "description": "Décrire l'organisation d'une œuvre avec le lexique de la forme.", "difficulty": 3, "keywords": ["forme", "structure"]},
+            {"id": "C4-4E-MUS-ECO-02-03", "description": "Manipuler des représentations graphiques de la musique à l'aide d'outils numériques.", "difficulty": 2, "keywords": ["représentation graphique", "numérique"]}
+          ]
+        },
+        {
+          "name": "Comparer des interprétations",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-4E-MUS-ECO-03-01", "description": "Identifier par comparaison les différences et ressemblances dans l'interprétation d'une œuvre donnée.", "difficulty": 2, "keywords": ["interprétations", "comparer"]},
+            {"id": "C4-4E-MUS-ECO-03-02", "description": "Comparer une version concert et une version studio d'une même pièce.", "difficulty": 3, "keywords": ["concert", "studio"]},
+            {"id": "C4-4E-MUS-ECO-03-03", "description": "Rechercher et comparer des interprétations d'une chanson travaillée en classe.", "difficulty": 2, "keywords": ["recherche", "versions"]}
+          ]
+        },
+        {
+          "name": "La musique dans la société et les autres arts",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-4E-MUS-ECO-04-01", "description": "Identifier des fonctions de la musique dans la société.", "difficulty": 2, "keywords": ["fonctions de la musique", "société"]},
+            {"id": "C4-4E-MUS-ECO-04-02", "description": "Associer aux œuvres étudiées des références d'autres domaines artistiques.", "difficulty": 3, "keywords": ["arts", "références"]},
+            {"id": "C4-4E-MUS-ECO-04-03", "description": "Analyser l'association entre musique et image animée.", "difficulty": 3, "keywords": ["musique de film", "image animée"]}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Explorer, imaginer, créer et produire",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Créer avec des outils numériques",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-4E-MUS-CRE-01-01", "description": "Capter, manipuler et organiser des sons dans le temps avec des outils numériques simples.", "difficulty": 2, "keywords": ["enregistrement", "séquence", "numérique"]},
+            {"id": "C4-4E-MUS-CRE-01-02", "description": "Concevoir, arranger ou pasticher une courte pièce préexistante.", "difficulty": 3, "keywords": ["arranger", "pastiche", "création"]},
+            {"id": "C4-4E-MUS-CRE-01-03", "description": "Mobiliser un système de codage pour organiser une création.", "difficulty": 3, "keywords": ["codage", "partition"]},
+            {"id": "C4-4E-MUS-CRE-01-04", "description": "S'autoévaluer à chaque étape du travail de création.", "difficulty": 2, "keywords": ["autoévaluation", "création"]}
+          ]
+        }
+      ]
+    }
+  ]
+}

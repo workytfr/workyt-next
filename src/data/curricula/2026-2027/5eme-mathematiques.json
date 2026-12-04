@@ -1,0 +1,227 @@
+{
+  "version": "2026-2027",
+  "cycle": "cycle4",
+  "level": "5eme",
+  "subject": "mathematiques",
+  "sourceReference": "Arrêté du 18 février 2026, BO n°10 du 5 mars 2026",
+  "themes": [
+    {
+      "name": "Nombres et calculs",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Opérations, multiples et diviseurs",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            { "id": "C4-5E-MATH-NC-01-01", "description": "Additionner, soustraire, multiplier et diviser des nombres décimaux pour résoudre des problèmes et contrôler la vraisemblance de son résultat.", "difficulty": 2, "keywords": ["opérations", "décimaux", "problèmes"] },
+            { "id": "C4-5E-MATH-NC-01-02", "description": "Diviser un nombre par un nombre décimal.", "difficulty": 2, "keywords": ["division", "décimaux"] },
+            { "id": "C4-5E-MATH-NC-01-03", "description": "Traduire un problème, une succession d'opérations ou un programme de calcul en une seule expression, avec ou sans parenthèses.", "difficulty": 3, "keywords": ["expression", "parenthèses", "programme de calcul"] },
+            { "id": "C4-5E-MATH-NC-01-04", "description": "Nommer un calcul (somme, produit, termes, facteurs) et appliquer les priorités opératoires pour enchaîner des opérations.", "difficulty": 2, "keywords": ["priorités opératoires", "somme", "produit"] },
+            { "id": "C4-5E-MATH-NC-01-05", "description": "Utiliser la distributivité simple sur des exemples numériques.", "difficulty": 3, "keywords": ["distributivité", "calcul mental"] },
+            { "id": "C4-5E-MATH-NC-01-06", "description": "Utiliser les notions de multiple et de diviseur et les critères de divisibilité par 2, 3, 5, 9 et 10.", "difficulty": 2, "keywords": ["multiples", "diviseurs", "divisibilité"] }
+          ]
+        },
+        {
+          "name": "Nombres relatifs",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            { "id": "C4-5E-MATH-NC-02-01", "description": "Définir un nombre relatif, son opposé et sa valeur absolue, et distinguer nombres positifs, strictement positifs, négatifs et strictement négatifs.", "difficulty": 1, "keywords": ["nombres relatifs", "opposé", "valeur absolue"] },
+            { "id": "C4-5E-MATH-NC-02-02", "description": "Utiliser les nombres relatifs pour représenter des grandeurs pouvant être inférieures à zéro (température, altitude, temps) dans la résolution de problèmes.", "difficulty": 2, "keywords": ["nombres relatifs", "grandeurs", "problèmes"] },
+            { "id": "C4-5E-MATH-NC-02-03", "description": "Lire l'abscisse d'un nombre relatif sur une droite graduée et placer un nombre relatif d'abscisse donnée.", "difficulty": 1, "keywords": ["droite graduée", "abscisse"] },
+            { "id": "C4-5E-MATH-NC-02-04", "description": "Comparer et ranger dans l'ordre croissant ou décroissant des nombres décimaux relatifs.", "difficulty": 2, "keywords": ["comparer", "ranger", "relatifs"] },
+            { "id": "C4-5E-MATH-NC-02-05", "description": "Additionner et soustraire des nombres décimaux relatifs.", "difficulty": 3, "keywords": ["addition", "soustraction", "relatifs"] },
+            { "id": "C4-5E-MATH-NC-02-06", "description": "Simplifier l'écriture de sommes comportant des parenthèses et enchaîner additions et soustractions de relatifs pour résoudre des problèmes.", "difficulty": 3, "keywords": ["parenthèses", "sommes algébriques", "relatifs"] }
+          ]
+        },
+        {
+          "name": "Fractions",
+          "subChapter": "Nombres rationnels",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            { "id": "C4-5E-MATH-NC-03-01", "description": "Reconnaître des fractions égales et écrire un même nombre sous plusieurs formes (fraction, écriture décimale, pourcentage).", "difficulty": 2, "keywords": ["fractions égales", "écritures", "pourcentage"] },
+            { "id": "C4-5E-MATH-NC-03-02", "description": "Comparer des fractions.", "difficulty": 2, "keywords": ["comparer", "fractions"] },
+            { "id": "C4-5E-MATH-NC-03-03", "description": "Additionner et soustraire des fractions de dénominateurs quelconques.", "difficulty": 3, "keywords": ["addition", "soustraction", "dénominateur"] },
+            { "id": "C4-5E-MATH-NC-03-04", "description": "Résoudre des problèmes mobilisant des additions et soustractions de fractions.", "difficulty": 3, "keywords": ["problèmes", "fractions"] },
+            { "id": "C4-5E-MATH-NC-03-05", "description": "Prendre une fraction simple d'un nombre ou un pourcentage simple (1 %, 10 %, 50 %) d'une quantité.", "difficulty": 2, "keywords": ["fraction d'un nombre", "pourcentage"] }
+          ]
+        },
+        {
+          "name": "Puissances",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            { "id": "C4-5E-MATH-NC-04-01", "description": "Comprendre la notion de puissance d'un nombre et sa notation dans le cas du carré et du cube.", "difficulty": 1, "keywords": ["puissance", "carré", "cube"] },
+            { "id": "C4-5E-MATH-NC-04-02", "description": "Connaître les carrés des entiers de 0 à 12 et le cube de 10.", "difficulty": 1, "keywords": ["carrés", "cube", "mémorisation"] },
+            { "id": "C4-5E-MATH-NC-04-03", "description": "Écrire un nombre sous la forme d'une puissance 2 ou 3.", "difficulty": 2, "keywords": ["puissance", "écriture"] },
+            { "id": "C4-5E-MATH-NC-04-04", "description": "Calculer la valeur d'expressions numériques contenant des puissances simples, des additions, des soustractions et des produits.", "difficulty": 3, "keywords": ["puissances", "calcul", "priorités"] },
+            { "id": "C4-5E-MATH-NC-04-05", "description": "Calculer la valeur d'une expression littérale contenant une puissance simple.", "difficulty": 3, "keywords": ["expression littérale", "puissance", "substitution"] }
+          ]
+        },
+        {
+          "name": "Calcul littéral et équations",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            { "id": "C4-5E-MATH-NC-05-01", "description": "Produire des formules (double, triple, carré, successeur, prédécesseur, aire, périmètre) et calculer la valeur d'une expression littérale par substitution.", "difficulty": 2, "keywords": ["formules", "lettre", "substitution"] },
+            { "id": "C4-5E-MATH-NC-05-02", "description": "Tester si une égalité entre expressions comportant une variable est vraie ou fausse, et déterminer si une expression littérale est une somme ou un produit.", "difficulty": 2, "keywords": ["égalité", "test", "expression"] },
+            { "id": "C4-5E-MATH-NC-05-03", "description": "Développer ou factoriser une expression littérale avec k(a + b) = ka + kb et k(a − b) = ka − kb.", "difficulty": 3, "keywords": ["développer", "factoriser", "distributivité"] },
+            { "id": "C4-5E-MATH-NC-05-04", "description": "Réduire une expression littérale simple du premier degré dont les coefficients sont des nombres décimaux.", "difficulty": 3, "keywords": ["réduire", "calcul littéral"] },
+            { "id": "C4-5E-MATH-NC-05-05", "description": "Démontrer une propriété générale par le calcul littéral et utiliser un contre-exemple pour prouver qu'une assertion est fausse.", "difficulty": 4, "keywords": ["démonstration", "contre-exemple", "conjecture"] },
+            { "id": "C4-5E-MATH-NC-05-06", "description": "Modéliser un problème par une équation du type ax = c ou x + b = c et la résoudre à l'aide des opérations inverses.", "difficulty": 3, "keywords": ["équation", "inconnue", "modéliser"] }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Espace et géométrie",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Repérage sur une droite et dans le plan",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            { "id": "C4-5E-MATH-EG-01-01", "description": "Lire l'abscisse d'un point sur une droite graduée et placer un point d'abscisse donnée.", "difficulty": 1, "keywords": ["droite graduée", "abscisse"] },
+            { "id": "C4-5E-MATH-EG-01-02", "description": "Lire les coordonnées d'un point dans un plan muni d'un repère orthogonal.", "difficulty": 2, "keywords": ["coordonnées", "repère", "lire"] },
+            { "id": "C4-5E-MATH-EG-01-03", "description": "Placer un point de coordonnées données dans un plan muni d'un repère orthogonal.", "difficulty": 2, "keywords": ["coordonnées", "repère", "placer"] }
+          ]
+        },
+        {
+          "name": "Représentation de l'espace",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            { "id": "C4-5E-MATH-EG-02-01", "description": "Construire et mettre en relation différentes représentations en perspective cavalière du pavé droit, du cube, du prisme droit et du cylindre de révolution.", "difficulty": 2, "keywords": ["perspective cavalière", "solides"] },
+            { "id": "C4-5E-MATH-EG-02-02", "description": "Mettre en relation une représentation en perspective cavalière et un patron d'un pavé, d'un prisme droit ou d'un cylindre de révolution.", "difficulty": 3, "keywords": ["patron", "prisme droit", "cylindre"] },
+            { "id": "C4-5E-MATH-EG-02-03", "description": "Calculer le volume du cube, du pavé droit et du prisme droit.", "difficulty": 2, "keywords": ["volume", "pavé droit", "prisme droit"] },
+            { "id": "C4-5E-MATH-EG-02-04", "description": "Calculer l'aire d'un disque et le volume d'un cylindre de révolution.", "difficulty": 3, "keywords": ["aire du disque", "volume", "cylindre"] },
+            { "id": "C4-5E-MATH-EG-02-05", "description": "Connaître et convertir les unités usuelles de volume et de capacité.", "difficulty": 2, "keywords": ["unités", "volume", "capacité"] }
+          ]
+        },
+        {
+          "name": "Angles et triangles",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            { "id": "C4-5E-MATH-EG-03-01", "description": "Caractériser le parallélisme de deux droites à l'aide des angles alternes-internes et des angles correspondants.", "difficulty": 3, "keywords": ["angles alternes-internes", "angles correspondants", "parallélisme"] },
+            { "id": "C4-5E-MATH-EG-03-02", "description": "Connaître la somme des angles d'un triangle et savoir la démontrer.", "difficulty": 4, "keywords": ["somme des angles", "triangle", "démonstration"] },
+            { "id": "C4-5E-MATH-EG-03-03", "description": "Construire des triangles à partir de données partielles.", "difficulty": 2, "keywords": ["construction", "triangle"] },
+            { "id": "C4-5E-MATH-EG-03-04", "description": "Connaître et utiliser les propriétés des médiatrices et du cercle circonscrit, notamment dans des triangles particuliers.", "difficulty": 3, "keywords": ["médiatrice", "cercle circonscrit"] },
+            { "id": "C4-5E-MATH-EG-03-05", "description": "Définir et tracer les hauteurs et les médianes d'un triangle, et savoir que les hauteurs sont concourantes.", "difficulty": 2, "keywords": ["hauteur", "médiane", "triangle"] },
+            { "id": "C4-5E-MATH-EG-03-06", "description": "Calculer l'aire d'un triangle et démontrer qu'une médiane partage un triangle en deux triangles d'aires égales.", "difficulty": 4, "keywords": ["aire", "triangle", "médiane"] }
+          ]
+        },
+        {
+          "name": "Symétrie centrale et parallélogrammes",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            { "id": "C4-5E-MATH-EG-04-01", "description": "Définir le demi-tour (symétrie centrale) et connaître ses propriétés.", "difficulty": 2, "keywords": ["symétrie centrale", "demi-tour"] },
+            { "id": "C4-5E-MATH-EG-04-02", "description": "Définir un parallélogramme et construire des parallélogrammes.", "difficulty": 2, "keywords": ["parallélogramme", "construction"] },
+            { "id": "C4-5E-MATH-EG-04-03", "description": "Utiliser les propriétés caractéristiques des côtés opposés et des diagonales pour construire un parallélogramme ou déterminer la nature d'un quadrilatère.", "difficulty": 3, "keywords": ["propriétés", "diagonales", "quadrilatère"] },
+            { "id": "C4-5E-MATH-EG-04-04", "description": "Définir les parallélogrammes particuliers (rectangle, losange, carré) et connaître leurs propriétés caractéristiques.", "difficulty": 3, "keywords": ["rectangle", "losange", "carré"] },
+            { "id": "C4-5E-MATH-EG-04-05", "description": "Calculer l'aire d'un parallélogramme et de figures complexes.", "difficulty": 3, "keywords": ["aire", "parallélogramme", "figures complexes"] },
+            { "id": "C4-5E-MATH-EG-04-06", "description": "Résoudre des problèmes faisant appel à des conversions d'unités de longueur et d'aire.", "difficulty": 3, "keywords": ["conversions", "longueur", "aire"] }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Organisation et gestion de données et probabilités",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Statistiques",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            { "id": "C4-5E-MATH-OGD-01-01", "description": "Recueillir et organiser des données.", "difficulty": 1, "keywords": ["données", "organiser"] },
+            { "id": "C4-5E-MATH-OGD-01-02", "description": "Calculer des effectifs et des fréquences exprimées sous forme décimale, fractionnaire ou de pourcentage.", "difficulty": 2, "keywords": ["effectifs", "fréquences", "pourcentage"] },
+            { "id": "C4-5E-MATH-OGD-01-03", "description": "Lire et interpréter des informations présentées sous forme de tableaux, de diagrammes et de graphiques.", "difficulty": 2, "keywords": ["tableaux", "diagrammes", "interpréter"] },
+            { "id": "C4-5E-MATH-OGD-01-04", "description": "Représenter des données par un tableau, un diagramme en barres, un diagramme circulaire ou un graphique cartésien, sur papier ou avec un tableur-grapheur.", "difficulty": 3, "keywords": ["diagramme en barres", "diagramme circulaire", "tableur"] },
+            { "id": "C4-5E-MATH-OGD-01-05", "description": "Choisir une représentation adaptée à ce qu'il convient de mettre en avant.", "difficulty": 3, "keywords": ["représentation", "choix"] },
+            { "id": "C4-5E-MATH-OGD-01-06", "description": "Calculer et interpréter la moyenne simple d'une série de données.", "difficulty": 2, "keywords": ["moyenne", "série"] }
+          ]
+        },
+        {
+          "name": "Probabilités",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            { "id": "C4-5E-MATH-OGD-02-01", "description": "Utiliser le vocabulaire des probabilités (expérience aléatoire, issue, évènement) dans des contextes concrets.", "difficulty": 1, "keywords": ["expérience aléatoire", "issue", "évènement"] },
+            { "id": "C4-5E-MATH-OGD-02-02", "description": "Positionner des évènements sur une échelle de probabilité, de l'évènement impossible à l'évènement certain.", "difficulty": 1, "keywords": ["échelle de probabilité", "hasard"] },
+            { "id": "C4-5E-MATH-OGD-02-03", "description": "Attribuer une probabilité dans des cas simples d'équiprobabilité et l'exprimer sous forme de fraction, de nombre décimal ou de pourcentage.", "difficulty": 2, "keywords": ["probabilité", "équiprobabilité"] },
+            { "id": "C4-5E-MATH-OGD-02-04", "description": "Répéter matériellement une expérience aléatoire simple et enregistrer les résultats dans un tableau d'effectifs et de fréquences.", "difficulty": 2, "keywords": ["expérience", "fréquences", "simulation"] }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Proportionnalité, fonctions",
+      "order": 4,
+      "chapters": [
+        {
+          "name": "Proportionnalité",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            { "id": "C4-5E-MATH-PF-01-01", "description": "Identifier des situations de proportionnalité dans des contextes concrets (prix, recettes, distances, échelles).", "difficulty": 1, "keywords": ["proportionnalité", "situations"] },
+            { "id": "C4-5E-MATH-PF-01-02", "description": "Résoudre un problème de proportionnalité par linéarité, retour à l'unité ou coefficient de proportionnalité (prix unitaire, vitesse moyenne, échelle).", "difficulty": 2, "keywords": ["coefficient", "retour à l'unité", "échelle"] },
+            { "id": "C4-5E-MATH-PF-01-03", "description": "Calculer et appliquer des proportions et des pourcentages.", "difficulty": 2, "keywords": ["pourcentages", "proportions"] },
+            { "id": "C4-5E-MATH-PF-01-04", "description": "Représenter une situation de proportionnalité par un tableau ou un graphique.", "difficulty": 3, "keywords": ["tableau", "graphique"] },
+            { "id": "C4-5E-MATH-PF-01-05", "description": "Reconnaître une situation de proportionnalité à partir d'un tableau, d'un graphique ou d'un nuage de points.", "difficulty": 3, "keywords": ["reconnaître", "nuage de points", "graphique"] }
+          ]
+        },
+        {
+          "name": "Fonctions",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            { "id": "C4-5E-MATH-PF-02-01", "description": "Employer l'expression « en fonction de » dans des contextes concrets ou mathématiques.", "difficulty": 1, "keywords": ["en fonction de", "grandeurs"] },
+            { "id": "C4-5E-MATH-PF-02-02", "description": "Produire, lire et interpréter un tableau de valeurs.", "difficulty": 2, "keywords": ["tableau de valeurs", "interpréter"] },
+            { "id": "C4-5E-MATH-PF-02-03", "description": "Placer dans un repère orthogonal les points correspondant à un tableau de valeurs.", "difficulty": 2, "keywords": ["repère", "points", "tableau de valeurs"] },
+            { "id": "C4-5E-MATH-PF-02-04", "description": "Lire et interpréter un graphique cartésien donné par une courbe ou un nuage de points.", "difficulty": 2, "keywords": ["graphique", "courbe", "lecture"] },
+            { "id": "C4-5E-MATH-PF-02-05", "description": "Produire une formule simple représentant la dépendance entre deux grandeurs et en déduire un tableau de valeurs.", "difficulty": 3, "keywords": ["formule", "dépendance", "grandeurs"] },
+            { "id": "C4-5E-MATH-PF-02-06", "description": "Caractériser graphiquement la proportionnalité.", "difficulty": 3, "keywords": ["proportionnalité", "graphique", "droite"] }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "La pensée informatique",
+      "order": 5,
+      "chapters": [
+        {
+          "name": "Algorithmique et programmation par blocs",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            { "id": "C4-5E-MATH-PI-01-01", "description": "Manipuler des instructions simples et les séquencer.", "difficulty": 1, "keywords": ["instructions", "séquence", "algorithme"] },
+            { "id": "C4-5E-MATH-PI-01-02", "description": "Identifier les entrées et les sorties d'un programme.", "difficulty": 1, "keywords": ["entrées", "sorties", "programme"] },
+            { "id": "C4-5E-MATH-PI-01-03", "description": "Représenter une formule par une expression informatique et calculer sa valeur à l'aide d'une suite d'instructions dans un langage de programmation par blocs.", "difficulty": 2, "keywords": ["programmation par blocs", "formule", "instructions"] },
+            { "id": "C4-5E-MATH-PI-01-04", "description": "Prévoir la valeur d'une expression informatique avant son exécution.", "difficulty": 3, "keywords": ["exécution", "prévoir", "expression"] },
+            { "id": "C4-5E-MATH-PI-01-05", "description": "Analyser un programme simple donné et modifier ses paramètres.", "difficulty": 3, "keywords": ["analyser", "paramètres", "programme"] },
+            { "id": "C4-5E-MATH-PI-01-06", "description": "Utiliser une boucle inconditionnelle simple pour répéter une séquence d'instructions un nombre précis de fois.", "difficulty": 2, "keywords": ["boucle", "répétition"] }
+          ]
+        }
+      ]
+    }
+  ]
+}

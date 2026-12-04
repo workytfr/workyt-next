@@ -1,0 +1,956 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "terminale",
+  "track": "generale",
+  "subject": "svt",
+  "sourceReference": "Programme de l'enseignement de spécialité de sciences de la vie et de la Terre de la classe terminale de la voie générale — arrêté du 19-7-2019 (JO du 23-7-2019), NOR MENE1921252A, BO spécial n° 8 du 25 juillet 2019 ; en vigueur depuis la rentrée 2020.",
+  "themes": [
+    {
+      "name": "La Terre, la vie et l'organisation du vivant",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Reproduction sexuée, brassage génétique et clones",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-SVT-TVO-01-01",
+              "description": "Expliquer la notion de clone et la diversité génétique qui y apparaît par accumulation de mutations, à partir d'exemples (cellules cancéreuses, lymphocytes B, clones bactériens).",
+              "difficulty": 2,
+              "keywords": [
+                "clone",
+                "mitose",
+                "mutation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-TVO-01-02",
+              "description": "Schématiser les conséquences de la méiose et de la fécondation pour deux paires d'allèles portées par deux chromosomes différents ou par un même chromosome (brassages inter- et intrachromosomique).",
+              "difficulty": 3,
+              "keywords": [
+                "méiose",
+                "brassage génétique",
+                "crossing-over"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-TVO-01-03",
+              "description": "Comprendre les relations de dominance et de récessivité en fonction de l'équipement chromosomique chez les diploïdes (homozygotie, hétérozygotie).",
+              "difficulty": 2,
+              "keywords": [
+                "allèle",
+                "dominance",
+                "hétérozygote"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-TVO-01-04",
+              "description": "Interpréter des résultats de croisements avec transmission de deux paires d'allèles, liés ou non, portés ou non par les chromosomes sexuels.",
+              "difficulty": 4,
+              "keywords": [
+                "croisement",
+                "gènes liés",
+                "chromosomes sexuels"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-TVO-01-05",
+              "description": "Exploiter des arbres généalogiques et des séquences d'ADN (trios père/mère/enfant, bases de données) pour identifier les allèles d'un individu et des mutations nouvelles.",
+              "difficulty": 3,
+              "keywords": [
+                "arbre généalogique",
+                "séquençage",
+                "bioinformatique"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-TVO-01-06",
+              "description": "Schématiser les mécanismes expliquant certaines anomalies chromosomiques après méiose et fécondation (crossing-over inégal, migrations anormales de chromatides) et leur rôle dans l'évolution.",
+              "difficulty": 4,
+              "keywords": [
+                "anomalie chromosomique",
+                "crossing-over inégal",
+                "familles multigéniques"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Transferts horizontaux et endosymbioses",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-SVT-TVO-02-01",
+              "description": "Distinguer transferts génétiques horizontaux et verticaux et citer des processus de transfert horizontal (transformation, vecteurs viraux, conjugaison bactérienne).",
+              "difficulty": 2,
+              "keywords": [
+                "transfert horizontal",
+                "transformation bactérienne",
+                "conjugaison"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-TVO-02-02",
+              "description": "Étudier des expériences historiques mettant en évidence la transformation bactérienne.",
+              "difficulty": 3,
+              "keywords": [
+                "transformation bactérienne",
+                "expérience historique",
+                "adn"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-TVO-02-03",
+              "description": "Expliquer l'importance des transferts horizontaux dans l'évolution des populations et en santé humaine (propagation des résistances aux antibiotiques) et leurs applications biotechnologiques.",
+              "difficulty": 3,
+              "keywords": [
+                "résistance aux antibiotiques",
+                "biotechnologie",
+                "évolution"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-TVO-02-04",
+              "description": "Argumenter l'origine endosymbiotique des mitochondries et des chloroplastes.",
+              "difficulty": 3,
+              "keywords": [
+                "endosymbiose",
+                "mitochondrie",
+                "chloroplaste"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-TVO-02-05",
+              "description": "Extraire et organiser des informations d'un arbre phylogénétique pour identifier l'importance des transferts horizontaux.",
+              "difficulty": 3,
+              "keywords": [
+                "phylogénie",
+                "arbre phylogénétique",
+                "transfert horizontal"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Évolution des génomes au sein des populations",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-SVT-TVO-03-01",
+              "description": "Expliquer que le modèle de Hardy-Weinberg prévoit la stabilité des fréquences alléliques dans une population théorique.",
+              "difficulty": 2,
+              "keywords": [
+                "hardy-weinberg",
+                "fréquence allélique",
+                "population"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-TVO-03-02",
+              "description": "Identifier les facteurs qui éloignent une population de l'équilibre de Hardy-Weinberg : mutations, sélection naturelle, dérive génétique, migrations, appariement non aléatoire.",
+              "difficulty": 3,
+              "keywords": [
+                "sélection naturelle",
+                "dérive génétique",
+                "mutation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-TVO-03-03",
+              "description": "Extraire, organiser et exploiter des informations sur l'évolution de fréquences alléliques dans des populations.",
+              "difficulty": 3,
+              "keywords": [
+                "fréquence allélique",
+                "évolution",
+                "données"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-TVO-03-04",
+              "description": "Questionner la notion d'espèce en s'appuyant sur les apports du séquençage de l'ADN.",
+              "difficulty": 4,
+              "keywords": [
+                "espèce",
+                "spéciation",
+                "séquençage"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Autres mécanismes de diversification du vivant",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-SVT-TVO-04-01",
+              "description": "Étudier un exemple de diversification du vivant sans modification du génome (associations avec des symbiotes ou pathogènes, microbiote acquis).",
+              "difficulty": 3,
+              "keywords": [
+                "symbiose",
+                "microbiote",
+                "diversification"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-TVO-04-02",
+              "description": "Appréhender la notion de phénotype étendu (recrutement de composants inertes du milieu : constructions, parures).",
+              "difficulty": 3,
+              "keywords": [
+                "phénotype étendu",
+                "comportement",
+                "diversité"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-TVO-04-03",
+              "description": "Expliquer comment des comportements acquis transmis entre générations (chant des oiseaux, utilisation d'outils, culture humaine) constituent une source de diversité et subissent une évolution culturelle.",
+              "difficulty": 3,
+              "keywords": [
+                "évolution culturelle",
+                "transmission",
+                "comportement acquis"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Le temps et les roches : chronologies relative et absolue",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-SVT-TVO-05-01",
+              "description": "Utiliser les relations géométriques (superposition, recoupement, inclusion) pour établir une chronologie relative d'événements géologiques à différentes échelles.",
+              "difficulty": 2,
+              "keywords": [
+                "chronologie relative",
+                "superposition",
+                "recoupement"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-TVO-05-02",
+              "description": "Utiliser des fossiles stratigraphiques pour établir des corrélations temporelles et comprendre la construction de l'échelle stratigraphique.",
+              "difficulty": 3,
+              "keywords": [
+                "fossile stratigraphique",
+                "échelle stratigraphique",
+                "corrélation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-TVO-05-03",
+              "description": "Expliquer le principe de la datation absolue par la quantification de l'élément père radioactif et de l'élément fils radiogénique.",
+              "difficulty": 3,
+              "keywords": [
+                "datation absolue",
+                "radiochronologie",
+                "demi-vie"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-TVO-05-04",
+              "description": "Identifier les caractéristiques de chronomètres courants (Rb/Sr, K/Ar, U/Pb) et choisir un chronomètre adapté à l'âge supposé de l'objet.",
+              "difficulty": 4,
+              "keywords": [
+                "chronomètre",
+                "rubidium-strontium",
+                "uranium-plomb"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-TVO-05-05",
+              "description": "Relier l'âge obtenu à la fermeture du système et expliquer pourquoi différents chronomètres peuvent donner des âges différents.",
+              "difficulty": 4,
+              "keywords": [
+                "fermeture du système",
+                "température de fermeture",
+                "datation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-TVO-05-06",
+              "description": "Combiner chronologie relative et absolue, notamment à partir de cartes géologiques, pour reconstituer une histoire géologique.",
+              "difficulty": 4,
+              "keywords": [
+                "carte géologique",
+                "histoire géologique",
+                "chronologie"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Les traces du passé mouvementé de la Terre",
+          "order": 6,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-SVT-TVO-06-01",
+              "description": "Identifier sur la carte géologique mondiale des domaines continentaux d'âges variés et des ceintures orogéniques issues de cycles successifs.",
+              "difficulty": 2,
+              "keywords": [
+                "ceinture orogénique",
+                "carte géologique",
+                "cycle orogénique"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-TVO-06-02",
+              "description": "Argumenter l'origine océanique d'un complexe ophiolitique et l'idée de suture (par exemple Alpes ou Himalaya).",
+              "difficulty": 3,
+              "keywords": [
+                "ophiolite",
+                "suture",
+                "collision"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-TVO-06-03",
+              "description": "Établir des corrélations entre la composition minéralogique d'une roche et les conditions de pression et de température en contexte de subduction.",
+              "difficulty": 4,
+              "keywords": [
+                "métamorphisme",
+                "subduction",
+                "minéraux"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-TVO-06-04",
+              "description": "Exploiter des données sismiques, tectoniques et sédimentaires relatives aux marges passives (failles normales, blocs basculés) et aux rifts continentaux.",
+              "difficulty": 3,
+              "keywords": [
+                "marge passive",
+                "rift",
+                "faille normale"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-TVO-06-05",
+              "description": "Reconstituer les grandes étapes paléogéographiques : réunion de blocs continentaux par collision et fragmentation conduisant à de nouvelles dorsales.",
+              "difficulty": 4,
+              "keywords": [
+                "paléogéographie",
+                "fragmentation continentale",
+                "dorsale"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Enjeux planétaires contemporains",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Organisation fonctionnelle des plantes à fleurs",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-SVT-EPC-01-01",
+              "description": "Mettre en relation structure et fonction lors de l'étude morphologique d'une plante (racines, tiges, feuilles, stomates) adaptée à la vie fixée.",
+              "difficulty": 2,
+              "keywords": [
+                "plante à fleurs",
+                "vie fixée",
+                "organes"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-EPC-01-02",
+              "description": "Estimer les surfaces d'échange aériennes et souterraines d'une plante et expliquer le rôle des mycorhizes.",
+              "difficulty": 3,
+              "keywords": [
+                "surface d'échange",
+                "mycorhize",
+                "absorption"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-EPC-01-03",
+              "description": "Repérer dans des coupes les tissus conducteurs (xylème, phloème) et indiquer leurs rôles dans la circulation des sèves.",
+              "difficulty": 2,
+              "keywords": [
+                "xylème",
+                "phloème",
+                "sève"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-EPC-01-04",
+              "description": "Expliquer le développement d'une plante par croissance (mitoses dans les méristèmes, élongation) et organogenèse, en organisation modulaire.",
+              "difficulty": 3,
+              "keywords": [
+                "méristème",
+                "croissance",
+                "organogenèse"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-EPC-01-05",
+              "description": "Exploiter des expériences sur l'action de l'auxine et sur l'influence des conditions de milieu (lumière, gravité, vent) sur le développement de la plante.",
+              "difficulty": 3,
+              "keywords": [
+                "auxine",
+                "hormone végétale",
+                "tropisme"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La plante, productrice de matière organique",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-SVT-EPC-02-01",
+              "description": "Expliquer le bilan de la photosynthèse : captage de l'énergie lumineuse par les pigments chlorophylliens, photolyse de l'eau et réduction du CO2 en sucres.",
+              "difficulty": 2,
+              "keywords": [
+                "photosynthèse",
+                "chloroplaste",
+                "pigments"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-EPC-02-02",
+              "description": "Étudier des expériences historiques sur la photosynthèse et réaliser une chromatographie de pigments végétaux.",
+              "difficulty": 3,
+              "keywords": [
+                "chromatographie",
+                "expérience historique",
+                "chlorophylle"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-EPC-02-03",
+              "description": "Expliquer la circulation des sucres dans la plante (sève brute, sève élaborée) et leur transformation en produits variés grâce à des enzymes.",
+              "difficulty": 3,
+              "keywords": [
+                "sève élaborée",
+                "métabolisme",
+                "enzyme"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-EPC-02-04",
+              "description": "Mettre en évidence les molécules de soutien (cellulose, lignine) et de réserve (amidon, saccharose, protéines, lipides) et leur localisation.",
+              "difficulty": 3,
+              "keywords": [
+                "amidon",
+                "lignine",
+                "réserves"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-EPC-02-05",
+              "description": "Exploiter des informations sur le rôle de molécules dans les interactions avec d'autres espèces (anthocyanes, tanins).",
+              "difficulty": 3,
+              "keywords": [
+                "tanins",
+                "anthocyanes",
+                "interactions"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Reproduction des plantes à fleurs",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-SVT-EPC-03-01",
+              "description": "Expliquer la reproduction asexuée des plantes (bouturage, marcottage) par la totipotence des cellules végétales.",
+              "difficulty": 2,
+              "keywords": [
+                "reproduction asexuée",
+                "totipotence",
+                "clonage"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-EPC-03-02",
+              "description": "Mettre en lien structure et fonction de la fleur (pistil, ovules, étamines, pollen) à partir d'une dissection.",
+              "difficulty": 2,
+              "keywords": [
+                "fleur",
+                "pistil",
+                "étamine"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-EPC-03-03",
+              "description": "Expliquer la pollinisation par le vent ou par les animaux et la coévolution entre plantes et pollinisateurs.",
+              "difficulty": 3,
+              "keywords": [
+                "pollinisation",
+                "coévolution",
+                "pollinisateur"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-EPC-03-04",
+              "description": "Expliquer la formation du fruit et de la graine après fécondation et la mobilisation des réserves de la graine lors de la germination.",
+              "difficulty": 3,
+              "keywords": [
+                "graine",
+                "fruit",
+                "germination"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-EPC-03-05",
+              "description": "Expliquer la dispersion des graines (animaux disséminateurs, vent, eau) comme étape de mobilité de la plante.",
+              "difficulty": 2,
+              "keywords": [
+                "dissémination",
+                "graine",
+                "mutualisme"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Domestication des plantes",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-SVT-EPC-04-01",
+              "description": "Comparer une plante cultivée et des populations sauvages voisines et identifier des caractères favorisés par la domestication.",
+              "difficulty": 2,
+              "keywords": [
+                "domestication",
+                "plante cultivée",
+                "sélection artificielle"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-EPC-04-02",
+              "description": "Expliquer l'appauvrissement de la diversité allélique lors de la domestication et les risques liés à l'homogénéisation génétique (sensibilité aux maladies).",
+              "difficulty": 3,
+              "keywords": [
+                "diversité génétique",
+                "homogénéisation",
+                "maladies"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-EPC-04-03",
+              "description": "Recenser des techniques de création de nouvelles variétés (hybridation, transgénèse, édition génomique) et les enjeux de la production de semences.",
+              "difficulty": 3,
+              "keywords": [
+                "biotechnologie",
+                "transgénèse",
+                "semences"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-EPC-04-04",
+              "description": "Comparer les mécanismes protecteurs d'une plante sauvage (cuticules, toxines, épines) à ceux d'une plante cultivée.",
+              "difficulty": 3,
+              "keywords": [
+                "défense",
+                "plante sauvage",
+                "pratiques culturales"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-EPC-04-05",
+              "description": "Établir le lien entre domestication, régime alimentaire et évolution biologique de populations humaines (amylase salivaire, gènes des oméga-3).",
+              "difficulty": 4,
+              "keywords": [
+                "évolution culturelle",
+                "amylase",
+                "régime alimentaire"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Reconstituer les climats passés",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-SVT-EPC-05-01",
+              "description": "Relier le réchauffement climatique actuel (environ 1 °C en 150 ans) à la perturbation du cycle du carbone par les émissions de gaz à effet de serre d'origine humaine.",
+              "difficulty": 2,
+              "keywords": [
+                "réchauffement climatique",
+                "gaz à effet de serre",
+                "cycle du carbone"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-EPC-05-02",
+              "description": "Rassembler et confronter des indices (moraines, pollens, peintures rupestres, niveaux marins) sur le dernier maximum glaciaire et le réchauffement de l'Holocène.",
+              "difficulty": 3,
+              "keywords": [
+                "glaciation",
+                "holocène",
+                "diagramme pollinique"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-EPC-05-03",
+              "description": "Utiliser le thermomètre isotopique (δ18O des glaces et des carbonates) pour reconstituer des variations de température.",
+              "difficulty": 4,
+              "keywords": [
+                "isotope",
+                "oxygène 18",
+                "carotte glaciaire"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-EPC-05-04",
+              "description": "Mettre en relation les variations des paramètres orbitaux (cycles de Milankovitch) et les rétroactions avec l'alternance glaciaire-interglaciaire du Quaternaire.",
+              "difficulty": 4,
+              "keywords": [
+                "milankovitch",
+                "paramètres orbitaux",
+                "rétroaction"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-EPC-05-05",
+              "description": "Expliquer le rôle de la tectonique des plaques et de l'altération des continents sur les climats du Cénozoïque, du Crétacé et de la glaciation carbonifère-permienne.",
+              "difficulty": 5,
+              "keywords": [
+                "paléoclimat",
+                "altération",
+                "tectonique"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-EPC-05-06",
+              "description": "Reconstituer un paléoclimat à partir d'indices paléontologiques ou géologiques en tenant compte de la paléolatitude (tillites, charbons, paléoceintures climatiques).",
+              "difficulty": 4,
+              "keywords": [
+                "paléoclimat",
+                "tillite",
+                "paléolatitude"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Conséquences du réchauffement climatique et possibilités d'action",
+          "order": 6,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-SVT-EPC-06-01",
+              "description": "Montrer comment le travail des scientifiques et le consensus scientifique permettent de disposer de modèles et d'arguments pour orienter les décisions publiques.",
+              "difficulty": 2,
+              "keywords": [
+                "consensus scientifique",
+                "modèle climatique",
+                "décision"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-EPC-06-02",
+              "description": "Identifier des biais cognitifs à surmonter (confusion météorologie/climatologie, échelles de temps, corrélation et causalité).",
+              "difficulty": 2,
+              "keywords": [
+                "biais cognitif",
+                "climatologie",
+                "causalité"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-EPC-06-03",
+              "description": "Analyser les effets du réchauffement climatique sur la biodiversité, la santé et les écosystèmes (déplacement d'espèces, services écosystémiques).",
+              "difficulty": 3,
+              "keywords": [
+                "biodiversité",
+                "répartition des espèces",
+                "services écosystémiques"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-EPC-06-04",
+              "description": "Mobiliser les modèles du cycle du carbone pour quantifier des mesures d'atténuation individuelles et collectives et comparer des stratégies de stockage du carbone.",
+              "difficulty": 4,
+              "keywords": [
+                "atténuation",
+                "stockage du carbone",
+                "cycle du carbone"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-EPC-06-05",
+              "description": "Évaluer des stratégies d'adaptation au changement climatique, par exemple à partir du plan national d'adaptation (PNACC).",
+              "difficulty": 3,
+              "keywords": [
+                "adaptation",
+                "pnacc",
+                "politique climatique"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Corps humain et santé",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Réflexes, cerveau et mouvement volontaire",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-SVT-CHS-01-01",
+              "description": "Identifier les éléments de l'arc réflexe (récepteur, neurone sensoriel, centre nerveux, neurone moteur, muscle) à partir du réflexe myotatique.",
+              "difficulty": 2,
+              "keywords": [
+                "arc réflexe",
+                "réflexe myotatique",
+                "neurone"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-CHS-01-02",
+              "description": "Expliquer le codage du message nerveux en fréquence de potentiels d'action et le fonctionnement d'une synapse chimique (neuro-neuronale, neuromusculaire, acétylcholine).",
+              "difficulty": 3,
+              "keywords": [
+                "potentiel d'action",
+                "synapse",
+                "neurotransmetteur"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-CHS-01-03",
+              "description": "Localiser les aires motrices du cortex à l'origine des mouvements volontaires (IRMf) et décrire le trajet du message moteur jusqu'aux neurones moteurs.",
+              "difficulty": 3,
+              "keywords": [
+                "aire motrice",
+                "cortex",
+                "irmf"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-CHS-01-04",
+              "description": "Expliquer l'intégration des messages par le neurone moteur (sommation temporelle et spatiale).",
+              "difficulty": 4,
+              "keywords": [
+                "intégration",
+                "sommation",
+                "neurone moteur"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-CHS-01-05",
+              "description": "Mettre en évidence la plasticité cérébrale dans l'apprentissage ou la récupération après un dysfonctionnement nerveux (AVC, maladie neurodégénérative).",
+              "difficulty": 3,
+              "keywords": [
+                "plasticité cérébrale",
+                "apprentissage",
+                "avc"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-CHS-01-06",
+              "description": "Expliquer comment des substances exogènes (alcool, drogues) perturbent les messages nerveux et provoquent des comportements addictifs.",
+              "difficulty": 3,
+              "keywords": [
+                "addiction",
+                "drogue",
+                "molécule exogène"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Contraction musculaire et production d'ATP",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-SVT-CHS-02-01",
+              "description": "Décrire l'organisation de la cellule musculaire striée et le rôle de l'actine, de la myosine, des ions calcium et de l'ATP dans la contraction.",
+              "difficulty": 2,
+              "keywords": [
+                "cellule musculaire",
+                "actine",
+                "myosine"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-CHS-02-02",
+              "description": "Expliquer, à partir de l'exemple d'une myopathie, le rôle des interactions entre protéines membranaires et matrice extracellulaire.",
+              "difficulty": 3,
+              "keywords": [
+                "myopathie",
+                "matrice extracellulaire",
+                "protéine"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-CHS-02-03",
+              "description": "Localiser et décrire les étapes de la respiration cellulaire (glycolyse, cycle de Krebs, chaîne respiratoire mitochondriale) produisant l'ATP.",
+              "difficulty": 3,
+              "keywords": [
+                "respiration cellulaire",
+                "glycolyse",
+                "cycle de krebs"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-CHS-02-04",
+              "description": "Comparer la fermentation lactique et la respiration cellulaire et calculer leur rendement énergétique pour une même quantité de glucose.",
+              "difficulty": 4,
+              "keywords": [
+                "fermentation lactique",
+                "rendement",
+                "atp"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-CHS-02-05",
+              "description": "Relier métabolisme aérobie ou anaérobie au type d'effort et exploiter des informations sur un produit dopant et ses conséquences.",
+              "difficulty": 3,
+              "keywords": [
+                "effort",
+                "dopage",
+                "métabolisme"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Régulation de la glycémie",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-SVT-CHS-03-01",
+              "description": "Expliquer les flux de glucose entre organes sources (intestin, foie) et organes consommateurs (muscles) et le rôle du glycogène comme réserve.",
+              "difficulty": 2,
+              "keywords": [
+                "glucose",
+                "glycogène",
+                "foie"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-CHS-03-02",
+              "description": "Comparer la consommation de glucose au repos et en activité, en période postprandiale et à jeun.",
+              "difficulty": 2,
+              "keywords": [
+                "glycémie",
+                "activité physique",
+                "jeûne"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-CHS-03-03",
+              "description": "Expliquer la régulation de la glycémie autour de 1 g/L par l'insuline et le glucagon sécrétés par le pancréas, grâce à des récepteurs spécifiques.",
+              "difficulty": 3,
+              "keywords": [
+                "insuline",
+                "glucagon",
+                "pancréas"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-CHS-03-04",
+              "description": "Expliquer l'origine des diabètes (absence de sécrétion d'insuline ou insulinorésistance) à partir de données, dont des coupes de pancréas.",
+              "difficulty": 4,
+              "keywords": [
+                "diabète",
+                "insulinorésistance",
+                "pancréas"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Comportements et stress",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-SVT-CHS-04-01",
+              "description": "Décrire la réponse rapide au stress aigu : stimulation du système limbique (amygdale), libération d'adrénaline et ses effets.",
+              "difficulty": 2,
+              "keywords": [
+                "stress aigu",
+                "adrénaline",
+                "amygdale"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-CHS-04-02",
+              "description": "Schématiser l'axe hypothalamo-hypophyso-corticosurrénalien (CRH, cortisol) et le rétrocontrôle négatif exercé par le cortisol.",
+              "difficulty": 4,
+              "keywords": [
+                "cortisol",
+                "rétrocontrôle",
+                "axe hypothalamo-hypophysaire"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-CHS-04-03",
+              "description": "Positionner sur un schéma bilan les interactions entre les systèmes nerveux, endocrinien et immunitaire et expliquer la notion de résilience.",
+              "difficulty": 4,
+              "keywords": [
+                "système complexe",
+                "résilience",
+                "système immunitaire"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-CHS-04-04",
+              "description": "Interpréter des données montrant les effets du stress chronique sur le cerveau (système limbique, cortex préfrontal) et les performances cognitives.",
+              "difficulty": 3,
+              "keywords": [
+                "stress chronique",
+                "plasticité",
+                "cortex préfrontal"
+              ]
+            },
+            {
+              "id": "LYC-TLE-SVT-CHS-04-05",
+              "description": "Expliquer le mode d'action des benzodiazépines sur les récepteurs au GABA, les précautions de leur usage et l'intérêt de pratiques non médicamenteuses.",
+              "difficulty": 3,
+              "keywords": [
+                "benzodiazépine",
+                "gaba",
+                "gestion du stress"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

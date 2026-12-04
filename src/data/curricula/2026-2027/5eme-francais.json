@@ -1,0 +1,230 @@
+{
+  "version": "2026-2027",
+  "cycle": "cycle4",
+  "level": "5eme",
+  "subject": "francais",
+  "sourceReference": "Arrêté du 18 février 2026, BO n°10 du 5 mars 2026",
+  "themes": [
+    {
+      "name": "Lecture",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Comprendre, interpréter, apprécier un texte",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            { "id": "C4-5E-FR-LE-01-01", "description": "Rédiger un texte personnel pour rendre compte de sa réception d'une lecture et se l'approprier.", "difficulty": 2, "keywords": ["écrit d'appropriation", "réception", "lecture"] },
+            { "id": "C4-5E-FR-LE-01-02", "description": "Mobiliser différentes stratégies de compréhension en lecture silencieuse et contrôler sa compréhension.", "difficulty": 2, "keywords": ["compréhension", "lecture silencieuse", "stratégies"] },
+            { "id": "C4-5E-FR-LE-01-03", "description": "Formuler un jugement sur un texte fondé sur des émotions, des critères esthétiques, des idées et des valeurs.", "difficulty": 3, "keywords": ["jugement", "appréciation", "émotions"] },
+            { "id": "C4-5E-FR-LE-01-04", "description": "Justifier son point de vue de lecteur.", "difficulty": 3, "keywords": ["point de vue", "justifier", "interprétation"] },
+            { "id": "C4-5E-FR-LE-01-05", "description": "Recourir à quelques outils d'analyse pertinents pour lire les textes rencontrés.", "difficulty": 3, "keywords": ["outils d'analyse", "texte littéraire"] }
+          ]
+        },
+        {
+          "name": "Lire une œuvre et se constituer des repères littéraires",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            { "id": "C4-5E-FR-LE-02-01", "description": "Rendre compte de sa lecture personnelle d'une œuvre.", "difficulty": 1, "keywords": ["œuvre intégrale", "lecture personnelle"] },
+            { "id": "C4-5E-FR-LE-02-02", "description": "Comprendre et interpréter le parcours d'un ou de plusieurs personnages pour saisir les enjeux de l'œuvre et la situer dans son contexte.", "difficulty": 3, "keywords": ["personnage", "parcours", "enjeux"] },
+            { "id": "C4-5E-FR-LE-02-03", "description": "Comparer les langages d'une œuvre littéraire et d'une œuvre artistique.", "difficulty": 3, "keywords": ["comparaison", "œuvre artistique", "histoire des arts"] },
+            { "id": "C4-5E-FR-LE-02-04", "description": "Tirer parti d'informations sur le contexte de production d'une œuvre pour la comprendre et l'interpréter.", "difficulty": 3, "keywords": ["contexte", "production", "interprétation"] },
+            { "id": "C4-5E-FR-LE-02-05", "description": "S'approprier les mots importants de l'univers d'une œuvre étudiée et en mémoriser un passage d'une dizaine de lignes ou de vers.", "difficulty": 2, "keywords": ["mémorisation", "lexique", "œuvre"] },
+            { "id": "C4-5E-FR-LE-02-06", "description": "Se constituer des repères dans l'histoire littéraire et mettre en relation les textes nouveaux avec ceux lus ou étudiés précédemment.", "difficulty": 3, "keywords": ["histoire littéraire", "repères", "mise en réseau"] }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Culture littéraire et artistique",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Devenir héroïne/héros : destins romanesques",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            { "id": "C4-5E-FR-CL-01-01", "description": "Identifier les caractéristiques des figures héroïques (bravoure, exploits extraordinaires, destin édifiant) dans un récit.", "difficulty": 2, "keywords": ["héros", "héroïne", "récit"] },
+            { "id": "C4-5E-FR-CL-01-02", "description": "Mesurer la diversité des représentations de l'héroïne et du héros, des récits mythologiques ou bibliques aux super-héros modernes.", "difficulty": 3, "keywords": ["mythologie", "épopée", "super-héros"] },
+            { "id": "C4-5E-FR-CL-01-03", "description": "Repérer les stéréotypes à l'œuvre dans les textes ou les figurations canoniques du héros.", "difficulty": 3, "keywords": ["stéréotypes", "représentations"] },
+            { "id": "C4-5E-FR-CL-01-04", "description": "Analyser la transformation de la figure du héros, de l'épopée au roman moderne.", "difficulty": 4, "keywords": ["épopée", "roman", "évolution"] },
+            { "id": "C4-5E-FR-CL-01-05", "description": "S'interroger sur la transmission des valeurs héroïques aujourd'hui.", "difficulty": 3, "keywords": ["valeurs", "héroïsme", "débat"] }
+          ]
+        },
+        {
+          "name": "Lecture et compréhension de textes poétiques",
+          "subChapter": "Voyager en poésie : « Du monde entier au cœur du monde »",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            { "id": "C4-5E-FR-CL-02-01", "description": "Comprendre comment un poème invite au voyage, vers des horizons réels ou imaginaires comme vers l'intériorité.", "difficulty": 2, "keywords": ["poésie", "voyage", "imaginaire"] },
+            { "id": "C4-5E-FR-CL-02-02", "description": "Analyser l'effet des mots, des sonorités, des rythmes et des images dans un poème.", "difficulty": 3, "keywords": ["sonorités", "rythme", "images poétiques"] },
+            { "id": "C4-5E-FR-CL-02-03", "description": "Découvrir des poèmes de traditions et de cultures diverses, y compris francophones, patrimoniaux ou contemporains.", "difficulty": 1, "keywords": ["poésie francophone", "cultures", "patrimoine"] },
+            { "id": "C4-5E-FR-CL-02-04", "description": "Jouer avec la langue et les contraintes formelles dans des activités d'écriture poétique créative.", "difficulty": 3, "keywords": ["écriture créative", "contraintes", "poème"] },
+            { "id": "C4-5E-FR-CL-02-05", "description": "Lire un poème à voix haute de manière expressive.", "difficulty": 2, "keywords": ["lecture expressive", "poème", "oral"] }
+          ]
+        },
+        {
+          "name": "Expérimenter et jouer au théâtre : la société sens dessus dessous",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            { "id": "C4-5E-FR-CL-03-01", "description": "Analyser les relations entre dominants et dominés et leur renversement sur scène.", "difficulty": 3, "keywords": ["théâtre", "maîtres et valets", "renversement"] },
+            { "id": "C4-5E-FR-CL-03-02", "description": "Connaître les spécificités de l'écriture et de la représentation théâtrales.", "difficulty": 2, "keywords": ["texte théâtral", "représentation", "scène"] },
+            { "id": "C4-5E-FR-CL-03-03", "description": "Comprendre la dynamique du comique et le sens de la mécanique du rire au théâtre.", "difficulty": 3, "keywords": ["comique", "comédie", "rire"] },
+            { "id": "C4-5E-FR-CL-03-04", "description": "S'exercer à des pratiques théâtrales variées : mise en voix, écriture et mise en scène.", "difficulty": 2, "keywords": ["mise en voix", "mise en scène", "pratique théâtrale"] }
+          ]
+        },
+        {
+          "name": "Imaginer, sentir, raisonner : des histoires pour plaire et instruire",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            { "id": "C4-5E-FR-CL-04-01", "description": "Identifier comment le conte et la fable allient les charmes de la narration à la réflexion morale.", "difficulty": 1, "keywords": ["conte", "fable", "morale"] },
+            { "id": "C4-5E-FR-CL-04-02", "description": "Analyser ce que les personnages incarnent de l'être humain et interroger leur conduite et le fonctionnement social qu'ils dévoilent.", "difficulty": 3, "keywords": ["personnages", "conduite", "société"] },
+            { "id": "C4-5E-FR-CL-04-03", "description": "Découvrir des œuvres narratives de traditions et de cultures diverses, y compris francophones, patrimoniales ou contemporaines.", "difficulty": 1, "keywords": ["récits", "cultures", "francophonie"] },
+            { "id": "C4-5E-FR-CL-04-04", "description": "Écrire ou réécrire un apologue.", "difficulty": 3, "keywords": ["apologue", "réécriture", "écriture"] },
+            { "id": "C4-5E-FR-CL-04-05", "description": "Débattre de la morale d'un récit et porter un regard réflexif sur sa propre réception.", "difficulty": 3, "keywords": ["débat", "morale", "réception"] }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Écriture",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Écrire, réviser et réécrire ses textes",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            { "id": "C4-5E-FR-EC-01-01", "description": "Produire des écrits de travail (listes, synthèses, brouillons d'oral) et repérer l'idée principale d'un message écrit ou oral.", "difficulty": 1, "keywords": ["écrits de travail", "idée principale"] },
+            { "id": "C4-5E-FR-EC-01-02", "description": "Planifier un écrit en étant accompagné dans sa démarche.", "difficulty": 2, "keywords": ["planifier", "brouillon"] },
+            { "id": "C4-5E-FR-EC-01-03", "description": "Écrire des textes narratifs et descriptifs d'une trentaine de lignes.", "difficulty": 3, "keywords": ["narration", "description", "rédaction"] },
+            { "id": "C4-5E-FR-EC-01-04", "description": "Écrire un texte à visée argumentative à partir de consignes simples et explicitées.", "difficulty": 3, "keywords": ["argumentation", "consignes"] },
+            { "id": "C4-5E-FR-EC-01-05", "description": "S'initier à une pratique artistique et créative de l'écriture, seul ou avec ses pairs.", "difficulty": 2, "keywords": ["écriture créative", "collaboration"] },
+            { "id": "C4-5E-FR-EC-01-06", "description": "Utiliser le brouillon pour retravailler son texte, le réviser selon les consignes et le faire évoluer.", "difficulty": 3, "keywords": ["révision", "réécriture", "brouillon"] }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Oral",
+      "order": 4,
+      "chapters": [
+        {
+          "name": "Prendre la parole, écouter et débattre",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            { "id": "C4-5E-FR-OR-01-01", "description": "Pratiquer un oral de quelques minutes adapté à la situation de communication.", "difficulty": 2, "keywords": ["oral", "situation de communication"] },
+            { "id": "C4-5E-FR-OR-01-02", "description": "Prendre la parole seul et s'exprimer de façon fluide.", "difficulty": 2, "keywords": ["prise de parole", "fluidité"] },
+            { "id": "C4-5E-FR-OR-01-03", "description": "Entrer dans un dialogue et intervenir dans un débat en respectant les règles d'un échange argumentatif.", "difficulty": 3, "keywords": ["dialogue", "débat", "argumentation"] },
+            { "id": "C4-5E-FR-OR-01-04", "description": "Écouter une production orale, en mémoriser les principaux éléments et en comprendre les visées.", "difficulty": 2, "keywords": ["écoute", "compréhension orale", "mémoriser"] }
+          ]
+        },
+        {
+          "name": "Lire à voix haute, réciter et jouer un texte",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            { "id": "C4-5E-FR-OR-02-01", "description": "Lire avec aisance un texte d'une vingtaine de lignes devant un auditoire.", "difficulty": 2, "keywords": ["lecture à voix haute", "auditoire"] },
+            { "id": "C4-5E-FR-OR-02-02", "description": "Lire un texte de manière expressive en utilisant les ressources de la voix, du rythme, du regard et de la gestuelle.", "difficulty": 3, "keywords": ["lecture expressive", "voix", "gestuelle"] },
+            { "id": "C4-5E-FR-OR-02-03", "description": "Réciter avec fluidité un court texte en vers ou en prose d'une dizaine de lignes.", "difficulty": 2, "keywords": ["récitation", "mémorisation"] },
+            { "id": "C4-5E-FR-OR-02-04", "description": "Repérer des éléments à améliorer dans sa lecture oralisée ou dans celle des autres.", "difficulty": 2, "keywords": ["autoévaluation", "lecture oralisée"] },
+            { "id": "C4-5E-FR-OR-02-05", "description": "S'exercer à la pratique théâtrale en utilisant les ressources de la voix et du corps pour faire vivre un texte.", "difficulty": 3, "keywords": ["pratique théâtrale", "voix", "corps"] }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Vocabulaire et orthographe lexicale",
+      "order": 5,
+      "chapters": [
+        {
+          "name": "Vocabulaire et formation des mots",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            { "id": "C4-5E-FR-VO-01-01", "description": "Déduire, vérifier ou rechercher le sens d'un mot, notamment à l'aide d'un dictionnaire papier ou numérique.", "difficulty": 1, "keywords": ["sens d'un mot", "dictionnaire"] },
+            { "id": "C4-5E-FR-VO-01-02", "description": "Reconnaître et nommer les relations de sens et de forme entre les mots.", "difficulty": 2, "keywords": ["synonymes", "familles de mots", "relations"] },
+            { "id": "C4-5E-FR-VO-01-03", "description": "S'appuyer sur la composition d'un mot (préfixe, radical, suffixe) et le sens des affixes les plus fréquents pour en déduire le sens.", "difficulty": 2, "keywords": ["préfixe", "suffixe", "radical"] },
+            { "id": "C4-5E-FR-VO-01-04", "description": "Mobiliser quelques éléments d'étymologie latine, grecque ou empruntés aux langues étrangères pour comprendre et orthographier des mots de même radical.", "difficulty": 3, "keywords": ["étymologie", "latin", "grec"] },
+            { "id": "C4-5E-FR-VO-01-05", "description": "Exploiter les variations de sens des mots, jouer avec leur matériau sonore et comprendre le fonctionnement du néologisme.", "difficulty": 3, "keywords": ["néologisme", "polysémie", "jeux de mots"] },
+            { "id": "C4-5E-FR-VO-01-06", "description": "Mémoriser l'orthographe du vocabulaire rencontré en s'appuyant sur les régularités orthographiques et la dérivation.", "difficulty": 2, "keywords": ["orthographe lexicale", "dérivation", "régularités"] }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Grammaire et orthographe grammaticale",
+      "order": 6,
+      "chapters": [
+        {
+          "name": "La phrase, la ponctuation et les paroles rapportées",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            { "id": "C4-5E-FR-GR-01-01", "description": "Identifier le rôle des différents signes de ponctuation en lien avec les constituants de la phrase et les réemployer.", "difficulty": 2, "keywords": ["ponctuation", "phrase"] },
+            { "id": "C4-5E-FR-GR-01-02", "description": "Identifier les trois types de phrases et reconnaître les formes de phrases (exclamative, négative), en analysant leurs effets dans un texte.", "difficulty": 1, "keywords": ["types de phrases", "forme négative", "forme exclamative"] },
+            { "id": "C4-5E-FR-GR-01-03", "description": "Distinguer phrase simple, phrase complexe et phrase non verbale.", "difficulty": 2, "keywords": ["phrase simple", "phrase complexe", "phrase non verbale"] },
+            { "id": "C4-5E-FR-GR-01-04", "description": "Identifier la juxtaposition et la coordination entre propositions, en comprendre les effets de sens et les utiliser pour assurer la cohérence d'un texte.", "difficulty": 3, "keywords": ["juxtaposition", "coordination", "propositions"] },
+            { "id": "C4-5E-FR-GR-01-05", "description": "Identifier des paroles rapportées au discours direct et indirect, et insérer des paroles au discours direct dans un texte.", "difficulty": 3, "keywords": ["discours direct", "discours indirect", "dialogue"] },
+            { "id": "C4-5E-FR-GR-01-06", "description": "Distinguer grammaire de l'écrit et grammaire de l'oral selon le registre de langue et le contexte d'énonciation.", "difficulty": 2, "keywords": ["registres de langue", "écrit", "oral"] }
+          ]
+        },
+        {
+          "name": "Les constituants de la phrase et leurs fonctions",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            { "id": "C4-5E-FR-GR-02-01", "description": "Analyser les constituants du groupe sujet, du groupe verbal et du groupe circonstanciel.", "difficulty": 2, "keywords": ["groupe sujet", "groupe verbal", "constituants"] },
+            { "id": "C4-5E-FR-GR-02-02", "description": "Identifier le sujet, le COD, le COI et l'attribut du sujet à l'aide de manipulations syntaxiques en verbalisant son raisonnement.", "difficulty": 3, "keywords": ["cod", "coi", "attribut du sujet"] },
+            { "id": "C4-5E-FR-GR-02-03", "description": "Identifier les compléments circonstanciels de lieu, de temps, de cause et de manière.", "difficulty": 2, "keywords": ["complément circonstanciel", "fonctions"] },
+            { "id": "C4-5E-FR-GR-02-04", "description": "Identifier la structure du groupe nominal minimal et du groupe nominal étendu dans une phrase ou un court passage.", "difficulty": 3, "keywords": ["groupe nominal", "expansion du nom"] },
+            { "id": "C4-5E-FR-GR-02-05", "description": "Distinguer déterminants et pronoms, et identifier les pronoms personnels, démonstratifs et indéfinis.", "difficulty": 2, "keywords": ["déterminants", "pronoms"] },
+            { "id": "C4-5E-FR-GR-02-06", "description": "Identifier les prépositions, les adverbes, les mots coordonnants et les mots subordonnants, et comprendre leur rôle dans la phrase.", "difficulty": 3, "keywords": ["prépositions", "adverbes", "conjonctions"] }
+          ]
+        },
+        {
+          "name": "Conjugaison et emploi des temps",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            { "id": "C4-5E-FR-GR-03-01", "description": "Identifier le radical et la terminaison d'une forme verbale (marques de temps et de personne).", "difficulty": 1, "keywords": ["radical", "terminaison", "verbe"] },
+            { "id": "C4-5E-FR-GR-03-02", "description": "Conjuguer aux temps simples : présent, futur simple, imparfait et passé simple de l'indicatif, conditionnel présent et présent de l'impératif.", "difficulty": 2, "keywords": ["temps simples", "passé simple", "impératif"] },
+            { "id": "C4-5E-FR-GR-03-03", "description": "Conjuguer au passé composé et au plus-que-parfait, et par imitation au passé antérieur et au futur antérieur de l'indicatif.", "difficulty": 3, "keywords": ["temps composés", "passé composé", "plus-que-parfait"] },
+            { "id": "C4-5E-FR-GR-03-04", "description": "Conjuguer les verbes réguliers et les principaux verbes irréguliers en tenant compte de la variation de leur radical.", "difficulty": 3, "keywords": ["verbes irréguliers", "conjugaison"] },
+            { "id": "C4-5E-FR-GR-03-05", "description": "Employer à bon escient les temps simples et composés selon leurs valeurs temporelles et aspectuelles, ainsi que les modes indicatif et impératif.", "difficulty": 4, "keywords": ["valeurs des temps", "modes", "aspect"] }
+          ]
+        },
+        {
+          "name": "Les accords",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            { "id": "C4-5E-FR-GR-04-01", "description": "Réaliser les chaînes d'accord dans le groupe nominal en développant son raisonnement.", "difficulty": 2, "keywords": ["accord", "groupe nominal"] },
+            { "id": "C4-5E-FR-GR-04-02", "description": "Accorder l'attribut du sujet et identifier les verbes attributifs, y compris ceux employés occasionnellement comme tels.", "difficulty": 3, "keywords": ["attribut du sujet", "verbes attributifs", "accord"] },
+            { "id": "C4-5E-FR-GR-04-03", "description": "Accorder le verbe avec son sujet dans les cas complexes (sujet séparé du verbe, sujet comportant plusieurs noms).", "difficulty": 3, "keywords": ["accord sujet-verbe", "cas complexes"] },
+            { "id": "C4-5E-FR-GR-04-04", "description": "Justifier à l'oral ou à l'écrit l'accord du participe passé employé avec être et avec avoir (COD placé avant le verbe).", "difficulty": 4, "keywords": ["participe passé", "être", "avoir"] }
+          ]
+        }
+      ]
+    }
+  ]
+}

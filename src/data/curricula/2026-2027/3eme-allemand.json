@@ -1,0 +1,125 @@
+{
+  "version": "2026-2027",
+  "cycle": "cycle4",
+  "level": "3eme",
+  "subject": "allemand",
+  "sourceReference": "Programme du cycle 4, langues vivantes (étrangères ou régionales) — annexe 3 de l'arrêté du 9-11-2015 modifié, version issue de l'arrêté du 17-7-2020 (NOR MENE2018714A), BO n° 31 du 30 juillet 2020 ; toujours applicable en 3e en 2026-2027 (le programme fixé par l'arrêté du 5-5-2025, BO n° 22 du 29 mai 2025, ne s'applique en 3e qu'à la rentrée 2028-2029). Objectif LV2 en fin de cycle 4 : niveau A2 du CECRL dans au moins deux activités langagières. Le programme n'étant pas découpé par année ni par langue, la répartition 4e (repères A1 vers A2 ; thèmes « Langages » et « École et société ») / 3e (repères A2 ; thèmes « Voyages et migrations » et « Rencontres avec d'autres cultures ») est un choix de Workyt.",
+  "themes": [
+    {
+      "name": "Activités langagières",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Écouter et comprendre",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-3E-ALL-ACT-01-01", "description": "Comprendre une intervention brève si elle est claire et simple.", "difficulty": 2, "keywords": ["compréhension orale", "intervention brève"]},
+            {"id": "C4-3E-ALL-ACT-01-02", "description": "Comprendre les points essentiels d'un bref message oral ou d'une conversation.", "difficulty": 2, "keywords": ["conversation", "points essentiels"]},
+            {"id": "C4-3E-ALL-ACT-01-03", "description": "Comprendre des expressions familières de la vie quotidienne pour répondre à des besoins.", "difficulty": 2, "keywords": ["vie quotidienne", "expressions familières"]},
+            {"id": "C4-3E-ALL-ACT-01-04", "description": "Comprendre un message oral pour réaliser une tâche ou enrichir un point de vue.", "difficulty": 3, "keywords": ["compréhension orale", "tâche"]}
+          ]
+        },
+        {
+          "name": "Lire et comprendre",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-3E-ALL-ACT-02-01", "description": "Repérer des informations ciblées dans des documents informatifs et identifier l'information pertinente dans des écrits simples décrivant des faits.", "difficulty": 2, "keywords": ["informations", "documents informatifs"]},
+            {"id": "C4-3E-ALL-ACT-02-02", "description": "Trouver un renseignement prévisible dans des documents simples : prospectus, menus, annonces, horaires.", "difficulty": 1, "keywords": ["documents simples", "horaires", "menus"]},
+            {"id": "C4-3E-ALL-ACT-02-03", "description": "Comprendre les signes et panneaux courants dans les lieux publics, à l'école, pour l'orientation et la sécurité.", "difficulty": 1, "keywords": ["panneaux", "signalétique"]},
+            {"id": "C4-3E-ALL-ACT-02-04", "description": "Comprendre une lettre personnelle simple et brève et saisir la trame narrative d'un récit clairement structuré.", "difficulty": 3, "keywords": ["lettre", "récit", "trame narrative"]}
+          ]
+        },
+        {
+          "name": "Parler en continu",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-3E-ALL-ACT-03-01", "description": "Décrire ou présenter simplement des gens, des conditions de vie, des activités quotidiennes et ce qu'on aime ou pas, par de courtes séries de phrases.", "difficulty": 2, "keywords": ["présenter", "décrire", "goûts"]},
+            {"id": "C4-3E-ALL-ACT-03-02", "description": "Raconter des événements, des activités passées et des expériences personnelles.", "difficulty": 3, "keywords": ["raconter", "passé", "expériences"]},
+            {"id": "C4-3E-ALL-ACT-03-03", "description": "Présenter un projet et expliquer un fait culturel à d'autres.", "difficulty": 3, "keywords": ["projet", "fait culturel", "expliquer"]},
+            {"id": "C4-3E-ALL-ACT-03-04", "description": "S'exprimer avec une prononciation suffisamment claire pour être compris malgré un accent étranger.", "difficulty": 2, "keywords": ["prononciation", "intelligibilité"]}
+          ]
+        },
+        {
+          "name": "Écrire",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-3E-ALL-ACT-04-01", "description": "Renseigner une fiche de renseignements et écrire de brèves notes simples en rapport avec des besoins immédiats.", "difficulty": 1, "keywords": ["fiche", "notes"]},
+            {"id": "C4-3E-ALL-ACT-04-02", "description": "Écrire une série d'expressions et de phrases simples reliées par des connecteurs simples (et, mais, parce que).", "difficulty": 2, "keywords": ["connecteurs", "production écrite"]},
+            {"id": "C4-3E-ALL-ACT-04-03", "description": "Écrire une courte description d'un événement, d'activités passées et d'expériences personnelles.", "difficulty": 3, "keywords": ["description", "passé", "expériences"]},
+            {"id": "C4-3E-ALL-ACT-04-04", "description": "Écrire un court récit, une biographie imaginaire ou un poème court et simple.", "difficulty": 3, "keywords": ["récit", "biographie", "poème"]}
+          ]
+        },
+        {
+          "name": "Réagir et dialoguer",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-3E-ALL-ACT-05-01", "description": "Gérer des échanges de type social très courts et dialoguer sur des sujets familiers et des situations courantes.", "difficulty": 2, "keywords": ["échanges", "dialogue"]},
+            {"id": "C4-3E-ALL-ACT-05-02", "description": "Demander et fournir des renseignements.", "difficulty": 2, "keywords": ["renseignements", "questions"]},
+            {"id": "C4-3E-ALL-ACT-05-03", "description": "Réagir à des propositions et à des situations, exprimer ses sentiments et réagir à des sentiments exprimés.", "difficulty": 3, "keywords": ["réagir", "sentiments"]},
+            {"id": "C4-3E-ALL-ACT-05-04", "description": "Reformuler un élément d'une conversation ou synthétiser l'essentiel d'un document pour quelqu'un qui n'a pas compris.", "difficulty": 3, "keywords": ["reformuler", "médiation"]},
+            {"id": "C4-3E-ALL-ACT-05-05", "description": "Faire face, avec une langue simple, aux situations courantes d'un voyage.", "difficulty": 3, "keywords": ["voyage", "situations courantes"]}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Connaissances culturelles",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Voyages et migrations",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-3E-ALL-CULT-01-01", "description": "Présenter un voyage scolaire ou touristique dans un pays germanophone.", "difficulty": 2, "keywords": ["voyage", "tourisme"]},
+            {"id": "C4-3E-ALL-CULT-01-02", "description": "Expliquer ce qu'est le tourisme écoresponsable et l'empreinte carbone d'un voyage.", "difficulty": 3, "keywords": ["tourisme écoresponsable", "empreinte carbone"]},
+            {"id": "C4-3E-ALL-CULT-01-03", "description": "Découvrir des parcours d'exil, de migration et d'émigration liés aux pays germanophones.", "difficulty": 3, "keywords": ["migration", "exil", "émigration"]},
+            {"id": "C4-3E-ALL-CULT-01-04", "description": "Explorer l'imaginaire, le rêve et le fantastique à travers des récits.", "difficulty": 2, "keywords": ["imaginaire", "fantastique", "rêve"]}
+          ]
+        },
+        {
+          "name": "Rencontres avec d'autres cultures",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-3E-ALL-CULT-02-01", "description": "Présenter un élément du patrimoine historique, naturel ou architectural des pays germanophones.", "difficulty": 2, "keywords": ["patrimoine", "repères historiques"]},
+            {"id": "C4-3E-ALL-CULT-02-02", "description": "Décrire les spécificités climatiques et la biodiversité des pays germanophones (parcs nationaux, réserves de biosphère).", "difficulty": 3, "keywords": ["climat", "biodiversité", "parcs nationaux"]},
+            {"id": "C4-3E-ALL-CULT-02-03", "description": "Présenter les énergies renouvelables développées dans les pays germanophones.", "difficulty": 3, "keywords": ["énergies renouvelables", "environnement"]},
+            {"id": "C4-3E-ALL-CULT-02-04", "description": "Percevoir les spécificités culturelles d'un pays en dépassant les stéréotypes et les clichés.", "difficulty": 2, "keywords": ["stéréotypes", "interculturel"]}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Connaissances linguistiques",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Grammaire et contacts entre les langues",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-3E-ALL-LING-01-01", "description": "Exprimer l'avenir en allemand.", "difficulty": 2, "keywords": ["futur", "avenir"]},
+            {"id": "C4-3E-ALL-LING-01-02", "description": "Reconnaître et employer le passif et la construction des verbes.", "difficulty": 3, "keywords": ["passif", "construction des verbes"]},
+            {"id": "C4-3E-ALL-LING-01-03", "description": "Construire des phrases complexes avec la subordination, les relatifs et des connecteurs.", "difficulty": 3, "keywords": ["subordination", "relatifs", "connecteurs"]},
+            {"id": "C4-3E-ALL-LING-01-04", "description": "Rapporter des paroles avec le discours indirect et l'interrogation indirecte.", "difficulty": 4, "keywords": ["discours indirect", "interrogation indirecte"]},
+            {"id": "C4-3E-ALL-LING-01-05", "description": "Comparer le fonctionnement de l'allemand avec le français et les autres langues apprises pour transférer ses stratégies.", "difficulty": 2, "keywords": ["comparer les langues", "stratégies"]}
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "version": "2026-2027",
+  "cycle": "cycle4",
+  "level": "5eme",
+  "subject": "allemand",
+  "sourceReference": "Programme d'allemand pour les classes de collège (annexe 1) — arrêté du 5-5-2025 (JO du 28-5-2025), NOR MENE2504621A, BO n° 22 du 29 mai 2025 ; applicable en 5e à la rentrée 2026-2027 (article 4). Partie « Classe de cinquième », colonne LVB : niveau visé en fin de 5e A1+ (LV2 débutée en 5e).",
+  "themes": [
+    {
+      "name": "Repères culturels",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Portrait, autoportrait",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-5E-ALL-CULT-01-01", "description": "Se présenter en allemand : nom, âge, origine, lieu d'habitation et date d'anniversaire (ich heiße, ich bin ... Jahre alt, ich komme aus, ich wohne in, ich habe am ... Geburtstag).", "difficulty": 1, "keywords": ["se présenter", "identité"]},
+            {"id": "C4-5E-ALL-CULT-01-02", "description": "Décrire l'apparence physique et quelques vêtements d'une personne (groß, klein, die Haare, die Augen, der Pulli, die Hose).", "difficulty": 2, "keywords": ["description physique", "vêtements"]},
+            {"id": "C4-5E-ALL-CULT-01-03", "description": "Caractériser une personne et exprimer des émotions simples (nett, schüchtern, traurig, froh, lachen, sich freuen).", "difficulty": 2, "keywords": ["caractère", "émotions"]},
+            {"id": "C4-5E-ALL-CULT-01-04", "description": "Présenter sa famille et ses amis et dire qui on aime ou non (die Geschwister, die Großeltern, der Freund, mögen).", "difficulty": 2, "keywords": ["famille", "amis"]},
+            {"id": "C4-5E-ALL-CULT-01-05", "description": "Découvrir des personnalités du monde germanophone à travers une galerie de portraits (Federer, Klimt, Merkel...).", "difficulty": 2, "keywords": ["portrait", "personnalités", "monde germanophone"]}
+          ]
+        },
+        {
+          "name": "Le quotidien : lieux, rythmes, saisons",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-5E-ALL-CULT-02-01", "description": "Nommer les jours, les mois et les saisons, compter jusqu'à 100 et dire l'heure.", "difficulty": 1, "keywords": ["jours", "mois", "heure"]},
+            {"id": "C4-5E-ALL-CULT-02-02", "description": "Décrire sa journée avec des verbes du quotidien, dont des verbes à préverbe séparable (auf/stehen, fern/sehen, ein/kaufen).", "difficulty": 3, "keywords": ["vie quotidienne", "verbes séparables"]},
+            {"id": "C4-5E-ALL-CULT-02-03", "description": "Comparer la journée d'un jeune en Allemagne avec la sienne et présenter le goûter Kaffee und Kuchen.", "difficulty": 2, "keywords": ["vie quotidienne", "allemagne", "comparaison"]},
+            {"id": "C4-5E-ALL-CULT-02-04", "description": "Présenter le carnaval (Karneval, Fasching, Fastnacht), la « cinquième saison » allemande.", "difficulty": 2, "keywords": ["carnaval", "traditions"]},
+            {"id": "C4-5E-ALL-CULT-02-05", "description": "Décrire son environnement proche, entre mer et montagne (das Meer, der Berg, der See, der Wald, die Stadt).", "difficulty": 1, "keywords": ["environnement", "paysages"]}
+          ]
+        },
+        {
+          "name": "École et loisirs",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-5E-ALL-CULT-03-01", "description": "Nommer les disciplines scolaires et les lieux de l'école (das Klassenzimmer, die Mensa, der Schulhof, die AG).", "difficulty": 1, "keywords": ["école", "disciplines", "lieux"]},
+            {"id": "C4-5E-ALL-CULT-03-02", "description": "Comparer l'organisation de la journée scolaire en Allemagne (Halbtagsschule, Ganztagsschule) et en France.", "difficulty": 2, "keywords": ["école", "allemagne", "emploi du temps"]},
+            {"id": "C4-5E-ALL-CULT-03-03", "description": "Parler de ses loisirs et de ses sports (spielen, schwimmen, Rad fahren, in einem Verein spielen) et exprimer ses goûts (Das gefällt mir sehr).", "difficulty": 2, "keywords": ["loisirs", "sports", "goûts"]},
+            {"id": "C4-5E-ALL-CULT-03-04", "description": "Découvrir la culture associative allemande (Vereine) et l'école hors la classe (Projektwoche, Wandertage).", "difficulty": 2, "keywords": ["vereine", "associations", "école"]}
+          ]
+        },
+        {
+          "name": "Le réel et l'imaginaire",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-5E-ALL-CULT-04-01", "description": "Utiliser le lexique du merveilleux (die Fee, die Hexe, der Zauberer, der Zwerg, der Drache).", "difficulty": 2, "keywords": ["merveilleux", "contes", "lexique"]},
+            {"id": "C4-5E-ALL-CULT-04-02", "description": "Raconter brièvement un conte ou une légende (die Lorelei) en s'appuyant sur des images et sur la formule Es war einmal...", "difficulty": 3, "keywords": ["conte", "légende", "raconter"]},
+            {"id": "C4-5E-ALL-CULT-04-03", "description": "Présenter les fêtes et traditions de fin d'année et de Pâques (Weihnachten, die Adventszeit, das Christkind, der Osterhase) et dire qui apporte les cadeaux.", "difficulty": 2, "keywords": ["traditions", "fêtes", "noël"]},
+            {"id": "C4-5E-ALL-CULT-04-04", "description": "Décrire un château ou une architecture entre réel et utopie (Neuschwanstein).", "difficulty": 3, "keywords": ["architecture", "utopie", "neuschwanstein"]}
+          ]
+        },
+        {
+          "name": "Des langues, des lieux, des histoires",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-5E-ALL-CULT-05-01", "description": "S'appuyer sur les mots transparents pour comprendre l'allemand et dépasser les clichés sur sa difficulté.", "difficulty": 1, "keywords": ["mots transparents", "langue allemande"]},
+            {"id": "C4-5E-ALL-CULT-05-02", "description": "Repérer la formation des noms composés, dans lesquels le déterminant précède le déterminé (das Einkaufszentrum).", "difficulty": 3, "keywords": ["noms composés", "formation des mots"]},
+            {"id": "C4-5E-ALL-CULT-05-03", "description": "Découvrir quelques particularités de l'allemand dans les différents pays germanophones et la richesse des dialectes.", "difficulty": 2, "keywords": ["dialectes", "pays germanophones"]},
+            {"id": "C4-5E-ALL-CULT-05-04", "description": "Situer les pays germanophones (DACH-Länder), leurs capitales, leurs frontières et les points cardinaux.", "difficulty": 1, "keywords": ["dach", "géographie", "capitales"]}
+          ]
+        },
+        {
+          "name": "16 nuances d'Allemagne",
+          "order": 6,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-5E-ALL-CULT-06-01", "description": "Expliquer pourquoi le 3 octobre est la journée de l'unité allemande (der 3. Oktober).", "difficulty": 2, "keywords": ["unité allemande", "histoire"]},
+            {"id": "C4-5E-ALL-CULT-06-02", "description": "Reconnaître et présenter des symboles de l'Allemagne (Schwarz-Rot-Gold, la VW Käfer).", "difficulty": 1, "keywords": ["symboles", "allemagne"]},
+            {"id": "C4-5E-ALL-CULT-06-03", "description": "Expliquer simplement ce qu'est le fédéralisme allemand (das Bundesland, die Hauptstadt).", "difficulty": 3, "keywords": ["fédéralisme", "bundesland"]},
+            {"id": "C4-5E-ALL-CULT-06-04", "description": "Présenter un Land allemand (« Ein Bundesland, 1/16e d'Allemagne »).", "difficulty": 2, "keywords": ["bundesland", "présentation"]}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Repères linguistiques",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Comprendre l'oral et l'écrit",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-5E-ALL-LING-01-01", "description": "Comprendre et relier à un titre ou à un thème des expressions isolées dans des énoncés très simples, courts et concrets sur des sujets familiers.", "difficulty": 2, "keywords": ["compréhension", "thème", "énoncés simples"]},
+            {"id": "C4-5E-ALL-LING-01-02", "description": "Suivre des consignes et des instructions simples en situation prévisible, à l'oral si le débit est lent.", "difficulty": 1, "keywords": ["consignes", "compréhension orale"]},
+            {"id": "C4-5E-ALL-LING-01-03", "description": "S'appuyer sur la source, le titre, les images et les mots transparents ou familiers pour identifier la nature et le thème d'un document.", "difficulty": 2, "keywords": ["stratégies", "mots transparents", "indices"]},
+            {"id": "C4-5E-ALL-LING-01-04", "description": "Repérer les répétitions de mots accentués et le champ lexical dominant pour saisir le thème d'un document.", "difficulty": 3, "keywords": ["mots accentués", "champ lexical"]}
+          ]
+        },
+        {
+          "name": "S'exprimer et interagir",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-5E-ALL-LING-02-01", "description": "Présenter, nommer, décrire et dénombrer très simplement des personnes, des objets, des lieux et des activités.", "difficulty": 1, "keywords": ["décrire", "expression orale"]},
+            {"id": "C4-5E-ALL-LING-02-02", "description": "Utiliser des formules de politesse élémentaires pour saluer, remercier et prendre congé, et demander des nouvelles (Wie geht's dir? Mir geht's gut.).", "difficulty": 1, "keywords": ["politesse", "salutations"]},
+            {"id": "C4-5E-ALL-LING-02-03", "description": "Poser des questions courantes, demander et exprimer l'autorisation ou l'interdiction, faire part de son accord ou de son désaccord.", "difficulty": 2, "keywords": ["questions", "autorisation", "accord"]},
+            {"id": "C4-5E-ALL-LING-02-04", "description": "Épeler des mots et donner des numéros de téléphone.", "difficulty": 1, "keywords": ["épeler", "nombres"]},
+            {"id": "C4-5E-ALL-LING-02-05", "description": "Indiquer que l'on ne comprend pas, demander de l'aide et répéter ce que l'interlocuteur vient de dire pour vérifier sa compréhension.", "difficulty": 2, "keywords": ["interaction", "médiation", "demander de l'aide"]}
+          ]
+        },
+        {
+          "name": "Prononciation et grammaire",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-5E-ALL-LING-03-01", "description": "Distinguer les voyelles brèves avant une double consonne (Kasse, Sonne) et longues devant ß et h (Fuß, fahren), et accentuer les préverbes séparables (auf/stehen).", "difficulty": 2, "keywords": ["prononciation", "voyelles", "accent"]},
+            {"id": "C4-5E-ALL-LING-03-02", "description": "Conjuguer au présent haben, sein, les six verbes de modalité (können, müssen, wollen, mögen, dürfen, sollen) et des verbes faibles et forts courants.", "difficulty": 3, "keywords": ["présent", "modaux", "conjugaison"]},
+            {"id": "C4-5E-ALL-LING-03-03", "description": "Placer le verbe conjugué en deuxième position dans la phrase déclarative, même lorsqu'elle ne commence pas par le sujet (Heute ist er nicht da.), et le préverbe séparable en fin de phrase.", "difficulty": 3, "keywords": ["place du verbe", "syntaxe", "préverbe"]},
+            {"id": "C4-5E-ALL-LING-03-04", "description": "Utiliser les articles définis et indéfinis, le déterminant négateur kein, les possessifs et le génitif saxon.", "difficulty": 2, "keywords": ["articles", "kein", "possessifs"]},
+            {"id": "C4-5E-ALL-LING-03-05", "description": "Exprimer un souhait avec ich möchte / ich hätte gern et comparer avec schöner als, (nicht) so schön wie et besser.", "difficulty": 2, "keywords": ["souhait", "comparatif"]}
+          ]
+        }
+      ]
+    }
+  ]
+}

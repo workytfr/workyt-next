@@ -1,0 +1,339 @@
+{
+  "version": "2026-2027",
+  "cycle": "cycle4",
+  "level": "5eme",
+  "subject": "emc",
+  "sourceReference": "Programme d'enseignement moral et civique du CP à la terminale (annexe), arrêté du 29 mai 2024 (JO du 12 juin 2024), NOR MENE2413934A, BO n°24 du 13 juin 2024 ; applicable en 5e depuis la rentrée 2024 (article 3), donc en vigueur en 2026-2027. Partie « Cinquième : Égalité, fraternité et solidarité ».",
+  "themes": [
+    {
+      "name": "Agir pour l'égalité femmes-hommes et lutter contre les discriminations",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "L'égalité entre les femmes et les hommes",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-5E-EMC-EGA-01-01",
+              "description": "Expliquer que l'égalité entre les femmes et les hommes est un principe fondamental garanti par la Constitution (préambule de 1946) et un objectif de développement durable (ODD 5).",
+              "difficulty": 2,
+              "keywords": [
+                "égalité femmes-hommes",
+                "constitution",
+                "odd 5"
+              ]
+            },
+            {
+              "id": "C4-5E-EMC-EGA-01-02",
+              "description": "Montrer, à partir de textes de loi (droit de vote en 1944, loi de 1965, IVG en 1975, autorité parentale conjointe en 1987, parité en 2000), que l'égalité des droits est le résultat de combats.",
+              "difficulty": 3,
+              "keywords": [
+                "droits des femmes",
+                "parité",
+                "lois"
+              ]
+            },
+            {
+              "id": "C4-5E-EMC-EGA-01-03",
+              "description": "Identifier les inégalités qui demeurent dans la vie professionnelle et quotidienne (métiers, salaires) et l'action de l'État pour y remédier.",
+              "difficulty": 2,
+              "keywords": [
+                "inégalités salariales",
+                "métiers",
+                "action de l'état"
+              ]
+            },
+            {
+              "id": "C4-5E-EMC-EGA-01-04",
+              "description": "Repérer des stéréotypes de genre, notamment dans l'orientation et les carrières professionnelles.",
+              "difficulty": 2,
+              "keywords": [
+                "stéréotypes de genre",
+                "orientation",
+                "carrières"
+              ]
+            },
+            {
+              "id": "C4-5E-EMC-EGA-01-05",
+              "description": "Expliquer pourquoi les violences sexistes et sexuelles nécessitent l'action des pouvoirs publics et de la société civile.",
+              "difficulty": 2,
+              "keywords": [
+                "violences sexistes",
+                "prévention",
+                "société civile"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Les discriminations",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-5E-EMC-EGA-02-01",
+              "description": "Définir la discrimination comme un délit contraire au principe d'égalité, selon les critères du Code pénal (origine, sexe, religion, handicap, etc.).",
+              "difficulty": 2,
+              "keywords": [
+                "discrimination",
+                "délit",
+                "code pénal"
+              ]
+            },
+            {
+              "id": "C4-5E-EMC-EGA-02-02",
+              "description": "Expliquer comment les stéréotypes et les préjugés constituent des mécanismes d'exclusion à la racine des discriminations.",
+              "difficulty": 2,
+              "keywords": [
+                "stéréotypes",
+                "préjugés",
+                "exclusion"
+              ]
+            },
+            {
+              "id": "C4-5E-EMC-EGA-02-03",
+              "description": "Identifier le racisme, l'antisémitisme, l'antitsiganisme, la xénophobie et la haine anti-LGBT comme des agissements punis par la loi.",
+              "difficulty": 2,
+              "keywords": [
+                "racisme",
+                "antisémitisme",
+                "xénophobie"
+              ]
+            },
+            {
+              "id": "C4-5E-EMC-EGA-02-04",
+              "description": "Expliquer comment la loi favorise l'inclusion des enfants en situation de handicap (loi du 11 février 2005, article 23 de la CIDE).",
+              "difficulty": 3,
+              "keywords": [
+                "inclusion",
+                "handicap",
+                "loi de 2005"
+              ]
+            },
+            {
+              "id": "C4-5E-EMC-EGA-02-05",
+              "description": "Présenter le rôle du Défenseur des droits face aux discriminations.",
+              "difficulty": 2,
+              "keywords": [
+                "défenseur des droits",
+                "recours",
+                "égalité"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Le harcèlement et la haine en ligne",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-5E-EMC-EGA-03-01",
+              "description": "Expliquer que les agissements discriminatoires sont à la racine du harcèlement, y compris en ligne.",
+              "difficulty": 2,
+              "keywords": [
+                "harcèlement",
+                "cyberharcèlement",
+                "discriminations"
+              ]
+            },
+            {
+              "id": "C4-5E-EMC-EGA-03-02",
+              "description": "Savoir que le harcèlement scolaire est reconnu comme un délit depuis 2022.",
+              "difficulty": 1,
+              "keywords": [
+                "harcèlement scolaire",
+                "délit",
+                "loi"
+              ]
+            },
+            {
+              "id": "C4-5E-EMC-EGA-03-03",
+              "description": "Analyser les mécanismes d'exclusion à l'œuvre dans les discours haineux en ligne.",
+              "difficulty": 3,
+              "keywords": [
+                "discours de haine",
+                "réseaux sociaux",
+                "exclusion"
+              ]
+            },
+            {
+              "id": "C4-5E-EMC-EGA-03-04",
+              "description": "Présenter des outils de lutte contre la haine en ligne (Observatoire de la haine en ligne de l'Arcom, règlement européen sur les services numériques).",
+              "difficulty": 3,
+              "keywords": [
+                "arcom",
+                "digital services act",
+                "haine en ligne"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "La solidarité et ses échelles",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Le principe de solidarité et ses acteurs",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-5E-EMC-SOL-01-01",
+              "description": "Définir le principe de solidarité et le relier à l'idéal de fraternité.",
+              "difficulty": 1,
+              "keywords": [
+                "solidarité",
+                "fraternité",
+                "république"
+              ]
+            },
+            {
+              "id": "C4-5E-EMC-SOL-01-02",
+              "description": "Identifier le rôle de l'État, des collectivités territoriales (communes, départements, régions) et des associations pour réduire les inégalités.",
+              "difficulty": 2,
+              "keywords": [
+                "collectivités territoriales",
+                "associations",
+                "inégalités"
+              ]
+            },
+            {
+              "id": "C4-5E-EMC-SOL-01-03",
+              "description": "Expliquer comment l'impôt (direct et indirect) traduit la participation des citoyens à la solidarité nationale.",
+              "difficulty": 2,
+              "keywords": [
+                "impôt",
+                "solidarité nationale",
+                "budget"
+              ]
+            },
+            {
+              "id": "C4-5E-EMC-SOL-01-04",
+              "description": "Montrer, à partir de l'exemple de l'Éducation nationale, comment s'applique le principe de solidarité.",
+              "difficulty": 2,
+              "keywords": [
+                "éducation nationale",
+                "accès au savoir",
+                "égalité des chances"
+              ]
+            },
+            {
+              "id": "C4-5E-EMC-SOL-01-05",
+              "description": "Montrer que la solidarité s'exerce aussi à l'échelle de l'Union européenne et du monde (aide au développement, ONG, accord de Paris).",
+              "difficulty": 3,
+              "keywords": [
+                "union européenne",
+                "aide au développement",
+                "ong"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Les risques sociaux et la santé",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-5E-EMC-SOL-02-01",
+              "description": "Définir les risques sociaux (maladie, accident, invalidité, perte d'emploi, perte d'autonomie liée à l'âge).",
+              "difficulty": 1,
+              "keywords": [
+                "risques sociaux",
+                "maladie",
+                "chômage"
+              ]
+            },
+            {
+              "id": "C4-5E-EMC-SOL-02-02",
+              "description": "Expliquer comment la Sécurité sociale et le système public de santé participent à la solidarité nationale.",
+              "difficulty": 2,
+              "keywords": [
+                "sécurité sociale",
+                "santé publique",
+                "protection sociale"
+              ]
+            },
+            {
+              "id": "C4-5E-EMC-SOL-02-03",
+              "description": "Présenter une politique de prévention en santé publique (vaccination, programme national nutrition santé) et la responsabilité individuelle de chacun.",
+              "difficulty": 2,
+              "keywords": [
+                "prévention",
+                "vaccination",
+                "odd 3"
+              ]
+            },
+            {
+              "id": "C4-5E-EMC-SOL-02-04",
+              "description": "Connaître le droit des enfants à la santé et à la sécurité sociale (articles 24 à 26 de la CIDE).",
+              "difficulty": 2,
+              "keywords": [
+                "cide",
+                "droits de l'enfant",
+                "santé"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Les risques environnementaux et la sécurité civile",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-5E-EMC-SOL-03-01",
+              "description": "Identifier les risques environnementaux : pollutions, incendies, catastrophes naturelles liées ou non au changement climatique.",
+              "difficulty": 1,
+              "keywords": [
+                "risques environnementaux",
+                "catastrophes naturelles",
+                "pollution"
+              ]
+            },
+            {
+              "id": "C4-5E-EMC-SOL-03-02",
+              "description": "Expliquer comment se déploie la solidarité nationale après une catastrophe (forces de sécurité, services de l'État, aide aux victimes, reconstruction).",
+              "difficulty": 2,
+              "keywords": [
+                "solidarité nationale",
+                "secours",
+                "reconstruction"
+              ]
+            },
+            {
+              "id": "C4-5E-EMC-SOL-03-03",
+              "description": "Montrer, en s'appuyant sur la loi du 13 août 2004, que la sécurité civile est l'affaire de tous et que la prévention est essentielle.",
+              "difficulty": 2,
+              "keywords": [
+                "sécurité civile",
+                "prévention",
+                "loi de 2004"
+              ]
+            },
+            {
+              "id": "C4-5E-EMC-SOL-03-04",
+              "description": "Étudier les répercussions d'une pollution lente sur la santé publique et les politiques de gestion des risques.",
+              "difficulty": 3,
+              "keywords": [
+                "pollution",
+                "santé publique",
+                "gestion des risques"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

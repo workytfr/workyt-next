@@ -1,0 +1,401 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "2nde",
+  "subject": "emc",
+  "sourceReference": "Programme d'enseignement moral et civique du cours préparatoire à la classe terminale des voies générale, technologique et professionnelle (partie « Seconde : Droits, libertés et responsabilité »), arrêté du 29 mai 2024 (JO du 12-6-2024), NOR MENE2413934A, BO n° 24 du 13 juin 2024 ; en application en seconde générale et technologique depuis la rentrée 2024-2025.",
+  "themes": [
+    {
+      "name": "L'État de droit garantit les droits et libertés et un pluralisme démocratique",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "L'État de droit, garant des libertés",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-EMC-EDD-01-01",
+              "description": "Définir l'État de droit (justice indépendante, pouvoirs publics soumis au droit, égalité des citoyens devant la loi) à partir des textes européens (CEDH, Charte des droits fondamentaux).",
+              "difficulty": 2,
+              "keywords": [
+                "état de droit",
+                "cedh",
+                "libertés fondamentales"
+              ]
+            },
+            {
+              "id": "LYC-2ND-EMC-EDD-01-02",
+              "description": "Expliquer que l'État de droit est le fruit d'une triple évolution : sécularisation de la politique, affirmation des droits fondamentaux et hiérarchie des normes.",
+              "difficulty": 3,
+              "keywords": [
+                "sécularisation",
+                "hiérarchie des normes",
+                "droits fondamentaux"
+              ]
+            },
+            {
+              "id": "LYC-2ND-EMC-EDD-01-03",
+              "description": "Étudier une décision de justice administrative du Conseil d'État.",
+              "difficulty": 3,
+              "keywords": [
+                "conseil d'état",
+                "justice administrative",
+                "décision"
+              ]
+            },
+            {
+              "id": "LYC-2ND-EMC-EDD-01-04",
+              "description": "Expliquer que l'État de droit est promu par les nations démocratiques, le Conseil de l'Europe et l'Union européenne.",
+              "difficulty": 2,
+              "keywords": [
+                "conseil de l'europe",
+                "union européenne",
+                "démocratie"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La laïcité et la loi de 1905",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-EMC-EDD-02-01",
+              "description": "Définir le principe de séparation des Églises et de l'État à partir de la loi du 9 décembre 1905 (articles 1, 2, 31 et 44).",
+              "difficulty": 2,
+              "keywords": [
+                "laïcité",
+                "loi de 1905",
+                "séparation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-EMC-EDD-02-02",
+              "description": "Expliquer que la laïcité impose la neutralité aux agents de l'État et que l'État ne reconnaît, ne salarie ni ne subventionne aucun culte.",
+              "difficulty": 2,
+              "keywords": [
+                "neutralité",
+                "culte",
+                "service public"
+              ]
+            },
+            {
+              "id": "LYC-2ND-EMC-EDD-02-03",
+              "description": "Montrer que la laïcité garantit la liberté de conscience et le pluralisme des croyances, et qu'elle n'est pas l'athéisme.",
+              "difficulty": 2,
+              "keywords": [
+                "liberté de conscience",
+                "pluralisme",
+                "croyances"
+              ]
+            },
+            {
+              "id": "LYC-2ND-EMC-EDD-02-04",
+              "description": "Appliquer le principe de laïcité à l'école et dans le monde du travail en distinguant services publics et entreprises privées, agents publics et usagers.",
+              "difficulty": 3,
+              "keywords": [
+                "laïcité à l'école",
+                "agents publics",
+                "usagers"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Nouveaux droits et limites des libertés",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-EMC-EDD-03-01",
+              "description": "Expliquer, par une recherche documentaire, comment de nouveaux droits (contraception, IVG, divorce par consentement mutuel, mariage pour tous, PMA) ont été consacrés par la loi depuis les années 1960.",
+              "difficulty": 3,
+              "keywords": [
+                "nouveaux droits",
+                "droits des femmes",
+                "loi"
+              ]
+            },
+            {
+              "id": "LYC-2ND-EMC-EDD-03-02",
+              "description": "Montrer que l'État de droit n'exclut ni la restriction des libertés (maintien de l'ordre public) ni la privation de liberté (individus condamnés par la justice).",
+              "difficulty": 3,
+              "keywords": [
+                "ordre public",
+                "restriction",
+                "privation de liberté"
+              ]
+            },
+            {
+              "id": "LYC-2ND-EMC-EDD-03-03",
+              "description": "Montrer, par l'analyse d'une décision, comment les cours européennes de Strasbourg et de Luxembourg contrôlent l'action de l'État en matière de droits fondamentaux.",
+              "difficulty": 4,
+              "keywords": [
+                "cour européenne",
+                "droits fondamentaux",
+                "contrôle"
+              ]
+            },
+            {
+              "id": "LYC-2ND-EMC-EDD-03-04",
+              "description": "Aborder, à partir d'une étude de cas, la question pénitentiaire : maintien des droits et devoirs civiques des détenus et sens de la peine en démocratie.",
+              "difficulty": 4,
+              "keywords": [
+                "prison",
+                "détenus",
+                "sens de la peine"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Liberté et responsabilité : l'exemple de l'information",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Liberté de la presse et pluralisme de l'information",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-EMC-INFO-01-01",
+              "description": "Expliquer que la liberté de la presse et la liberté de s'informer sont deux piliers de la démocratie, remis en cause dans les régimes autoritaires.",
+              "difficulty": 2,
+              "keywords": [
+                "liberté de la presse",
+                "démocratie",
+                "régime autoritaire"
+              ]
+            },
+            {
+              "id": "LYC-2ND-EMC-INFO-01-02",
+              "description": "Décrire le travail des journalistes : méthodes, déontologie, rigueur et difficultés (pressions, censure, autocensure).",
+              "difficulty": 2,
+              "keywords": [
+                "journaliste",
+                "déontologie",
+                "censure"
+              ]
+            },
+            {
+              "id": "LYC-2ND-EMC-INFO-01-03",
+              "description": "Utiliser les rapports de Reporters sans frontières pour évaluer les atteintes à la liberté de la presse.",
+              "difficulty": 3,
+              "keywords": [
+                "reporters sans frontières",
+                "classement",
+                "presse"
+              ]
+            },
+            {
+              "id": "LYC-2ND-EMC-INFO-01-04",
+              "description": "Expliquer le rôle de l'ARCOM et les obligations des médias audiovisuels en matière de pluralisme politique.",
+              "difficulty": 3,
+              "keywords": [
+                "arcom",
+                "pluralisme",
+                "audiovisuel"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Liberté d'expression et ses limites",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-EMC-INFO-02-01",
+              "description": "Expliquer que la liberté d'expression est garantie par la DDHC (article 11) et encadrée par la loi de 1881 sur la liberté de la presse.",
+              "difficulty": 2,
+              "keywords": [
+                "liberté d'expression",
+                "ddhc",
+                "loi de 1881"
+              ]
+            },
+            {
+              "id": "LYC-2ND-EMC-INFO-02-02",
+              "description": "Identifier les abus interdits par la loi : diffamation, incitation à la haine raciale (loi Pleven, 1972), négationnisme (loi Gayssot, 1990), apologie du terrorisme.",
+              "difficulty": 3,
+              "keywords": [
+                "diffamation",
+                "haine",
+                "négationnisme"
+              ]
+            },
+            {
+              "id": "LYC-2ND-EMC-INFO-02-03",
+              "description": "Expliquer que les médias sociaux sont un lieu de liberté d'expression mais aussi un vecteur de désinformation qui amplifie les « discours de haine ».",
+              "difficulty": 2,
+              "keywords": [
+                "médias sociaux",
+                "discours de haine",
+                "désinformation"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Réseaux sociaux, désinformation et intelligence artificielle",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-EMC-INFO-03-01",
+              "description": "Évaluer les sources d'information selon des critères de fiabilité.",
+              "difficulty": 2,
+              "keywords": [
+                "fiabilité",
+                "source",
+                "esprit critique"
+              ]
+            },
+            {
+              "id": "LYC-2ND-EMC-INFO-03-02",
+              "description": "Distinguer les désordres informationnels : mésinformation, malinformation, désinformation, réinformation, « chambres d'écho ».",
+              "difficulty": 3,
+              "keywords": [
+                "désinformation",
+                "mésinformation",
+                "chambre d'écho"
+              ]
+            },
+            {
+              "id": "LYC-2ND-EMC-INFO-03-03",
+              "description": "Expliquer les problèmes soulevés par l'intelligence artificielle et les algorithmes de recommandation pour l'information.",
+              "difficulty": 3,
+              "keywords": [
+                "intelligence artificielle",
+                "algorithme",
+                "recommandation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-EMC-INFO-03-04",
+              "description": "Présenter la régulation des médias sociaux (règlement européen sur les services numériques, Pharos) et les responsabilités des utilisateurs et des fournisseurs d'accès.",
+              "difficulty": 4,
+              "keywords": [
+                "régulation",
+                "dsa",
+                "pharos"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Droits et responsabilité : protection de l'environnement et biodiversité",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "La Charte de l'environnement et les droits environnementaux",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-EMC-ENV-01-01",
+              "description": "Expliquer que la Charte de l'environnement (2004), intégrée au bloc de constitutionnalité, consacre le droit à un environnement sain.",
+              "difficulty": 2,
+              "keywords": [
+                "charte de l'environnement",
+                "constitution",
+                "environnement sain"
+              ]
+            },
+            {
+              "id": "LYC-2ND-EMC-ENV-01-02",
+              "description": "Expliquer que la Charte engage la responsabilité individuelle et collective pour le respect et la protection du vivant et de la biodiversité.",
+              "difficulty": 2,
+              "keywords": [
+                "responsabilité",
+                "biodiversité",
+                "vivant"
+              ]
+            },
+            {
+              "id": "LYC-2ND-EMC-ENV-01-03",
+              "description": "Expliquer que l'animal est institué comme « objet de droit » dans le contexte d'un « respect du vivant ».",
+              "difficulty": 2,
+              "keywords": [
+                "animal",
+                "objet de droit",
+                "respect du vivant"
+              ]
+            },
+            {
+              "id": "LYC-2ND-EMC-ENV-01-04",
+              "description": "Discuter la notion de démocratie environnementale à partir d'une recherche documentaire.",
+              "difficulty": 4,
+              "keywords": [
+                "démocratie environnementale",
+                "recherche",
+                "débat"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Responsabilité face à la transition écologique",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-EMC-ENV-02-01",
+              "description": "Identifier la responsabilité des États, des producteurs et des consommateurs induite par le droit environnemental.",
+              "difficulty": 2,
+              "keywords": [
+                "droit environnemental",
+                "responsabilité",
+                "consommateur"
+              ]
+            },
+            {
+              "id": "LYC-2ND-EMC-ENV-02-02",
+              "description": "Analyser une question d'actualité environnementale à différentes échelles, des conférences internationales aux enjeux de consommation.",
+              "difficulty": 3,
+              "keywords": [
+                "transition écologique",
+                "conférences internationales",
+                "échelles"
+              ]
+            },
+            {
+              "id": "LYC-2ND-EMC-ENV-02-03",
+              "description": "Mesurer l'influence des groupes de pression (lobbies) sur les politiques publiques liées à la santé ou à l'environnement.",
+              "difficulty": 4,
+              "keywords": [
+                "lobbies",
+                "politiques publiques",
+                "influence"
+              ]
+            },
+            {
+              "id": "LYC-2ND-EMC-ENV-02-04",
+              "description": "Identifier des moyens d'agir à son échelle pour le développement durable (écodélégués, CVL).",
+              "difficulty": 1,
+              "keywords": [
+                "écodélégués",
+                "engagement",
+                "développement durable"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

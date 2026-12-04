@@ -1,0 +1,622 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "1ere",
+  "track": "generale",
+  "subject": "hggsp",
+  "sourceReference": "Programme d'enseignement de spécialité d'histoire-géographie, géopolitique et sciences politiques de la classe de première de la voie générale — arrêté du 17-1-2019, BO spécial n° 1 du 22 janvier 2019 (NOR MENE1901576A), en vigueur depuis la rentrée 2019.",
+  "themes": [
+    {
+      "name": "Comprendre un régime politique : la démocratie",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Penser la démocratie : démocratie directe et démocratie représentative",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HGGSP-DEM-01-01",
+              "description": "Identifier les caractéristiques communes aux démocraties (libertés, institutions représentatives, alternances) et les comparer aux régimes autoritaires.",
+              "difficulty": 2,
+              "keywords": [
+                "démocratie",
+                "régime autoritaire",
+                "libertés"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-DEM-01-02",
+              "description": "Expliquer le fonctionnement d'une démocratie directe mais limitée : être citoyen à Athènes au Ve siècle av. J.-C.",
+              "difficulty": 2,
+              "keywords": [
+                "athènes",
+                "citoyenneté",
+                "démocratie directe"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-DEM-01-03",
+              "description": "Distinguer, avec Benjamin Constant, la « liberté des Anciens » et la « liberté des Modernes ».",
+              "difficulty": 4,
+              "keywords": [
+                "benjamin constant",
+                "démocratie représentative",
+                "liberté"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-DEM-01-04",
+              "description": "Distinguer démocratie directe et démocratie représentative.",
+              "difficulty": 2,
+              "keywords": [
+                "démocratie directe",
+                "représentation",
+                "participation"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Avancées et reculs des démocraties",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HGGSP-DEM-02-01",
+              "description": "Analyser l'inquiétude de Tocqueville face au risque de passage de la démocratie à la tyrannie.",
+              "difficulty": 4,
+              "keywords": [
+                "tocqueville",
+                "tyrannie de la majorité",
+                "philosophie politique"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-DEM-02-02",
+              "description": "Expliquer la crise et la fin de la démocratie au Chili de 1970 à 1973.",
+              "difficulty": 3,
+              "keywords": [
+                "chili",
+                "allende",
+                "coup d'état"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-DEM-02-03",
+              "description": "Expliquer le passage d'un régime autoritaire à la démocratie au Portugal et en Espagne (1974-1982).",
+              "difficulty": 3,
+              "keywords": [
+                "transition démocratique",
+                "portugal",
+                "espagne"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-DEM-02-04",
+              "description": "Identifier les forces et les fragilités de la démocratie à travers ses avancées et ses reculs dans l'histoire.",
+              "difficulty": 3,
+              "keywords": [
+                "fragilités",
+                "crise démocratique",
+                "histoire"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L'Union européenne et la démocratie",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HGGSP-DEM-03-01",
+              "description": "Décrire le fonctionnement de l'Union européenne entre démocratie représentative et démocratie déléguée.",
+              "difficulty": 3,
+              "keywords": [
+                "union européenne",
+                "institutions européennes",
+                "parlement européen"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-DEM-03-02",
+              "description": "Analyser les remises en question de l'Union européenne par les citoyens et les États depuis 1992.",
+              "difficulty": 3,
+              "keywords": [
+                "euroscepticisme",
+                "référendum",
+                "brexit"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-DEM-03-03",
+              "description": "Appliquer les notions de démocratie directe et représentative étudiées dans le thème à l'analyse du cas de l'Union européenne.",
+              "difficulty": 4,
+              "keywords": [
+                "démocratie représentative",
+                "citoyenneté européenne",
+                "traité de maastricht"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Analyser les dynamiques des puissances internationales",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Essor et déclin des puissances : un regard historique",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HGGSP-PUI-01-01",
+              "description": "Identifier les fondements et les manifestations de la puissance dans les champs diplomatique, militaire, culturel, économique et financier.",
+              "difficulty": 2,
+              "keywords": [
+                "puissance",
+                "hard power",
+                "soft power"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-PUI-01-02",
+              "description": "Expliquer l'essor et le déclin de l'Empire ottoman.",
+              "difficulty": 3,
+              "keywords": [
+                "empire ottoman",
+                "déclin",
+                "puissance"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-PUI-01-03",
+              "description": "Analyser la reconstruction de la puissance russe depuis l'éclatement de l'URSS en 1991.",
+              "difficulty": 3,
+              "keywords": [
+                "russie",
+                "urss",
+                "1991"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Formes indirectes de la puissance : une approche géopolitique",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HGGSP-PUI-02-01",
+              "description": "Analyser l'enjeu de la langue dans les relations internationales (anglais, français, francophonie, instituts Confucius).",
+              "difficulty": 3,
+              "keywords": [
+                "francophonie",
+                "langue",
+                "influence culturelle"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-PUI-02-02",
+              "description": "Évaluer la puissance des géants du numérique (GAFAM, BATX) face aux États et aux organisations internationales.",
+              "difficulty": 3,
+              "keywords": [
+                "gafam",
+                "batx",
+                "numérique"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-PUI-02-03",
+              "description": "Expliquer l'enjeu de la maîtrise des voies de communication à travers les « nouvelles routes de la Soie ».",
+              "difficulty": 3,
+              "keywords": [
+                "nouvelles routes de la soie",
+                "chine",
+                "voies de communication"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La puissance des États-Unis aujourd'hui",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HGGSP-PUI-03-01",
+              "description": "Identifier les lieux et les formes de la puissance aux États-Unis (siège de l'ONU, Hollywood, MIT).",
+              "difficulty": 2,
+              "keywords": [
+                "états-unis",
+                "hollywood",
+                "puissance"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-PUI-03-02",
+              "description": "Analyser le débat entre unilatéralisme et multilatéralisme dans la politique étrangère américaine.",
+              "difficulty": 4,
+              "keywords": [
+                "unilatéralisme",
+                "multilatéralisme",
+                "relations internationales"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-PUI-03-03",
+              "description": "Localiser les points d'appui et les zones d'influence des États-Unis dans un monde multipolaire.",
+              "difficulty": 3,
+              "keywords": [
+                "zones d'influence",
+                "monde multipolaire",
+                "bases militaires"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Étudier les divisions politiques du monde : les frontières",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Tracer des frontières : approche géopolitique",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HGGSP-FRO-01-01",
+              "description": "Expliquer la multiplication des frontières dans le monde actuel, plus ou moins marquées, et l'affirmation d'espaces transfrontaliers.",
+              "difficulty": 2,
+              "keywords": [
+                "frontières",
+                "espaces transfrontaliers",
+                "géopolitique"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-FRO-01-02",
+              "description": "Expliquer le tracé d'une frontière pour se protéger : le limes rhénan.",
+              "difficulty": 3,
+              "keywords": [
+                "limes",
+                "empire romain",
+                "rhin"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-FRO-01-03",
+              "description": "Analyser le partage des territoires lors de la conférence de Berlin et du partage de l'Afrique.",
+              "difficulty": 3,
+              "keywords": [
+                "conférence de berlin",
+                "afrique",
+                "colonisation"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-FRO-01-04",
+              "description": "Analyser une frontière séparant deux systèmes politiques : la frontière entre les deux Corée.",
+              "difficulty": 3,
+              "keywords": [
+                "corée",
+                "guerre froide",
+                "zone démilitarisée"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Les frontières en débat",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HGGSP-FRO-02-01",
+              "description": "Expliquer la reconnaissance de la frontière germano-polonaise de 1939 à 1990, entre guerre et diplomatie.",
+              "difficulty": 4,
+              "keywords": [
+                "frontière germano-polonaise",
+                "oder-neisse",
+                "diplomatie"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-FRO-02-02",
+              "description": "Expliquer comment le droit de la mer permet de dépasser les frontières sur les mers et les océans.",
+              "difficulty": 3,
+              "keywords": [
+                "droit de la mer",
+                "zee",
+                "océans"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-FRO-02-03",
+              "description": "Identifier les affrontements, débats et négociations liés aux frontières.",
+              "difficulty": 3,
+              "keywords": [
+                "conflits frontaliers",
+                "négociation",
+                "traité"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Les frontières internes et externes de l'Union européenne",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HGGSP-FRO-03-01",
+              "description": "Analyser les enjeux de l'espace Schengen et du contrôle aux frontières pour les personnes qui viennent en Europe.",
+              "difficulty": 3,
+              "keywords": [
+                "schengen",
+                "contrôle aux frontières",
+                "migrations"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-FRO-03-02",
+              "description": "Étudier les frontières d'un État adhérent de l'Union européenne.",
+              "difficulty": 3,
+              "keywords": [
+                "état membre",
+                "frontières",
+                "union européenne"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-FRO-03-03",
+              "description": "Décrire les espaces transfrontaliers intra-européens où l'on passe la frontière au quotidien.",
+              "difficulty": 2,
+              "keywords": [
+                "travailleurs frontaliers",
+                "espaces transfrontaliers",
+                "coopération"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "S'informer : un regard critique sur les sources et modes de communication",
+      "order": 4,
+      "chapters": [
+        {
+          "name": "Les grandes révolutions techniques de l'information",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HGGSP-INF-01-01",
+              "description": "Analyser la diversité actuelle des médias et des pratiques d'information selon les individus, les groupes sociaux et les territoires.",
+              "difficulty": 2,
+              "keywords": [
+                "médias",
+                "pratiques d'information",
+                "réseaux sociaux"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-INF-01-02",
+              "description": "Expliquer l'essor de l'information imprimée, de l'imprimerie à la presse à grand tirage.",
+              "difficulty": 2,
+              "keywords": [
+                "imprimerie",
+                "presse",
+                "grand tirage"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-INF-01-03",
+              "description": "Expliquer le rôle de la radio et de la télévision dans l'information au XXe siècle.",
+              "difficulty": 2,
+              "keywords": [
+                "radio",
+                "télévision",
+                "xxe siècle"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-INF-01-04",
+              "description": "Expliquer la naissance et l'extension du réseau Internet et l'information mondialisée et individualisée.",
+              "difficulty": 3,
+              "keywords": [
+                "internet",
+                "mondialisation",
+                "information"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Liberté ou contrôle de l'information : un débat politique fondamental",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HGGSP-INF-02-01",
+              "description": "Analyser le rôle de la presse dans l'affaire Dreyfus : une information dépendante de l'opinion ?",
+              "difficulty": 3,
+              "keywords": [
+                "affaire dreyfus",
+                "presse",
+                "opinion"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-INF-02-02",
+              "description": "Retracer l'histoire de l'Agence Havas et de l'AFP, entre le marché et l'État.",
+              "difficulty": 3,
+              "keywords": [
+                "agence havas",
+                "afp",
+                "agence de presse"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-INF-02-03",
+              "description": "Analyser les liens entre information et propagande en temps de guerre : les médias et la guerre du Vietnam.",
+              "difficulty": 3,
+              "keywords": [
+                "propagande",
+                "guerre du vietnam",
+                "médias"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L'information à l'heure d'Internet",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HGGSP-INF-03-01",
+              "description": "Expliquer l'évolution vers une information fragmentée et horizontale.",
+              "difficulty": 3,
+              "keywords": [
+                "information fragmentée",
+                "horizontalité",
+                "réseaux sociaux"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-INF-03-02",
+              "description": "Analyser le rôle des témoignages et des lanceurs d'alerte.",
+              "difficulty": 3,
+              "keywords": [
+                "lanceurs d'alerte",
+                "témoignages",
+                "liberté d'informer"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-INF-03-03",
+              "description": "Expliquer comment les théories du complot trouvent une nouvelle jeunesse sur Internet et développer un regard critique sur les sources.",
+              "difficulty": 3,
+              "keywords": [
+                "théories du complot",
+                "esprit critique",
+                "désinformation"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Analyser les relations entre États et religions",
+      "order": 5,
+      "chapters": [
+        {
+          "name": "Pouvoir et religion : des liens historiques traditionnels",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HGGSP-REL-01-01",
+              "description": "Comparer les relations entre États et religions sur le plan du droit public (séparation, religion officielle) et les degrés de liberté de conscience.",
+              "difficulty": 3,
+              "keywords": [
+                "religion officielle",
+                "liberté de conscience",
+                "laïcité"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-REL-01-02",
+              "description": "Analyser le couronnement de Charlemagne et les rapports entre le pape et l'empereur.",
+              "difficulty": 3,
+              "keywords": [
+                "charlemagne",
+                "pape",
+                "empereur"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-REL-01-03",
+              "description": "Comparer le pouvoir politique et le magistère religieux du calife et de l'empereur byzantin aux IXe-Xe siècles.",
+              "difficulty": 4,
+              "keywords": [
+                "calife",
+                "empire byzantin",
+                "pouvoir religieux"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "États et religions : une inégale sécularisation",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HGGSP-REL-02-01",
+              "description": "Expliquer la laïcisation de la Turquie et l'abolition du califat en 1924 par Mustapha Kemal.",
+              "difficulty": 3,
+              "keywords": [
+                "turquie",
+                "mustapha kemal",
+                "califat"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-REL-02-02",
+              "description": "Analyser la place des religions dans la politique intérieure des États-Unis depuis la Seconde Guerre mondiale.",
+              "difficulty": 3,
+              "keywords": [
+                "états-unis",
+                "religion",
+                "politique intérieure"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-REL-02-03",
+              "description": "Analyser les relations entre État et religions en Inde : sécularisme et dimension politique de la religion.",
+              "difficulty": 4,
+              "keywords": [
+                "inde",
+                "sécularisme",
+                "hindouisme"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HGGSP-REL-02-04",
+              "description": "Identifier la situation des minorités religieuses en Inde et les enjeux géopolitiques entre l'Inde et le Pakistan.",
+              "difficulty": 3,
+              "keywords": [
+                "minorités religieuses",
+                "pakistan",
+                "géopolitique"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

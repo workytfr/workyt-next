@@ -1,0 +1,792 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "1ere",
+  "track": "generale",
+  "subject": "svt",
+  "sourceReference": "Programme d'enseignement de spécialité de sciences de la vie et de la Terre de la classe de première de la voie générale — arrêté du 17-1-2019, BO spécial n° 1 du 22 janvier 2019 (NOR MENE1901648A), en vigueur depuis la rentrée 2019.",
+  "themes": [
+    {
+      "name": "Transmission, variation et expression du patrimoine génétique",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Divisions cellulaires et réplication de l'ADN",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-SVT-GEN-01-01",
+              "description": "Caractériser les phases d'un cycle cellulaire eucaryote et le comportement des chromosomes (duplication, condensation).",
+              "difficulty": 2,
+              "keywords": [
+                "cycle cellulaire",
+                "mitose",
+                "chromosome"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-GEN-01-02",
+              "description": "Réaliser et analyser des caryotypes à partir d'images.",
+              "difficulty": 2,
+              "keywords": [
+                "caryotype",
+                "chromosomes",
+                "microscope"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-GEN-01-03",
+              "description": "Expliquer la réplication semi-conservative de l'ADN au cours de la phase S et la formation d'un clone.",
+              "difficulty": 3,
+              "keywords": [
+                "réplication",
+                "semi-conservative",
+                "adn polymérase"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-GEN-01-04",
+              "description": "Exploiter une expérience historique montrant que la réplication est semi-conservative.",
+              "difficulty": 4,
+              "keywords": [
+                "expérience historique",
+                "démarche historique",
+                "réplication"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-GEN-01-05",
+              "description": "Calculer la longueur de l'ADN d'un chromosome et d'une cellule humaine et la comparer au diamètre de la cellule.",
+              "difficulty": 3,
+              "keywords": [
+                "adn",
+                "ordre de grandeur",
+                "calcul"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mutations de l'ADN et variabilité génétique",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-SVT-GEN-02-01",
+              "description": "Expliquer que des erreurs de réplication aléatoires, dont la fréquence est augmentée par des agents mutagènes, sont à l'origine des mutations.",
+              "difficulty": 2,
+              "keywords": [
+                "mutation",
+                "agent mutagène",
+                "réplication"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-GEN-02-02",
+              "description": "Montrer l'influence d'agents mutagènes physiques (rayonnements UV) ou chimiques sur la survie des cellules et l'apparition de mutants.",
+              "difficulty": 3,
+              "keywords": [
+                "uv",
+                "agent mutagène",
+                "protocole"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-GEN-02-03",
+              "description": "Caractériser des mutations et relier les mutations à leurs effets variés sur le phénotype.",
+              "difficulty": 3,
+              "keywords": [
+                "phénotype",
+                "allèle",
+                "substitution"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-GEN-02-04",
+              "description": "Expliquer que les mutations sont à l'origine de la diversité allélique au sein des populations.",
+              "difficulty": 2,
+              "keywords": [
+                "diversité allélique",
+                "population",
+                "variabilité"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L'histoire humaine lue dans son génome",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-SVT-GEN-03-01",
+              "description": "Expliquer comment la diversité allélique permet d'identifier les individus et de reconstituer leurs relations de parenté.",
+              "difficulty": 2,
+              "keywords": [
+                "génome",
+                "parenté",
+                "diversité allélique"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-GEN-03-02",
+              "description": "Explorer des outils de comparaison de séquences entre génomes individuels.",
+              "difficulty": 3,
+              "keywords": [
+                "comparaison de séquences",
+                "logiciel",
+                "génome humain"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-GEN-03-03",
+              "description": "Calculer le nombre de générations et le nombre théorique d'ancêtres il y a mille, dix mille et cent mille ans.",
+              "difficulty": 3,
+              "keywords": [
+                "générations",
+                "ancêtres",
+                "calcul"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-GEN-03-04",
+              "description": "Exploiter des documents sur les génomes néandertaliens et dénisoviens et la présence d'allèles néandertaliens chez l'humain actuel.",
+              "difficulty": 3,
+              "keywords": [
+                "néandertal",
+                "dénisoviens",
+                "adn ancien"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-GEN-03-05",
+              "description": "Identifier des variations génétiques résultant d'une sélection actuelle ou passée (tolérance au lactose, haute altitude).",
+              "difficulty": 3,
+              "keywords": [
+                "sélection naturelle",
+                "lactose",
+                "adaptation"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L'expression du patrimoine génétique et les enzymes",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-SVT-GEN-04-01",
+              "description": "Expliquer que la séquence de l'ADN est une information exprimée par l'intermédiaire de l'ARN (transcription) puis traduite en protéine.",
+              "difficulty": 2,
+              "keywords": [
+                "transcription",
+                "arn messager",
+                "traduction"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-GEN-04-02",
+              "description": "Utiliser le code génétique, universel, pour traduire une séquence et concevoir un algorithme de traduction.",
+              "difficulty": 3,
+              "keywords": [
+                "code génétique",
+                "codon",
+                "algorithme"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-GEN-04-03",
+              "description": "Calculer le nombre de combinaisons possibles de séquences de nucléotides et d'acides aminés et le comparer à un code binaire.",
+              "difficulty": 3,
+              "keywords": [
+                "combinatoire",
+                "nucléotides",
+                "acides aminés"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-GEN-04-04",
+              "description": "Caractériser les différentes échelles d'un phénotype (moléculaire, cellulaire, organisme).",
+              "difficulty": 2,
+              "keywords": [
+                "phénotype",
+                "échelles",
+                "protéine"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-GEN-04-05",
+              "description": "Expliquer la spécificité des enzymes, catalyseurs dont la structure tridimensionnelle permet l'interaction avec le substrat.",
+              "difficulty": 3,
+              "keywords": [
+                "enzyme",
+                "catalyse",
+                "substrat"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "La dynamique interne de la Terre",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "La structure du globe terrestre",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-SVT-TER-01-01",
+              "description": "Relier la distribution bimodale des altitudes au contraste de nature et de densité des roches entre continents et océans.",
+              "difficulty": 2,
+              "keywords": [
+                "croûte continentale",
+                "croûte océanique",
+                "densité"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-TER-01-02",
+              "description": "Identifier les roches principales des croûtes continentale (granite) et océanique (basalte, gabbro) à l'aide de cartes et d'échantillons.",
+              "difficulty": 2,
+              "keywords": [
+                "granite",
+                "basalte",
+                "carte géologique"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-TER-01-03",
+              "description": "Expliquer comment le trajet et la vitesse des ondes sismiques révèlent la structure interne de la Terre (croûte, manteau, noyau, modèle PREM).",
+              "difficulty": 3,
+              "keywords": [
+                "ondes sismiques",
+                "modèle prem",
+                "structure interne"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-TER-01-04",
+              "description": "Distinguer lithosphère et asthénosphère d'après leur comportement mécanique et les données thermiques.",
+              "difficulty": 3,
+              "keywords": [
+                "lithosphère",
+                "asthénosphère",
+                "flux géothermique"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-TER-01-05",
+              "description": "Exploiter une base de données sismologiques et traiter des données sismologiques.",
+              "difficulty": 3,
+              "keywords": [
+                "séisme",
+                "sismogramme",
+                "données"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La mobilité des plaques et les zones de divergence",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-SVT-TER-02-01",
+              "description": "Identifier les plaques lithosphériques à l'aide des données sismiques.",
+              "difficulty": 2,
+              "keywords": [
+                "plaques lithosphériques",
+                "séismes",
+                "limites de plaques"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-TER-02-02",
+              "description": "Quantifier le mouvement des plaques par différentes méthodes (anomalies magnétiques, GPS, âge des roches, points chauds).",
+              "difficulty": 3,
+              "keywords": [
+                "anomalies magnétiques",
+                "gps",
+                "points chauds"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-TER-02-03",
+              "description": "Expliquer la mise en place d'une nouvelle lithosphère au niveau des dorsales par décompression du manteau.",
+              "difficulty": 3,
+              "keywords": [
+                "dorsale",
+                "accrétion",
+                "magmatisme"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-TER-02-04",
+              "description": "Calculer la densité moyenne de la lithosphère océanique en fonction de son épaisseur et de son âge.",
+              "difficulty": 4,
+              "keywords": [
+                "densité",
+                "lithosphère océanique",
+                "âge"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Les zones de convergence : subduction et collision",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-SVT-TER-03-01",
+              "description": "Identifier le plan de Wadati-Benioff et expliquer le plongement de la lithosphère océanique en subduction.",
+              "difficulty": 3,
+              "keywords": [
+                "subduction",
+                "wadati-benioff",
+                "plaque plongeante"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-TER-03-02",
+              "description": "Relier le magmatisme des zones de subduction à la fusion partielle du manteau hydraté (andésite, rhyolite, granite).",
+              "difficulty": 4,
+              "keywords": [
+                "fusion partielle",
+                "magma hydraté",
+                "volcanisme explosif"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-TER-03-03",
+              "description": "Comparer la minéralogie d'échantillons témoignant de la déshydratation de la lithosphère plongeante (schiste bleu, éclogite).",
+              "difficulty": 4,
+              "keywords": [
+                "métamorphisme",
+                "éclogite",
+                "schiste bleu"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-TER-03-04",
+              "description": "Expliquer l'épaississement crustal des zones de collision par raccourcissement et empilement.",
+              "difficulty": 3,
+              "keywords": [
+                "collision",
+                "épaississement crustal",
+                "chaîne de montagnes"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-TER-03-05",
+              "description": "Repérer à différentes échelles des indices tectoniques de raccourcissement : plis, failles, chevauchements, nappes de charriage.",
+              "difficulty": 3,
+              "keywords": [
+                "plis",
+                "failles inverses",
+                "nappes de charriage"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Écosystèmes et services environnementaux",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Les écosystèmes : des interactions dynamiques",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-SVT-ECO-01-01",
+              "description": "Décrire un écosystème comme une biocénose en interaction avec son biotope.",
+              "difficulty": 1,
+              "keywords": [
+                "écosystème",
+                "biocénose",
+                "biotope"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-ECO-01-02",
+              "description": "Caractériser les interactions biotiques (compétition, mutualisme, parasitisme) par leur effet sur la valeur sélective des partenaires.",
+              "difficulty": 3,
+              "keywords": [
+                "interactions",
+                "compétition",
+                "mutualisme"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-ECO-01-03",
+              "description": "Utiliser des outils d'échantillonnage pour mettre en évidence la répartition des espèces selon les conditions du milieu.",
+              "difficulty": 3,
+              "keywords": [
+                "échantillonnage",
+                "terrain",
+                "répartition"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-ECO-01-04",
+              "description": "Expliquer la dynamique d'un écosystème, son équilibre dynamique et sa résilience face aux perturbations.",
+              "difficulty": 3,
+              "keywords": [
+                "équilibre dynamique",
+                "perturbation",
+                "résilience"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L'humanité et les écosystèmes : services écosystémiques et gestion",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-SVT-ECO-02-01",
+              "description": "Inscrire l'espèce humaine dans le réseau d'interactions des écosystèmes.",
+              "difficulty": 2,
+              "keywords": [
+                "espèce humaine",
+                "interdépendance",
+                "réseau"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-ECO-02-02",
+              "description": "Identifier les impacts des activités humaines sur les écosystèmes et la perte de biodiversité.",
+              "difficulty": 2,
+              "keywords": [
+                "biodiversité",
+                "impact humain",
+                "espèces invasives"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-ECO-02-03",
+              "description": "Identifier les services écosystémiques d'approvisionnement, de régulation et culturels.",
+              "difficulty": 2,
+              "keywords": [
+                "services écosystémiques",
+                "pollinisation",
+                "régulation"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-ECO-02-04",
+              "description": "Analyser des données avant, pendant et après la perturbation d'un écosystème.",
+              "difficulty": 3,
+              "keywords": [
+                "perturbation",
+                "données",
+                "incendie"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-ECO-02-05",
+              "description": "Expliquer les apports de l'écologie et de l'ingénierie écologique à une gestion durable des écosystèmes.",
+              "difficulty": 3,
+              "keywords": [
+                "ingénierie écologique",
+                "gestion durable",
+                "restauration"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Variation génétique et santé",
+      "order": 4,
+      "chapters": [
+        {
+          "name": "Mutations, patrimoine génétique et santé",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-SVT-SAN-01-01",
+              "description": "Établir l'origine génétique d'une maladie à partir d'arbres généalogiques.",
+              "difficulty": 3,
+              "keywords": [
+                "arbre généalogique",
+                "maladie génétique",
+                "hérédité"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-SAN-01-02",
+              "description": "Prédire les risques génétiques pour les nouvelles générations en calculant leur probabilité (conseil génétique).",
+              "difficulty": 4,
+              "keywords": [
+                "conseil génétique",
+                "probabilité",
+                "allèle"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-SAN-01-03",
+              "description": "Relier génotype et phénotype pour une maladie monogénique (mucoviscidose) et identifier les traitements envisageables.",
+              "difficulty": 3,
+              "keywords": [
+                "mucoviscidose",
+                "génotype",
+                "phénotype"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-SAN-01-04",
+              "description": "Identifier l'origine multigénique de certaines pathologies et l'influence de facteurs environnementaux.",
+              "difficulty": 3,
+              "keywords": [
+                "multigénique",
+                "facteurs environnementaux",
+                "pathologie"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-SAN-01-05",
+              "description": "Identifier les principes, intérêts et limites de l'épidémiologie et de ses méthodes (cohortes, témoins).",
+              "difficulty": 4,
+              "keywords": [
+                "épidémiologie",
+                "cohorte",
+                "statistiques"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Altérations du génome et cancérisation",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-SVT-SAN-02-01",
+              "description": "Expliquer que des mutations des cellules somatiques peuvent conduire à une prolifération cellulaire incontrôlée.",
+              "difficulty": 2,
+              "keywords": [
+                "cancer",
+                "cellules somatiques",
+                "prolifération"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-SAN-02-02",
+              "description": "Identifier les facteurs de cancérisation : agents mutagènes, infections virales, susceptibilité génétique.",
+              "difficulty": 3,
+              "keywords": [
+                "facteurs de risque",
+                "agent mutagène",
+                "virus"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-SAN-02-03",
+              "description": "Estimer l'augmentation du taux de mutation induit par un agent mutagène.",
+              "difficulty": 3,
+              "keywords": [
+                "taux de mutation",
+                "agent mutagène",
+                "calcul"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-SAN-02-04",
+              "description": "Identifier les mesures de prévention (UV, tabac, vaccination contre l'hépatite B et le papillomavirus).",
+              "difficulty": 2,
+              "keywords": [
+                "prévention",
+                "vaccination",
+                "santé publique"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Variation génétique bactérienne et résistance aux antibiotiques",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-SVT-SAN-03-01",
+              "description": "Expliquer comment l'application d'un antibiotique sélectionne les bactéries mutantes résistantes.",
+              "difficulty": 3,
+              "keywords": [
+                "antibiotique",
+                "résistance",
+                "sélection"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-SAN-03-02",
+              "description": "Étudier un protocole montrant la sensibilité ou la résistance de micro-organismes à différents antibiotiques (antibiogramme).",
+              "difficulty": 3,
+              "keywords": [
+                "antibiogramme",
+                "bactéries",
+                "protocole"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-SAN-03-03",
+              "description": "Calculer le taux d'apparition de résistances dans une population bactérienne.",
+              "difficulty": 3,
+              "keywords": [
+                "taux",
+                "mutants",
+                "population bactérienne"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-SAN-03-04",
+              "description": "Appliquer le raisonnement évolutionniste au domaine médical et analyser des données sur la résistance en France et en Europe.",
+              "difficulty": 4,
+              "keywords": [
+                "raisonnement évolutionniste",
+                "santé publique",
+                "élevage"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Le fonctionnement du système immunitaire humain",
+      "order": 5,
+      "chapters": [
+        {
+          "name": "L'immunité innée",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-SVT-IMM-01-01",
+              "description": "Caractériser l'immunité innée : présente dès la naissance, sans apprentissage, reposant sur des mécanismes très conservés.",
+              "difficulty": 2,
+              "keywords": [
+                "immunité innée",
+                "évolution",
+                "reconnaissance"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-IMM-01-02",
+              "description": "Identifier les cellules et molécules impliquées dans la réaction inflammatoire aiguë et ses symptômes.",
+              "difficulty": 2,
+              "keywords": [
+                "réaction inflammatoire",
+                "macrophages",
+                "médiateurs chimiques"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-IMM-01-03",
+              "description": "Décrire la phagocytose par les cellules immunitaires.",
+              "difficulty": 2,
+              "keywords": [
+                "phagocytose",
+                "macrophage",
+                "agent pathogène"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-IMM-01-04",
+              "description": "Exploiter des informations sur les effets des médicaments antalgiques et anti-inflammatoires.",
+              "difficulty": 3,
+              "keywords": [
+                "anti-inflammatoires",
+                "antalgiques",
+                "médicaments"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L'immunité adaptative et la vaccination",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-SVT-IMM-02-01",
+              "description": "Identifier les acteurs de l'immunité adaptative : lymphocytes B, plasmocytes, anticorps, lymphocytes T CD4 et CD8.",
+              "difficulty": 3,
+              "keywords": [
+                "lymphocytes",
+                "anticorps",
+                "plasmocytes"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-IMM-02-02",
+              "description": "Expliquer la diversité des récepteurs immunitaires par la combinatoire des segments de gènes et la sélection contre le soi.",
+              "difficulty": 4,
+              "keywords": [
+                "diversité",
+                "combinatoire",
+                "soi"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-IMM-02-03",
+              "description": "Expliquer la sélection, l'amplification et la différenciation clonales et le délai de la réponse adaptative.",
+              "difficulty": 4,
+              "keywords": [
+                "sélection clonale",
+                "amplification",
+                "différenciation"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-IMM-02-04",
+              "description": "Expliquer le rôle des cellules mémoire dans la réponse secondaire, fondement de la vaccination.",
+              "difficulty": 3,
+              "keywords": [
+                "mémoire immunitaire",
+                "réponse secondaire",
+                "vaccination"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SVT-IMM-02-05",
+              "description": "Calculer un taux de couverture vaccinale efficace et distinguer vaccination préventive et immunothérapie.",
+              "difficulty": 4,
+              "keywords": [
+                "couverture vaccinale",
+                "immunothérapie",
+                "vaccin"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

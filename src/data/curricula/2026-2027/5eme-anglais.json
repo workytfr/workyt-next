@@ -1,0 +1,643 @@
+{
+  "version": "2026-2027",
+  "cycle": "cycle4",
+  "level": "5eme",
+  "subject": "anglais",
+  "sourceReference": "Programme d'anglais pour les classes de collège (annexe 3), arrêté du 5 mai 2025 (JO du 28 mai 2025), NOR MENE2504621A, BO n°22 du 29 mai 2025, applicable en 5e à la rentrée 2026-2027 (article 4) ; niveaux visés en fin de 5e : A1+ (LVB) et A2 (LVA) ; cinq axes culturels sur six à traiter dans l'année, dont obligatoirement l'axe 6 (Royaume-Uni).",
+  "themes": [
+    {
+      "name": "Repères culturels",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Axe 1. Portrait, autoportrait",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-5E-ANG-CULT-01-01",
+              "description": "Présenter une personne ou un personnage en indiquant son nom, son âge, sa nationalité, d'où il vient et où il habite.",
+              "difficulty": 1,
+              "keywords": [
+                "se présenter",
+                "portrait",
+                "nationalités"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-CULT-01-02",
+              "description": "Décrire l'apparence physique et le caractère d'une personne ou d'un personnage avec le lexique de la description physique et morale.",
+              "difficulty": 2,
+              "keywords": [
+                "description",
+                "caractère",
+                "adjectifs"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-CULT-01-03",
+              "description": "Décrire un portrait (tableau, photographie, page de yearbook) et dire ce qu'il montre de la personne représentée.",
+              "difficulty": 3,
+              "keywords": [
+                "portrait",
+                "yearbook",
+                "national portrait gallery"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-CULT-01-04",
+              "description": "Écrire un court texte ou un poème simple sur soi ou sur les autres.",
+              "difficulty": 2,
+              "keywords": [
+                "autoportrait",
+                "poésie",
+                "écrire sur soi"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 2. Le quotidien : lieux, rythmes, saisons",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-5E-ANG-CULT-02-01",
+              "description": "Décrire des modes de vie dans le monde anglophone en les reliant aux lieux de vie, aux rythmes scolaires et aux saisons.",
+              "difficulty": 2,
+              "keywords": [
+                "modes de vie",
+                "rythmes",
+                "saisons"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-CULT-02-02",
+              "description": "Parler des vacances, des moyens de transport et des déplacements.",
+              "difficulty": 2,
+              "keywords": [
+                "vacances",
+                "transports",
+                "déplacements"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-CULT-02-03",
+              "description": "Présenter des traditions culinaires et des moments partagés autour de la table.",
+              "difficulty": 2,
+              "keywords": [
+                "traditions culinaires",
+                "repas",
+                "recettes"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-CULT-02-04",
+              "description": "Utiliser le lexique des paysages, de la météo et des saisons.",
+              "difficulty": 1,
+              "keywords": [
+                "paysages",
+                "météo",
+                "saisons"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 3. Le réel et l'imaginaire",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-5E-ANG-CULT-03-01",
+              "description": "Raconter brièvement une histoire découverte en classe (par exemple un récit de Roald Dahl ou de Mark Twain).",
+              "difficulty": 2,
+              "keywords": [
+                "récit",
+                "littérature",
+                "roald dahl"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-CULT-03-02",
+              "description": "Distinguer ce qui relève du réel et de l'imaginaire dans une œuvre de fiction de langue anglaise.",
+              "difficulty": 3,
+              "keywords": [
+                "réel",
+                "imaginaire",
+                "fiction"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-CULT-03-03",
+              "description": "Repérer les clichés véhiculés par les médias sur les pays anglophones.",
+              "difficulty": 3,
+              "keywords": [
+                "clichés",
+                "médias",
+                "stéréotypes"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-CULT-03-04",
+              "description": "Utiliser le lexique de l'imaginaire et de l'aventure (dream, legend, hero, quest...).",
+              "difficulty": 1,
+              "keywords": [
+                "imaginaire",
+                "aventure",
+                "lexique"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 4. École et loisirs",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-5E-ANG-CULT-04-01",
+              "description": "Parler de son emploi du temps, de ses matières et de ses activités extrascolaires.",
+              "difficulty": 1,
+              "keywords": [
+                "école",
+                "emploi du temps",
+                "loisirs"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-CULT-04-02",
+              "description": "Comparer la vie scolaire d'élèves anglophones (clubs, formes scolaires) avec la sienne.",
+              "difficulty": 2,
+              "keywords": [
+                "vie scolaire",
+                "clubs",
+                "comparaison"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-CULT-04-03",
+              "description": "Présenter la façon dont une œuvre littéraire ou cinématographique représente l'école.",
+              "difficulty": 3,
+              "keywords": [
+                "école",
+                "cinéma",
+                "littérature"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 5. Des langues, des lieux, des histoires",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-5E-ANG-CULT-05-01",
+              "description": "Repérer la diversité de la langue anglaise et son évolution selon les lieux, les populations et les techniques.",
+              "difficulty": 3,
+              "keywords": [
+                "langue anglaise",
+                "diversité",
+                "évolution"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-CULT-05-02",
+              "description": "Présenter une fête du patrimoine américain (Columbus Day, Thanksgiving ou Juneteenth) et la situer dans le temps.",
+              "difficulty": 2,
+              "keywords": [
+                "fêtes",
+                "patrimoine",
+                "états-unis"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-CULT-05-03",
+              "description": "Présenter un lieu de passage ou de mémoire lié aux migrations.",
+              "difficulty": 3,
+              "keywords": [
+                "migrations",
+                "lieux de mémoire",
+                "ville"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 6. Le Royaume-Uni",
+          "order": 6,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-5E-ANG-CULT-06-01",
+              "description": "Se constituer des repères géographiques sur le Royaume-Uni, ses nations et ses régions.",
+              "difficulty": 1,
+              "keywords": [
+                "royaume-uni",
+                "géographie",
+                "nations"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-CULT-06-02",
+              "description": "Présenter un élément du patrimoine britannique (par exemple un site du National Trust).",
+              "difficulty": 2,
+              "keywords": [
+                "patrimoine",
+                "national trust",
+                "monuments"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-CULT-06-03",
+              "description": "Décrire la famille royale à travers son iconographie.",
+              "difficulty": 2,
+              "keywords": [
+                "famille royale",
+                "iconographie",
+                "monarchie"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-CULT-06-04",
+              "description": "Expliquer la place de la BBC dans la vie des familles britanniques.",
+              "difficulty": 2,
+              "keywords": [
+                "bbc",
+                "médias",
+                "société"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-CULT-06-05",
+              "description": "Identifier des repères historiques sur le Royaume-Uni, dont certains sont communs avec la France.",
+              "difficulty": 3,
+              "keywords": [
+                "histoire",
+                "repères",
+                "france"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Activités langagières",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Compréhension de l'oral et de l'écrit",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-5E-ANG-ACT-01-01",
+              "description": "Comprendre et repérer des informations simples dans des textes, des histoires ou des conversations sur des sujets familiers.",
+              "difficulty": 2,
+              "keywords": [
+                "compréhension",
+                "informations",
+                "sujets familiers"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-ACT-01-02",
+              "description": "Suivre les points essentiels de consignes et d'instructions dites clairement et lentement.",
+              "difficulty": 1,
+              "keywords": [
+                "consignes",
+                "instructions",
+                "oral"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-ACT-01-03",
+              "description": "S'appuyer sur les indices visuels, sonores, culturels et paratextuels pour identifier la nature et le thème d'un document.",
+              "difficulty": 2,
+              "keywords": [
+                "indices",
+                "stratégies",
+                "document"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-ACT-01-04",
+              "description": "Prendre en note des informations factuelles (horaires, dates, lieux, consignes) pour réaliser un projet.",
+              "difficulty": 2,
+              "keywords": [
+                "prise de notes",
+                "informations",
+                "projet"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-ACT-01-05",
+              "description": "Identifier les étapes d'un récit grâce aux répétitions de mots, de locutions et de structures.",
+              "difficulty": 3,
+              "keywords": [
+                "récit",
+                "étapes",
+                "répétitions"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Expression orale et écrite",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-5E-ANG-ACT-02-01",
+              "description": "Décrire des activités quotidiennes, des personnes et des lieux avec un vocabulaire courant et des connecteurs simples.",
+              "difficulty": 2,
+              "keywords": [
+                "décrire",
+                "quotidien",
+                "connecteurs"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-ACT-02-02",
+              "description": "Raconter brièvement un évènement, des activités passées et des expériences personnelles.",
+              "difficulty": 3,
+              "keywords": [
+                "raconter",
+                "passé",
+                "expériences"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-ACT-02-03",
+              "description": "Exprimer ses goûts, ses préférences et son opinion sur des sujets d'intérêt personnel.",
+              "difficulty": 2,
+              "keywords": [
+                "goûts",
+                "préférences",
+                "opinion"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-ACT-02-04",
+              "description": "Exprimer un souhait, une intention ou une projection dans le futur et formuler des hypothèses simples.",
+              "difficulty": 3,
+              "keywords": [
+                "souhait",
+                "futur",
+                "hypothèses"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-ACT-02-05",
+              "description": "Écrire le début d'une histoire ou en continuer une à l'aide d'un dictionnaire et d'ouvrages de référence.",
+              "difficulty": 3,
+              "keywords": [
+                "écriture",
+                "histoire",
+                "dictionnaire"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Interaction orale et écrite, médiation",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-5E-ANG-ACT-03-01",
+              "description": "Poser une large gamme de questions simples à l'aide des mots interrogatifs et y répondre.",
+              "difficulty": 2,
+              "keywords": [
+                "questions",
+                "interrogatifs",
+                "échanges"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-ACT-03-02",
+              "description": "Demander et exprimer la permission, l'interdiction ou des contraintes à l'aide des modaux.",
+              "difficulty": 2,
+              "keywords": [
+                "permission",
+                "interdiction",
+                "modaux"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-ACT-03-03",
+              "description": "Exprimer son accord ou son désaccord et relancer la conversation par des questions simples.",
+              "difficulty": 2,
+              "keywords": [
+                "accord",
+                "désaccord",
+                "conversation"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-ACT-03-04",
+              "description": "Utiliser les formules de politesse pour saluer, prendre congé, remercier et s'excuser, y compris à l'écrit.",
+              "difficulty": 1,
+              "keywords": [
+                "politesse",
+                "salutations",
+                "courrier"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-ACT-03-05",
+              "description": "Transmettre à autrui les informations utiles d'un document (prospectus, invitation : lieu, horaire, prix).",
+              "difficulty": 3,
+              "keywords": [
+                "médiation",
+                "reformuler",
+                "informations"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Outils linguistiques",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Phonologie et prosodie",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-5E-ANG-OUT-01-01",
+              "description": "Prononcer correctement le -s de la 3e personne, du pluriel et du génitif ainsi que le -ed du prétérit.",
+              "difficulty": 2,
+              "keywords": [
+                "prononciation",
+                "terminaisons",
+                "-ed"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-OUT-01-02",
+              "description": "Placer l'accent tonique des mots polysyllabiques et respecter le rythme de la phrase.",
+              "difficulty": 2,
+              "keywords": [
+                "accent tonique",
+                "rythme",
+                "syllabes"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-OUT-01-03",
+              "description": "Utiliser l'intonation montante ou descendante selon le type d'énoncé (question fermée, question ouverte, exclamation, ordre).",
+              "difficulty": 2,
+              "keywords": [
+                "intonation",
+                "questions",
+                "prosodie"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-OUT-01-04",
+              "description": "Distinguer voyelles longues et courtes, prononcer les diphtongues, les formes faibles et les formes contractées.",
+              "difficulty": 3,
+              "keywords": [
+                "voyelles",
+                "diphtongues",
+                "formes contractées"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Le verbe",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-5E-ANG-OUT-02-01",
+              "description": "Conjuguer le présent simple aux formes affirmative, négative et interrogative.",
+              "difficulty": 1,
+              "keywords": [
+                "présent simple",
+                "conjugaison",
+                "négation"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-OUT-02-02",
+              "description": "Utiliser le présent be+ing, y compris pour exprimer un futur proche.",
+              "difficulty": 2,
+              "keywords": [
+                "be+ing",
+                "présent",
+                "futur proche"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-OUT-02-03",
+              "description": "Utiliser le prétérit des verbes réguliers et irréguliers les plus courants.",
+              "difficulty": 2,
+              "keywords": [
+                "prétérit",
+                "verbes irréguliers",
+                "passé"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-OUT-02-04",
+              "description": "Exprimer le futur avec will et be going to.",
+              "difficulty": 2,
+              "keywords": [
+                "futur",
+                "will",
+                "be going to"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-OUT-02-05",
+              "description": "Employer les auxiliaires de modalité can, must, should, could et leurs formes négatives.",
+              "difficulty": 2,
+              "keywords": [
+                "modaux",
+                "can",
+                "should"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Le groupe nominal, les pronoms et la phrase",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-5E-ANG-OUT-03-01",
+              "description": "Utiliser les articles, les déterminants démonstratifs et possessifs et le génitif.",
+              "difficulty": 2,
+              "keywords": [
+                "articles",
+                "possessifs",
+                "génitif"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-OUT-03-02",
+              "description": "Former les pluriels irréguliers courants (people, knives, mice...).",
+              "difficulty": 1,
+              "keywords": [
+                "pluriel",
+                "noms",
+                "accords"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-OUT-03-03",
+              "description": "Établir des comparaisons avec des comparatifs et des superlatifs.",
+              "difficulty": 2,
+              "keywords": [
+                "comparatif",
+                "superlatif",
+                "adjectifs"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-OUT-03-04",
+              "description": "Employer les pronoms personnels, possessifs et réfléchis et les quantifieurs much, many, some.",
+              "difficulty": 2,
+              "keywords": [
+                "pronoms",
+                "réfléchis",
+                "quantifieurs"
+              ]
+            },
+            {
+              "id": "C4-5E-ANG-OUT-03-05",
+              "description": "Situer dans le temps et l'espace et articuler ses phrases avec des connecteurs (but, whereas, however, so).",
+              "difficulty": 2,
+              "keywords": [
+                "connecteurs",
+                "marqueurs temporels",
+                "prépositions"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

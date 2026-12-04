@@ -1,0 +1,593 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "2nde",
+  "subject": "svt",
+  "sourceReference": "Programme de sciences de la vie et de la Terre de seconde générale et technologique, arrêté du 17 janvier 2019, BO spécial n°1 du 22 janvier 2019 (NOR MENE1901647A), en vigueur depuis la rentrée 2019.",
+  "themes": [
+    {
+      "name": "La Terre, la vie et l'organisation du vivant",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "L'organisme pluricellulaire, un ensemble de cellules spécialisées",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-SVT-VIE-01-01",
+              "description": "Distinguer les échelles du vivant (molécule, cellule, tissu, organe, organisme) en donnant l'ordre de grandeur de leur taille.",
+              "difficulty": 1,
+              "keywords": [
+                "échelles du vivant",
+                "cellule",
+                "tissu"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-VIE-01-02",
+              "description": "Relier l'organisation d'une cellule spécialisée à sa fonction dans l'organisme.",
+              "difficulty": 2,
+              "keywords": [
+                "cellule spécialisée",
+                "organite",
+                "fonction"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-VIE-01-03",
+              "description": "Décrire la structure de l'ADN (double hélice, nucléotides, complémentarité) et expliquer qu'elle porte une information organisée en gènes.",
+              "difficulty": 3,
+              "keywords": [
+                "adn",
+                "nucléotides",
+                "gène"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-VIE-01-04",
+              "description": "Expliquer que toutes les cellules d'un organisme possèdent la même information génétique mais n'en expriment qu'une partie.",
+              "difficulty": 3,
+              "keywords": [
+                "information génétique",
+                "expression",
+                "spécialisation"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Le métabolisme des cellules",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-SVT-VIE-02-01",
+              "description": "Définir le métabolisme et une voie métabolique.",
+              "difficulty": 2,
+              "keywords": [
+                "métabolisme",
+                "voie métabolique",
+                "réactions"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-VIE-02-02",
+              "description": "Distinguer les organismes autotrophes et hétérotrophes.",
+              "difficulty": 1,
+              "keywords": [
+                "autotrophe",
+                "hétérotrophe",
+                "nutrition"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-VIE-02-03",
+              "description": "Relier le métabolisme d'une cellule à son équipement spécialisé (organites, enzymes).",
+              "difficulty": 3,
+              "keywords": [
+                "enzymes",
+                "organites",
+                "métabolisme"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-VIE-02-04",
+              "description": "Montrer, à partir de la photosynthèse, que les êtres vivants échangent de la matière et de l'énergie avec leur environnement.",
+              "difficulty": 3,
+              "keywords": [
+                "photosynthèse",
+                "échanges",
+                "énergie"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Les échelles de la biodiversité et son évolution au cours du temps",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-SVT-VIE-03-01",
+              "description": "Identifier les échelles de la biodiversité (génétique, spécifique, écosystémique).",
+              "difficulty": 1,
+              "keywords": [
+                "biodiversité",
+                "échelles",
+                "écosystème"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-VIE-03-02",
+              "description": "Expliquer que la diversité génétique repose sur des allèles issus de mutations.",
+              "difficulty": 2,
+              "keywords": [
+                "allèles",
+                "mutations",
+                "diversité génétique"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-VIE-03-03",
+              "description": "Définir l'espèce par la capacité des individus à se reproduire entre eux et à engendrer une descendance viable et fertile.",
+              "difficulty": 1,
+              "keywords": [
+                "espèce",
+                "reproduction",
+                "descendance fertile"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-VIE-03-04",
+              "description": "Expliquer qu'une crise biologique (extinctions massives suivies de diversification) modifie fortement la biodiversité.",
+              "difficulty": 3,
+              "keywords": [
+                "crise biologique",
+                "extinction",
+                "diversification"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-VIE-03-05",
+              "description": "Identifier les effets des activités humaines sur l'évolution de la biodiversité.",
+              "difficulty": 2,
+              "keywords": [
+                "activités humaines",
+                "biodiversité",
+                "sixième crise"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Forces évolutives et sélection sexuelle",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-SVT-VIE-04-01",
+              "description": "Expliquer la dérive génétique, modification aléatoire des fréquences alléliques, plus rapide dans les petites populations.",
+              "difficulty": 3,
+              "keywords": [
+                "dérive génétique",
+                "fréquence allélique",
+                "hasard"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-VIE-04-02",
+              "description": "Expliquer la sélection naturelle comme résultat de la pression du milieu et des interactions entre organismes.",
+              "difficulty": 3,
+              "keywords": [
+                "sélection naturelle",
+                "pression du milieu",
+                "évolution"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-VIE-04-03",
+              "description": "Expliquer comment la séparation de populations conduit à la spéciation.",
+              "difficulty": 3,
+              "keywords": [
+                "spéciation",
+                "population",
+                "isolement"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-VIE-04-04",
+              "description": "Expliquer le rôle de la communication intraspécifique et de la sélection sexuelle dans l'évolution.",
+              "difficulty": 3,
+              "keywords": [
+                "sélection sexuelle",
+                "communication",
+                "dimorphisme sexuel"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Les enjeux contemporains de la planète",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Géosciences et dynamique des paysages",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-SVT-ENJ-01-01",
+              "description": "Identifier l'eau comme principal agent d'altération et d'érosion des reliefs et les facteurs dont dépend l'altération (roche, climat, végétation).",
+              "difficulty": 2,
+              "keywords": [
+                "érosion",
+                "altération",
+                "paysage"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-ENJ-01-02",
+              "description": "Relier la puissance d'un cours d'eau à sa capacité de transport des éléments solides et dissous.",
+              "difficulty": 3,
+              "keywords": [
+                "cours d'eau",
+                "transport",
+                "sédiments"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-ENJ-01-03",
+              "description": "Expliquer le passage du sédiment à la roche sédimentaire détritique par compaction et cimentation.",
+              "difficulty": 2,
+              "keywords": [
+                "roche sédimentaire",
+                "compaction",
+                "cimentation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-ENJ-01-04",
+              "description": "Reconstituer un paléoenvironnement de sédimentation en appliquant le principe d'actualisme.",
+              "difficulty": 4,
+              "keywords": [
+                "paléoenvironnement",
+                "actualisme",
+                "sédimentation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-ENJ-01-05",
+              "description": "Identifier les usages humains des produits de l'érosion, les risques liés à l'érosion et les moyens de prévention.",
+              "difficulty": 2,
+              "keywords": [
+                "risques",
+                "matériaux",
+                "prévention"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Structure et fonctionnement des agrosystèmes et des sols",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-SVT-ENJ-02-01",
+              "description": "Caractériser l'organisation d'un agrosystème (éléments, flux de matière et d'énergie, entrées et sorties).",
+              "difficulty": 2,
+              "keywords": [
+                "agrosystème",
+                "flux",
+                "biomasse"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-ENJ-02-02",
+              "description": "Expliquer le rôle des intrants (engrais, produits phytosanitaires) et leurs conséquences sur l'environnement et la santé.",
+              "difficulty": 3,
+              "keywords": [
+                "intrants",
+                "engrais",
+                "pesticides"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-ENJ-02-03",
+              "description": "Distinguer rendement agricole et rendement écologique.",
+              "difficulty": 3,
+              "keywords": [
+                "rendement",
+                "production",
+                "agriculture"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-ENJ-02-04",
+              "description": "Expliquer la formation des sols et le recyclage de la biomasse morte par les êtres vivants du sol.",
+              "difficulty": 2,
+              "keywords": [
+                "sol",
+                "décomposeurs",
+                "cycle de la matière"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Vers une gestion durable des agrosystèmes",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-SVT-ENJ-03-01",
+              "description": "Identifier les impacts environnementaux des agrosystèmes (fertilité et érosion des sols, perte de biodiversité, pollution des sols et des eaux).",
+              "difficulty": 2,
+              "keywords": [
+                "impacts",
+                "pollution",
+                "sols"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-ENJ-03-02",
+              "description": "Proposer, par une démarche scientifique, des solutions réalistes pour limiter ces impacts.",
+              "difficulty": 3,
+              "keywords": [
+                "démarche scientifique",
+                "solutions",
+                "agriculture durable"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-ENJ-03-03",
+              "description": "Expliquer l'apport de la recherche agronomique au développement d'une agriculture durable.",
+              "difficulty": 2,
+              "keywords": [
+                "recherche agronomique",
+                "développement durable",
+                "agriculture"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Corps humain et santé",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Corps humain : de la fécondation à la puberté",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-SVT-SANTE-01-01",
+              "description": "Expliquer que l'identité sexuée biologique est fondée sur le sexe chromosomique et génétique (gène SRY).",
+              "difficulty": 3,
+              "keywords": [
+                "sexe chromosomique",
+                "gène sry",
+                "identité sexuée"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-SANTE-01-02",
+              "description": "Décrire la mise en place des appareils sexuels, des gonades indifférenciées jusqu'à la puberté.",
+              "difficulty": 3,
+              "keywords": [
+                "gonades",
+                "puberté",
+                "appareil sexuel"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-SANTE-01-03",
+              "description": "Expliquer le rôle des hormones sexuelles (testostérone, œstrogènes, progestérone) sur leurs organes cibles.",
+              "difficulty": 3,
+              "keywords": [
+                "hormones sexuelles",
+                "organes cibles",
+                "testostérone"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Cerveau, plaisir, sexualité",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-SVT-SANTE-02-01",
+              "description": "Expliquer le rôle du système nerveux et du système de récompense du cerveau dans le plaisir.",
+              "difficulty": 2,
+              "keywords": [
+                "système de récompense",
+                "cerveau",
+                "plaisir"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-SANTE-02-02",
+              "description": "Expliquer l'influence des facteurs affectifs, cognitifs et culturels sur le comportement sexuel humain.",
+              "difficulty": 2,
+              "keywords": [
+                "comportement sexuel",
+                "culture",
+                "facteurs affectifs"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-SANTE-02-03",
+              "description": "Distinguer identité sexuelle, rôles et stéréotypes sociaux, et orientation sexuelle.",
+              "difficulty": 2,
+              "keywords": [
+                "identité sexuelle",
+                "stéréotypes",
+                "orientation sexuelle"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Hormones et procréation humaine",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-SVT-SANTE-03-01",
+              "description": "Expliquer le contrôle neuroendocrinien de l'appareil reproducteur (hypothalamus, hypophyse, GnRH, FSH, LH).",
+              "difficulty": 4,
+              "keywords": [
+                "hypothalamus",
+                "hypophyse",
+                "hormones"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-SANTE-03-02",
+              "description": "Expliquer le mode d'action des molécules de synthèse utilisées pour la contraception et la contragestion.",
+              "difficulty": 3,
+              "keywords": [
+                "contraception",
+                "pilule",
+                "molécules de synthèse"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-SANTE-03-03",
+              "description": "Relier les causes de stérilité ou d'infertilité aux techniques d'assistance médicale à la procréation.",
+              "difficulty": 3,
+              "keywords": [
+                "infertilité",
+                "amp",
+                "procréation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-SANTE-03-04",
+              "description": "Relier la prévention des IST à la vaccination et à l'utilisation du préservatif.",
+              "difficulty": 1,
+              "keywords": [
+                "ist",
+                "préservatif",
+                "vaccination"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Agents pathogènes et maladies vectorielles",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-SVT-SANTE-04-01",
+              "description": "Définir agent pathogène, vecteur et réservoir et décrire les modes de transmission d'une maladie.",
+              "difficulty": 2,
+              "keywords": [
+                "pathogène",
+                "vecteur",
+                "transmission"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-SANTE-04-02",
+              "description": "Expliquer comment la connaissance de la propagation d'un pathogène permet d'organiser les luttes individuelles et collectives (hygiène, vaccination).",
+              "difficulty": 3,
+              "keywords": [
+                "prophylaxie",
+                "vaccination",
+                "lutte"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-SANTE-04-03",
+              "description": "Expliquer qu'une propagation rapide peut provoquer une épidémie et que le changement climatique peut étendre certaines maladies.",
+              "difficulty": 2,
+              "keywords": [
+                "épidémie",
+                "paludisme",
+                "changement climatique"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-SANTE-04-04",
+              "description": "Identifier, dans le cas du VIH, les conduites qui limitent la propagation de la maladie.",
+              "difficulty": 1,
+              "keywords": [
+                "vih",
+                "prévention",
+                "propagation"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Microbiote humain et santé",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-SVT-SANTE-05-01",
+              "description": "Définir le microbiote humain et expliquer la symbiose entre l'hôte et ses microorganismes.",
+              "difficulty": 2,
+              "keywords": [
+                "microbiote",
+                "symbiose",
+                "hôte"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-SANTE-05-02",
+              "description": "Expliquer le rôle du microbiote intestinal dans la digestion et l'immunité.",
+              "difficulty": 2,
+              "keywords": [
+                "microbiote intestinal",
+                "digestion",
+                "immunité"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-SANTE-05-03",
+              "description": "Identifier les facteurs qui font évoluer le microbiote (naissance, alimentation, antibiotiques).",
+              "difficulty": 2,
+              "keywords": [
+                "alimentation",
+                "antibiotiques",
+                "microbiote"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SVT-SANTE-05-04",
+              "description": "Analyser de façon critique des informations sur les effets du microbiote et évaluer les précautions d'hygiène nécessaires.",
+              "difficulty": 3,
+              "keywords": [
+                "esprit critique",
+                "hygiène",
+                "santé"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

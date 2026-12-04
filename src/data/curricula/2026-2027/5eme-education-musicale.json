@@ -1,0 +1,83 @@
+{
+  "version": "2026-2027",
+  "cycle": "cycle4",
+  "level": "5eme",
+  "subject": "education-musicale",
+  "sourceReference": "Programme du cycle 4, éducation musicale — annexe 3 de l'arrêté du 9-11-2015 modifié, version issue de l'arrêté du 17-7-2020 (NOR MENE2018714A), BO n° 31 du 30 juillet 2020 ; programme en application en 5e, 4e et 3e en 2026-2027 (Éduscol). Le programme est fixé pour le cycle sans découpage annuel : la répartition des six domaines de connaissances (timbre et espace, dynamique, temps et rythme, forme, successif et simultané, styles) et des compétences entre la 5e, la 4e et la 3e est un choix de Workyt.",
+  "themes": [
+    {
+      "name": "Réaliser des projets musicaux d'interprétation ou de création",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Chanter et interpréter ensemble",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-5E-MUS-INT-01-01", "description": "Mobiliser des techniques vocales et corporelles au service d'un projet d'interprétation.", "difficulty": 2, "keywords": ["voix", "interprétation"]},
+            {"id": "C4-5E-MUS-INT-01-02", "description": "Réaliser un projet musical en classe, en petit groupe ou individuellement.", "difficulty": 2, "keywords": ["projet musical", "chant"]},
+            {"id": "C4-5E-MUS-INT-01-03", "description": "Tenir sa partie dans un contexte polyphonique.", "difficulty": 3, "keywords": ["polyphonie", "chant collectif"]},
+            {"id": "C4-5E-MUS-INT-01-04", "description": "Utiliser le vocabulaire de l'interprétation (dynamique, phrasé, timbre, hauteur) pour définir les caractéristiques expressives d'un projet.", "difficulty": 3, "keywords": ["phrasé", "expression"]}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Écouter, comparer, construire une culture musicale et artistique",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Le timbre et l'espace",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-5E-MUS-ECO-01-01", "description": "Identifier les voix, les instruments et les sources sonores d'un extrait musical.", "difficulty": 1, "keywords": ["timbre", "instruments", "voix"]},
+            {"id": "C4-5E-MUS-ECO-01-02", "description": "Décrire une musique avec le lexique du timbre et de l'espace.", "difficulty": 2, "keywords": ["timbre", "espace", "lexique"]},
+            {"id": "C4-5E-MUS-ECO-01-03", "description": "Distinguer les grandes catégories musicales : musique vocale, instrumentale, électroacoustique, mixte.", "difficulty": 2, "keywords": ["catégories musicales", "électroacoustique"]}
+          ]
+        },
+        {
+          "name": "La dynamique",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-5E-MUS-ECO-02-01", "description": "Décrire les variations d'intensité d'un extrait musical avec le lexique de la dynamique.", "difficulty": 2, "keywords": ["dynamique", "nuances"]},
+            {"id": "C4-5E-MUS-ECO-02-02", "description": "Jouer sur la dynamique dans une interprétation (parodie, pastiche, transformation).", "difficulty": 2, "keywords": ["interprétation", "dynamique"]},
+            {"id": "C4-5E-MUS-ECO-02-03", "description": "Comparer l'usage de la dynamique dans plusieurs extraits.", "difficulty": 3, "keywords": ["comparer", "dynamique"]}
+          ]
+        },
+        {
+          "name": "Audition et santé auditive",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-5E-MUS-ECO-03-01", "description": "Expliquer simplement le fonctionnement de l'audition.", "difficulty": 2, "keywords": ["audition", "oreille"]},
+            {"id": "C4-5E-MUS-ECO-03-02", "description": "Connaître les risques auditifs et les situations à risque (écoute au casque, concerts, environnement sonore urbain).", "difficulty": 1, "keywords": ["risques auditifs", "santé"]},
+            {"id": "C4-5E-MUS-ECO-03-03", "description": "Utiliser la notion de décibel (dB) pour mesurer un niveau sonore.", "difficulty": 2, "keywords": ["décibel", "acoustique"]}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Échanger, partager, argumenter et débattre",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Donner et argumenter son avis",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-5E-MUS-ARG-01-01", "description": "Distinguer appréciation subjective et description objective d'une musique.", "difficulty": 2, "keywords": ["subjectif", "objectif"]},
+            {"id": "C4-5E-MUS-ARG-01-02", "description": "Porter un regard critique sur sa production individuelle et une critique constructive sur une production collective.", "difficulty": 2, "keywords": ["critique", "autoévaluation"]},
+            {"id": "C4-5E-MUS-ARG-01-03", "description": "Respecter la sensibilité de chacun et s'enrichir de la diversité des goûts et des esthétiques.", "difficulty": 1, "keywords": ["respect", "goûts"]}
+          ]
+        }
+      ]
+    }
+  ]
+}

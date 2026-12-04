@@ -1,0 +1,594 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "terminale",
+  "track": "generale",
+  "subject": "mathematiques-expertes",
+  "sourceReference": "Programme d'enseignement optionnel de mathématiques expertes de la classe terminale de la voie générale — arrêté du 19-7-2019 (NOR MENE1921264A), BO spécial n° 8 du 25 juillet 2019, annexe ; applicable en 2026-2027 (le programme publié en 2026 ne s'applique en terminale qu'à la rentrée 2027).",
+  "themes": [
+    {
+      "name": "Nombres complexes",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Nombres complexes : point de vue algébrique",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MEXP-CPLX-01-01",
+              "description": "Effectuer des calculs algébriques avec des nombres complexes (opérations, conjugué, inverse).",
+              "difficulty": 2,
+              "keywords": [
+                "nombres complexes",
+                "conjugué",
+                "forme algébrique"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-CPLX-01-02",
+              "description": "Résoudre une équation linéaire az = b dans ℂ.",
+              "difficulty": 2,
+              "keywords": [
+                "équation",
+                "nombres complexes",
+                "inverse"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-CPLX-01-03",
+              "description": "Résoudre une équation simple faisant intervenir z et son conjugué.",
+              "difficulty": 3,
+              "keywords": [
+                "conjugué",
+                "équation",
+                "partie réelle"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-CPLX-01-04",
+              "description": "Démontrer et utiliser les propriétés du conjugué d'un produit, d'un inverse, d'une puissance et la formule du binôme dans ℂ.",
+              "difficulty": 4,
+              "keywords": [
+                "formule du binôme",
+                "conjugué",
+                "démonstration"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Nombres complexes : point de vue géométrique",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MEXP-CPLX-02-01",
+              "description": "Représenter un nombre complexe par un point et déterminer l'affixe d'un point ou d'un vecteur.",
+              "difficulty": 1,
+              "keywords": [
+                "affixe",
+                "plan complexe",
+                "image"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-CPLX-02-02",
+              "description": "Déterminer le module et les arguments d'un nombre complexe et les interpréter géométriquement.",
+              "difficulty": 2,
+              "keywords": [
+                "module",
+                "argument",
+                "interprétation géométrique"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-CPLX-02-03",
+              "description": "Utiliser la relation |z|² = z z̄ et les propriétés du module d'un produit, d'un inverse, d'une puissance.",
+              "difficulty": 3,
+              "keywords": [
+                "module",
+                "produit",
+                "conjugué"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-CPLX-02-04",
+              "description": "Écrire un nombre complexe sous forme trigonométrique et utiliser l'ensemble 𝕌 des nombres complexes de module 1.",
+              "difficulty": 3,
+              "keywords": [
+                "forme trigonométrique",
+                "cercle unité",
+                "module 1"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Nombres complexes et trigonométrie",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MEXP-CPLX-03-01",
+              "description": "Passer de la forme algébrique d'un nombre complexe à sa forme trigonométrique ou exponentielle et inversement.",
+              "difficulty": 2,
+              "keywords": [
+                "forme exponentielle",
+                "forme trigonométrique",
+                "conversion"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-CPLX-03-02",
+              "description": "Effectuer des calculs sur des nombres complexes en choisissant une forme adaptée.",
+              "difficulty": 3,
+              "keywords": [
+                "calcul",
+                "forme adaptée",
+                "exponentielle imaginaire"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-CPLX-03-03",
+              "description": "Utiliser les formules d'Euler et de Moivre pour transformer des expressions trigonométriques et calculer des puissances de nombres complexes.",
+              "difficulty": 4,
+              "keywords": [
+                "formules d'euler",
+                "formule de moivre",
+                "linéarisation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-CPLX-03-04",
+              "description": "Établir les formules d'addition et de duplication à partir du produit scalaire.",
+              "difficulty": 4,
+              "keywords": [
+                "formules d'addition",
+                "duplication",
+                "produit scalaire"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Équations polynomiales",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MEXP-CPLX-04-01",
+              "description": "Résoudre dans ℂ une équation du second degré à coefficients réels.",
+              "difficulty": 2,
+              "keywords": [
+                "second degré",
+                "discriminant négatif",
+                "racines complexes"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-CPLX-04-02",
+              "description": "Factoriser zⁿ - aⁿ par z - a et un polynôme P par z - a lorsque P(a) = 0.",
+              "difficulty": 3,
+              "keywords": [
+                "factorisation",
+                "polynôme",
+                "racine"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-CPLX-04-03",
+              "description": "Résoudre une équation de degré 3 à coefficients réels dont une racine est connue.",
+              "difficulty": 3,
+              "keywords": [
+                "degré 3",
+                "factorisation",
+                "polynôme"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-CPLX-04-04",
+              "description": "Démontrer qu'une équation polynomiale de degré n admet au plus n solutions.",
+              "difficulty": 5,
+              "keywords": [
+                "polynôme",
+                "nombre de racines",
+                "démonstration"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Utilisation des nombres complexes en géométrie",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MEXP-CPLX-05-01",
+              "description": "Interpréter géométriquement le module et un argument de (c - a)/(b - a).",
+              "difficulty": 3,
+              "keywords": [
+                "module",
+                "argument",
+                "angle"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-CPLX-05-02",
+              "description": "Utiliser les nombres complexes pour démontrer un alignement, une orthogonalité, calculer des longueurs et des angles, déterminer des ensembles de points.",
+              "difficulty": 4,
+              "keywords": [
+                "alignement",
+                "orthogonalité",
+                "ensembles de points"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-CPLX-05-03",
+              "description": "Déterminer et représenter l'ensemble 𝕌ₙ des racines n-ièmes de l'unité (cas n = 2, 3, 4).",
+              "difficulty": 4,
+              "keywords": [
+                "racines n-ièmes",
+                "unité",
+                "polygone régulier"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-CPLX-05-04",
+              "description": "Utiliser les racines de l'unité dans l'étude de configurations liées aux polygones réguliers.",
+              "difficulty": 4,
+              "keywords": [
+                "polygones réguliers",
+                "racines de l'unité",
+                "configuration"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Arithmétique",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Divisibilité, division euclidienne et congruences",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MEXP-ARITH-01-01",
+              "description": "Déterminer les diviseurs d'un entier et utiliser la divisibilité dans ℤ.",
+              "difficulty": 1,
+              "keywords": [
+                "divisibilité",
+                "diviseurs",
+                "entiers"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-ARITH-01-02",
+              "description": "Effectuer la division euclidienne d'un entier relatif par un entier naturel non nul.",
+              "difficulty": 2,
+              "keywords": [
+                "division euclidienne",
+                "reste",
+                "quotient"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-ARITH-01-03",
+              "description": "Utiliser les congruences et leur compatibilité avec les opérations pour établir des tests de divisibilité.",
+              "difficulty": 3,
+              "keywords": [
+                "congruences",
+                "modulo",
+                "tests de divisibilité"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-ARITH-01-04",
+              "description": "Résoudre une congruence ax ≡ b [n] et déterminer un inverse de a modulo n lorsque a et n sont premiers entre eux.",
+              "difficulty": 4,
+              "keywords": [
+                "congruence",
+                "inverse modulaire",
+                "équation"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "PGCD, théorèmes de Bézout et de Gauss",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MEXP-ARITH-02-01",
+              "description": "Déterminer le PGCD de deux entiers à l'aide de l'algorithme d'Euclide.",
+              "difficulty": 2,
+              "keywords": [
+                "pgcd",
+                "algorithme d'euclide",
+                "entiers"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-ARITH-02-02",
+              "description": "Reconnaître des entiers premiers entre eux et appliquer le théorème de Bézout, notamment pour calculer un couple de Bézout.",
+              "difficulty": 3,
+              "keywords": [
+                "théorème de bézout",
+                "premiers entre eux",
+                "couple de bézout"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-ARITH-02-03",
+              "description": "Démontrer et appliquer le théorème de Gauss.",
+              "difficulty": 4,
+              "keywords": [
+                "théorème de gauss",
+                "divisibilité",
+                "démonstration"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-ARITH-02-04",
+              "description": "Résoudre des équations diophantiennes simples du type ax + by = c.",
+              "difficulty": 4,
+              "keywords": [
+                "équation diophantienne",
+                "bézout",
+                "gauss"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Nombres premiers et petit théorème de Fermat",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MEXP-ARITH-03-01",
+              "description": "Étudier la primalité de certains nombres et utiliser le crible d'Ératosthène.",
+              "difficulty": 2,
+              "keywords": [
+                "nombres premiers",
+                "primalité",
+                "crible d'ératosthène"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-ARITH-03-02",
+              "description": "Décomposer un entier en produit de facteurs premiers et exploiter cette décomposition.",
+              "difficulty": 2,
+              "keywords": [
+                "facteurs premiers",
+                "décomposition",
+                "unicité"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-ARITH-03-03",
+              "description": "Démontrer que l'ensemble des nombres premiers est infini.",
+              "difficulty": 4,
+              "keywords": [
+                "nombres premiers",
+                "infinité",
+                "démonstration"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-ARITH-03-04",
+              "description": "Utiliser le petit théorème de Fermat, notamment pour étudier des problèmes de chiffrement.",
+              "difficulty": 4,
+              "keywords": [
+                "petit théorème de fermat",
+                "chiffrement",
+                "congruences"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Graphes et matrices",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Graphes",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MEXP-GRAM-01-01",
+              "description": "Modéliser une situation par un graphe.",
+              "difficulty": 2,
+              "keywords": [
+                "graphe",
+                "modélisation",
+                "sommets"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-GRAM-01-02",
+              "description": "Utiliser le vocabulaire des graphes : sommets adjacents, degré, ordre, chaîne, longueur d'une chaîne, graphe connexe, graphe complet.",
+              "difficulty": 1,
+              "keywords": [
+                "degré",
+                "chaîne",
+                "graphe connexe"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-GRAM-01-03",
+              "description": "Écrire la matrice d'adjacence d'un graphe.",
+              "difficulty": 2,
+              "keywords": [
+                "matrice d'adjacence",
+                "graphe",
+                "représentation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-GRAM-01-04",
+              "description": "Calculer le nombre de chemins de longueur donnée entre deux sommets à l'aide des puissances de la matrice d'adjacence.",
+              "difficulty": 4,
+              "keywords": [
+                "chemins",
+                "puissance de matrice",
+                "matrice d'adjacence"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Matrices et calcul matriciel",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MEXP-GRAM-02-01",
+              "description": "Modéliser une situation par une matrice (matrice carrée, ligne, colonne).",
+              "difficulty": 2,
+              "keywords": [
+                "matrice",
+                "modélisation",
+                "tableau"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-GRAM-02-02",
+              "description": "Effectuer des opérations sur les matrices : somme, produit par un réel, produit de matrices.",
+              "difficulty": 2,
+              "keywords": [
+                "produit matriciel",
+                "opérations",
+                "matrice"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-GRAM-02-03",
+              "description": "Calculer l'inverse et les puissances d'une matrice carrée d'ordre 2 ou 3.",
+              "difficulty": 3,
+              "keywords": [
+                "matrice inverse",
+                "puissance",
+                "matrice carrée"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-GRAM-02-04",
+              "description": "Utiliser le calcul matriciel pour résoudre un système linéaire et représenter des transformations géométriques du plan.",
+              "difficulty": 3,
+              "keywords": [
+                "système linéaire",
+                "transformation",
+                "inverse"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Suites de matrices",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MEXP-GRAM-03-01",
+              "description": "Étudier une suite récurrente linéaire à l'aide du calcul matriciel.",
+              "difficulty": 4,
+              "keywords": [
+                "suite récurrente",
+                "matrice",
+                "puissance"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-GRAM-03-02",
+              "description": "Étudier une suite de matrices colonnes vérifiant Uₙ₊₁ = AUₙ + C.",
+              "difficulty": 4,
+              "keywords": [
+                "suite de matrices",
+                "récurrence",
+                "matrice colonne"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-GRAM-03-03",
+              "description": "Modéliser l'évolution couplée de deux suites récurrentes (par exemple un modèle proie-prédateur discrétisé) par des matrices.",
+              "difficulty": 4,
+              "keywords": [
+                "suites couplées",
+                "proie-prédateur",
+                "modélisation"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Chaînes de Markov",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MEXP-GRAM-04-01",
+              "description": "Associer un graphe orienté pondéré et une matrice de transition à une chaîne de Markov à deux ou trois états.",
+              "difficulty": 3,
+              "keywords": [
+                "chaîne de markov",
+                "graphe pondéré",
+                "matrice de transition"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-GRAM-04-02",
+              "description": "Interpréter le coefficient (i, j) de Pⁿ et calculer la distribution après n transitions sous la forme π₀Pⁿ.",
+              "difficulty": 4,
+              "keywords": [
+                "distribution",
+                "transition",
+                "puissance de matrice"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-GRAM-04-03",
+              "description": "Calculer des probabilités relatives à une chaîne de Markov à deux ou trois états.",
+              "difficulty": 3,
+              "keywords": [
+                "probabilités",
+                "chaîne de markov",
+                "états"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MEXP-GRAM-04-04",
+              "description": "Déterminer une distribution invariante d'une chaîne de Markov à deux ou trois états.",
+              "difficulty": 4,
+              "keywords": [
+                "distribution invariante",
+                "état stable",
+                "chaîne de markov"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

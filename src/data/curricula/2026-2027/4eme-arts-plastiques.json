@@ -1,0 +1,104 @@
+{
+  "version": "2026-2027",
+  "cycle": "cycle4",
+  "level": "4eme",
+  "subject": "arts-plastiques",
+  "sourceReference": "Programme du cycle 4, arts plastiques — annexe 3 de l'arrêté du 9-11-2015 modifié, version issue de l'arrêté du 17-7-2020 (NOR MENE2018714A), BO n° 31 du 30 juillet 2020 ; programme en application en 5e, 4e et 3e en 2026-2027 (Éduscol). Le programme est fixé pour le cycle sans découpage annuel : la répartition des questionnements et compétences entre la 5e, la 4e et la 3e est un choix de Workyt.",
+  "themes": [
+    {
+      "name": "La représentation ; images, réalité et fiction",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "La narration visuelle",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-4E-AP-REP-01-01", "description": "Suggérer ou produire un mouvement et une temporalité dans une image ou une production.", "difficulty": 2, "keywords": ["mouvement", "temporalité"]},
+            {"id": "C4-4E-AP-REP-01-02", "description": "Construire un dispositif séquentiel en jouant sur la durée, la vitesse et le rythme.", "difficulty": 3, "keywords": ["séquence", "rythme", "durée"]},
+            {"id": "C4-4E-AP-REP-01-03", "description": "Utiliser le montage, le découpage et l'ellipse pour raconter.", "difficulty": 3, "keywords": ["montage", "découpage", "ellipse"]},
+            {"id": "C4-4E-AP-REP-01-04", "description": "Inventer un dispositif artistique pour raconter une histoire ancrée dans le réel ou une fiction.", "difficulty": 3, "keywords": ["narration", "fiction"]}
+          ]
+        },
+        {
+          "name": "Les images : création, statut et signification",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-4E-AP-REP-02-01", "description": "Analyser les propriétés plastiques, iconiques, sémantiques et symboliques d'une image.", "difficulty": 3, "keywords": ["image", "analyse", "symbolique"]},
+            {"id": "C4-4E-AP-REP-02-02", "description": "Distinguer expression artistique et communication visuelle.", "difficulty": 3, "keywords": ["communication visuelle", "art"]},
+            {"id": "C4-4E-AP-REP-02-03", "description": "Distinguer une œuvre et l'image d'une œuvre.", "difficulty": 2, "keywords": ["œuvre", "reproduction"]},
+            {"id": "C4-4E-AP-REP-02-04", "description": "Produire et analyser des images fixes et mobiles en jouant sur le cadrage, le point de vue et la composition.", "difficulty": 2, "keywords": ["cadrage", "point de vue", "composition"]}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "La matérialité de l'œuvre ; l'objet et l'œuvre",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "L'objet comme matériau en art",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-4E-AP-MAT-01-01", "description": "Transformer ou détourner un objet dans une intention artistique.", "difficulty": 2, "keywords": ["objet", "détournement"]},
+            {"id": "C4-4E-AP-MAT-01-02", "description": "Expliquer les notions de sublimation et de citation d'un objet dans une œuvre.", "difficulty": 3, "keywords": ["sublimation", "citation"]},
+            {"id": "C4-4E-AP-MAT-01-03", "description": "Observer les effets de décontextualisation et de recontextualisation d'un objet.", "difficulty": 3, "keywords": ["décontextualisation", "recontextualisation"]}
+          ]
+        },
+        {
+          "name": "Les représentations et statuts de l'objet en art",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-4E-AP-MAT-02-01", "description": "Interroger la place de l'objet non artistique dans l'art.", "difficulty": 3, "keywords": ["objet", "statut", "art"]},
+            {"id": "C4-4E-AP-MAT-02-02", "description": "Considérer l'œuvre comme objet matériel, objet d'art et objet d'étude.", "difficulty": 3, "keywords": ["œuvre", "objet d'art"]},
+            {"id": "C4-4E-AP-MAT-02-03", "description": "Mettre en scène et présenter des objets à des fins expressives ou symboliques.", "difficulty": 2, "keywords": ["mise en scène", "objets"]},
+            {"id": "C4-4E-AP-MAT-02-04", "description": "Jouer sur l'interaction entre forme et fonction d'un objet.", "difficulty": 2, "keywords": ["forme", "fonction", "design"]}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "L'œuvre, l'espace, l'auteur, le spectateur",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "La présence matérielle de l'œuvre dans l'espace",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-4E-AP-ESP-01-01", "description": "Jouer sur le rapport d'échelle entre une œuvre, le spectateur et le lieu.", "difficulty": 2, "keywords": ["échelle", "espace"]},
+            {"id": "C4-4E-AP-ESP-01-02", "description": "Concevoir une création in situ qui s'intègre au lieu ou rompt avec lui.", "difficulty": 3, "keywords": ["in situ", "lieu"]},
+            {"id": "C4-4E-AP-ESP-01-03", "description": "Choisir un dispositif de présentation (socle, cadre, mise en espace, parcours) pour une production.", "difficulty": 2, "keywords": ["présentation", "exposition"]},
+            {"id": "C4-4E-AP-ESP-01-04", "description": "Analyser la place de l'œuvre dans l'espace public et le lien entre art et architecture.", "difficulty": 3, "keywords": ["espace public", "architecture"]}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Compétences de pratique et de culture artistique",
+      "order": 4,
+      "chapters": [
+        {
+          "name": "Mettre en œuvre un projet",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-4E-AP-PRA-01-01", "description": "Concevoir, réaliser et donner à voir un projet artistique individuel ou collectif.", "difficulty": 3, "keywords": ["projet", "réalisation"]},
+            {"id": "C4-4E-AP-PRA-01-02", "description": "Se repérer dans les étapes de la réalisation d'une production et en anticiper les difficultés.", "difficulty": 2, "keywords": ["étapes", "anticiper"]},
+            {"id": "C4-4E-AP-PRA-01-03", "description": "Confronter intention et réalisation pour adapter et réorienter son projet.", "difficulty": 3, "keywords": ["intention", "réalisation"]},
+            {"id": "C4-4E-AP-PRA-01-04", "description": "Faire preuve d'autonomie, d'initiative et d'esprit critique dans la conduite d'un projet artistique.", "difficulty": 3, "keywords": ["autonomie", "esprit critique"]}
+          ]
+        }
+      ]
+    }
+  ]
+}

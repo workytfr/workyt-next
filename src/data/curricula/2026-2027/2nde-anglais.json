@@ -1,0 +1,662 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "2nde",
+  "subject": "anglais",
+  "sourceReference": "Programme d'anglais pour les classes de lycée général et technologique (annexe 4), arrêté du 5 mai 2025 (JO du 28-5-2025), NOR MENE2504621A, BO n° 22 du 29 mai 2025 ; en application en classe de seconde depuis la rentrée 2025-2026 (cet arrêté abroge, pour les langues vivantes étrangères, l'arrêté du 17 janvier 2019). Niveaux visés en fin de seconde : B1+ en LVA, A2+ en LVB. Cinq axes sur six à traiter, dont obligatoirement l'axe 6.",
+  "themes": [
+    {
+      "name": "Repères culturels",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Axe 1. Représentation de soi et rapport à autrui",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ANG-CULT-01-01",
+              "description": "Analyser comment les arts visuels, la littérature et les médias véhiculent une beauté normée ou permettent l'affirmation et l'acceptation des différences.",
+              "difficulty": 3,
+              "keywords": [
+                "normes",
+                "beauté",
+                "différence"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-CULT-01-02",
+              "description": "Présenter la construction des canons de beauté, des Préraphaélites aux beauty pageants.",
+              "difficulty": 3,
+              "keywords": [
+                "canons de beauté",
+                "préraphaélites",
+                "beauty pageants"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-CULT-01-03",
+              "description": "Expliquer comment la mode peut être un outil de revendication et un témoignage d'une époque.",
+              "difficulty": 3,
+              "keywords": [
+                "mode",
+                "revendication",
+                "identité"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-CULT-01-04",
+              "description": "Mobiliser le lexique de l'apparence, de l'habillement et de l'exclusion (to look + adj, outfit, segregation, body positivity, etc.).",
+              "difficulty": 2,
+              "keywords": [
+                "lexique",
+                "apparence",
+                "habillement"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 2. Vivre entre générations",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ANG-CULT-02-01",
+              "description": "Décrire l'évolution de la famille et des relations intergénérationnelles dans le monde anglophone sous l'influence des transformations économiques, démographiques et culturelles.",
+              "difficulty": 3,
+              "keywords": [
+                "famille",
+                "générations",
+                "monde anglophone"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-CULT-02-02",
+              "description": "Expliquer comment le patrimoine matériel et immatériel se transmet entre générations (diaspora indienne, patrimoine immobilier et société de classes au Royaume-Uni).",
+              "difficulty": 3,
+              "keywords": [
+                "transmission",
+                "diaspora indienne",
+                "patrimoine"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-CULT-02-03",
+              "description": "Débattre de la question de l'écologie comme fracture générationnelle.",
+              "difficulty": 3,
+              "keywords": [
+                "écologie",
+                "fracture générationnelle",
+                "débat"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-CULT-02-04",
+              "description": "Mobiliser le lexique de la famille, de l'immobilier et de l'environnement (relatives, stepfamily, to inherit, climate change, etc.).",
+              "difficulty": 2,
+              "keywords": [
+                "lexique",
+                "famille",
+                "environnement"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 3. Le passé dans le présent",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ANG-CULT-03-01",
+              "description": "Expliquer comment le patrimoine culturel, matériel et immatériel, témoigne du passé et comment il est protégé et interprété.",
+              "difficulty": 3,
+              "keywords": [
+                "patrimoine",
+                "mémoire",
+                "protection"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-CULT-03-02",
+              "description": "Présenter comment un pays anglophone tire les leçons des pages sombres de son histoire (commissions de réconciliation, culture aborigène dans l'Australie contemporaine).",
+              "difficulty": 4,
+              "keywords": [
+                "réconciliation",
+                "aborigènes",
+                "australie"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-CULT-03-03",
+              "description": "Décrire la place de la Couronne britannique, entre neutralité politique et engagement face aux enjeux contemporains.",
+              "difficulty": 3,
+              "keywords": [
+                "couronne britannique",
+                "monarchie",
+                "neutralité"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-CULT-03-04",
+              "description": "Mobiliser le lexique de l'héritage, de la mémoire et de la protection (heir, to commemorate, legacy, to pay tribute, to safeguard, etc.).",
+              "difficulty": 2,
+              "keywords": [
+                "lexique",
+                "héritage",
+                "mémoire"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 4. Défis et transitions",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ANG-CULT-04-01",
+              "description": "Expliquer comment les bouleversements écologiques, démographiques et sociaux changent le rapport à l'espace et à la nature dans le monde anglophone.",
+              "difficulty": 3,
+              "keywords": [
+                "transition",
+                "écologie",
+                "démographie"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-CULT-04-02",
+              "description": "Présenter les formes de mobilisation populaire, des trade unions au hashtag.",
+              "difficulty": 3,
+              "keywords": [
+                "mobilisation",
+                "trade unions",
+                "hashtag"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-CULT-04-03",
+              "description": "Décrire les enjeux des transports, de l'espace urbain ou du monde des objets (production, consommation, recyclage).",
+              "difficulty": 3,
+              "keywords": [
+                "ville",
+                "transports",
+                "consommation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-CULT-04-04",
+              "description": "Mobiliser le lexique de la mobilisation, des découvertes scientifiques et de la consommation (to build a movement, fake news, breakthrough, waste, second-hand, etc.).",
+              "difficulty": 2,
+              "keywords": [
+                "lexique",
+                "mobilisation",
+                "consommation"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 5. Créer et recréer",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ANG-CULT-05-01",
+              "description": "Expliquer comment mythes, légendes et œuvres classiques sont revisités et suivent ou provoquent des changements dans la société.",
+              "difficulty": 3,
+              "keywords": [
+                "mythe",
+                "réécriture",
+                "œuvre classique"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-CULT-05-02",
+              "description": "Retracer l'évolution d'un mythe (le cowboy) ou les réinterprétations d'un conte ou d'une légende au fil du temps.",
+              "difficulty": 3,
+              "keywords": [
+                "cowboy",
+                "conte",
+                "légende"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-CULT-05-03",
+              "description": "Analyser comment la machine hollywoodienne se met en scène.",
+              "difficulty": 4,
+              "keywords": [
+                "hollywood",
+                "cinéma",
+                "mise en scène"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-CULT-05-04",
+              "description": "Mobiliser le lexique de la création (plot, character, playwright, storytelling, to direct, etc.).",
+              "difficulty": 2,
+              "keywords": [
+                "lexique",
+                "création",
+                "cinéma"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 6. Les pays du Commonwealth : héritages, unité, diversité",
+          "order": 6,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ANG-CULT-06-01",
+              "description": "Expliquer ce qu'est le Commonwealth of Nations et la place qu'il occupe dans l'aire anglophone.",
+              "difficulty": 2,
+              "keywords": [
+                "commonwealth",
+                "aire anglophone",
+                "héritage"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-CULT-06-02",
+              "description": "Décrire le passage de l'empire aux indépendances et les transitions postcoloniales.",
+              "difficulty": 3,
+              "keywords": [
+                "empire britannique",
+                "indépendance",
+                "postcolonial"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-CULT-06-03",
+              "description": "Montrer comment les pays membres affirment leur singularité culturelle, notamment à travers la littérature anglophone.",
+              "difficulty": 3,
+              "keywords": [
+                "littérature anglophone",
+                "diversité",
+                "identité"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-CULT-06-04",
+              "description": "Identifier les permanences et ruptures dans les héritages politiques britanniques et mobiliser le lexique de la monarchie et du Commonwealth (the crown, constitutional monarchy, ties, etc.).",
+              "difficulty": 3,
+              "keywords": [
+                "monarchie",
+                "héritage politique",
+                "lexique"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Activités langagières",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Compréhension de l'oral et de l'écrit",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ANG-ACT-01-01",
+              "description": "Repérer et comprendre les informations principales de documents authentiques en anglais (textes, conversations, émissions) portant sur des sujets familiers.",
+              "difficulty": 2,
+              "keywords": [
+                "compréhension",
+                "document authentique",
+                "information"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-ACT-01-02",
+              "description": "Formuler des hypothèses sur le contenu d'un document à partir des indices paratextuels et du contexte, puis les confronter à ce qui a été compris.",
+              "difficulty": 2,
+              "keywords": [
+                "hypothèse",
+                "paratexte",
+                "stratégie"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-ACT-01-03",
+              "description": "Identifier le thème et la progression d'un récit grâce aux champs lexicaux, aux temps, aux marqueurs spatiotemporels et aux articulations logiques.",
+              "difficulty": 3,
+              "keywords": [
+                "champ lexical",
+                "récit",
+                "connecteur"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-ACT-01-04",
+              "description": "Distinguer dans un document ce qui relève de l'information et ce qui relève de la prise de position de l'auteur.",
+              "difficulty": 4,
+              "keywords": [
+                "opinion",
+                "point de vue",
+                "auteur"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-ACT-01-05",
+              "description": "Prendre des notes, classer et hiérarchiser des informations pour répondre à une problématique.",
+              "difficulty": 3,
+              "keywords": [
+                "prise de notes",
+                "problématique",
+                "hiérarchiser"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Expression orale et écrite",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ANG-ACT-02-01",
+              "description": "Présenter, décrire et caractériser des personnes, des lieux, des objets, des activités et des expériences personnelles.",
+              "difficulty": 2,
+              "keywords": [
+                "décrire",
+                "présenter",
+                "expression"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-ACT-02-02",
+              "description": "Raconter une histoire ou une expérience en lien avec les thématiques étudiées en situant les faits dans le temps et dans l'espace.",
+              "difficulty": 3,
+              "keywords": [
+                "raconter",
+                "récit",
+                "marqueurs temporels"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-ACT-02-03",
+              "description": "Exprimer ses goûts et ses préférences et justifier son opinion en faisant des comparaisons simples et directes.",
+              "difficulty": 2,
+              "keywords": [
+                "opinion",
+                "justifier",
+                "comparer"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-ACT-02-04",
+              "description": "Organiser son propos à l'aide de connecteurs logiques et chronologiques courants.",
+              "difficulty": 3,
+              "keywords": [
+                "connecteurs",
+                "organisation",
+                "cohérence"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-ACT-02-05",
+              "description": "Rédiger une critique ou un compte rendu structuré sur un film, un livre ou un programme télévisé (niveau B1+).",
+              "difficulty": 4,
+              "keywords": [
+                "critique",
+                "compte rendu",
+                "écrit"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Interaction orale et écrite, médiation",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ANG-ACT-03-01",
+              "description": "Poser des questions, y répondre et échanger des idées et des renseignements sur des sujets familiers.",
+              "difficulty": 2,
+              "keywords": [
+                "interaction",
+                "questions",
+                "échange"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-ACT-03-02",
+              "description": "Exprimer son accord ou son désaccord de manière variée et demander des précisions ou des clarifications.",
+              "difficulty": 3,
+              "keywords": [
+                "accord",
+                "désaccord",
+                "clarification"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-ACT-03-03",
+              "description": "Utiliser les formules de politesse et d'adresse pour saluer, remercier, ouvrir et clore un échange, y compris à l'écrit.",
+              "difficulty": 1,
+              "keywords": [
+                "politesse",
+                "formules",
+                "échange"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-ACT-03-04",
+              "description": "Transmettre les informations pertinentes d'un texte informatif court et simple (médiation), y compris des informations d'ordre culturel.",
+              "difficulty": 3,
+              "keywords": [
+                "médiation",
+                "transmettre",
+                "reformuler"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-ACT-03-05",
+              "description": "Compenser un manque de lexique par une reformulation, une périphrase ou le recours à son répertoire plurilingue.",
+              "difficulty": 3,
+              "keywords": [
+                "reformulation",
+                "périphrase",
+                "stratégie"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Outils linguistiques",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Phonologie et prosodie",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ANG-OUT-01-01",
+              "description": "Respecter le rythme de la phrase et mettre le ton pour la mise en relief des mots-clés.",
+              "difficulty": 2,
+              "keywords": [
+                "rythme",
+                "accentuation",
+                "intonation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-OUT-01-02",
+              "description": "Prononcer correctement les lettres muettes, le /h/, les voyelles courtes et longues et les diphtongues.",
+              "difficulty": 2,
+              "keywords": [
+                "prononciation",
+                "diphtongues",
+                "voyelles"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-OUT-01-03",
+              "description": "Prononcer les sons /θ/ et /ð/.",
+              "difficulty": 1,
+              "keywords": [
+                "th",
+                "phonétique",
+                "prononciation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-OUT-01-04",
+              "description": "Prononcer correctement le suffixe -ate (/ɪt/ ou /eɪt/) selon le nombre de syllabes et l'accentuation.",
+              "difficulty": 3,
+              "keywords": [
+                "suffixe",
+                "accent de mot",
+                "prononciation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-OUT-01-05",
+              "description": "S'appuyer sur la reconnaissance des accents pour déterminer le contexte d'énonciation.",
+              "difficulty": 4,
+              "keywords": [
+                "accents",
+                "variétés d'anglais",
+                "écoute"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Le verbe : temps, modaux et phrasal verbs",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ANG-OUT-02-01",
+              "description": "Exprimer le passé avec le prétérit simple et le prétérit be + -ing, et le lien passé-présent avec le present perfect.",
+              "difficulty": 2,
+              "keywords": [
+                "prétérit",
+                "present perfect",
+                "passé"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-OUT-02-02",
+              "description": "Exprimer le futur (présent be + -ing, will, be going to) et le conditionnel avec would + base verbale.",
+              "difficulty": 2,
+              "keywords": [
+                "futur",
+                "will",
+                "would"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-OUT-02-03",
+              "description": "Utiliser les auxiliaires de modalité pour exprimer la possibilité, la probabilité, la capacité et l'obligation (can, may, must, be able to, have to, ought to).",
+              "difficulty": 3,
+              "keywords": [
+                "modaux",
+                "can",
+                "must"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-OUT-02-04",
+              "description": "Exprimer le souhait et le regret avec wish suivi du prétérit modal ou du past perfect.",
+              "difficulty": 4,
+              "keywords": [
+                "wish",
+                "regret",
+                "past perfect"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-OUT-02-05",
+              "description": "Utiliser un large répertoire de phrasal verbs ainsi que les réponses courtes et les tags.",
+              "difficulty": 3,
+              "keywords": [
+                "phrasal verbs",
+                "tags",
+                "réponses courtes"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Groupe nominal, pronoms et organisation de la phrase",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ANG-OUT-03-01",
+              "description": "Utiliser les quantifieurs (much, many, some, any, no, a few, a little) et les structures partitives.",
+              "difficulty": 2,
+              "keywords": [
+                "quantifieurs",
+                "much",
+                "many"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-OUT-03-02",
+              "description": "Employer une gamme variée de comparatifs et de superlatifs, y compris les formes irrégulières.",
+              "difficulty": 2,
+              "keywords": [
+                "comparatif",
+                "superlatif",
+                "irrégulier"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-OUT-03-03",
+              "description": "Construire des propositions relatives avec who, that, whose, et distinguer who/whom.",
+              "difficulty": 3,
+              "keywords": [
+                "relatives",
+                "who",
+                "whose"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-OUT-03-04",
+              "description": "Passer du discours direct au discours indirect.",
+              "difficulty": 3,
+              "keywords": [
+                "discours indirect",
+                "reported speech"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ANG-OUT-03-05",
+              "description": "Exprimer l'hypothèse, la condition, le but et l'opposition (if, in order to, so as to, whereas, however).",
+              "difficulty": 3,
+              "keywords": [
+                "condition",
+                "but",
+                "opposition"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

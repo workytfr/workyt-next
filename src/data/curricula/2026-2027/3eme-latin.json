@@ -1,0 +1,120 @@
+{
+  "version": "2026-2027",
+  "cycle": "cycle4",
+  "level": "3eme",
+  "subject": "latin",
+  "sourceReference": "Programme d'enseignement de complément de langues et cultures de l'Antiquité au cycle 4 — arrêté du 8-2-2016 (JO du 1-3-2016), NOR MENE1603855A, BO n° 11 du 17 mars 2016 ; toujours en vigueur en 2026-2027 (un projet de nouveau programme publié par le CSP en 2025 n'a pas été publié au BO). Partie « Classe de troisième » (latin) du programme, qui fixe des thèmes et une étude de la langue propres à la 3e.",
+  "themes": [
+    {
+      "name": "Culture littéraire, historique et artistique",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "De la République au principat",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-3E-LAT-CULT-01-01", "description": "Expliquer les crises et la fin de la République.", "difficulty": 3, "keywords": ["crises", "fin de la république"]},
+            {"id": "C4-3E-LAT-CULT-01-02", "description": "Présenter la naissance du principat et la figure d'Auguste.", "difficulty": 2, "keywords": ["principat", "auguste"]},
+            {"id": "C4-3E-LAT-CULT-01-03", "description": "Relier ce thème au questionnement « Agir dans la cité : individu et pouvoir ».", "difficulty": 3, "keywords": ["individu", "pouvoir"]}
+          ]
+        },
+        {
+          "name": "L'Empire romain",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-3E-LAT-CULT-02-01", "description": "Décrire l'armée romaine et les guerres de conquête.", "difficulty": 2, "keywords": ["armée romaine", "conquêtes"]},
+            {"id": "C4-3E-LAT-CULT-02-02", "description": "Expliquer la Paix romaine et la romanisation de l'empire.", "difficulty": 3, "keywords": ["pax romana", "romanisation"]},
+            {"id": "C4-3E-LAT-CULT-02-03", "description": "Présenter des figures d'empereurs.", "difficulty": 2, "keywords": ["empereurs", "empire"]}
+          ]
+        },
+        {
+          "name": "Vie familiale, sociale et intellectuelle",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-3E-LAT-CULT-03-01", "description": "Comparer la vie à la ville et la vie à la campagne.", "difficulty": 1, "keywords": ["ville", "campagne"]},
+            {"id": "C4-3E-LAT-CULT-03-02", "description": "Distinguer citoyens et non-citoyens.", "difficulty": 2, "keywords": ["citoyenneté", "société"]},
+            {"id": "C4-3E-LAT-CULT-03-03", "description": "Présenter le polythéisme et l'apparition des monothéismes.", "difficulty": 3, "keywords": ["polythéisme", "monothéismes"]},
+            {"id": "C4-3E-LAT-CULT-03-04", "description": "Expliquer les relations entre Rome et les provinces (Sicile, Gaule...).", "difficulty": 3, "keywords": ["provinces", "gaule"]}
+          ]
+        },
+        {
+          "name": "Le monde méditerranéen",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-3E-LAT-CULT-04-01", "description": "Montrer les échanges et influences entre Rome et la Grèce.", "difficulty": 3, "keywords": ["rome", "grèce", "échanges"]},
+            {"id": "C4-3E-LAT-CULT-04-02", "description": "Présenter les pratiques de l'argumentation dans la Grèce et la Rome antiques.", "difficulty": 3, "keywords": ["argumentation", "rhétorique"]},
+            {"id": "C4-3E-LAT-CULT-04-03", "description": "Retracer la transmission culturelle de la Grèce à Rome, puis de l'Antiquité au Moyen Âge et à la Renaissance.", "difficulty": 3, "keywords": ["transmission", "renaissance"]}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lire, comprendre, traduire",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Traduire et interpréter",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-3E-LAT-LECT-01-01", "description": "Comprendre globalement un texte authentique simple.", "difficulty": 2, "keywords": ["compréhension", "texte authentique"]},
+            {"id": "C4-3E-LAT-LECT-01-02", "description": "Traduire individuellement et de façon aboutie un texte authentique court et accessible.", "difficulty": 4, "keywords": ["traduction", "version"]},
+            {"id": "C4-3E-LAT-LECT-01-03", "description": "Proposer une traduction et justifier ses choix, puis la reprendre en tenant compte des annotations.", "difficulty": 3, "keywords": ["traduction", "justifier"]},
+            {"id": "C4-3E-LAT-LECT-01-04", "description": "Situer un texte dans son contexte historique et culturel et l'interpréter avec quelques outils d'analyse simples.", "difficulty": 3, "keywords": ["contexte", "interprétation"]}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Étude de la langue",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Morphologie nominale",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-3E-LAT-LANG-01-01", "description": "Observer et comprendre les 4e et 5e déclinaisons et la déclinaison des noms de nombre.", "difficulty": 3, "keywords": ["4e déclinaison", "5e déclinaison", "nombres"]},
+            {"id": "C4-3E-LAT-LANG-01-02", "description": "Décliner le pronom relatif.", "difficulty": 3, "keywords": ["pronom relatif", "qui quae quod"]},
+            {"id": "C4-3E-LAT-LANG-01-03", "description": "Décliner le pronom personnel réfléchi de 3e personne et les pronoms-adjectifs indéfinis.", "difficulty": 3, "keywords": ["pronom réfléchi", "indéfinis"]},
+            {"id": "C4-3E-LAT-LANG-01-04", "description": "Reconnaître les formes du degré de l'adverbe.", "difficulty": 2, "keywords": ["adverbe", "comparatif"]}
+          ]
+        },
+        {
+          "name": "Morphologie verbale",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-3E-LAT-LANG-02-01", "description": "Conjuguer le subjonctif présent, imparfait et plus-que-parfait à l'actif.", "difficulty": 4, "keywords": ["subjonctif", "conjugaison"]},
+            {"id": "C4-3E-LAT-LANG-02-02", "description": "Conjuguer les verbes eo, fio, fero, volo, nolo, malo.", "difficulty": 3, "keywords": ["verbes irréguliers", "volo"]},
+            {"id": "C4-3E-LAT-LANG-02-03", "description": "Reconnaître l'indicatif passif et déponent à la 3e personne du singulier et du pluriel.", "difficulty": 3, "keywords": ["passif", "déponent"]},
+            {"id": "C4-3E-LAT-LANG-02-04", "description": "Observer la formation du gérondif et de l'adjectif verbal.", "difficulty": 4, "keywords": ["gérondif", "adjectif verbal"]}
+          ]
+        },
+        {
+          "name": "Syntaxe de la phrase complexe",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-3E-LAT-LANG-03-01", "description": "Comprendre la construction des propositions relatives.", "difficulty": 3, "keywords": ["proposition relative", "syntaxe"]},
+            {"id": "C4-3E-LAT-LANG-03-02", "description": "Construire et traduire l'ablatif absolu.", "difficulty": 4, "keywords": ["ablatif absolu", "participe"]},
+            {"id": "C4-3E-LAT-LANG-03-03", "description": "Identifier les propositions au subjonctif exprimant la défense, la condition, le souhait, le temps, la cause, le but et la conséquence.", "difficulty": 4, "keywords": ["subjonctif", "subordonnées", "but"]},
+            {"id": "C4-3E-LAT-LANG-03-04", "description": "Mémoriser les principales particules de liaison.", "difficulty": 2, "keywords": ["particules de liaison", "connecteurs"]}
+          ]
+        }
+      ]
+    }
+  ]
+}

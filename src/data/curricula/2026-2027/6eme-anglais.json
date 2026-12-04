@@ -1,0 +1,653 @@
+{
+  "version": "2026-2027",
+  "cycle": "cycle3",
+  "level": "6eme",
+  "subject": "anglais",
+  "sourceReference": "Programme d'anglais pour les classes de collège (annexe 3), arrêté du 5 mai 2025, BO n°22 du 29 mai 2025, applicable en 6e depuis la rentrée 2025 ; niveaux visés en fin de 6e : A1 (LVB) et A1+ (LVA).",
+  "themes": [
+    {
+      "name": "Repères culturels",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Axe 1. Personnes et personnages",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-ANG-CULT-01-01",
+              "description": "Se présenter et présenter sa famille (nom, âge, nationalité, lieu de vie) avec des phrases simples.",
+              "difficulty": 1,
+              "keywords": [
+                "se présenter",
+                "famille",
+                "nationalités"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-CULT-01-02",
+              "description": "Décrire l'apparence physique et le caractère d'une personne ou d'un personnage.",
+              "difficulty": 2,
+              "keywords": [
+                "apparence",
+                "caractère",
+                "adjectifs"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-CULT-01-03",
+              "description": "Utiliser le lexique de la famille, des vêtements, du corps humain et des métiers.",
+              "difficulty": 1,
+              "keywords": [
+                "famille",
+                "vêtements",
+                "corps humain"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-CULT-01-04",
+              "description": "Découvrir des personnes et personnages emblématiques du monde anglophone (familles fictives et réelles, journal intime, animaux des fictions).",
+              "difficulty": 2,
+              "keywords": [
+                "personnages",
+                "monde anglophone",
+                "culture"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 2. Le quotidien : vivre, jouer, apprendre",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-ANG-CULT-02-01",
+              "description": "Décrire ses habitudes quotidiennes (to wake up, to have breakfast, to go to school, etc.).",
+              "difficulty": 1,
+              "keywords": [
+                "quotidien",
+                "habitudes",
+                "routine"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-CULT-02-02",
+              "description": "Parler de l'école et de son emploi du temps et dire l'heure (heures entières, demi-heures, quarts d'heure).",
+              "difficulty": 2,
+              "keywords": [
+                "école",
+                "heure",
+                "emploi du temps"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-CULT-02-03",
+              "description": "Parler de ses loisirs et de sports populaires des pays anglophones en exprimant ses goûts.",
+              "difficulty": 1,
+              "keywords": [
+                "loisirs",
+                "sports",
+                "goûts"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-CULT-02-04",
+              "description": "Décrire son logement et ses pièces (house, flat, bedroom, kitchen, etc.).",
+              "difficulty": 1,
+              "keywords": [
+                "maison",
+                "logement",
+                "pièces"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-CULT-02-05",
+              "description": "Comparer le quotidien des jeunes anglophones (école, loisirs, vacances) avec celui des jeunes en France.",
+              "difficulty": 2,
+              "keywords": [
+                "comparaison",
+                "culture",
+                "jeunes"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 3. Pays et paysages",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-ANG-CULT-03-01",
+              "description": "Situer quelques pays du monde anglophone et nommer leurs habitants (British, Irish, Scottish, American, Kenyan, etc.).",
+              "difficulty": 1,
+              "keywords": [
+                "pays anglophones",
+                "nationalités",
+                "géographie"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-CULT-03-02",
+              "description": "Décrire un paysage avec le lexique des zones géographiques (island, coast, mountains, river, etc.).",
+              "difficulty": 2,
+              "keywords": [
+                "paysages",
+                "géographie",
+                "nature"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-CULT-03-03",
+              "description": "Nommer des animaux domestiques et sauvages et les situer dans leur milieu.",
+              "difficulty": 1,
+              "keywords": [
+                "animaux",
+                "faune",
+                "milieu"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-CULT-03-04",
+              "description": "Découvrir des espaces emblématiques du monde anglophone (Mississippi, Highlands d'Écosse, parcs nationaux du Kenya).",
+              "difficulty": 2,
+              "keywords": [
+                "mississippi",
+                "highlands",
+                "kenya"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 4. Imaginaire, contes et légendes",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-ANG-CULT-04-01",
+              "description": "Comprendre et raconter brièvement les éléments saillants d'un conte ou d'une légende étudiés en classe.",
+              "difficulty": 2,
+              "keywords": [
+                "contes",
+                "légendes",
+                "raconter"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-CULT-04-02",
+              "description": "Utiliser le lexique des contes (fairy tale, witch, dragon, wizard, once upon a time, etc.).",
+              "difficulty": 1,
+              "keywords": [
+                "fairy tale",
+                "magic",
+                "lexique"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-CULT-04-03",
+              "description": "Découvrir des figures de l'imaginaire anglophone (dragon, mythes irlandais, sorciers et magiciens, univers du Dr. Seuss).",
+              "difficulty": 2,
+              "keywords": [
+                "irlande",
+                "dragon",
+                "dr seuss"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-CULT-04-04",
+              "description": "Formuler simplement des hypothèses à l'aide de marqueurs comme maybe, probably ou I think.",
+              "difficulty": 3,
+              "keywords": [
+                "hypothèses",
+                "maybe",
+                "probably"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 5. Arts et expression des sentiments",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-ANG-CULT-05-01",
+              "description": "Exprimer des émotions et sentiments de base (happy, sad, scared, disappointed, etc.).",
+              "difficulty": 1,
+              "keywords": [
+                "émotions",
+                "sentiments",
+                "adjectifs"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-CULT-05-02",
+              "description": "Donner un avis simple sur une œuvre (tableau, musique) avec quelques adjectifs.",
+              "difficulty": 2,
+              "keywords": [
+                "avis",
+                "œuvre",
+                "art"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-CULT-05-03",
+              "description": "Découvrir les fêtes calendaires du monde anglophone (Thanksgiving, Christmas, Saint Patrick's Day, etc.) et leur imagerie.",
+              "difficulty": 1,
+              "keywords": [
+                "fêtes",
+                "christmas",
+                "thanksgiving"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-CULT-05-04",
+              "description": "Percevoir la musicalité de la langue anglaise à travers des chansons et des jeux sur les mots.",
+              "difficulty": 2,
+              "keywords": [
+                "musique",
+                "chansons",
+                "musicalité"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Activités langagières",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Compréhension de l'oral et de l'écrit",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-ANG-ACT-01-01",
+              "description": "Comprendre et suivre des consignes et des instructions habituelles de la classe.",
+              "difficulty": 1,
+              "keywords": [
+                "consignes",
+                "compréhension orale",
+                "classe"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-ACT-01-02",
+              "description": "Repérer des mots clés et des informations simples dans un document audio ou vidéo court, au débit lent.",
+              "difficulty": 2,
+              "keywords": [
+                "mots clés",
+                "écoute",
+                "document audio"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-ACT-01-03",
+              "description": "S'appuyer sur les indices visuels et sonores, le titre et les mots transparents pour comprendre un document.",
+              "difficulty": 2,
+              "keywords": [
+                "mots transparents",
+                "indices",
+                "stratégies"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-ACT-01-04",
+              "description": "Identifier le type d'un texte écrit (bande dessinée, carte postale, publicité, article) grâce à sa mise en page.",
+              "difficulty": 2,
+              "keywords": [
+                "types de textes",
+                "compréhension écrite",
+                "mise en page"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Expression orale et écrite",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-ANG-ACT-02-01",
+              "description": "Décrire brièvement des personnes, des lieux et des objets de son environnement familier.",
+              "difficulty": 2,
+              "keywords": [
+                "décrire",
+                "expression orale",
+                "environnement familier"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-ACT-02-02",
+              "description": "Raconter brièvement des évènements ou une histoire découverte en classe à l'aide d'images ou d'un modèle.",
+              "difficulty": 3,
+              "keywords": [
+                "raconter",
+                "récit",
+                "expression écrite"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-ACT-02-03",
+              "description": "Exprimer simplement ses goûts, ses préférences et ses souhaits (I like, I'd like, I want).",
+              "difficulty": 1,
+              "keywords": [
+                "goûts",
+                "souhaits",
+                "préférences"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-ACT-02-04",
+              "description": "Organiser un court propos avec des connecteurs simples (and, but, or, first, then, because, so).",
+              "difficulty": 3,
+              "keywords": [
+                "connecteurs",
+                "organisation",
+                "propos"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-ACT-02-05",
+              "description": "Lire de manière expressive un texte bref préparé en respectant prononciation et intonation.",
+              "difficulty": 2,
+              "keywords": [
+                "lecture expressive",
+                "prononciation",
+                "intonation"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Interaction orale et écrite, médiation",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-ANG-ACT-03-01",
+              "description": "Poser des questions simples et y répondre sur des sujets familiers (What's your name? Where do you live?).",
+              "difficulty": 1,
+              "keywords": [
+                "questions",
+                "interaction",
+                "sujets familiers"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-ACT-03-02",
+              "description": "Utiliser des formules de politesse pour saluer, prendre congé, remercier et s'excuser, y compris à l'écrit.",
+              "difficulty": 1,
+              "keywords": [
+                "politesse",
+                "salutations",
+                "courrier"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-ACT-03-03",
+              "description": "Demander de l'aide, de répéter ou de clarifier, et épeler des mots.",
+              "difficulty": 1,
+              "keywords": [
+                "demander de l'aide",
+                "épeler",
+                "clarifier"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-ACT-03-04",
+              "description": "Exprimer son accord ou son désaccord et demander une autorisation (Can I…?).",
+              "difficulty": 2,
+              "keywords": [
+                "accord",
+                "désaccord",
+                "autorisation"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-ACT-03-05",
+              "description": "Transmettre les informations essentielles d'un prospectus ou d'une invitation (lieu, horaire, prix).",
+              "difficulty": 3,
+              "keywords": [
+                "médiation",
+                "informations",
+                "invitation"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Outils linguistiques",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Phonologie et prosodie",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-ANG-OUT-01-01",
+              "description": "Prononcer correctement le -s de la 3e personne du singulier, du pluriel et du génitif.",
+              "difficulty": 2,
+              "keywords": [
+                "prononciation",
+                "3e personne",
+                "pluriel"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-OUT-01-02",
+              "description": "Placer l'accent sur les mots de plusieurs syllabes (favourite, beautiful).",
+              "difficulty": 2,
+              "keywords": [
+                "accentuation",
+                "syllabes",
+                "prononciation"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-OUT-01-03",
+              "description": "Reconnaître les consonnes muettes et les diphtongues.",
+              "difficulty": 3,
+              "keywords": [
+                "diphtongues",
+                "consonnes muettes",
+                "phonologie"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-OUT-01-04",
+              "description": "Utiliser l'intonation adaptée aux énoncés affirmatifs et interrogatifs.",
+              "difficulty": 2,
+              "keywords": [
+                "intonation",
+                "questions",
+                "phonologie"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Le verbe : premières conjugaisons",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-ANG-OUT-02-01",
+              "description": "Conjuguer au présent simple les verbes les plus courants ainsi que les auxiliaires be et have.",
+              "difficulty": 1,
+              "keywords": [
+                "présent simple",
+                "be",
+                "have"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-OUT-02-02",
+              "description": "Appliquer la marque de la 3e personne du singulier au présent simple, à la forme affirmative et négative.",
+              "difficulty": 2,
+              "keywords": [
+                "3e personne",
+                "présent simple",
+                "négation"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-OUT-02-03",
+              "description": "Utiliser les auxiliaires de modalité can/can't et must/mustn't ainsi que l'impératif.",
+              "difficulty": 2,
+              "keywords": [
+                "can",
+                "must",
+                "impératif"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-OUT-02-04",
+              "description": "Reconnaître le présent be + -ing et quelques prétérits courants (was/were, went, played).",
+              "difficulty": 3,
+              "keywords": [
+                "be + ing",
+                "prétérit",
+                "temps"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-OUT-02-05",
+              "description": "Exprimer une intention sous forme lexicalisée (I want to, I would like to).",
+              "difficulty": 2,
+              "keywords": [
+                "intention",
+                "would like",
+                "want"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Le nom, le groupe nominal et les pronoms",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-ANG-OUT-03-01",
+              "description": "Utiliser les articles a, the, Ø et les déterminants démonstratifs this/these, that/those.",
+              "difficulty": 1,
+              "keywords": [
+                "articles",
+                "démonstratifs",
+                "groupe nominal"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-OUT-03-02",
+              "description": "Placer l'adjectif épithète avant le nom et appliquer les règles d'accord élémentaires (there is/there are, pluriels irréguliers).",
+              "difficulty": 2,
+              "keywords": [
+                "adjectif",
+                "pluriel",
+                "there is"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-OUT-03-03",
+              "description": "Utiliser les déterminants possessifs et le génitif ('s).",
+              "difficulty": 2,
+              "keywords": [
+                "possessifs",
+                "génitif",
+                "appartenance"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-OUT-03-04",
+              "description": "Utiliser les pronoms personnels sujets et compléments et reconnaître les pronoms possessifs.",
+              "difficulty": 2,
+              "keywords": [
+                "pronoms personnels",
+                "pronoms possessifs",
+                "pronoms"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La phrase et les repères dans le temps et l'espace",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-ANG-OUT-04-01",
+              "description": "Former des phrases simples affirmatives, négatives et interrogatives.",
+              "difficulty": 2,
+              "keywords": [
+                "phrase",
+                "négation",
+                "question"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-OUT-04-02",
+              "description": "Reconnaître et utiliser les mots interrogatifs usuels (who, what, where, when, why, how).",
+              "difficulty": 1,
+              "keywords": [
+                "mots interrogatifs",
+                "questions",
+                "wh-"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-OUT-04-03",
+              "description": "Situer dans le temps avec des marqueurs temporels et exprimer la date (ordinaux, années).",
+              "difficulty": 2,
+              "keywords": [
+                "dates",
+                "marqueurs temporels",
+                "ordinaux"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-OUT-04-04",
+              "description": "Situer dans l'espace avec des prépositions de lieu (on, in, under, between, in front of, etc.).",
+              "difficulty": 1,
+              "keywords": [
+                "prépositions",
+                "lieu",
+                "espace"
+              ]
+            },
+            {
+              "id": "C3-6E-ANG-OUT-04-05",
+              "description": "Compter jusqu'à 100 et utiliser quelques nombres ordinaux.",
+              "difficulty": 1,
+              "keywords": [
+                "nombres",
+                "compter",
+                "ordinaux"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

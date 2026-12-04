@@ -1,0 +1,637 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "2nde",
+  "subject": "snt",
+  "sourceReference": "Programme de sciences numériques et technologie de seconde générale et technologique (annexe), arrêté du 17 janvier 2019, BO spécial n° 1 du 22 janvier 2019 (NOR MENE1901641A), en vigueur depuis la rentrée 2019 et toujours applicable en 2026-2027 (programme rénové intégrant l'IA prévu pour la rentrée 2027, saisine du CSP du 20 juillet 2026).",
+  "themes": [
+    {
+      "name": "Notions transversales de programmation",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Programmer en Python : variables, conditions, boucles et fonctions",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-SNT-PROG-01-01",
+              "description": "Utiliser des affectations et des variables dans un programme Python.",
+              "difficulty": 1,
+              "keywords": [
+                "python",
+                "variable",
+                "affectation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-PROG-01-02",
+              "description": "Écrire une séquence d'instructions comportant des instructions conditionnelles.",
+              "difficulty": 2,
+              "keywords": [
+                "python",
+                "condition",
+                "séquence"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-PROG-01-03",
+              "description": "Écrire des boucles bornées et non bornées.",
+              "difficulty": 2,
+              "keywords": [
+                "python",
+                "boucle",
+                "for",
+                "while"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-PROG-01-04",
+              "description": "Définir et appeler des fonctions.",
+              "difficulty": 3,
+              "keywords": [
+                "python",
+                "fonction",
+                "appel"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-PROG-01-05",
+              "description": "Écrire et développer des programmes pour répondre à des problèmes et modéliser des phénomènes physiques, économiques et sociaux.",
+              "difficulty": 4,
+              "keywords": [
+                "programmation",
+                "modélisation",
+                "problème"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Internet",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Internet : protocoles TCP/IP, DNS et réseaux",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-SNT-INT-01-01",
+              "description": "Distinguer le rôle des protocoles IP et TCP.",
+              "difficulty": 2,
+              "keywords": [
+                "tcp",
+                "ip",
+                "protocole"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-INT-01-02",
+              "description": "Caractériser les principes du routage des paquets et ses limites, et distinguer la fiabilité de transmission de l'absence de garantie temporelle.",
+              "difficulty": 3,
+              "keywords": [
+                "routage",
+                "paquet",
+                "fiabilité"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-INT-01-03",
+              "description": "Retrouver, sur des exemples réels, une adresse IP à partir d'une adresse symbolique et inversement (serveurs DNS).",
+              "difficulty": 2,
+              "keywords": [
+                "dns",
+                "adresse ip",
+                "nom de domaine"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-INT-01-04",
+              "description": "Décrire l'intérêt des réseaux pair-à-pair ainsi que les usages illicites qu'on peut en faire.",
+              "difficulty": 2,
+              "keywords": [
+                "pair-à-pair",
+                "réseau",
+                "usage illicite"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-INT-01-05",
+              "description": "Caractériser quelques types de réseaux physiques (filaires ou non, rapides ou lents) et l'ordre de grandeur du trafic de données sur internet.",
+              "difficulty": 2,
+              "keywords": [
+                "réseau physique",
+                "trafic",
+                "débit"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Le Web",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Le Web : HTML, CSS, URL et HTTP",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-SNT-WEB-01-01",
+              "description": "Connaître les étapes du développement du Web.",
+              "difficulty": 1,
+              "keywords": [
+                "histoire du web",
+                "repères historiques"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-WEB-01-02",
+              "description": "Distinguer le contenu d'une page (HTML) de son style de présentation (CSS), puis étudier et modifier une page HTML simple contenant des liens hypertextes.",
+              "difficulty": 2,
+              "keywords": [
+                "html",
+                "css",
+                "hypertexte"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-WEB-01-03",
+              "description": "Décomposer l'URL d'une page et reconnaître les pages sécurisées.",
+              "difficulty": 2,
+              "keywords": [
+                "url",
+                "https",
+                "page sécurisée"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-WEB-01-04",
+              "description": "Décomposer le contenu d'une requête HTTP et identifier les paramètres passés.",
+              "difficulty": 3,
+              "keywords": [
+                "http",
+                "requête",
+                "paramètre"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-WEB-01-05",
+              "description": "Inspecter le code d'une page hébergée par un serveur et distinguer ce qui est exécuté par le client et par le serveur.",
+              "difficulty": 3,
+              "keywords": [
+                "client",
+                "serveur",
+                "modèle client-serveur"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Moteurs de recherche, droit d'auteur et sécurité du navigateur",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-SNT-WEB-02-01",
+              "description": "Connaître certaines notions juridiques liées au Web : licence, droit d'auteur, droit d'usage, valeur d'un bien.",
+              "difficulty": 2,
+              "keywords": [
+                "droit d'auteur",
+                "licence",
+                "droit d'usage"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-WEB-02-02",
+              "description": "Mener une analyse critique des résultats fournis par un moteur de recherche.",
+              "difficulty": 3,
+              "keywords": [
+                "moteur de recherche",
+                "classement",
+                "esprit critique"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-WEB-02-03",
+              "description": "Comprendre les enjeux de la publication d'informations sur le Web.",
+              "difficulty": 2,
+              "keywords": [
+                "publication",
+                "information",
+                "web"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-WEB-02-04",
+              "description": "Maîtriser les réglages d'un navigateur concernant les cookies, la sécurité et la confidentialité, et sécuriser sa navigation en ligne.",
+              "difficulty": 2,
+              "keywords": [
+                "cookies",
+                "navigateur",
+                "confidentialité"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Les réseaux sociaux",
+      "order": 4,
+      "chapters": [
+        {
+          "name": "Réseaux sociaux : identité numérique et modèle économique",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-SNT-RS-01-01",
+              "description": "Connaître les principaux concepts liés à l'usage des réseaux sociaux : identité numérique, e-réputation, identification, authentification.",
+              "difficulty": 1,
+              "keywords": [
+                "identité numérique",
+                "e-réputation",
+                "authentification"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-RS-01-02",
+              "description": "Distinguer plusieurs réseaux sociaux selon leurs caractéristiques, y compris un ordre de grandeur de leurs nombres d'abonnés.",
+              "difficulty": 1,
+              "keywords": [
+                "réseau social",
+                "abonnés",
+                "comparaison"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-RS-01-03",
+              "description": "Paramétrer des abonnements pour assurer la confidentialité de données personnelles.",
+              "difficulty": 2,
+              "keywords": [
+                "paramétrage",
+                "confidentialité",
+                "abonnement"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-RS-01-04",
+              "description": "Identifier les sources de revenus des entreprises de réseautage social.",
+              "difficulty": 2,
+              "keywords": [
+                "modèle économique",
+                "publicité",
+                "gratuité"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Réseaux sociaux : graphes, petit monde et cyberviolence",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-SNT-RS-02-01",
+              "description": "Déterminer le rayon, le diamètre et le centre d'un graphe simple.",
+              "difficulty": 3,
+              "keywords": [
+                "graphe",
+                "rayon",
+                "diamètre",
+                "centre"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-RS-02-02",
+              "description": "Décrire, à partir de la notion de « petit monde » et de l'expérience de Milgram, comment l'information présentée par les réseaux sociaux est conditionnée par le choix préalable de ses amis.",
+              "difficulty": 3,
+              "keywords": [
+                "petit monde",
+                "milgram",
+                "bulle"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-RS-02-03",
+              "description": "Connaître les dispositions de l'article 222-33-2-2 du code pénal sur le harcèlement.",
+              "difficulty": 2,
+              "keywords": [
+                "harcèlement",
+                "code pénal",
+                "loi"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-RS-02-04",
+              "description": "Connaître les différentes formes de cyberviolence (harcèlement, discrimination, sexting...) et les ressources disponibles pour lutter contre elle.",
+              "difficulty": 1,
+              "keywords": [
+                "cyberviolence",
+                "harcèlement",
+                "prévention"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Les données structurées et leur traitement",
+      "order": 5,
+      "chapters": [
+        {
+          "name": "Données personnelles et RGPD",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-SNT-DON-01-01",
+              "description": "Définir une donnée personnelle.",
+              "difficulty": 1,
+              "keywords": [
+                "donnée personnelle",
+                "définition",
+                "vie privée"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-DON-01-02",
+              "description": "Expliquer les enjeux de l'exploitation des données personnelles (marché de la donnée, surveillance) et le rôle du règlement général sur la protection des données (RGPD).",
+              "difficulty": 2,
+              "keywords": [
+                "rgpd",
+                "données personnelles",
+                "protection"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-DON-01-03",
+              "description": "Retrouver les métadonnées d'un fichier personnel et repérer celles collectées par un dispositif et celles renseignées par l'utilisateur.",
+              "difficulty": 2,
+              "keywords": [
+                "métadonnées",
+                "fichier",
+                "traces"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-DON-01-04",
+              "description": "Comparer les politiques des moteurs de recherche quant à la conservation des informations sur les utilisateurs.",
+              "difficulty": 3,
+              "keywords": [
+                "moteur de recherche",
+                "conservation",
+                "données"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Données structurées : tables, CSV et cloud",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-SNT-DON-02-01",
+              "description": "Identifier les principaux formats et représentations de données, les descripteurs d'un objet, et distinguer la valeur d'une donnée de son descripteur.",
+              "difficulty": 2,
+              "keywords": [
+                "descripteur",
+                "format",
+                "csv"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-DON-02-02",
+              "description": "Utiliser un site de données ouvertes pour sélectionner et récupérer des données.",
+              "difficulty": 2,
+              "keywords": [
+                "open data",
+                "données ouvertes",
+                "csv"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-DON-02-03",
+              "description": "Réaliser des opérations de recherche, filtre, tri ou calcul sur une ou plusieurs tables.",
+              "difficulty": 3,
+              "keywords": [
+                "table",
+                "tri",
+                "filtre",
+                "tableur"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-DON-02-04",
+              "description": "Utiliser un support de stockage dans le nuage, partager des fichiers et paramétrer des modes de synchronisation.",
+              "difficulty": 1,
+              "keywords": [
+                "cloud",
+                "stockage",
+                "synchronisation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-DON-02-05",
+              "description": "Identifier les principales causes de la consommation énergétique des centres de données ainsi que leur ordre de grandeur.",
+              "difficulty": 2,
+              "keywords": [
+                "datacenter",
+                "énergie",
+                "consommation"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Localisation, cartographie et mobilité",
+      "order": 6,
+      "chapters": [
+        {
+          "name": "Géolocalisation, cartes numériques et itinéraires",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-SNT-LOC-01-01",
+              "description": "Décrire le principe de fonctionnement de la géolocalisation (GPS, Galileo).",
+              "difficulty": 2,
+              "keywords": [
+                "gps",
+                "galileo",
+                "géolocalisation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-LOC-01-02",
+              "description": "Identifier les différentes couches d'information de GeoPortail pour extraire différents types de données et contribuer à OpenStreetMap de façon collaborative.",
+              "difficulty": 2,
+              "keywords": [
+                "geoportail",
+                "openstreetmap",
+                "carte numérique"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-LOC-01-03",
+              "description": "Décoder une trame NMEA pour trouver des coordonnées géographiques.",
+              "difficulty": 3,
+              "keywords": [
+                "nmea",
+                "trame",
+                "coordonnées"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-LOC-01-04",
+              "description": "Utiliser un logiciel pour calculer un itinéraire et représenter un calcul d'itinéraire comme un problème sur un graphe.",
+              "difficulty": 3,
+              "keywords": [
+                "itinéraire",
+                "graphe",
+                "calcul"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-LOC-01-05",
+              "description": "Régler les paramètres de confidentialité d'un téléphone pour partager ou non sa position.",
+              "difficulty": 1,
+              "keywords": [
+                "confidentialité",
+                "position",
+                "téléphone"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Informatique embarquée et objets connectés",
+      "order": 7,
+      "chapters": [
+        {
+          "name": "Objets connectés : capteurs, actionneurs et IHM",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-SNT-EMB-01-01",
+              "description": "Identifier des algorithmes de contrôle des comportements physiques à travers les données des capteurs, l'IHM et les actions des actionneurs dans des systèmes courants.",
+              "difficulty": 3,
+              "keywords": [
+                "capteur",
+                "actionneur",
+                "système embarqué"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-EMB-01-02",
+              "description": "Réaliser une interface homme-machine (IHM) simple d'un objet connecté.",
+              "difficulty": 3,
+              "keywords": [
+                "ihm",
+                "objet connecté",
+                "interface"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-EMB-01-03",
+              "description": "Écrire des programmes simples d'acquisition de données d'un capteur ou de commande d'un actionneur.",
+              "difficulty": 3,
+              "keywords": [
+                "programmation",
+                "capteur",
+                "actionneur"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-EMB-01-04",
+              "description": "Utiliser un tableau de correspondance entre caractères envoyés ou reçus et commandes physiques.",
+              "difficulty": 2,
+              "keywords": [
+                "commande",
+                "correspondance",
+                "robot"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "La photographie numérique",
+      "order": 8,
+      "chapters": [
+        {
+          "name": "Photographie numérique : pixels, EXIF et traitement d'image",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-SNT-PHO-01-01",
+              "description": "Distinguer les photosites du capteur et les pixels de l'image en comparant les résolutions du capteur et de l'image selon les réglages de l'appareil.",
+              "difficulty": 2,
+              "keywords": [
+                "pixel",
+                "photosite",
+                "résolution"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-PHO-01-02",
+              "description": "Retrouver les métadonnées EXIF d'une photographie.",
+              "difficulty": 1,
+              "keywords": [
+                "exif",
+                "métadonnées",
+                "photo"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-PHO-01-03",
+              "description": "Traiter par programme une image pour la transformer en agissant sur les trois composantes de ses pixels.",
+              "difficulty": 3,
+              "keywords": [
+                "traitement d'image",
+                "rvb",
+                "python"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SNT-PHO-01-04",
+              "description": "Expliciter des algorithmes associés à la prise de vue et identifier les étapes de la construction de l'image finale.",
+              "difficulty": 3,
+              "keywords": [
+                "algorithme",
+                "prise de vue",
+                "image"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,665 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "terminale",
+  "subject": "enseignement-scientifique",
+  "sourceReference": "Programme d'enseignement scientifique de terminale générale — arrêté du 19-7-2019 (BO spécial n° 8 du 25 juillet 2019), annexe remplacée par l'arrêté du 30-5-2023 (JO du 17-6-2023), NOR MENE2312807A, BO n° 25 du 22 juin 2023 ; en application depuis la rentrée 2024-2025 et toujours en vigueur en 2026-2027.",
+  "themes": [
+    {
+      "name": "Science, climat et société",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "L'atmosphère terrestre et la vie",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-ES-CLI-01-01",
+              "description": "Analyser des données sur l'évolution de la composition de l'atmosphère au cours des temps géologiques (atmosphère primitive de N2, CO2 et H2O ; actuelle d'environ 78 % de N2 et 21 % de O2).",
+              "difficulty": 2,
+              "keywords": [
+                "atmosphère",
+                "composition",
+                "temps géologiques"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-CLI-01-02",
+              "description": "Déterminer l'état physique de l'eau pour une température et une pression données à partir de son diagramme d'état.",
+              "difficulty": 2,
+              "keywords": [
+                "diagramme d'état",
+                "eau",
+                "pression"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-CLI-01-03",
+              "description": "Mettre en relation la production de dioxygène par les bactéries photosynthétiques avec des indices géologiques et avec l'évolution de la biodiversité.",
+              "difficulty": 3,
+              "keywords": [
+                "dioxygène",
+                "photosynthèse",
+                "indices géologiques"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-CLI-01-04",
+              "description": "Expliquer la formation de l'ozone stratosphérique et son rôle protecteur en mettant en relation les spectres d'absorption de l'ozone et de l'ADN dans l'ultraviolet.",
+              "difficulty": 3,
+              "keywords": [
+                "ozone",
+                "ultraviolet",
+                "spectre d'absorption"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La complexité du système climatique",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-ES-CLI-02-01",
+              "description": "Distinguer sur un document des données relevant du climat et de la météorologie.",
+              "difficulty": 1,
+              "keywords": [
+                "climat",
+                "météorologie",
+                "échelles de temps"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-CLI-02-02",
+              "description": "Identifier des tendances d'évolution de la température sur plusieurs échelles de temps et des indices de variations climatiques passées (pollens, glaciers).",
+              "difficulty": 2,
+              "keywords": [
+                "température",
+                "paléoclimat",
+                "tendances"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-CLI-02-03",
+              "description": "Déterminer la capacité d'un gaz à influencer l'effet de serre à partir de son spectre d'absorption et de son abondance.",
+              "difficulty": 3,
+              "keywords": [
+                "effet de serre",
+                "gaz à effet de serre",
+                "spectre"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-CLI-02-04",
+              "description": "Analyser la variation de la teneur atmosphérique en CO2 et de la température moyenne et interpréter l'évolution d'indicateurs climatiques (niveau des océans, glaciers, événements extrêmes).",
+              "difficulty": 3,
+              "keywords": [
+                "dioxyde de carbone",
+                "réchauffement",
+                "indicateurs"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-CLI-02-05",
+              "description": "Identifier les relations de causalité et les rétroactions positives (vapeur d'eau, albédo, permafrost) ou négatives (puits de carbone) qui agissent sur le système climatique.",
+              "difficulty": 4,
+              "keywords": [
+                "rétroaction",
+                "albédo",
+                "permafrost"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-CLI-02-06",
+              "description": "Expliquer la différence d'incidence entre la fusion des glaces continentales et celle des glaces de mer, et estimer la variation du volume de l'océan associée à une variation de température.",
+              "difficulty": 4,
+              "keywords": [
+                "niveau des océans",
+                "dilatation thermique",
+                "glaces"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Le climat du futur",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-ES-CLI-03-01",
+              "description": "Décrire sur quoi reposent les modèles climatiques et comment ils sont évalués par comparaison avec les observations et les paléoclimats.",
+              "difficulty": 3,
+              "keywords": [
+                "modèle climatique",
+                "simulation",
+                "validation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-CLI-03-02",
+              "description": "Mettre en évidence le rôle des différents paramètres de l'évolution climatique à l'aide d'un logiciel de simulation ou de graphiques.",
+              "difficulty": 3,
+              "keywords": [
+                "paramètres",
+                "logiciel",
+                "graphiques"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-CLI-03-03",
+              "description": "Exploiter les résultats d'un modèle climatique pour justifier que certaines corrélations, comme celle entre activités humaines et réchauffement, sont des liens de cause à effet.",
+              "difficulty": 4,
+              "keywords": [
+                "corrélation",
+                "causalité",
+                "origine anthropique"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-CLI-03-04",
+              "description": "Présenter les projections des modèles pour le XXIe siècle : hausse de 1,5 à 5 °C, élévation du niveau des océans, événements extrêmes, acidification et incidences sur les écosystèmes.",
+              "difficulty": 2,
+              "keywords": [
+                "projections",
+                "scénarios",
+                "acidification"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Le futur des énergies",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Deux siècles d'énergie électrique",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-ES-ENE-01-01",
+              "description": "Reconnaître les éléments principaux d'un alternateur dans un schéma et relier la vitesse de rotation du rotor à la fréquence du courant.",
+              "difficulty": 2,
+              "keywords": [
+                "alternateur",
+                "induction",
+                "fréquence"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-ENE-01-02",
+              "description": "Définir le rendement d'un alternateur et citer un phénomène susceptible de l'influencer.",
+              "difficulty": 2,
+              "keywords": [
+                "rendement",
+                "alternateur",
+                "conversion"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-ENE-01-03",
+              "description": "Comparer le spectre d'absorption d'un matériau semi-conducteur et le spectre solaire pour discuter de son utilisation dans un capteur photovoltaïque.",
+              "difficulty": 4,
+              "keywords": [
+                "semi-conducteur",
+                "photovoltaïque",
+                "spectre solaire"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-ENE-01-04",
+              "description": "Argumenter autour de la mise en place d'une installation photovoltaïque domestique ou industrielle.",
+              "difficulty": 3,
+              "keywords": [
+                "photovoltaïque",
+                "argumentation",
+                "installation"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Conversion et transport de l'énergie électrique",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-ES-ENE-02-01",
+              "description": "Décrire des chaînes de transformations énergétiques permettant d'obtenir de l'énergie électrique sans combustion à partir de différentes ressources primaires.",
+              "difficulty": 2,
+              "keywords": [
+                "chaîne énergétique",
+                "conversion",
+                "ressources primaires"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-ENE-02-02",
+              "description": "Calculer le rendement global d'un système de conversion d'énergie.",
+              "difficulty": 3,
+              "keywords": [
+                "rendement global",
+                "conversion",
+                "calcul"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-ENE-02-03",
+              "description": "Analyser des documents présentant les conséquences de l'installation et du fonctionnement d'une centrale électrique.",
+              "difficulty": 2,
+              "keywords": [
+                "centrale électrique",
+                "environnement",
+                "risques"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-ENE-02-04",
+              "description": "Utiliser les relations entre puissance, intensité et tension pour expliquer comment la haute tension limite les pertes par effet Joule dans les lignes.",
+              "difficulty": 4,
+              "keywords": [
+                "effet joule",
+                "haute tension",
+                "puissance"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-ENE-02-05",
+              "description": "Comparer des dispositifs de stockage d'énergie selon différents critères (capacité et durée de stockage, incidence écologique, masse par kilowattheure).",
+              "difficulty": 3,
+              "keywords": [
+                "stockage",
+                "intermittence",
+                "réseau électrique"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Énergie, choix de développement et futur climatique",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-ES-ENE-03-01",
+              "description": "Utiliser les différentes unités d'énergie (tep, kWh) et comparer des ordres de grandeur d'énergie et de puissance.",
+              "difficulty": 2,
+              "keywords": [
+                "unités d'énergie",
+                "ordres de grandeur",
+                "puissance"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-ENE-03-02",
+              "description": "Exploiter des données de production et d'utilisation d'énergie à différentes échelles (mondiale, nationale, locale, individuelle).",
+              "difficulty": 2,
+              "keywords": [
+                "consommation",
+                "énergies fossiles",
+                "données"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-ENE-03-03",
+              "description": "Analyser le cycle biogéochimique du carbone pour comparer les stocks des réservoirs, identifier les flux d'origine anthropique et citer les durées de transformation du carbone.",
+              "difficulty": 3,
+              "keywords": [
+                "cycle du carbone",
+                "réservoirs",
+                "flux"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-ENE-03-04",
+              "description": "Ajuster l'équation d'une combustion et comparer la masse de CO2 produite par unité d'énergie pour différents combustibles.",
+              "difficulty": 4,
+              "keywords": [
+                "combustion",
+                "équation",
+                "dioxyde de carbone"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-ENE-03-05",
+              "description": "Identifier les conséquences sanitaires de polluants issus des combustions (particules fines) et distinguer ozone stratosphérique et troposphérique.",
+              "difficulty": 3,
+              "keywords": [
+                "pollution",
+                "particules fines",
+                "santé"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-ENE-03-06",
+              "description": "Analyser l'empreinte carbone d'activités humaines et les incidences de choix énergétiques (exemple du nucléaire en France, documents du GIEC) et proposer des comportements pour la réduire.",
+              "difficulty": 4,
+              "keywords": [
+                "empreinte carbone",
+                "transition écologique",
+                "giec"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Une histoire du vivant",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "La biodiversité et son évolution",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-ES-VIV-01-01",
+              "description": "Estimer la biodiversité (richesse spécifique, abondance) à partir de données de terrain, d'échantillonnage ou de métagénomique.",
+              "difficulty": 2,
+              "keywords": [
+                "biodiversité",
+                "échantillonnage",
+                "abondance"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-VIV-01-02",
+              "description": "Estimer l'effectif d'une population par la méthode de capture-marquage-recapture et simuler des séries de recaptures à l'aide d'un tableur.",
+              "difficulty": 3,
+              "keywords": [
+                "capture-marquage-recapture",
+                "effectif",
+                "tableur"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-VIV-01-03",
+              "description": "Estimer un paramètre inconnu d'une population à partir d'un échantillon à l'aide d'un intervalle de confiance au niveau de confiance de 95 %.",
+              "difficulty": 4,
+              "keywords": [
+                "intervalle de confiance",
+                "fluctuation",
+                "échantillon"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-VIV-01-04",
+              "description": "Établir, dans le modèle de Hardy-Weinberg, les relations entre les probabilités des génotypes de deux générations successives et vérifier leur stabilité par un calcul sur tableur ou un programme Python.",
+              "difficulty": 5,
+              "keywords": [
+                "hardy-weinberg",
+                "génotypes",
+                "probabilités"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-VIV-01-05",
+              "description": "Analyser une situation d'évolution biologique qui s'écarte du modèle de Hardy-Weinberg (mutation, sélection, dérive, migration).",
+              "difficulty": 4,
+              "keywords": [
+                "forces évolutives",
+                "dérive",
+                "sélection"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-VIV-01-06",
+              "description": "Étudier les effets des activités humaines sur la biodiversité (fragmentation, faibles effectifs) et justifier le concept « Une seule santé ».",
+              "difficulty": 3,
+              "keywords": [
+                "une seule santé",
+                "fragmentation",
+                "gestion durable"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L'évolution comme grille de lecture du monde",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-ES-VIV-02-01",
+              "description": "Expliquer l'origine d'une structure anatomique en mobilisant les concepts de hasard, de variation, de sélection naturelle et d'adaptation.",
+              "difficulty": 3,
+              "keywords": [
+                "sélection naturelle",
+                "adaptation",
+                "variation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-VIV-02-02",
+              "description": "Interpréter des caractères anatomiques comme hérités de l'histoire évolutive plutôt que par leur seule fonction.",
+              "difficulty": 4,
+              "keywords": [
+                "anatomie",
+                "histoire évolutive",
+                "compromis"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-VIV-02-03",
+              "description": "Mobiliser des concepts évolutionnistes pour expliquer l'évolution de populations d'êtres vivants, par exemple sous l'effet de pratiques agricoles.",
+              "difficulty": 3,
+              "keywords": [
+                "populations",
+                "évolution",
+                "pratiques agricoles"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-VIV-02-04",
+              "description": "Expliquer pourquoi l'évolution rapide des microbes oblige à adapter les stratégies prophylactiques, les vaccins et les antibiotiques.",
+              "difficulty": 3,
+              "keywords": [
+                "antibiorésistance",
+                "vaccins",
+                "microbes"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L'évolution humaine",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-ES-VIV-03-01",
+              "description": "Situer Homo sapiens parmi les primates et identifier le chimpanzé comme l'espèce avec laquelle il partage le plus récent ancêtre commun.",
+              "difficulty": 2,
+              "keywords": [
+                "primates",
+                "ancêtre commun",
+                "homo sapiens"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-VIV-03-02",
+              "description": "Analyser des matrices de caractères morpho-anatomiques pour établir des liens de parenté et construire un arbre phylogénétique.",
+              "difficulty": 4,
+              "keywords": [
+                "phylogénie",
+                "caractères",
+                "parenté"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-VIV-03-03",
+              "description": "Mettre en relation la ressemblance génétique entre espèces de primates et leur degré de parenté.",
+              "difficulty": 3,
+              "keywords": [
+                "génétique",
+                "parenté",
+                "primates"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-VIV-03-04",
+              "description": "Positionner quelques espèces fossiles dans un arbre phylogénétique et discuter la notion de lignée humaine.",
+              "difficulty": 4,
+              "keywords": [
+                "fossiles",
+                "lignée humaine",
+                "genre homo"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-VIV-03-05",
+              "description": "Analyser des arguments scientifiques sur la parenté d'Homo sapiens avec les autres Homo, notamment Néandertaliens et Dénisoviens.",
+              "difficulty": 4,
+              "keywords": [
+                "néandertal",
+                "dénisoviens",
+                "paléoanthropologie"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Les modèles démographiques",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-ES-VIV-04-01",
+              "description": "Calculer des variations absolues et relatives d'une population pour choisir entre un modèle linéaire et un modèle exponentiel.",
+              "difficulty": 3,
+              "keywords": [
+                "variation relative",
+                "modèle linéaire",
+                "modèle exponentiel"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-VIV-04-02",
+              "description": "Prédire, selon le modèle de Malthus, l'effectif d'une population au bout de n années à partir de son effectif initial et de ses taux de natalité et de mortalité.",
+              "difficulty": 3,
+              "keywords": [
+                "malthus",
+                "suite géométrique",
+                "natalité"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-VIV-04-03",
+              "description": "Calculer le temps de doublement d'une population sous l'hypothèse d'une croissance exponentielle.",
+              "difficulty": 3,
+              "keywords": [
+                "temps de doublement",
+                "croissance exponentielle",
+                "tableur"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-VIV-04-04",
+              "description": "Ajuster un nuage de points par une courbe de tendance pour effectuer des prévisions et comparer les valeurs du modèle aux données réelles pour tester sa validité.",
+              "difficulty": 4,
+              "keywords": [
+                "courbe de tendance",
+                "prévision",
+                "validité"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-VIV-04-05",
+              "description": "Comparer la croissance de ressources alimentaires à une croissance exponentielle pour discuter les limites du modèle de Malthus.",
+              "difficulty": 3,
+              "keywords": [
+                "ressources",
+                "limites du modèle",
+                "démographie"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "De la machine de Turing à l'intelligence artificielle",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-ES-VIV-05-01",
+              "description": "Analyser des documents historiques relatifs au traitement de l'information et à son automatisation, de la machine universelle de Turing aux premiers ordinateurs.",
+              "difficulty": 2,
+              "keywords": [
+                "turing",
+                "histoire de l'informatique",
+                "ordinateur"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-VIV-05-02",
+              "description": "Identifier les outils numériques programmables de la vie courante et distinguer les fichiers exécutables des autres fichiers.",
+              "difficulty": 1,
+              "keywords": [
+                "programme",
+                "fichier exécutable",
+                "numérique"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-VIV-05-03",
+              "description": "Connaître l'ordre de grandeur de la taille d'un fichier image, son ou vidéo et calculer la taille en octets d'une page de texte en ASCII.",
+              "difficulty": 2,
+              "keywords": [
+                "octets",
+                "taille de fichier",
+                "ascii"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-VIV-05-04",
+              "description": "Corriger un algorithme ou un programme bogué simple.",
+              "difficulty": 3,
+              "keywords": [
+                "bogue",
+                "algorithme",
+                "programme"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-VIV-05-05",
+              "description": "Analyser une application de l'intelligence artificielle : utiliser une courbe de tendance sur des données d'entraînement, repérer les biais des données, distinguer corrélation et causalité et expliquer les problèmes éthiques posés.",
+              "difficulty": 4,
+              "keywords": [
+                "apprentissage automatique",
+                "biais",
+                "éthique"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ES-VIV-05-06",
+              "description": "Construire un tableau de contingence pour calculer les fréquences de faux positifs, faux négatifs, vrais positifs et vrais négatifs dans un diagnostic fondé sur un test.",
+              "difficulty": 5,
+              "keywords": [
+                "inférence bayésienne",
+                "tableau de contingence",
+                "faux positifs"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

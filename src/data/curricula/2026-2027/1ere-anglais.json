@@ -1,0 +1,659 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "1ere",
+  "subject": "anglais",
+  "sourceReference": "Programme de langues vivantes de première et terminale générales et technologiques, enseignements commun et optionnel (annexe 2) — arrêté du 17-1-2019, BO spécial n° 1 du 22 janvier 2019 (NOR MENE1901585A), en vigueur depuis la rentrée 2019 ; LVA : consolidation du niveau B1 et progression vers le niveau B2 du CECRL attendu en fin de terminale ; thématique « Gestes fondateurs et mondes en mouvement » (au moins six axes sur huit abordés chaque année).",
+  "themes": [
+    {
+      "name": "Activités langagières (niveau B1-B2)",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Compréhension de l'oral",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-ANG-ACT-01-01",
+              "description": "Suivre l'essentiel d'une conférence, d'un discours ou d'un exposé complexe en langue standard.",
+              "difficulty": 3,
+              "keywords": [
+                "listening",
+                "compréhension orale",
+                "conférence"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-ACT-01-02",
+              "description": "Comprendre des annonces et des messages sur des sujets concrets et abstraits émis en langue standard et à débit normal.",
+              "difficulty": 3,
+              "keywords": [
+                "annonces",
+                "messages",
+                "compréhension orale"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-ACT-01-03",
+              "description": "Comprendre la plupart des reportages et émissions enregistrés et identifier l'humeur et le ton du locuteur.",
+              "difficulty": 4,
+              "keywords": [
+                "reportage",
+                "ton",
+                "émotions"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-ACT-01-04",
+              "description": "Comprendre la plupart des films, journaux et magazines télévisés en langue standard.",
+              "difficulty": 3,
+              "keywords": [
+                "films",
+                "médias",
+                "anglais standard"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-ACT-01-05",
+              "description": "Mobiliser des stratégies d'écoute : formuler des hypothèses, repérer des indices, inférer et interpréter.",
+              "difficulty": 2,
+              "keywords": [
+                "stratégies",
+                "inférence",
+                "indices"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Compréhension de l'écrit",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-ANG-ACT-02-01",
+              "description": "Comprendre tout type de courriel ou de publication sur les réseaux sociaux, même rédigé en langage familier.",
+              "difficulty": 2,
+              "keywords": [
+                "reading",
+                "réseaux sociaux",
+                "registre familier"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-ACT-02-02",
+              "description": "Parcourir rapidement plusieurs textes (articles, rapports, sites) et en relever les points pertinents.",
+              "difficulty": 3,
+              "keywords": [
+                "lecture rapide",
+                "articles",
+                "informations"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-ACT-02-03",
+              "description": "Reconnaître si un texte donne une information factuelle ou cherche à convaincre, et identifier sa structuration.",
+              "difficulty": 3,
+              "keywords": [
+                "argumentation",
+                "point de vue",
+                "structure"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-ACT-02-04",
+              "description": "Lire sans grande difficulté des textes littéraires contemporains en langage standard en appréciant l'implicite.",
+              "difficulty": 4,
+              "keywords": [
+                "littérature",
+                "implicite",
+                "lecture"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Expression orale en continu",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-ANG-ACT-03-01",
+              "description": "Faire une description claire et détaillée d'une gamme étendue de sujets en relation avec ses centres d'intérêt.",
+              "difficulty": 3,
+              "keywords": [
+                "speaking",
+                "description",
+                "prise de parole"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-ACT-03-02",
+              "description": "Expliquer de façon détaillée en quoi des événements et des expériences le touchent personnellement.",
+              "difficulty": 2,
+              "keywords": [
+                "expérience",
+                "sentiments",
+                "récit"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-ACT-03-03",
+              "description": "Développer méthodiquement une argumentation en mettant en évidence les points significatifs.",
+              "difficulty": 4,
+              "keywords": [
+                "argumentation",
+                "débat",
+                "point de vue"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-ACT-03-04",
+              "description": "Présenter un exposé clair et structuré et s'écarter du texte préparé pour répondre aux questions de l'auditoire.",
+              "difficulty": 4,
+              "keywords": [
+                "exposé",
+                "présentation",
+                "oral"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-ACT-03-05",
+              "description": "Mettre en œuvre des stratégies de production : reformulation, explicitation, illustration, autocorrection.",
+              "difficulty": 2,
+              "keywords": [
+                "stratégies",
+                "reformulation",
+                "autocorrection"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Expression écrite",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-ANG-ACT-04-01",
+              "description": "Écrire des descriptions claires et détaillées sur des sujets variés en rapport avec ses centres d'intérêt.",
+              "difficulty": 2,
+              "keywords": [
+                "writing",
+                "description",
+                "rédaction"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-ACT-04-02",
+              "description": "Écrire la critique d'un film, d'un livre ou d'une pièce de théâtre.",
+              "difficulty": 3,
+              "keywords": [
+                "critique",
+                "review",
+                "film"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-ACT-04-03",
+              "description": "Écrire un essai ou un rapport qui développe une argumentation méthodique avec des exemples pertinents.",
+              "difficulty": 4,
+              "keywords": [
+                "essai",
+                "argumentation",
+                "rapport"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-ACT-04-04",
+              "description": "Rédiger des écrits variés : articles, comptes rendus, résumés, synthèses, courriels, écrits créatifs.",
+              "difficulty": 3,
+              "keywords": [
+                "article",
+                "synthèse",
+                "écrit créatif"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Interaction et médiation",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-ANG-ACT-05-01",
+              "description": "Participer à une conversation ou un débat en exposant et en défendant ses idées et opinions.",
+              "difficulty": 3,
+              "keywords": [
+                "interaction",
+                "débat",
+                "discussion"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-ACT-05-02",
+              "description": "Interagir par écrit en ligne (courriel, forum, écriture collaborative) en adaptant son registre.",
+              "difficulty": 3,
+              "keywords": [
+                "interaction écrite",
+                "en ligne",
+                "registre"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-ACT-05-03",
+              "description": "Utiliser des stratégies d'interaction : reprise, relance, coopération, négociation.",
+              "difficulty": 3,
+              "keywords": [
+                "stratégies",
+                "négociation",
+                "coopération"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-ACT-05-04",
+              "description": "Prendre des notes, paraphraser ou synthétiser un propos ou un dossier documentaire pour autrui.",
+              "difficulty": 4,
+              "keywords": [
+                "médiation",
+                "synthèse",
+                "prise de notes"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-ACT-05-05",
+              "description": "Rendre compréhensibles à autrui des repères culturels et traduire ou interpréter un texte.",
+              "difficulty": 4,
+              "keywords": [
+                "médiation",
+                "traduction",
+                "repères culturels"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Étude de la langue",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Lexique, grammaire, phonologie et écriture",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-ANG-LAN-01-01",
+              "description": "Développer l'étendue et la précision de son lexique pour décrire, expliquer, raconter et argumenter.",
+              "difficulty": 2,
+              "keywords": [
+                "vocabulaire",
+                "lexique",
+                "précision"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-LAN-01-02",
+              "description": "Identifier et appliquer les règles d'usage de la grammaire anglaise pour complexifier ses énoncés.",
+              "difficulty": 3,
+              "keywords": [
+                "grammaire",
+                "syntaxe",
+                "correction"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-LAN-01-03",
+              "description": "Comparer le fonctionnement de l'anglais avec le français et les autres langues connues.",
+              "difficulty": 3,
+              "keywords": [
+                "comparaison",
+                "plurilinguisme",
+                "grammaire"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-LAN-01-04",
+              "description": "Maîtriser les composantes phonologiques de l'anglais : accentuation, intonation, correspondance graphie-phonie.",
+              "difficulty": 3,
+              "keywords": [
+                "phonologie",
+                "prononciation",
+                "intonation"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-LAN-01-05",
+              "description": "Orthographier correctement et utiliser la ponctuation et la mise en page à l'écrit.",
+              "difficulty": 2,
+              "keywords": [
+                "orthographe",
+                "ponctuation",
+                "écriture"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gestes fondateurs et mondes en mouvement",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Axe 1 : Identités et échanges",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-ANG-AXE-01-01",
+              "description": "Analyser le rôle de la mondialisation dans la vie sociale, culturelle et économique du monde anglophone.",
+              "difficulty": 3,
+              "keywords": [
+                "mondialisation",
+                "identité",
+                "globalisation"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-AXE-01-02",
+              "description": "Rendre compte des questions de mobilité, de migrations et de frontières (géographiques, culturelles, sociales).",
+              "difficulty": 3,
+              "keywords": [
+                "migrations",
+                "frontières",
+                "mobilité"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-AXE-01-03",
+              "description": "Débattre en anglais des enjeux d'intégration, d'hospitalité et de choc des cultures.",
+              "difficulty": 4,
+              "keywords": [
+                "intégration",
+                "exil",
+                "choc des cultures"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 2 : Espace privé et espace public",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-ANG-AXE-02-01",
+              "description": "Expliquer comment la frontière entre espace privé et espace public est tracée et évolue dans les cultures anglophones.",
+              "difficulty": 3,
+              "keywords": [
+                "espace privé",
+                "espace public",
+                "société"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-AXE-02-02",
+              "description": "Analyser l'accès des femmes à la sphère publique et la redistribution des rôles au sein de la famille.",
+              "difficulty": 3,
+              "keywords": [
+                "égalité femmes-hommes",
+                "féminisme",
+                "famille"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-AXE-02-03",
+              "description": "Décrire les lieux de convivialité, les types d'habitat et leurs transformations.",
+              "difficulty": 2,
+              "keywords": [
+                "habitat",
+                "lieux de convivialité",
+                "vie quotidienne"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 3 : Art et pouvoir",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-ANG-AXE-03-01",
+              "description": "Analyser comment le pouvoir s'appuie sur l'art pour être célébré, légitimé ou renforcé.",
+              "difficulty": 3,
+              "keywords": [
+                "art officiel",
+                "propagande",
+                "pouvoir"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-AXE-03-02",
+              "description": "Montrer comment l'art peut devenir un contre-pouvoir ou une forme d'expression politique (art engagé, street art, caricature).",
+              "difficulty": 3,
+              "keywords": [
+                "contre-culture",
+                "art engagé",
+                "censure"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-AXE-03-03",
+              "description": "Commenter en anglais une œuvre (affiche, tableau, chanson, film) en lien avec le pouvoir.",
+              "difficulty": 4,
+              "keywords": [
+                "analyse d'image",
+                "œuvre",
+                "commentaire"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 4 : Citoyenneté et mondes virtuels",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-ANG-AXE-04-01",
+              "description": "Expliquer comment le numérique modifie les relations entre le citoyen et le pouvoir.",
+              "difficulty": 3,
+              "keywords": [
+                "citoyenneté",
+                "numérique",
+                "démocratie"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-AXE-04-02",
+              "description": "Discuter des risques des médias numériques : fausses informations, données personnelles, cyberharcèlement.",
+              "difficulty": 3,
+              "keywords": [
+                "fake news",
+                "données personnelles",
+                "cyberharcèlement"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-AXE-04-03",
+              "description": "Présenter les espaces collaboratifs en ligne et les enjeux de liberté d'expression et de censure.",
+              "difficulty": 3,
+              "keywords": [
+                "réseaux sociaux",
+                "liberté d'expression",
+                "intelligence artificielle"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 5 : Fictions et réalités",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-ANG-AXE-05-01",
+              "description": "Analyser comment les récits, mythes et légendes fondent l'imaginaire collectif des pays anglophones.",
+              "difficulty": 3,
+              "keywords": [
+                "mythes",
+                "légendes",
+                "imaginaire"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-AXE-05-02",
+              "description": "Étudier les figures héroïques et les icônes modernes comme incarnations de valeurs.",
+              "difficulty": 3,
+              "keywords": [
+                "héros",
+                "super-héros",
+                "icônes"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-AXE-05-03",
+              "description": "Montrer comment utopies, dystopies et science-fiction invitent à réfléchir sur le monde réel.",
+              "difficulty": 4,
+              "keywords": [
+                "utopie",
+                "dystopie",
+                "science-fiction"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 6 : Innovations scientifiques et responsabilité",
+          "order": 6,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-ANG-AXE-06-01",
+              "description": "Présenter des avancées scientifiques et technologiques et leurs effets positifs pour l'humanité.",
+              "difficulty": 2,
+              "keywords": [
+                "innovation",
+                "progrès",
+                "science"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-AXE-06-02",
+              "description": "Discuter des effets induits du progrès : réchauffement climatique, biodiversité, épuisement des ressources.",
+              "difficulty": 3,
+              "keywords": [
+                "environnement",
+                "climat",
+                "biodiversité"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-AXE-06-03",
+              "description": "Argumenter sur l'éthique du progrès et la responsabilité du savant et du citoyen.",
+              "difficulty": 4,
+              "keywords": [
+                "éthique",
+                "responsabilité",
+                "débat"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 7 : Diversité et inclusion",
+          "order": 7,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-ANG-AXE-07-01",
+              "description": "Analyser les réponses apportées par les sociétés anglophones à leur diversité croissante.",
+              "difficulty": 3,
+              "keywords": [
+                "diversité",
+                "multiculturalisme",
+                "société"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-AXE-07-02",
+              "description": "Discuter de l'inclusion des minorités, des personnes handicapées et des relations intergénérationnelles.",
+              "difficulty": 3,
+              "keywords": [
+                "inclusion",
+                "minorités",
+                "handicap"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-AXE-07-03",
+              "description": "Rendre compte des discriminations et des combats pour l'égalité dans le monde anglophone.",
+              "difficulty": 3,
+              "keywords": [
+                "discriminations",
+                "égalité",
+                "droits civiques"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 8 : Territoire et mémoire",
+          "order": 8,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-ANG-AXE-08-01",
+              "description": "Expliquer comment se construit et se transmet un héritage collectif à travers des repères (dates, lieux, figures).",
+              "difficulty": 3,
+              "keywords": [
+                "héritage",
+                "mémoire",
+                "patrimoine"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-AXE-08-02",
+              "description": "Analyser le rôle des commémorations, des mémoriaux et des lieux de mémoire.",
+              "difficulty": 3,
+              "keywords": [
+                "commémoration",
+                "mémorial",
+                "lieux de mémoire"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ANG-AXE-08-03",
+              "description": "Distinguer histoire officielle et mémoires individuelles ou collectives.",
+              "difficulty": 4,
+              "keywords": [
+                "histoire officielle",
+                "mémoires",
+                "devoir de mémoire"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

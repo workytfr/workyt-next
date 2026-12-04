@@ -1,0 +1,718 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "1ere",
+  "track": "generale",
+  "subject": "ses",
+  "sourceReference": "Programme d'enseignement de spécialité de sciences économiques et sociales de la classe de première de la voie générale — arrêté du 17-1-2019, BO spécial n° 1 du 22 janvier 2019 (NOR MENE1901639A), en vigueur depuis la rentrée 2019.",
+  "themes": [
+    {
+      "name": "Science économique",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Comment un marché concurrentiel fonctionne-t-il ?",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-SES-ECO-01-01",
+              "description": "Distinguer les marchés selon leur degré de concurrence, de la concurrence parfaite au monopole, le marché étant une institution.",
+              "difficulty": 1,
+              "keywords": [
+                "marché",
+                "concurrence",
+                "institution"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-ECO-01-02",
+              "description": "Interpréter des courbes d'offre et de demande et expliquer comment leur confrontation détermine l'équilibre d'un marché concurrentiel.",
+              "difficulty": 2,
+              "keywords": [
+                "offre",
+                "demande",
+                "équilibre"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-ECO-01-03",
+              "description": "Illustrer et interpréter les déplacements des courbes et sur les courbes, notamment lors de la mise en œuvre d'une taxe forfaitaire.",
+              "difficulty": 3,
+              "keywords": [
+                "déplacement des courbes",
+                "taxe forfaitaire",
+                "prix"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-ECO-01-04",
+              "description": "Déduire la courbe d'offre de la maximisation du profit : le producteur égalise coût marginal et prix.",
+              "difficulty": 4,
+              "keywords": [
+                "coût marginal",
+                "profit",
+                "producteur"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-ECO-01-05",
+              "description": "Expliquer les surplus du producteur et du consommateur et les gains à l'échange, maximisés à l'équilibre.",
+              "difficulty": 3,
+              "keywords": [
+                "surplus",
+                "gains à l'échange",
+                "efficacité"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Comment les marchés imparfaitement concurrentiels fonctionnent-ils ?",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-SES-ECO-02-01",
+              "description": "Identifier les principales sources du pouvoir de marché : nombre limité d'offreurs, ententes, barrières à l'entrée.",
+              "difficulty": 2,
+              "keywords": [
+                "pouvoir de marché",
+                "barrières à l'entrée",
+                "ententes"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-ECO-02-02",
+              "description": "Expliquer que le monopole est faiseur de prix et donner des exemples de monopoles naturel, institutionnel et d'innovation.",
+              "difficulty": 2,
+              "keywords": [
+                "monopole",
+                "faiseur de prix",
+                "monopole naturel"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-ECO-02-03",
+              "description": "Montrer, graphiquement ou par un exemple chiffré, que l'équilibre du monopole n'est pas efficace.",
+              "difficulty": 4,
+              "keywords": [
+                "inefficacité",
+                "équilibre du monopole",
+                "surplus"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-ECO-02-04",
+              "description": "Expliquer, à l'aide du dilemme du prisonnier, pourquoi les firmes en oligopole ont intérêt à former des ententes.",
+              "difficulty": 4,
+              "keywords": [
+                "oligopole",
+                "dilemme du prisonnier",
+                "entente"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-ECO-02-05",
+              "description": "Expliquer comment la politique de la concurrence augmente le surplus du consommateur.",
+              "difficulty": 3,
+              "keywords": [
+                "politique de la concurrence",
+                "abus de position dominante",
+                "fusions-acquisitions"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Quelles sont les principales défaillances du marché ?",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-SES-ECO-03-01",
+              "description": "Expliquer que le marché est défaillant en présence d'externalités, à l'exemple de la pollution.",
+              "difficulty": 2,
+              "keywords": [
+                "externalités",
+                "pollution",
+                "défaillance du marché"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-ECO-03-02",
+              "description": "Expliquer la défaillance du marché en présence de biens communs et de biens collectifs, à l'aide d'exemples.",
+              "difficulty": 3,
+              "keywords": [
+                "biens communs",
+                "biens collectifs",
+                "défaillance"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-ECO-03-03",
+              "description": "Illustrer les deux formes d'asymétrie d'information : la sélection adverse et l'aléa moral.",
+              "difficulty": 3,
+              "keywords": [
+                "asymétrie d'information",
+                "sélection adverse",
+                "aléa moral"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-ECO-03-04",
+              "description": "Expliquer que la sélection adverse peut mener à l'absence d'équilibre.",
+              "difficulty": 4,
+              "keywords": [
+                "sélection adverse",
+                "voitures d'occasion",
+                "équilibre"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-ECO-03-05",
+              "description": "Illustrer l'intervention des pouvoirs publics face aux défaillances du marché.",
+              "difficulty": 3,
+              "keywords": [
+                "intervention publique",
+                "régulation",
+                "réglementation"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Comment les agents économiques se financent-ils ?",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-SES-ECO-04-01",
+              "description": "Expliquer que le financement consiste à couvrir des besoins de financement par des capacités de financement.",
+              "difficulty": 2,
+              "keywords": [
+                "besoin de financement",
+                "capacité de financement",
+                "épargne"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-ECO-04-02",
+              "description": "Expliquer que le taux d'intérêt est le prix sur le marché des fonds prêtables.",
+              "difficulty": 3,
+              "keywords": [
+                "taux d'intérêt",
+                "fonds prêtables",
+                "crédit"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-ECO-04-03",
+              "description": "Expliquer la répartition du revenu disponible des ménages entre consommation et épargne.",
+              "difficulty": 2,
+              "keywords": [
+                "revenu disponible",
+                "consommation",
+                "épargne"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-ECO-04-04",
+              "description": "Distinguer autofinancement et financement externe des entreprises (emprunts bancaires, actions, obligations).",
+              "difficulty": 3,
+              "keywords": [
+                "autofinancement",
+                "actions",
+                "obligations"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-ECO-04-05",
+              "description": "Expliquer le solde budgétaire, le financement du déficit par l'emprunt et les effets contradictoires des dépenses publiques (relance, effet d'éviction).",
+              "difficulty": 4,
+              "keywords": [
+                "déficit budgétaire",
+                "effet d'éviction",
+                "dépenses publiques"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Qu'est-ce que la monnaie et comment est-elle créée ?",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-SES-ECO-05-01",
+              "description": "Identifier les fonctions et les formes de la monnaie.",
+              "difficulty": 1,
+              "keywords": [
+                "monnaie",
+                "fonctions de la monnaie",
+                "formes de la monnaie"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-ECO-05-02",
+              "description": "Expliquer comment le crédit bancaire contribue à la création monétaire à partir des bilans simplifiés d'une entreprise et d'une banque.",
+              "difficulty": 4,
+              "keywords": [
+                "création monétaire",
+                "crédit bancaire",
+                "bilan"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-ECO-05-03",
+              "description": "Expliquer le rôle de la banque centrale, qui pilote le taux d'intérêt à court terme sur le marché monétaire, et ses effets sur les prix et l'activité.",
+              "difficulty": 4,
+              "keywords": [
+                "banque centrale",
+                "marché monétaire",
+                "politique monétaire"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sociologie et science politique",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Comment la socialisation contribue-t-elle à expliquer les différences de comportement des individus ?",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-SES-SOC-01-01",
+              "description": "Expliquer comment les individus intériorisent des façons d'agir, de penser et d'anticiper l'avenir socialement situées.",
+              "difficulty": 2,
+              "keywords": [
+                "socialisation",
+                "intériorisation",
+                "normes"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-SOC-01-02",
+              "description": "Expliquer comment la diversité des configurations familiales modifie les conditions de la socialisation des enfants et des adolescents.",
+              "difficulty": 3,
+              "keywords": [
+                "famille",
+                "socialisation primaire",
+                "configurations familiales"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-SOC-01-03",
+              "description": "Distinguer socialisation primaire et socialisations secondaires (professionnelle, conjugale, politique).",
+              "difficulty": 2,
+              "keywords": [
+                "socialisation secondaire",
+                "socialisation primaire",
+                "instances"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-SOC-01-04",
+              "description": "Expliquer que la pluralité des influences socialisatrices peut être à l'origine de trajectoires individuelles improbables.",
+              "difficulty": 4,
+              "keywords": [
+                "trajectoires improbables",
+                "pluralité",
+                "influences"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Comment se construisent et évoluent les liens sociaux ?",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-SES-SOC-02-01",
+              "description": "Illustrer la diversité des liens au sein des groupes sociaux (familles, pairs, univers professionnel, associations, réseaux).",
+              "difficulty": 2,
+              "keywords": [
+                "liens sociaux",
+                "groupes sociaux",
+                "réseaux"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-SOC-02-02",
+              "description": "Connaître les critères de construction des Professions et Catégories Socioprofessionnelles (PCS).",
+              "difficulty": 2,
+              "keywords": [
+                "pcs",
+                "catégories socioprofessionnelles",
+                "insee"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-SOC-02-03",
+              "description": "Illustrer le processus d'individualisation et distinguer solidarité mécanique et solidarité organique.",
+              "difficulty": 3,
+              "keywords": [
+                "individualisation",
+                "solidarité mécanique",
+                "solidarité organique"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-SOC-02-04",
+              "description": "Expliquer comment les sociabilités numériques contribuent au lien social.",
+              "difficulty": 2,
+              "keywords": [
+                "sociabilités numériques",
+                "réseaux sociaux",
+                "lien social"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-SOC-02-05",
+              "description": "Identifier les facteurs exposant à l'affaiblissement ou à la rupture des liens sociaux (précarités, isolements, ségrégations, ruptures familiales).",
+              "difficulty": 3,
+              "keywords": [
+                "rupture du lien social",
+                "précarité",
+                "isolement"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Quels sont les processus sociaux qui contribuent à la déviance ?",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-SES-SOC-03-01",
+              "description": "Distinguer normes sociales et normes juridiques et identifier les formes du contrôle social.",
+              "difficulty": 2,
+              "keywords": [
+                "normes sociales",
+                "normes juridiques",
+                "contrôle social"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-SOC-03-02",
+              "description": "Définir la déviance comme une transgression des normes variable selon les sociétés et les groupes sociaux.",
+              "difficulty": 2,
+              "keywords": [
+                "déviance",
+                "transgression",
+                "normes"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-SOC-03-03",
+              "description": "Analyser la déviance comme produit de processus sociaux : étiquetage, stigmatisation, carrières déviantes.",
+              "difficulty": 4,
+              "keywords": [
+                "étiquetage",
+                "stigmatisation",
+                "carrière déviante"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-SOC-03-04",
+              "description": "Distinguer déviance et délinquance.",
+              "difficulty": 2,
+              "keywords": [
+                "délinquance",
+                "déviance",
+                "loi"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-SOC-03-05",
+              "description": "Illustrer les difficultés de mesure de la délinquance.",
+              "difficulty": 3,
+              "keywords": [
+                "mesure de la délinquance",
+                "statistiques",
+                "enquêtes de victimation"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Comment se forme et s'exprime l'opinion publique ?",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-SES-SOC-04-01",
+              "description": "Expliquer que l'émergence de l'opinion publique est indissociable de l'avènement de la démocratie.",
+              "difficulty": 3,
+              "keywords": [
+                "opinion publique",
+                "démocratie",
+                "histoire"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-SOC-04-02",
+              "description": "Expliquer les principes et les techniques des sondages et les débats relatifs à leur interprétation.",
+              "difficulty": 3,
+              "keywords": [
+                "sondages",
+                "échantillon représentatif",
+                "méthode des quotas"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-SOC-04-03",
+              "description": "Montrer comment le recours aux sondages contribue à forger l'opinion publique et modifie l'exercice de la démocratie (démocratie d'opinion).",
+              "difficulty": 4,
+              "keywords": [
+                "démocratie d'opinion",
+                "communication politique",
+                "sondages"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Voter : une affaire individuelle ou collective ?",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-SES-SOC-05-01",
+              "description": "Interpréter des taux d'inscription sur les listes électorales, des taux de participation et d'abstention.",
+              "difficulty": 2,
+              "keywords": [
+                "participation électorale",
+                "abstention",
+                "inscription"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-SOC-05-02",
+              "description": "Expliquer que la participation électorale dépend de facteurs inégalement partagés et de variables contextuelles.",
+              "difficulty": 3,
+              "keywords": [
+                "participation",
+                "intégration sociale",
+                "compétence politique"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-SOC-05-03",
+              "description": "Expliquer que le vote est à la fois un acte individuel et un acte collectif.",
+              "difficulty": 3,
+              "keywords": [
+                "vote",
+                "acte individuel",
+                "appartenance sociale"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-SOC-05-04",
+              "description": "Analyser les formes de la volatilité électorale et le déclin de l'identification politique (clivage gauche/droite).",
+              "difficulty": 4,
+              "keywords": [
+                "volatilité électorale",
+                "clivage gauche-droite",
+                "identification partisane"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Regards croisés",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Comment l'assurance et la protection sociale contribuent-elles à la gestion des risques dans les sociétés développées ?",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-SES-RC-01-01",
+              "description": "Identifier les principaux risques économiques et sociaux (maladie, accident, perte d'emploi, vieillesse).",
+              "difficulty": 1,
+              "keywords": [
+                "risques sociaux",
+                "maladie",
+                "vieillesse"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-RC-01-02",
+              "description": "Montrer que l'exposition et l'attitude face au risque diffèrent selon les individus, les groupes sociaux et les sociétés.",
+              "difficulty": 3,
+              "keywords": [
+                "aversion au risque",
+                "conduites à risque",
+                "perception du risque"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-RC-01-03",
+              "description": "Expliquer les effets positifs et négatifs (aléa moral) du partage des risques.",
+              "difficulty": 3,
+              "keywords": [
+                "partage des risques",
+                "aléa moral",
+                "bien-être"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-RC-01-04",
+              "description": "Illustrer les principes de gestion collective des risques : prévention, mutualisation, diversification.",
+              "difficulty": 3,
+              "keywords": [
+                "mutualisation",
+                "prévention",
+                "diversification"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-RC-01-05",
+              "description": "Identifier le rôle des institutions de gestion des risques et les logiques d'assurance et d'assistance de la protection sociale.",
+              "difficulty": 3,
+              "keywords": [
+                "protection sociale",
+                "assurance",
+                "assistance"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Comment les entreprises sont-elles organisées et gouvernées ?",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-SES-RC-02-01",
+              "description": "Décrire le cycle de vie d'une entreprise : création, croissance, changement de statut juridique, disparition.",
+              "difficulty": 2,
+              "keywords": [
+                "entreprise",
+                "cycle de vie",
+                "statut juridique"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-RC-02-02",
+              "description": "Illustrer la diversité des figures de l'entrepreneur selon le statut juridique et les fonctions économiques.",
+              "difficulty": 2,
+              "keywords": [
+                "entrepreneur",
+                "manager",
+                "actionnaire"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-RC-02-03",
+              "description": "Expliquer les notions de gouvernance, d'autorité et de centralisation/décentralisation des décisions.",
+              "difficulty": 3,
+              "keywords": [
+                "gouvernance",
+                "autorité",
+                "décentralisation"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-RC-02-04",
+              "description": "Montrer que l'entreprise est un lieu de relations sociales (coopération, hiérarchie, conflit) entre parties prenantes.",
+              "difficulty": 3,
+              "keywords": [
+                "parties prenantes",
+                "conflit",
+                "relations sociales"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Outils quantitatifs",
+      "order": 4,
+      "chapters": [
+        {
+          "name": "Données quantitatives et représentations graphiques",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-SES-OUT-01-01",
+              "description": "Calculer et interpréter proportions, pourcentages de répartition, moyennes simples et pondérées.",
+              "difficulty": 2,
+              "keywords": [
+                "pourcentage",
+                "proportion",
+                "moyenne pondérée"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-OUT-01-02",
+              "description": "Calculer et interpréter taux de variation, taux de variation cumulé, coefficient multiplicateur et indice simple.",
+              "difficulty": 3,
+              "keywords": [
+                "taux de variation",
+                "coefficient multiplicateur",
+                "indice"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-OUT-01-03",
+              "description": "Lire et interpréter un indice synthétique, une médiane et un tableau à double entrée.",
+              "difficulty": 2,
+              "keywords": [
+                "médiane",
+                "tableau à double entrée",
+                "indice synthétique"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-OUT-01-04",
+              "description": "Distinguer valeur nominale et valeur réelle, notamment taux d'intérêt nominal et réel.",
+              "difficulty": 3,
+              "keywords": [
+                "valeur nominale",
+                "valeur réelle",
+                "taux d'intérêt réel"
+              ]
+            },
+            {
+              "id": "LYC-1RE-SES-OUT-01-05",
+              "description": "Lire et interpréter des diagrammes de répartition, des séries chronologiques et des représentations de fonctions simples (offre, demande, coût).",
+              "difficulty": 2,
+              "keywords": [
+                "graphique",
+                "série chronologique",
+                "pente"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
