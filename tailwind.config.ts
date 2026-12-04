@@ -1,5 +1,23 @@
 import type { Config } from "tailwindcss";
-import { withUt } from "uploadthing/tw";
+import plugin from "tailwindcss/plugin";
+
+/*
+ * Variantes Tailwind des composants UploadThing (ut-button:…, ut-uploading:…),
+ * recopiées de `uploadthing/tw`. On n'importe plus ce module : il cherche les
+ * paquets avec un chemin calculé (require.resolve(`@uploadthing/${pkg}`)), et
+ * Turbopack embarque alors tous leurs fichiers, déclarations .d.cts comprises,
+ * ce qui fait échouer le build.
+ */
+const uploadthingPlugin = plugin(({ addVariant }) => {
+  addVariant("ut-button", '&>*[data-ut-element="button"]');
+  addVariant("ut-allowed-content", '&>*[data-ut-element="allowed-content"]');
+  addVariant("ut-label", '&>*[data-ut-element="label"]');
+  addVariant("ut-upload-icon", '&>*[data-ut-element="upload-icon"]');
+  addVariant("ut-clear-btn", '&>*[data-ut-element="clear-btn"]');
+  addVariant("ut-readying", '&[data-state="readying"]');
+  addVariant("ut-ready", '&[data-state="ready"]');
+  addVariant("ut-uploading", '&[data-state="uploading"]');
+});
 
 const svgToDataUri = require("mini-svg-data-uri");
 
@@ -17,6 +35,10 @@ const config: Config = {
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    // Composants UploadThing : le code seulement. withUt ajoutait tout le
+    // dossier du paquet, fichiers de types .d.cts compris, que Turbopack
+    // essaie alors de compiler (et refuse).
+    "./node_modules/@uploadthing/react/dist/**/*.js",
   ],
   prefix: "",
   theme: {
@@ -103,6 +125,7 @@ const config: Config = {
     },
   },
   plugins: [
+    uploadthingPlugin,
     require("tailwindcss-animate"),
     require("@tailwindcss/typography"),
     addVariablesForColors,
@@ -142,5 +165,4 @@ function addVariablesForColors({ addBase, theme }: any) {
   });
 }
 
-// Exportation avec `withUt`
-export default withUt(config);
+export default config;

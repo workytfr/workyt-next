@@ -3,9 +3,9 @@
   "version": "4.1.0",
   "private": true,
   "scripts": {
-    "dev": "cross-env NODE_OPTIONS=--max-old-space-size=8192 next dev --webpack",
+    "dev": "cross-env NODE_OPTIONS=--max-old-space-size=8192 next dev",
     "dev:turbo": "next dev",
-    "build": "next build --webpack",
+    "build": "next build",
     "start": "cross-env NODE_ENV=production next start",
     "start:next": "next start",
     "lint": "eslint .",
