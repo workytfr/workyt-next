@@ -21,6 +21,7 @@ import {
   CalendarClock,
   HeartHandshake,
   KeyRound,
+  Target,
   type LucideIcon,
 } from "lucide-react";
 
@@ -78,6 +79,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { name: "Sections", href: "/dashboard/sections", icon: Layers },
       { name: "Leçons", href: "/dashboard/lessons", icon: FileText },
       { name: "Exercices", href: "/dashboard/exercises", icon: Library },
+      { name: "Compétences à traiter", href: "/dashboard/competences", icon: Target, roles: ["Rédacteur", "Correcteur", "Admin"] },
     ],
   },
   {
