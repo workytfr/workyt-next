@@ -151,6 +151,8 @@ const Footer: React.FC = () => {
                             <ul className="space-y-2.5">
                                 {[
                                     { href: "/a-propos", label: "À propos de l'asso" },
+                                    { href: "/impact", label: "Notre impact" },
+                                    { href: "/programmes", label: "Nos programmes 2026-2027" },
                                     { href: "/adhesion", label: "Adhérer à l'association" },
                                     { href: "/partenaires", label: "Nos partenaires" },
                                     { href: "/kit-media", label: "Kit média / presse" },
@@ -162,6 +164,7 @@ const Footer: React.FC = () => {
                                     { href: "/mentions-legales", label: "Mentions légales" },
                                     { href: "/conditions-utilisation", label: "Conditions d'utilisation" },
                                     { href: "/politique-confidentialite", label: "Confidentialité" },
+                                    { href: "/accessibilite", label: "Accessibilité : non conforme" },
                                 ].map((link) => (
                                     <li key={link.label}>
                                         <Link href={link.href} className="text-sm text-[#78716c] hover:text-[#f97316] transition-colors duration-200">

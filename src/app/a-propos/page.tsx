@@ -3,6 +3,14 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { GraduationCap, Heart, Shield, Users, Mail } from "lucide-react";
 
+/**
+ * Documents publics de l'association (statuts, rapport d'activité, comptes
+ * annuels, contrat d'engagement républicain…). Ajouter une entrée quand un
+ * document est validé, avec le PDF dans public/documents/association/.
+ * La liste ne s'affiche pas tant qu'elle est vide.
+ */
+const ASSOCIATION_DOCUMENTS: { label: string; href: string }[] = [];
+
 export const metadata: Metadata = {
     title: "À propos de Workyt — Asso loi 1901 d'entraide scolaire gratuite",
     description:
@@ -170,8 +178,39 @@ export default function AProposPage() {
                     <div className="rounded-2xl border border-gray-100 bg-white p-5">
                         <GraduationCap className="w-5 h-5 text-orange-500 mb-2" />
                         <h3 className="font-semibold text-gray-900 mb-1">Du collège au supérieur</h3>
-                        <p className="text-sm text-gray-600">Programmes officiels couverts pour 6e, 5e, 4e, 3e, 2nde, 1re, Tle, BTS, Licence.</p>
+                        <p className="text-sm text-gray-600">Programmes officiels 2026-2027 suivis de la 6e à la Terminale. <Link href="/programmes" className="text-orange-500 hover:underline">Voir nos programmes</Link></p>
                     </div>
+                </section>
+
+                <section className="mb-10 prose prose-gray max-w-none">
+                    <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-3">Laïcité et neutralité</h2>
+                    <p>Workyt s&apos;adresse à tous les élèves, sans distinction. L&apos;association s&apos;engage à :</p>
+                    <ul>
+                        <li><strong>Respecter la laïcité</strong> : aucun contenu ne fait la promotion d&apos;une religion ou d&apos;une conviction ; les faits religieux sont abordés comme objets d&apos;étude, comme dans les programmes scolaires.</li>
+                        <li><strong>Rester neutre politiquement</strong> : nos cours présentent les faits et les débats sans prendre parti.</li>
+                        <li><strong>Rester neutre commercialement</strong> : aucune publicité, aucun produit recommandé contre rémunération.</li>
+                        <li><strong>Accueillir chacun sans discrimination</strong> et faire respecter ces règles par la modération du forum et des contenus.</li>
+                        <li><strong>Suivre les programmes officiels</strong> de l&apos;Éducation nationale, en complément de l&apos;école et jamais à sa place (<Link href="/programmes" className="text-orange-500 hover:underline">nos programmes 2026-2027</Link>).</li>
+                    </ul>
+
+                    <h2 className="text-2xl font-bold text-gray-900 mt-10 mb-3">Transparence</h2>
+                    <p>
+                        Association loi 1901 déclarée en mars 2022, Workyt rend compte de son activité publiquement : les
+                        chiffres clés sont calculés en direct sur la page <Link href="/impact" className="text-orange-500 hover:underline">Notre impact</Link>,
+                        et l&apos;accessibilité du site est décrite dans notre <Link href="/accessibilite" className="text-orange-500 hover:underline">déclaration d&apos;accessibilité</Link>.
+                    </p>
+                    {ASSOCIATION_DOCUMENTS.length > 0 && (
+                        <>
+                            <p>Documents de l&apos;association :</p>
+                            <ul>
+                                {ASSOCIATION_DOCUMENTS.map((d) => (
+                                    <li key={d.href}>
+                                        <a href={d.href} className="text-orange-500 hover:underline">{d.label}</a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </>
+                    )}
                 </section>
 
                 <section className="rounded-2xl border border-orange-100 bg-orange-50/50 p-6 mb-10">

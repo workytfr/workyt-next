@@ -9,6 +9,7 @@ import CourseDescription from "../CourseDescription";
 import { useCourse } from "./CourseShell";
 import { countLessons, courseHref, exercisesHref, flattenCurriculum, lessonHref, quizzesHref } from "../courseLinks";
 import Foxy from "@/components/foxy/Foxy";
+import CourseProgramme from "./CourseProgramme";
 import { CoursIcon, ExerciceIcon, QuizIcon } from "@/components/ui/WkIcons";
 
 // Chargé seulement à l'ouverture de l'onglet : évaluation, compétences et fiches
@@ -52,6 +53,7 @@ export default function CourseOverview() {
                     )}
                 </div>
                 <h1 className="font-serif-display mt-4 text-[clamp(2.2rem,4.5vw,3.75rem)] leading-[0.98]">{curriculum.title}</h1>
+                <CourseProgramme courseId={curriculum._id} />
                 {curriculum.description && (
                     <div className="mt-5 max-w-3xl text-base leading-relaxed text-[rgba(26,21,18,0.68)]">
                         <CourseDescription content={curriculum.description} />
