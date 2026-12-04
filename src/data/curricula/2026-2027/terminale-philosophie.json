@@ -1,0 +1,677 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "terminale",
+  "subject": "philosophie",
+  "sourceReference": "Programme de philosophie de terminale générale (annexe 1) — arrêté du 19-7-2019, NOR MENE1921238A, BO spécial n° 8 du 25 juillet 2019, en vigueur depuis la rentrée 2020 et toujours applicable en 2026-2027 ; épreuve : note de service du 11-9-2026, NOR MENE2622661N, BO spécial n° 4 du 17 septembre 2026 (à compter de la session 2027). Le programme ne répartit pas les 17 notions entre les trois perspectives : le regroupement en chapitres est éditorial.",
+  "themes": [
+    {
+      "name": "L'existence humaine et la culture",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "La conscience, l'inconscient et le temps",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-PHILO-EXI-01-01",
+              "description": "Élaborer une définition de la conscience et de l'inconscient et formuler les problèmes que soulèvent leur définition et leur articulation.",
+              "difficulty": 3,
+              "keywords": [
+                "conscience",
+                "inconscient",
+                "définition"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-EXI-01-02",
+              "description": "Analyser la notion de temps et l'articuler à celles de conscience et d'existence humaine.",
+              "difficulty": 3,
+              "keywords": [
+                "temps",
+                "conscience",
+                "existence"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-EXI-01-03",
+              "description": "Mobiliser à bon escient les repères médiat/immédiat et objectif/subjectif/intersubjectif pour analyser ces notions.",
+              "difficulty": 3,
+              "keywords": [
+                "repères",
+                "médiat",
+                "subjectif"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-EXI-01-04",
+              "description": "S'appuyer sur des auteurs du programme (par exemple Descartes, Freud, Bergson, Sartre) pour construire et discuter une thèse sur ces notions.",
+              "difficulty": 4,
+              "keywords": [
+                "auteurs",
+                "freud",
+                "descartes"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Le langage",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-PHILO-EXI-02-01",
+              "description": "Analyser la notion de langage et formuler les problèmes que soulève sa définition.",
+              "difficulty": 3,
+              "keywords": [
+                "langage",
+                "définition",
+                "problème"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-EXI-02-02",
+              "description": "Articuler la notion de langage à d'autres notions du programme (raison, vérité, art, conscience).",
+              "difficulty": 3,
+              "keywords": [
+                "langage",
+                "raison",
+                "vérité"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-EXI-02-03",
+              "description": "Mobiliser les repères concept/image/métaphore et persuader/convaincre pour analyser un usage du langage.",
+              "difficulty": 3,
+              "keywords": [
+                "repères",
+                "persuader",
+                "convaincre"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-EXI-02-04",
+              "description": "S'appuyer sur des auteurs du programme (par exemple Platon, Rousseau, Wittgenstein) pour discuter une thèse sur le langage.",
+              "difficulty": 4,
+              "keywords": [
+                "auteurs",
+                "platon",
+                "wittgenstein"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L'art et la religion",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-PHILO-EXI-03-01",
+              "description": "Analyser la notion d'art et formuler les problèmes que soulève sa définition.",
+              "difficulty": 3,
+              "keywords": [
+                "art",
+                "œuvre",
+                "définition"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-EXI-03-02",
+              "description": "Analyser la notion de religion et formuler les problèmes que soulève son rapport à la raison et à la vérité.",
+              "difficulty": 3,
+              "keywords": [
+                "religion",
+                "raison",
+                "vérité"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-EXI-03-03",
+              "description": "Mobiliser les repères croire/savoir et transcendant/immanent pour distinguer des formes d'adhésion et de pensée.",
+              "difficulty": 4,
+              "keywords": [
+                "repères",
+                "croire",
+                "savoir"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-EXI-03-04",
+              "description": "Envisager l'art et la religion selon plusieurs perspectives (existence et culture, morale, connaissance) en s'appuyant sur des auteurs du programme (par exemple Platon, Kant, Hegel, Durkheim).",
+              "difficulty": 4,
+              "keywords": [
+                "perspectives",
+                "culture",
+                "auteurs"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La technique et le travail",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-PHILO-EXI-04-01",
+              "description": "Analyser les notions de technique et de travail et formuler les problèmes que soulèvent leur définition et leur articulation.",
+              "difficulty": 3,
+              "keywords": [
+                "technique",
+                "travail",
+                "définition"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-EXI-04-02",
+              "description": "Interroger la place de la technique et du travail dans l'existence humaine et leurs enjeux moraux.",
+              "difficulty": 3,
+              "keywords": [
+                "existence",
+                "morale",
+                "culture"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-EXI-04-03",
+              "description": "Mobiliser les repères théorie/pratique, principe/cause/fin et obligation/contrainte pour analyser ces notions.",
+              "difficulty": 3,
+              "keywords": [
+                "repères",
+                "théorie",
+                "pratique"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-EXI-04-04",
+              "description": "S'appuyer sur des auteurs du programme (par exemple Aristote, Marx, Arendt, Simondon) pour discuter une thèse sur la technique ou le travail.",
+              "difficulty": 4,
+              "keywords": [
+                "auteurs",
+                "marx",
+                "arendt"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "La morale et la politique",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Le devoir et le bonheur",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-PHILO-MOR-01-01",
+              "description": "Analyser les notions de devoir et de bonheur et formuler les problèmes que soulève leur articulation.",
+              "difficulty": 3,
+              "keywords": [
+                "devoir",
+                "bonheur",
+                "morale"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-MOR-01-02",
+              "description": "Distinguer l'obligation de la contrainte et l'universel du général et du particulier pour analyser une question morale.",
+              "difficulty": 4,
+              "keywords": [
+                "repères",
+                "obligation",
+                "contrainte"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-MOR-01-03",
+              "description": "Articuler les notions de devoir et de bonheur à celles de liberté et de raison.",
+              "difficulty": 3,
+              "keywords": [
+                "liberté",
+                "raison",
+                "morale"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-MOR-01-04",
+              "description": "S'appuyer sur des auteurs du programme (par exemple Épicure, Épictète, Kant, Mill) pour discuter une thèse morale.",
+              "difficulty": 4,
+              "keywords": [
+                "auteurs",
+                "kant",
+                "épicure"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La justice et l'État",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-PHILO-MOR-02-01",
+              "description": "Analyser les notions de justice et d'État et formuler les problèmes que soulèvent leur définition et leur articulation.",
+              "difficulty": 3,
+              "keywords": [
+                "justice",
+                "état",
+                "politique"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-MOR-02-02",
+              "description": "Mobiliser les repères légal/légitime, en fait/en droit et public/privé pour analyser une question politique.",
+              "difficulty": 3,
+              "keywords": [
+                "repères",
+                "légal",
+                "légitime"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-MOR-02-03",
+              "description": "Articuler les notions de justice et d'État à celles de liberté et de devoir.",
+              "difficulty": 4,
+              "keywords": [
+                "liberté",
+                "devoir",
+                "politique"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-MOR-02-04",
+              "description": "S'appuyer sur des auteurs du programme (par exemple Platon, Hobbes, Rousseau, Rawls) pour discuter une thèse politique.",
+              "difficulty": 4,
+              "keywords": [
+                "auteurs",
+                "hobbes",
+                "rousseau"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La liberté",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-PHILO-MOR-03-01",
+              "description": "Analyser la notion de liberté et formuler les problèmes que soulève sa définition.",
+              "difficulty": 3,
+              "keywords": [
+                "liberté",
+                "définition",
+                "problème"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-MOR-03-02",
+              "description": "Mobiliser les repères contingent/nécessaire, possible/impossible et obligation/contrainte pour analyser la notion de liberté.",
+              "difficulty": 4,
+              "keywords": [
+                "repères",
+                "contingent",
+                "nécessaire"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-MOR-03-03",
+              "description": "Envisager la liberté dans les trois perspectives du programme (existence humaine, morale et politique, connaissance).",
+              "difficulty": 4,
+              "keywords": [
+                "perspectives",
+                "existence",
+                "politique"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-MOR-03-04",
+              "description": "S'appuyer sur des auteurs du programme (par exemple Spinoza, Rousseau, Kant, Sartre) pour discuter une thèse sur la liberté.",
+              "difficulty": 4,
+              "keywords": [
+                "auteurs",
+                "spinoza",
+                "sartre"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "La connaissance",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "La raison et la vérité",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-PHILO-CON-01-01",
+              "description": "Analyser les notions de raison et de vérité et formuler les problèmes que soulèvent leur définition et leur articulation.",
+              "difficulty": 3,
+              "keywords": [
+                "raison",
+                "vérité",
+                "définition"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-CON-01-02",
+              "description": "Mobiliser les repères vrai/probable/certain et croire/savoir pour qualifier une connaissance.",
+              "difficulty": 3,
+              "keywords": [
+                "repères",
+                "certain",
+                "croire"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-CON-01-03",
+              "description": "Mobiliser les repères intuitif/discursif et analyse/synthèse pour décrire une démarche de la raison.",
+              "difficulty": 4,
+              "keywords": [
+                "repères",
+                "intuitif",
+                "analyse"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-CON-01-04",
+              "description": "S'appuyer sur des auteurs du programme (par exemple Descartes, Pascal, Hume, Kant) pour discuter une thèse sur la raison ou la vérité.",
+              "difficulty": 4,
+              "keywords": [
+                "auteurs",
+                "descartes",
+                "hume"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La science",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-PHILO-CON-02-01",
+              "description": "Analyser la notion de science et formuler les problèmes que soulève sa définition.",
+              "difficulty": 3,
+              "keywords": [
+                "science",
+                "connaissance",
+                "définition"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-CON-02-02",
+              "description": "Mobiliser les repères hypothèse/conséquence/conclusion, exemple/preuve et expliquer/comprendre pour analyser une démarche scientifique.",
+              "difficulty": 4,
+              "keywords": [
+                "repères",
+                "hypothèse",
+                "preuve"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-CON-02-03",
+              "description": "Articuler la notion de science à celles de vérité, de raison et de technique.",
+              "difficulty": 3,
+              "keywords": [
+                "vérité",
+                "raison",
+                "technique"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-CON-02-04",
+              "description": "S'appuyer sur des auteurs du programme (par exemple Comte, Bachelard, Popper) pour discuter une thèse sur la science.",
+              "difficulty": 4,
+              "keywords": [
+                "auteurs",
+                "bachelard",
+                "popper"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La nature",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-PHILO-CON-03-01",
+              "description": "Analyser la notion de nature et formuler les problèmes que soulève sa définition.",
+              "difficulty": 3,
+              "keywords": [
+                "nature",
+                "définition",
+                "problème"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-CON-03-02",
+              "description": "Mobiliser les repères origine/fondement et essentiel/accidentel pour analyser la notion de nature.",
+              "difficulty": 4,
+              "keywords": [
+                "repères",
+                "origine",
+                "fondement"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-CON-03-03",
+              "description": "Articuler la notion de nature à celles de technique, de science et de culture.",
+              "difficulty": 3,
+              "keywords": [
+                "technique",
+                "science",
+                "culture"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-CON-03-04",
+              "description": "S'appuyer sur des auteurs du programme (par exemple Aristote, Lucrèce, Rousseau, Jonas) pour discuter une thèse sur la nature.",
+              "difficulty": 4,
+              "keywords": [
+                "auteurs",
+                "aristote",
+                "jonas"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Méthode",
+      "order": 4,
+      "chapters": [
+        {
+          "name": "La dissertation",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-PHILO-MET-01-01",
+              "description": "Analyser les termes d'un sujet et repérer la ou les notions du programme qu'il met en jeu.",
+              "difficulty": 2,
+              "keywords": [
+                "dissertation",
+                "sujet",
+                "analyse"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-MET-01-02",
+              "description": "Identifier, poser et formuler un problème à partir de la question posée.",
+              "difficulty": 4,
+              "keywords": [
+                "problématique",
+                "dissertation",
+                "problème"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-MET-01-03",
+              "description": "Organiser sa réflexion en étapes différenciées, enchaîner logiquement ses idées par des transitions et proposer une conclusion justifiée.",
+              "difficulty": 4,
+              "keywords": [
+                "plan",
+                "transitions",
+                "conclusion"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-MET-01-04",
+              "description": "Étayer sa réflexion par des analyses conceptuelles, des références et des exemples pertinents, et examiner les objections.",
+              "difficulty": 4,
+              "keywords": [
+                "arguments",
+                "exemples",
+                "objections"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-MET-01-05",
+              "description": "Exprimer ses idées de manière simple et nuancée en précisant le sens retenu des termes employés.",
+              "difficulty": 3,
+              "keywords": [
+                "expression",
+                "vocabulaire",
+                "précision"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L'explication de texte",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-PHILO-MET-02-01",
+              "description": "Dégager le problème posé par un texte et la thèse qui y répond.",
+              "difficulty": 3,
+              "keywords": [
+                "explication de texte",
+                "thèse",
+                "problème"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-MET-02-02",
+              "description": "Dégager l'organisation raisonnée du texte, son unité de sens et les moments de son argumentation.",
+              "difficulty": 3,
+              "keywords": [
+                "structure",
+                "argumentation",
+                "texte"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-MET-02-03",
+              "description": "Expliciter, en restant attentif à la lettre du texte, le rôle et le sens des propositions et des concepts à l'œuvre.",
+              "difficulty": 4,
+              "keywords": [
+                "concepts",
+                "lecture",
+                "explication"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-MET-02-04",
+              "description": "Apprécier la valeur d'un argument et discuter la thèse du texte en rapport avec les notions du programme.",
+              "difficulty": 5,
+              "keywords": [
+                "discussion",
+                "argument",
+                "notions"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-MET-02-05",
+              "description": "Expliquer à l'oral un extrait de l'œuvre étudiée en classe, puis développer l'explication lors d'un entretien.",
+              "difficulty": 3,
+              "keywords": [
+                "oral",
+                "œuvre",
+                "entretien"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Repères, auteurs et œuvre suivie",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-PHILO-MET-03-01",
+              "description": "Employer les repères du programme comme des distinctions conceptuelles opératoires et non comme des définitions figées.",
+              "difficulty": 3,
+              "keywords": [
+                "repères",
+                "distinctions",
+                "concepts"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-MET-03-02",
+              "description": "Situer les auteurs du programme dans leur période (Antiquité et Moyen Âge, période moderne, période contemporaine).",
+              "difficulty": 1,
+              "keywords": [
+                "auteurs",
+                "périodes",
+                "histoire"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-MET-03-03",
+              "description": "Analyser avec précision une œuvre ou des parties d'œuvre d'un auteur du programme dans le cadre de l'étude suivie obligatoire.",
+              "difficulty": 4,
+              "keywords": [
+                "œuvre",
+                "étude suivie",
+                "auteur"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PHILO-MET-03-04",
+              "description": "Situer un problème dans l'une des trois perspectives du programme : l'existence humaine et la culture, la morale et la politique, la connaissance.",
+              "difficulty": 2,
+              "keywords": [
+                "perspectives",
+                "problème",
+                "programme"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

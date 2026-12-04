@@ -1,0 +1,537 @@
+{
+  "version": "2026-2027",
+  "cycle": "cycle3",
+  "level": "6eme",
+  "subject": "histoire-geographie",
+  "sourceReference": "Histoire et géographie : programme du cycle 3, arrêté du 17 juillet 2020, BO n°31 du 30 juillet 2020 (toujours applicable en 6e en 2026-2027 : le programme fixé par l'arrêté du 22 avril 2026, BO n°22 du 28 mai 2026, ne s'applique en 6e qu'à la rentrée 2027). Enseignement moral et civique : programme fixé par l'arrêté du 29 mai 2024, BO n°24 du 13 juin 2024, applicable en 6e à la rentrée 2026.",
+  "themes": [
+    {
+      "name": "Histoire",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "La longue histoire de l'humanité et des migrations",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-HG-HIST-01-01",
+              "description": "Situer les débuts de l'humanité dans le temps long et décrire les premières grandes migrations humaines à partir de cartes et de sites de fouilles.",
+              "difficulty": 2,
+              "keywords": [
+                "préhistoire",
+                "migrations",
+                "peuplement"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-HIST-01-02",
+              "description": "Expliquer comment les fortes oscillations climatiques ont transformé l'environnement et amené les groupes humains à adapter leurs modes de vie.",
+              "difficulty": 2,
+              "keywords": [
+                "climat",
+                "préhistoire",
+                "modes de vie"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-HIST-01-03",
+              "description": "Caractériser la « révolution » néolithique (sédentarisation, agriculture, élevage) et montrer qu'elle se produit à des moments différents selon les espaces.",
+              "difficulty": 2,
+              "keywords": [
+                "néolithique",
+                "sédentarisation",
+                "agriculture"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-HIST-01-04",
+              "description": "Décrire les premiers États et les premières écritures dans l'Orient ancien (Égypte ou Mésopotamie).",
+              "difficulty": 2,
+              "keywords": [
+                "premiers états",
+                "écriture",
+                "orient ancien"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-HIST-01-05",
+              "description": "Distinguer les faits scientifiques établis sur la préhistoire des mythes et récits sur les origines du monde et de l'humanité.",
+              "difficulty": 3,
+              "keywords": [
+                "faits scientifiques",
+                "mythes",
+                "origines"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Récits fondateurs, croyances et citoyenneté dans la Méditerranée antique au Ier millénaire av. J.-C.",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-HG-HIST-02-01",
+              "description": "Décrire l'univers culturel commun des Grecs vivant dans des cités rivales.",
+              "difficulty": 2,
+              "keywords": [
+                "cités grecques",
+                "culture commune",
+                "grèce"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-HIST-02-02",
+              "description": "Expliquer dans quelles conditions la démocratie naît à Athènes.",
+              "difficulty": 3,
+              "keywords": [
+                "athènes",
+                "démocratie",
+                "citoyenneté"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-HIST-02-03",
+              "description": "Expliquer comment le mythe de sa fondation permet à Rome d'asseoir sa domination et comment il est mis en scène.",
+              "difficulty": 3,
+              "keywords": [
+                "rome",
+                "mythe fondateur",
+                "domination"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-HIST-02-04",
+              "description": "Situer dans le temps et expliquer le contexte de la naissance du monothéisme juif dans un monde polythéiste.",
+              "difficulty": 3,
+              "keywords": [
+                "monothéisme juif",
+                "polythéisme",
+                "bible"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-HIST-02-05",
+              "description": "Confronter des récits mythiques ou bibliques aux découvertes archéologiques pour distinguer histoire et fiction.",
+              "difficulty": 3,
+              "keywords": [
+                "archéologie",
+                "mythes",
+                "histoire et fiction"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L'empire romain dans le monde antique",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-HG-HIST-03-01",
+              "description": "Expliquer comment l'enchaînement des conquêtes aboutit à un vaste empire marqué par la diversité des sociétés et des cultures.",
+              "difficulty": 2,
+              "keywords": [
+                "conquêtes",
+                "empire romain",
+                "diversité"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-HIST-03-02",
+              "description": "Montrer que l'unité de l'empire est assurée par le pouvoir impérial, la romanisation et le prestige de Rome (l'Urbs).",
+              "difficulty": 3,
+              "keywords": [
+                "paix romaine",
+                "romanisation",
+                "empereur"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-HIST-03-03",
+              "description": "Expliquer les fondements du christianisme, issu du judaïsme, et ses relations avec l'empire romain jusqu'à la mise en place d'un christianisme impérial.",
+              "difficulty": 3,
+              "keywords": [
+                "christianisme",
+                "jésus",
+                "empire romain"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-HIST-03-04",
+              "description": "Décrire les contacts entre l'empire romain et la Chine des Han par la route de la soie.",
+              "difficulty": 2,
+              "keywords": [
+                "route de la soie",
+                "chine des han",
+                "commerce"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Géographie",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Habiter une métropole",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-HG-GEO-01-01",
+              "description": "Caractériser une métropole par ses fonctions économiques, sociales, politiques et culturelles, la variété de ses espaces et les flux qui la parcourent.",
+              "difficulty": 2,
+              "keywords": [
+                "métropole",
+                "fonctions",
+                "flux"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-GEO-01-02",
+              "description": "Identifier la diversité des habitants d'une métropole (résidents, migrants pendulaires, touristes, usagers occasionnels) et leurs pratiques.",
+              "difficulty": 2,
+              "keywords": [
+                "habitants",
+                "migrations pendulaires",
+                "pratiques"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-GEO-01-03",
+              "description": "Comparer une métropole d'un pays développé et une métropole d'un pays émergent ou en développement.",
+              "difficulty": 3,
+              "keywords": [
+                "comparaison",
+                "pays développé",
+                "pays émergent"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-GEO-01-04",
+              "description": "Identifier les problèmes et contraintes de la métropole d'aujourd'hui et les réponses apportées ou envisagées.",
+              "difficulty": 3,
+              "keywords": [
+                "contraintes",
+                "aménagement",
+                "ville"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-GEO-01-05",
+              "description": "Imaginer la ville de demain (déplacements, approvisionnement, architecture, vivre ensemble, développement durable).",
+              "difficulty": 3,
+              "keywords": [
+                "ville de demain",
+                "développement durable",
+                "prospective"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Habiter un espace de faible densité",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-HG-GEO-02-01",
+              "description": "Expliquer comment les sociétés s'adaptent à un espace à forte(s) contrainte(s) naturelle(s) ou de grande biodiversité.",
+              "difficulty": 2,
+              "keywords": [
+                "contraintes naturelles",
+                "adaptation",
+                "biodiversité"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-GEO-02-02",
+              "description": "Identifier les représentations dont ces espaces sont l'objet et leurs dynamiques propres.",
+              "difficulty": 3,
+              "keywords": [
+                "représentations",
+                "dynamiques",
+                "faible densité"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-GEO-02-03",
+              "description": "Distinguer les espaces de faible densité à vocation agricole intégrés aux dynamiques urbaines et les espaces ruraux en déprise.",
+              "difficulty": 3,
+              "keywords": [
+                "espace rural",
+                "agriculture",
+                "déprise"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-GEO-02-04",
+              "description": "Comparer des façons d'habiter des espaces de faible densité dans les « Nords » et les « Suds ».",
+              "difficulty": 3,
+              "keywords": [
+                "nords",
+                "suds",
+                "comparaison"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Habiter les littoraux",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-HG-GEO-03-01",
+              "description": "Expliquer pourquoi les littoraux concentrent une part accrue de la population mondiale.",
+              "difficulty": 2,
+              "keywords": [
+                "littoral",
+                "population",
+                "attractivité"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-GEO-03-02",
+              "description": "Caractériser la façon d'habiter un littoral industrialo-portuaire.",
+              "difficulty": 2,
+              "keywords": [
+                "port",
+                "industrie",
+                "littoral"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-GEO-03-03",
+              "description": "Caractériser la façon d'habiter un littoral touristique.",
+              "difficulty": 2,
+              "keywords": [
+                "tourisme",
+                "littoral",
+                "aménagement"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-GEO-03-04",
+              "description": "Identifier la vulnérabilité des littoraux et les enjeux de protection de leur faune et de leur flore.",
+              "difficulty": 2,
+              "keywords": [
+                "vulnérabilité",
+                "protection",
+                "environnement"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Le monde habité",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-HG-GEO-04-01",
+              "description": "Localiser les grands foyers de population sur la Terre.",
+              "difficulty": 1,
+              "keywords": [
+                "foyers de peuplement",
+                "répartition",
+                "carte"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-GEO-04-02",
+              "description": "Expliquer l'inégal peuplement de la Terre.",
+              "difficulty": 2,
+              "keywords": [
+                "peuplement",
+                "densité",
+                "inégalités"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-GEO-04-03",
+              "description": "Décrire les dynamiques de peuplement en cours et la permanence des grands foyers de population dans la longue durée.",
+              "difficulty": 3,
+              "keywords": [
+                "dynamiques",
+                "démographie",
+                "géo-histoire"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-GEO-04-04",
+              "description": "Donner des exemples concrets de formes d'occupation spatiale et des contraintes qu'elles posent aux habitants.",
+              "difficulty": 3,
+              "keywords": [
+                "occupation spatiale",
+                "contraintes",
+                "exemples"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Enseignement moral et civique",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Représenter les autres et servir l'intérêt général",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-HG-EMC-01-01",
+              "description": "Expliquer le rôle et les responsabilités des représentants choisis par un vote (délégué de classe, éco-délégués, conseil de la vie collégienne).",
+              "difficulty": 1,
+              "keywords": [
+                "délégué",
+                "vote",
+                "représentation"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-EMC-01-02",
+              "description": "Identifier les différentes échelles de représentation, de la classe jusqu'à l'Assemblée nationale et au Parlement européen.",
+              "difficulty": 2,
+              "keywords": [
+                "démocratie représentative",
+                "échelles",
+                "assemblée nationale"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-EMC-01-03",
+              "description": "Définir l'intérêt général comme l'intérêt commun de tous les membres de la société et le distinguer des intérêts de chacun.",
+              "difficulty": 2,
+              "keywords": [
+                "intérêt général",
+                "intérêt particulier",
+                "société"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-EMC-01-04",
+              "description": "Expliquer que, dans une perspective de développement durable, l'intérêt général prend en compte les générations futures.",
+              "difficulty": 3,
+              "keywords": [
+                "développement durable",
+                "générations futures",
+                "intérêt général"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Respecter des règles : l'exemple de la laïcité à l'École",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-HG-EMC-02-01",
+              "description": "Définir la laïcité comme un principe qui garantit la liberté de conscience et l'égalité de tous les citoyens, quelles que soient leurs croyances.",
+              "difficulty": 2,
+              "keywords": [
+                "laïcité",
+                "liberté de conscience",
+                "égalité"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-EMC-02-02",
+              "description": "Expliquer la neutralité de l'État à l'égard des religions et le libre exercice des cultes (loi de 1905).",
+              "difficulty": 3,
+              "keywords": [
+                "loi de 1905",
+                "neutralité",
+                "cultes"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-EMC-02-03",
+              "description": "Expliquer comment la laïcité à l'école protège chaque élève des prosélytismes (loi du 15 mars 2004, Charte de la laïcité).",
+              "difficulty": 3,
+              "keywords": [
+                "loi de 2004",
+                "charte de la laïcité",
+                "école"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-EMC-02-04",
+              "description": "Distinguer la laïcité, principe juridique, de l'athéisme ou de l'agnosticisme, options philosophiques personnelles.",
+              "difficulty": 3,
+              "keywords": [
+                "laïcité",
+                "athéisme",
+                "agnosticisme"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Avoir des droits et respecter ceux des autres : le droit à la vie privée",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-HG-EMC-03-01",
+              "description": "Expliquer que l'enfant comme l'adulte a droit au respect de sa vie privée (CIDE, DDHC, Charte des droits fondamentaux de l'Union européenne).",
+              "difficulty": 2,
+              "keywords": [
+                "vie privée",
+                "cide",
+                "droits"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-EMC-03-02",
+              "description": "Expliquer que le droit à la vie privée comprend le droit à l'intimité et la protection du droit à l'image.",
+              "difficulty": 2,
+              "keywords": [
+                "intimité",
+                "droit à l'image",
+                "vie privée"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-EMC-03-03",
+              "description": "Identifier les risques liés aux usages numériques (cyberharcèlement, désinformation, santé) et expliquer la majorité numérique fixée à quinze ans.",
+              "difficulty": 2,
+              "keywords": [
+                "cyberharcèlement",
+                "majorité numérique",
+                "numérique"
+              ]
+            },
+            {
+              "id": "C3-6E-HG-EMC-03-04",
+              "description": "Expliquer ce que sont les traces numériques et la nécessité de protéger ses données personnelles et sa réputation numérique.",
+              "difficulty": 3,
+              "keywords": [
+                "traces numériques",
+                "données personnelles",
+                "réputation"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,558 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "terminale",
+  "track": "generale",
+  "subject": "mathematiques-complementaires",
+  "sourceReference": "Programme d'enseignement optionnel de mathématiques complémentaires de la classe terminale de la voie générale — arrêté du 19-7-2019 (NOR MENE1921265A), BO spécial n° 8 du 25 juillet 2019, annexe ; applicable en 2026-2027 (le programme publié en 2026 ne s'applique en terminale qu'à la rentrée 2027).",
+  "themes": [
+    {
+      "name": "Analyse",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Suites numériques, modèles discrets",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MCOMP-ANA-01-01",
+              "description": "Modéliser un problème par une suite donnée par une formule explicite ou une relation de récurrence.",
+              "difficulty": 2,
+              "keywords": [
+                "suite",
+                "modélisation",
+                "récurrence"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-ANA-01-02",
+              "description": "Calculer la limite d'une suite géométrique de raison positive et de la somme des termes d'une suite géométrique de raison positive strictement inférieure à 1.",
+              "difficulty": 3,
+              "keywords": [
+                "limite",
+                "suite géométrique",
+                "somme"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-ANA-01-03",
+              "description": "Représenter graphiquement une suite définie par u(n+1) = f(u(n)) et conjecturer son comportement global ou asymptotique.",
+              "difficulty": 3,
+              "keywords": [
+                "suite récurrente",
+                "représentation graphique",
+                "conjecture"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-ANA-01-04",
+              "description": "Pour une suite arithmético-géométrique, rechercher une suite constante solution particulière et l'utiliser pour déterminer toutes les solutions.",
+              "difficulty": 4,
+              "keywords": [
+                "suite arithmético-géométrique",
+                "solution particulière",
+                "suite auxiliaire"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-ANA-01-05",
+              "description": "Écrire un algorithme de recherche de seuil ou de calcul des termes successifs d'une suite récurrente.",
+              "difficulty": 2,
+              "keywords": [
+                "algorithme",
+                "seuil",
+                "python"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fonctions : continuité, limites, logarithme népérien",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MCOMP-ANA-02-01",
+              "description": "Calculer une fonction dérivée, notamment de f(ax+b), e^u, ln u et u², calculer des limites et dresser un tableau de variation.",
+              "difficulty": 3,
+              "keywords": [
+                "dérivée",
+                "limites",
+                "tableau de variation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-ANA-02-02",
+              "description": "Utiliser les limites et l'allure des courbes des fonctions de référence (inverse, carré, cube, racine carrée, exponentielle, logarithme) dans une résolution de problème.",
+              "difficulty": 2,
+              "keywords": [
+                "fonctions de référence",
+                "asymptotes",
+                "courbes"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-ANA-02-03",
+              "description": "Exploiter le tableau de variation et le théorème des valeurs intermédiaires pour déterminer le nombre de solutions de f(x) = k ou résoudre f(x) ≤ k.",
+              "difficulty": 3,
+              "keywords": [
+                "valeurs intermédiaires",
+                "continuité",
+                "équation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-ANA-02-04",
+              "description": "Déterminer une valeur approchée ou un encadrement d'une solution de f(x) = k (balayage, dichotomie, méthode de Newton).",
+              "difficulty": 3,
+              "keywords": [
+                "dichotomie",
+                "encadrement",
+                "valeur approchée"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-ANA-02-05",
+              "description": "Utiliser l'équation fonctionnelle de l'exponentielle ou du logarithme pour transformer une écriture, résoudre une équation ou une inéquation.",
+              "difficulty": 3,
+              "keywords": [
+                "logarithme népérien",
+                "exponentielle",
+                "équation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-ANA-02-06",
+              "description": "Utiliser la relation ln(qⁿ) = n ln q pour déterminer un seuil.",
+              "difficulty": 3,
+              "keywords": [
+                "logarithme",
+                "seuil",
+                "puissance"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Primitives et équations différentielles",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MCOMP-ANA-03-01",
+              "description": "Vérifier qu'une fonction donnée est solution d'une équation différentielle.",
+              "difficulty": 1,
+              "keywords": [
+                "équation différentielle",
+                "solution",
+                "vérification"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-ANA-03-02",
+              "description": "Déterminer les primitives d'une fonction en reconnaissant la dérivée d'une fonction de référence ou une forme 2uu', e^u u' ou u'/u.",
+              "difficulty": 3,
+              "keywords": [
+                "primitive",
+                "dérivée",
+                "forme usuelle"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-ANA-03-03",
+              "description": "Résoudre une équation différentielle y' = ay.",
+              "difficulty": 3,
+              "keywords": [
+                "y' = ay",
+                "exponentielle",
+                "équation différentielle"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-ANA-03-04",
+              "description": "Résoudre y' = ay + b en déterminant une solution particulière constante puis la solution générale.",
+              "difficulty": 4,
+              "keywords": [
+                "y' = ay + b",
+                "solution particulière",
+                "solution générale"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-ANA-03-05",
+              "description": "Résoudre de manière approchée une équation différentielle par la méthode d'Euler sur des exemples.",
+              "difficulty": 4,
+              "keywords": [
+                "méthode d'euler",
+                "approximation",
+                "algorithme"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fonctions convexes",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MCOMP-ANA-04-01",
+              "description": "Calculer la dérivée seconde d'une fonction.",
+              "difficulty": 2,
+              "keywords": [
+                "dérivée seconde",
+                "calcul",
+                "fonction"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-ANA-04-02",
+              "description": "Reconnaître sur une représentation graphique une fonction convexe, concave, un point d'inflexion.",
+              "difficulty": 2,
+              "keywords": [
+                "convexité",
+                "concavité",
+                "point d'inflexion"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-ANA-04-03",
+              "description": "Étudier la convexité ou la concavité d'une fonction deux fois dérivable sur un intervalle à l'aide de f' ou f''.",
+              "difficulty": 3,
+              "keywords": [
+                "convexité",
+                "dérivée seconde",
+                "tangente"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Intégration",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MCOMP-ANA-05-01",
+              "description": "Estimer graphiquement ou encadrer une intégrale, une valeur moyenne.",
+              "difficulty": 2,
+              "keywords": [
+                "intégrale",
+                "aire",
+                "encadrement"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-ANA-05-02",
+              "description": "Calculer une intégrale à l'aide d'une primitive et une valeur moyenne.",
+              "difficulty": 3,
+              "keywords": [
+                "intégrale",
+                "primitive",
+                "valeur moyenne"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-ANA-05-03",
+              "description": "Calculer l'aire sous une courbe ou entre deux courbes.",
+              "difficulty": 3,
+              "keywords": [
+                "aire",
+                "intégrale",
+                "courbes"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-ANA-05-04",
+              "description": "Approcher une intégrale par la méthode des rectangles, des trapèzes ou de Monte-Carlo.",
+              "difficulty": 3,
+              "keywords": [
+                "méthode des rectangles",
+                "monte-carlo",
+                "approximation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-ANA-05-05",
+              "description": "Interpréter une intégrale, une valeur moyenne dans un contexte issu d'une autre discipline.",
+              "difficulty": 3,
+              "keywords": [
+                "interprétation",
+                "valeur moyenne",
+                "modélisation"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Probabilités et statistique",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Lois discrètes",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MCOMP-PROBA-01-01",
+              "description": "Identifier des situations où une variable aléatoire suit une loi de Bernoulli, une loi binomiale ou une loi géométrique.",
+              "difficulty": 2,
+              "keywords": [
+                "loi de bernoulli",
+                "loi binomiale",
+                "loi géométrique"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-PROBA-01-02",
+              "description": "Déterminer des coefficients binomiaux à l'aide du triangle de Pascal.",
+              "difficulty": 2,
+              "keywords": [
+                "coefficients binomiaux",
+                "triangle de pascal",
+                "dénombrement"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-PROBA-01-03",
+              "description": "Calculer des probabilités P(X = k), P(X ≤ k) pour une loi binomiale à la calculatrice, et explicitement pour une loi géométrique.",
+              "difficulty": 3,
+              "keywords": [
+                "loi binomiale",
+                "loi géométrique",
+                "calculatrice"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-PROBA-01-04",
+              "description": "Pour une loi binomiale, déterminer un intervalle I tel que P(X ∈ I) soit inférieure à α ou supérieure à 1 - α.",
+              "difficulty": 4,
+              "keywords": [
+                "intervalle de fluctuation",
+                "loi binomiale",
+                "seuil"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-PROBA-01-05",
+              "description": "Utiliser l'espérance des lois discrètes et la propriété d'absence de mémoire de la loi géométrique dans une résolution de problème.",
+              "difficulty": 3,
+              "keywords": [
+                "espérance",
+                "absence de mémoire",
+                "loi géométrique"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-PROBA-01-06",
+              "description": "Calculer des probabilités dans des situations faisant intervenir des probabilités conditionnelles et des répétitions d'expériences.",
+              "difficulty": 3,
+              "keywords": [
+                "probabilités conditionnelles",
+                "arbre",
+                "répétition"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Lois à densité",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MCOMP-PROBA-02-01",
+              "description": "Déterminer si une fonction est une densité de probabilité et représenter une probabilité comme une aire.",
+              "difficulty": 3,
+              "keywords": [
+                "densité",
+                "aire",
+                "intégrale"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-PROBA-02-02",
+              "description": "Calculer des probabilités pour une loi uniforme sur [a, b] ou une loi exponentielle à l'aide de la fonction de répartition.",
+              "difficulty": 3,
+              "keywords": [
+                "loi uniforme",
+                "loi exponentielle",
+                "fonction de répartition"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-PROBA-02-03",
+              "description": "Calculer l'espérance d'une variable aléatoire à densité.",
+              "difficulty": 4,
+              "keywords": [
+                "espérance",
+                "loi à densité",
+                "intégrale"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-PROBA-02-04",
+              "description": "Simuler une variable de Bernoulli ou un lancer de dé à partir d'une variable de loi uniforme sur [0, 1].",
+              "difficulty": 3,
+              "keywords": [
+                "simulation",
+                "loi uniforme",
+                "algorithme"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Statistique à deux variables quantitatives",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MCOMP-PROBA-03-01",
+              "description": "Représenter un nuage de points et calculer les coordonnées du point moyen.",
+              "difficulty": 1,
+              "keywords": [
+                "nuage de points",
+                "point moyen",
+                "série statistique"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-PROBA-03-02",
+              "description": "Déterminer une droite de régression par la méthode des moindres carrés, à la calculatrice, au logiciel ou par le calcul.",
+              "difficulty": 3,
+              "keywords": [
+                "moindres carrés",
+                "régression",
+                "ajustement affine"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-PROBA-03-03",
+              "description": "Réaliser un ajustement se ramenant par changement de variable à un ajustement affine et interpréter le coefficient de corrélation.",
+              "difficulty": 4,
+              "keywords": [
+                "changement de variable",
+                "coefficient de corrélation",
+                "ajustement"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-PROBA-03-04",
+              "description": "Utiliser un ajustement pour interpoler ou extrapoler dans une résolution de problème.",
+              "difficulty": 2,
+              "keywords": [
+                "interpolation",
+                "extrapolation",
+                "prévision"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Algorithmique, logique et raisonnement",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Algorithmique et programmation",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MCOMP-ALGO-01-01",
+              "description": "Écrire un algorithme en langage naturel ou en Python avec variables, affectation, instructions conditionnelles et boucles.",
+              "difficulty": 2,
+              "keywords": [
+                "python",
+                "boucle",
+                "variable"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-ALGO-01-02",
+              "description": "Découper une tâche complexe en fonctions informatiques (programmation modulaire).",
+              "difficulty": 3,
+              "keywords": [
+                "fonction",
+                "programmation modulaire",
+                "python"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-ALGO-01-03",
+              "description": "Utiliser des listes pour mettre en œuvre un algorithme numérique ou une simulation.",
+              "difficulty": 3,
+              "keywords": [
+                "liste",
+                "simulation",
+                "algorithme"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Vocabulaire ensembliste et logique",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MCOMP-ALGO-02-01",
+              "description": "Utiliser les notions et symboles d'appartenance, d'inclusion, de réunion, d'intersection et de complémentaire.",
+              "difficulty": 1,
+              "keywords": [
+                "ensemble",
+                "intersection",
+                "réunion"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-ALGO-02-02",
+              "description": "Lire et écrire des propositions contenant les connecteurs « et », « ou » et formuler la négation de propositions simples.",
+              "difficulty": 2,
+              "keywords": [
+                "connecteurs logiques",
+                "négation",
+                "proposition"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-ALGO-02-03",
+              "description": "Mobiliser un contre-exemple pour montrer qu'une proposition est fausse.",
+              "difficulty": 2,
+              "keywords": [
+                "contre-exemple",
+                "raisonnement",
+                "logique"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MCOMP-ALGO-02-04",
+              "description": "Formuler une implication, une équivalence, une réciproque et lire des propositions quantifiées (universelle, existentielle).",
+              "difficulty": 3,
+              "keywords": [
+                "implication",
+                "réciproque",
+                "quantificateurs"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

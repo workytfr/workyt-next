@@ -1,0 +1,734 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "1ere",
+  "track": "generale",
+  "subject": "nsi",
+  "sourceReference": "Programme d'enseignement de spécialité de numérique et sciences informatiques de la classe de première de la voie générale — arrêté du 17-1-2019, BO spécial n° 1 du 22 janvier 2019 (NOR MENE1901633A), en vigueur depuis la rentrée 2019.",
+  "themes": [
+    {
+      "name": "Représentation des données : types et valeurs de base",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Représentation des nombres : bases, entiers relatifs et flottants",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-NSI-BAS-01-01",
+              "description": "Passer de la représentation d'un entier positif dans une base à une autre (bases 2, 10 et 16).",
+              "difficulty": 2,
+              "keywords": [
+                "binaire",
+                "hexadécimal",
+                "base"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-BAS-01-02",
+              "description": "Évaluer le nombre de bits nécessaires à l'écriture en base 2 d'un entier, d'une somme ou d'un produit d'entiers.",
+              "difficulty": 3,
+              "keywords": [
+                "bits",
+                "entier",
+                "taille"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-BAS-01-03",
+              "description": "Représenter un entier relatif en binaire à l'aide du complément à 2.",
+              "difficulty": 3,
+              "keywords": [
+                "complément à 2",
+                "entier relatif",
+                "binaire"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-BAS-01-04",
+              "description": "Calculer la représentation approchée de nombres réels (0.1, 0.25, 1/3) et éviter de tester l'égalité de deux flottants.",
+              "difficulty": 4,
+              "keywords": [
+                "flottant",
+                "nombre réel",
+                "approximation"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Booléens et expressions booléennes",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-NSI-BAS-02-01",
+              "description": "Utiliser les opérateurs booléens and, or, not et évoquer le ou exclusif (xor).",
+              "difficulty": 1,
+              "keywords": [
+                "booléen",
+                "opérateurs logiques",
+                "xor"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-BAS-02-02",
+              "description": "Dresser la table de vérité d'une expression booléenne.",
+              "difficulty": 2,
+              "keywords": [
+                "table de vérité",
+                "expression booléenne",
+                "logique"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-BAS-02-03",
+              "description": "Réaliser une addition binaire à l'aide d'opérateurs booléens.",
+              "difficulty": 3,
+              "keywords": [
+                "addition binaire",
+                "circuit",
+                "logique"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-BAS-02-04",
+              "description": "Tenir compte du caractère séquentiel de certains opérateurs booléens (évaluation paresseuse).",
+              "difficulty": 3,
+              "keywords": [
+                "évaluation séquentielle",
+                "and",
+                "or"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Représentation d'un texte en machine",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-NSI-BAS-03-01",
+              "description": "Identifier l'intérêt des différents systèmes d'encodage (ASCII, ISO-8859-1, Unicode).",
+              "difficulty": 2,
+              "keywords": [
+                "ascii",
+                "unicode",
+                "encodage"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-BAS-03-02",
+              "description": "Convertir un fichier texte dans différents formats d'encodage.",
+              "difficulty": 3,
+              "keywords": [
+                "utf-8",
+                "conversion",
+                "fichier texte"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-BAS-03-03",
+              "description": "Comparer les encodages ASCII, ISO-8859-1 et Unicode sur des exemples de textes.",
+              "difficulty": 2,
+              "keywords": [
+                "caractères",
+                "encodage",
+                "texte"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Représentation des données : types construits",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Types construits : p-uplets, tableaux et dictionnaires",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-NSI-TYP-01-01",
+              "description": "Écrire une fonction renvoyant un p-uplet de valeurs et utiliser des p-uplets nommés.",
+              "difficulty": 2,
+              "keywords": [
+                "tuple",
+                "p-uplet",
+                "fonction"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-TYP-01-02",
+              "description": "Lire et modifier les éléments d'un tableau grâce à leurs index et itérer sur ses éléments.",
+              "difficulty": 1,
+              "keywords": [
+                "tableau",
+                "liste",
+                "index"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-TYP-01-03",
+              "description": "Construire un tableau par compréhension.",
+              "difficulty": 3,
+              "keywords": [
+                "compréhension",
+                "liste",
+                "python"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-TYP-01-04",
+              "description": "Utiliser des tableaux de tableaux pour représenter des matrices (notation a[i][j]).",
+              "difficulty": 3,
+              "keywords": [
+                "matrice",
+                "tableau de tableaux",
+                "double index"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-TYP-01-05",
+              "description": "Construire une entrée de dictionnaire et itérer sur ses éléments avec keys(), values() et items().",
+              "difficulty": 2,
+              "keywords": [
+                "dictionnaire",
+                "clé",
+                "valeur"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Traitement de données en tables",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Traitement de données en tables (CSV)",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-NSI-TAB-01-01",
+              "description": "Importer une table depuis un fichier texte tabulé ou un fichier CSV.",
+              "difficulty": 2,
+              "keywords": [
+                "csv",
+                "table",
+                "import"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-TAB-01-02",
+              "description": "Rechercher les lignes d'une table vérifiant des critères exprimés en logique propositionnelle.",
+              "difficulty": 3,
+              "keywords": [
+                "recherche",
+                "filtre",
+                "table"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-TAB-01-03",
+              "description": "Rechercher des doublons et effectuer des tests de cohérence d'une table.",
+              "difficulty": 3,
+              "keywords": [
+                "doublons",
+                "cohérence",
+                "données"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-TAB-01-04",
+              "description": "Trier une table suivant une colonne.",
+              "difficulty": 2,
+              "keywords": [
+                "tri",
+                "colonne",
+                "table"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-TAB-01-05",
+              "description": "Construire une nouvelle table en combinant les données de deux tables (fusion).",
+              "difficulty": 4,
+              "keywords": [
+                "fusion",
+                "jointure",
+                "tables"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Interactions entre l'homme et la machine sur le Web",
+      "order": 4,
+      "chapters": [
+        {
+          "name": "Interactions sur le Web : événements, client-serveur et formulaires",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-NSI-WEB-01-01",
+              "description": "Identifier les composants graphiques d'une page Web et distinguer leur description en HTML de leur comportement programmé en JavaScript.",
+              "difficulty": 2,
+              "keywords": [
+                "html",
+                "javascript",
+                "composants graphiques"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-WEB-01-02",
+              "description": "Identifier les événements que les fonctions associées aux composants graphiques peuvent traiter.",
+              "difficulty": 2,
+              "keywords": [
+                "événements",
+                "ihm",
+                "page web"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-WEB-01-03",
+              "description": "Analyser et modifier les méthodes exécutées lors d'un clic sur un bouton d'une page Web.",
+              "difficulty": 3,
+              "keywords": [
+                "clic",
+                "bouton",
+                "javascript"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-WEB-01-04",
+              "description": "Distinguer ce qui est exécuté sur le client ou sur le serveur, dans quel ordre, et ce qui est mémorisé côté client.",
+              "difficulty": 3,
+              "keywords": [
+                "client-serveur",
+                "requête http",
+                "serveur"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-WEB-01-05",
+              "description": "Reconnaître quand et pourquoi la transmission est chiffrée.",
+              "difficulty": 2,
+              "keywords": [
+                "https",
+                "chiffrement",
+                "sécurité"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-WEB-01-06",
+              "description": "Analyser le fonctionnement d'un formulaire et distinguer les transmissions de paramètres par GET ou POST.",
+              "difficulty": 3,
+              "keywords": [
+                "formulaire",
+                "get",
+                "post"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Architectures matérielles et systèmes d'exploitation",
+      "order": 5,
+      "chapters": [
+        {
+          "name": "Architecture des machines : modèle de von Neumann",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-NSI-ARC-01-01",
+              "description": "Distinguer les rôles et les caractéristiques des différents constituants d'une machine.",
+              "difficulty": 2,
+              "keywords": [
+                "von neumann",
+                "processeur",
+                "mémoire"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-ARC-01-02",
+              "description": "Dérouler l'exécution d'une séquence d'instructions simples du type langage machine.",
+              "difficulty": 4,
+              "keywords": [
+                "langage machine",
+                "assembleur",
+                "instructions"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-ARC-01-03",
+              "description": "Expliquer que les circuits combinatoires réalisent des fonctions booléennes.",
+              "difficulty": 3,
+              "keywords": [
+                "circuit combinatoire",
+                "porte logique",
+                "booléen"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Transmission de données dans un réseau",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-NSI-ARC-02-01",
+              "description": "Mettre en évidence l'intérêt du découpage des données en paquets et de leur encapsulation.",
+              "difficulty": 2,
+              "keywords": [
+                "paquets",
+                "encapsulation",
+                "tcp/ip"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-ARC-02-02",
+              "description": "Dérouler le fonctionnement d'un protocole simple de récupération de perte de paquets (bit alterné).",
+              "difficulty": 4,
+              "keywords": [
+                "bit alterné",
+                "protocole",
+                "perte de paquets"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-ARC-02-03",
+              "description": "Simuler ou mettre en œuvre un réseau et identifier le rôle de ses constituants.",
+              "difficulty": 3,
+              "keywords": [
+                "réseau local",
+                "routeur",
+                "simulation"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Systèmes d'exploitation et périphériques",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-NSI-ARC-03-01",
+              "description": "Identifier les fonctions d'un système d'exploitation et distinguer systèmes libres et propriétaires.",
+              "difficulty": 1,
+              "keywords": [
+                "système d'exploitation",
+                "linux",
+                "logiciel libre"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-ARC-03-02",
+              "description": "Utiliser les commandes de base en ligne de commande.",
+              "difficulty": 2,
+              "keywords": [
+                "ligne de commande",
+                "terminal",
+                "shell"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-ARC-03-03",
+              "description": "Gérer les droits et permissions d'accès aux fichiers.",
+              "difficulty": 3,
+              "keywords": [
+                "droits",
+                "permissions",
+                "fichiers"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-ARC-03-04",
+              "description": "Identifier le rôle des capteurs et actionneurs.",
+              "difficulty": 2,
+              "keywords": [
+                "capteurs",
+                "actionneurs",
+                "périphériques"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-ARC-03-05",
+              "description": "Réaliser par programmation une interface homme-machine répondant à un cahier des charges.",
+              "difficulty": 4,
+              "keywords": [
+                "ihm",
+                "cahier des charges",
+                "programmation"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Langages et programmation",
+      "order": 6,
+      "chapters": [
+        {
+          "name": "Programmation : constructions élémentaires, spécification et tests",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-NSI-LAN-01-01",
+              "description": "Mettre en évidence un corpus de constructions élémentaires : séquences, affectation, conditionnelles, boucles bornées et non bornées, appels de fonction.",
+              "difficulty": 1,
+              "keywords": [
+                "boucle",
+                "conditionnelle",
+                "fonction"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-LAN-01-02",
+              "description": "Repérer, dans un nouveau langage de programmation, les traits communs et les traits particuliers à ce langage.",
+              "difficulty": 3,
+              "keywords": [
+                "langages",
+                "syntaxe",
+                "comparaison"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-LAN-01-03",
+              "description": "Prototyper une fonction et décrire les préconditions sur les arguments et les postconditions sur les résultats.",
+              "difficulty": 3,
+              "keywords": [
+                "spécification",
+                "précondition",
+                "assertion"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-LAN-01-04",
+              "description": "Utiliser des jeux de tests en sachant que leur succès ne garantit pas la correction d'un programme.",
+              "difficulty": 3,
+              "keywords": [
+                "tests",
+                "mise au point",
+                "correction"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-LAN-01-05",
+              "description": "Utiliser la documentation d'une bibliothèque.",
+              "difficulty": 2,
+              "keywords": [
+                "bibliothèque",
+                "documentation",
+                "module"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-LAN-01-06",
+              "description": "Situer dans le temps les principaux événements de l'histoire de l'informatique et leurs protagonistes.",
+              "difficulty": 1,
+              "keywords": [
+                "histoire de l'informatique",
+                "repères",
+                "chronologie"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Algorithmique",
+      "order": 7,
+      "chapters": [
+        {
+          "name": "Parcours séquentiel et recherche dichotomique",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-NSI-ALG-01-01",
+              "description": "Écrire un algorithme de recherche d'une occurrence par parcours séquentiel d'un tableau.",
+              "difficulty": 2,
+              "keywords": [
+                "parcours séquentiel",
+                "recherche",
+                "tableau"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-ALG-01-02",
+              "description": "Écrire un algorithme de recherche d'un extremum et de calcul d'une moyenne, et montrer que leur coût est linéaire.",
+              "difficulty": 2,
+              "keywords": [
+                "extremum",
+                "moyenne",
+                "coût linéaire"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-ALG-01-03",
+              "description": "Écrire un algorithme de recherche dichotomique dans un tableau trié.",
+              "difficulty": 3,
+              "keywords": [
+                "dichotomie",
+                "tableau trié",
+                "recherche"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-ALG-01-04",
+              "description": "Montrer la terminaison de la recherche dichotomique à l'aide d'un variant de boucle.",
+              "difficulty": 5,
+              "keywords": [
+                "variant de boucle",
+                "terminaison",
+                "preuve"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Tris par insertion et par sélection",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-NSI-ALG-02-01",
+              "description": "Écrire un algorithme de tri par insertion et par sélection.",
+              "difficulty": 3,
+              "keywords": [
+                "tri par insertion",
+                "tri par sélection",
+                "algorithme"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-ALG-02-02",
+              "description": "Décrire un invariant de boucle qui prouve la correction des tris par insertion et par sélection.",
+              "difficulty": 5,
+              "keywords": [
+                "invariant de boucle",
+                "correction",
+                "preuve"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-ALG-02-03",
+              "description": "Justifier la terminaison de ces tris et montrer que leur coût est quadratique dans le pire cas.",
+              "difficulty": 4,
+              "keywords": [
+                "complexité",
+                "coût quadratique",
+                "terminaison"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Algorithme des k plus proches voisins",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-NSI-ALG-03-01",
+              "description": "Expliquer que l'algorithme des k plus proches voisins est un exemple d'algorithme d'apprentissage.",
+              "difficulty": 2,
+              "keywords": [
+                "apprentissage",
+                "classification",
+                "intelligence artificielle"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-ALG-03-02",
+              "description": "Écrire un algorithme qui prédit la classe d'un élément en fonction de la classe majoritaire de ses k plus proches voisins.",
+              "difficulty": 4,
+              "keywords": [
+                "k plus proches voisins",
+                "knn",
+                "distance"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-ALG-03-03",
+              "description": "Appliquer l'algorithme des k plus proches voisins à un jeu de données, de préférence des données ouvertes.",
+              "difficulty": 3,
+              "keywords": [
+                "données ouvertes",
+                "jeu de données",
+                "prédiction"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Algorithmes gloutons",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-NSI-ALG-04-01",
+              "description": "Résoudre un problème d'optimisation grâce à un algorithme glouton.",
+              "difficulty": 2,
+              "keywords": [
+                "algorithme glouton",
+                "optimisation",
+                "méthode algorithmique"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-ALG-04-02",
+              "description": "Résoudre le problème du rendu de monnaie grâce à un algorithme glouton.",
+              "difficulty": 3,
+              "keywords": [
+                "rendu de monnaie",
+                "glouton",
+                "python"
+              ]
+            },
+            {
+              "id": "LYC-1RE-NSI-ALG-04-03",
+              "description": "Résoudre le problème du sac à dos grâce à un algorithme glouton.",
+              "difficulty": 4,
+              "keywords": [
+                "sac à dos",
+                "glouton",
+                "optimisation"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

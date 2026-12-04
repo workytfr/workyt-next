@@ -1,0 +1,681 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "terminale",
+  "subject": "anglais",
+  "sourceReference": "Programme d'anglais pour les classes de lycée général et technologique (annexe 4) — arrêté du 5-5-2025 (JO du 28-5-2025), NOR MENE2504621A, BO n° 22 du 29 mai 2025 ; applicable en terminale à la rentrée 2026-2027 (abroge l'arrêté du 17-1-2019 pour les langues vivantes étrangères). Niveau visé en fin de terminale : B2 en LVA (B1 en LVB, A2+/B1 en LVC). Cinq axes sur six à traiter dans l'année, dont obligatoirement l'axe 6.",
+  "themes": [
+    {
+      "name": "Repères culturels",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Axe 1. Espace privé et espace public",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-ANG-CULT-01-01",
+              "description": "Analyser les espaces de rencontre et les transitions entre espace privé et espace public dans les pays anglophones.",
+              "difficulty": 3,
+              "keywords": [
+                "private sphere",
+                "public space",
+                "espaces de rencontre"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-CULT-01-02",
+              "description": "Expliquer la place du fait religieux, des croyances et de la morale dans la culture, les traditions et les institutions des pays anglophones.",
+              "difficulty": 4,
+              "keywords": [
+                "fait religieux",
+                "croyances",
+                "institutions"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-CULT-01-03",
+              "description": "Présenter un objet d'étude de l'axe, par exemple le corps des femmes entre domaine public et sphère privée ou les chasses aux sorcières de Salem à Hollywood.",
+              "difficulty": 4,
+              "keywords": [
+                "witch hunt",
+                "droits des femmes",
+                "salem"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-CULT-01-04",
+              "description": "Mobiliser le lexique de la justice et des lieux publics et transitionnels (trial, whistle-blower, gated communities, remote work).",
+              "difficulty": 3,
+              "keywords": [
+                "lexique",
+                "justice",
+                "lieux publics"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 2. Territoire et mémoire",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-ANG-CULT-02-01",
+              "description": "Expliquer comment des peuples et des sociétés se réapproprient leur passé à travers des lieux d'histoire et de commémoration.",
+              "difficulty": 3,
+              "keywords": [
+                "mémoire",
+                "commémoration",
+                "héritage"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-CULT-02-02",
+              "description": "Analyser l'histoire et la mémoire de l'esclavage et de la colonisation dans les sociétés du monde anglophone.",
+              "difficulty": 4,
+              "keywords": [
+                "esclavage",
+                "colonisation",
+                "commonwealth"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-CULT-02-03",
+              "description": "Discuter la situation des territoires autochtones : intégration, assimilation ou appropriation.",
+              "difficulty": 4,
+              "keywords": [
+                "peuples autochtones",
+                "assimilation",
+                "territoire"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-CULT-02-04",
+              "description": "Mobiliser le lexique du pouvoir, de la résistance et de la mémoire (enslavement, emancipation, to commemorate, legacy).",
+              "difficulty": 3,
+              "keywords": [
+                "lexique",
+                "résistance",
+                "legacy"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 3. Fictions et réalités",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-ANG-CULT-03-01",
+              "description": "Analyser comment réalité et fantasme s'articulent dans la construction d'un récit national.",
+              "difficulty": 4,
+              "keywords": [
+                "récit national",
+                "fiction",
+                "réalité"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-CULT-03-02",
+              "description": "Étudier la dystopie et la science-fiction comme moyens de questionner la société et de nourrir l'innovation scientifique.",
+              "difficulty": 3,
+              "keywords": [
+                "dystopie",
+                "science-fiction",
+                "innovation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-CULT-03-03",
+              "description": "Analyser la remise en question du rêve américain et la représentation de la société de classes britannique dans la fiction.",
+              "difficulty": 4,
+              "keywords": [
+                "american dream",
+                "class society",
+                "littérature"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-CULT-03-04",
+              "description": "Mobiliser le lexique pour anticiper, avertir, représenter et dénoncer (dystopian, to depict, to portray, harbinger).",
+              "difficulty": 3,
+              "keywords": [
+                "lexique",
+                "représentation",
+                "dénonciation"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 4. Enjeux et formes de la communication",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-ANG-CULT-04-01",
+              "description": "Discuter le rôle de l'anglais langue-monde : fédérer, faire entendre des voix minoritaires ou uniformiser.",
+              "difficulty": 4,
+              "keywords": [
+                "langue-monde",
+                "globish",
+                "diversité"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-CULT-04-02",
+              "description": "Analyser la forme et la portée du discours politique, de Winston Churchill aux réseaux sociaux.",
+              "difficulty": 4,
+              "keywords": [
+                "discours politique",
+                "churchill",
+                "rhétorique"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-CULT-04-03",
+              "description": "Repérer les mécanismes du complotisme et distinguer information, désinformation et prise de position.",
+              "difficulty": 4,
+              "keywords": [
+                "complotisme",
+                "désinformation",
+                "esprit critique"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-CULT-04-04",
+              "description": "Débattre des précautions sémantiques dans les œuvres : inclusion, censure ou trahison.",
+              "difficulty": 4,
+              "keywords": [
+                "censure",
+                "politiquement correct",
+                "œuvres"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 5. Citoyenneté et mondes virtuels",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-ANG-CULT-05-01",
+              "description": "Analyser les enjeux démocratiques des mondes virtuels dans les aires anglophones et la maîtrise des outils numériques par les citoyens.",
+              "difficulty": 3,
+              "keywords": [
+                "citoyenneté numérique",
+                "démocratie",
+                "mondes virtuels"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-CULT-05-02",
+              "description": "Discuter si la vie connectée est synonyme de vie exposée (vie privée, données personnelles, usurpation d'identité).",
+              "difficulty": 3,
+              "keywords": [
+                "vie privée",
+                "données",
+                "réseaux sociaux"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-CULT-05-03",
+              "description": "Étudier le jeu vidéo comme forme de soft power américain et les nouvelles modalités d'apprentissage à l'heure de l'intelligence artificielle.",
+              "difficulty": 3,
+              "keywords": [
+                "jeu vidéo",
+                "soft power",
+                "intelligence artificielle"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-CULT-05-04",
+              "description": "Évaluer la portée et les limites de la parole sur les réseaux sociaux.",
+              "difficulty": 3,
+              "keywords": [
+                "réseaux sociaux",
+                "liberté d'expression",
+                "pouvoir horizontal"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 6. Le Royaume-Uni et ses nations",
+          "order": 6,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-ANG-CULT-06-01",
+              "description": "Expliquer l'évolution des relations entre les nations qui composent le Royaume-Uni (dévolution, Brexit).",
+              "difficulty": 4,
+              "keywords": [
+                "royaume-uni",
+                "devolution",
+                "brexit"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-CULT-06-02",
+              "description": "Analyser comment les identités individuelles et collectives se définissent par rapport aux nations (Écosse, Irlande du Nord, double identité).",
+              "difficulty": 4,
+              "keywords": [
+                "identité",
+                "écosse",
+                "irlande du nord"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-CULT-06-03",
+              "description": "Discuter le rôle de la BBC comme vecteur de soft power britannique.",
+              "difficulty": 3,
+              "keywords": [
+                "bbc",
+                "soft power",
+                "médias"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-CULT-06-04",
+              "description": "Mobiliser le lexique institutionnel et politique britannique (Prime Minister, First Minister, constituencies, parliamentary monarchy).",
+              "difficulty": 2,
+              "keywords": [
+                "lexique",
+                "institutions",
+                "monarchie parlementaire"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Activités langagières",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Compréhension de l'oral et de l'écrit",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-ANG-ACT-01-01",
+              "description": "Comprendre les points principaux de textes et d'interventions complexes et d'une certaine longueur en distinguant faits et points de vue.",
+              "difficulty": 4,
+              "keywords": [
+                "compréhension",
+                "faits",
+                "points de vue"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-ACT-01-02",
+              "description": "Identifier le ton, l'humeur, l'intention ou le point de vue du locuteur dans des reportages ou des films en langue standard.",
+              "difficulty": 4,
+              "keywords": [
+                "ton",
+                "intention",
+                "compréhension de l'oral"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-ACT-01-03",
+              "description": "Repérer la structuration chronologique, discursive et argumentative d'un document et des marqueurs stylistiques comme l'emphase ou l'ironie.",
+              "difficulty": 4,
+              "keywords": [
+                "structure",
+                "argumentation",
+                "ironie"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-ACT-01-04",
+              "description": "Mettre en place un projet d'écoute ou de lecture et parcourir plusieurs textes en parallèle pour en relever les points pertinents.",
+              "difficulty": 3,
+              "keywords": [
+                "stratégies",
+                "lecture",
+                "recherche d'informations"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Expression orale et écrite",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-ANG-ACT-02-01",
+              "description": "Développer de manière claire, détaillée et cohérente un sujet, y compris à l'oral en s'écartant d'un texte préparé pour s'adapter à son public.",
+              "difficulty": 4,
+              "keywords": [
+                "expression orale",
+                "cohérence",
+                "prise de parole"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-ACT-02-02",
+              "description": "Développer méthodiquement une argumentation nuancée en mettant en évidence les points significatifs et en prenant en compte d'autres opinions.",
+              "difficulty": 4,
+              "keywords": [
+                "argumentation",
+                "nuance",
+                "opinion"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-ACT-02-03",
+              "description": "Raconter une histoire ou une expérience en recherchant des effets de style simples (emphases, incises, ellipses, anaphores).",
+              "difficulty": 3,
+              "keywords": [
+                "récit",
+                "effets de style",
+                "narration"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-ACT-02-04",
+              "description": "Synthétiser des idées issues de sources différentes et contrôler sa production écrite a posteriori.",
+              "difficulty": 4,
+              "keywords": [
+                "synthèse",
+                "expression écrite",
+                "autocorrection"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-ACT-02-05",
+              "description": "Exprimer avec aisance l'irréel et le conditionnel, différents degrés de conviction et des relations de proportionnalité (the more... the more).",
+              "difficulty": 4,
+              "keywords": [
+                "conditionnel",
+                "hypothèse",
+                "proportionnalité"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Interaction orale et écrite, médiation",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-ANG-ACT-03-01",
+              "description": "Exposer ses opinions, identifier avec précision les arguments d'autrui et y réagir de façon convaincante dans un débat.",
+              "difficulty": 4,
+              "keywords": [
+                "débat",
+                "interaction",
+                "arguments"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-ACT-03-02",
+              "description": "Conduire un entretien ou une conversation en s'écartant des questions préparées et en relançant les réponses intéressantes.",
+              "difficulty": 4,
+              "keywords": [
+                "entretien",
+                "conversation",
+                "relance"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-ACT-03-03",
+              "description": "Faire en anglais une synthèse d'informations et d'arguments venant de diverses sources orales et écrites, éventuellement en français.",
+              "difficulty": 4,
+              "keywords": [
+                "médiation",
+                "synthèse",
+                "sources"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-ACT-03-04",
+              "description": "Reformuler les positions des interlocuteurs pour faciliter la compréhension et le consensus, et expliciter une référence culturelle implicite.",
+              "difficulty": 4,
+              "keywords": [
+                "reformulation",
+                "médiation",
+                "référence culturelle"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-ACT-03-05",
+              "description": "Organiser un travail collectif, agir comme rapporteur et résumer en plénière les points de vue exprimés.",
+              "difficulty": 3,
+              "keywords": [
+                "travail collectif",
+                "rapporteur",
+                "coopération"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Outils linguistiques",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Phonologie et prosodie",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-ANG-OUT-01-01",
+              "description": "Maîtriser les schémas intonatifs et marquer l'emphase sur les mots-clés.",
+              "difficulty": 3,
+              "keywords": [
+                "intonation",
+                "emphase",
+                "prosodie"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-OUT-01-02",
+              "description": "Mobiliser en production les connaissances phonologiques : lettres muettes, /h/, voyelles courtes et longues, diphtongues.",
+              "difficulty": 2,
+              "keywords": [
+                "phonologie",
+                "voyelles",
+                "diphtongues"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-OUT-01-03",
+              "description": "Appliquer les règles d'accentuation du mot selon sa composition et sa nature (record nom / record verbe).",
+              "difficulty": 3,
+              "keywords": [
+                "accentuation",
+                "syllabes",
+                "suffixes"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-OUT-01-04",
+              "description": "S'appuyer sur les accents (américain, indien, australien) pour déterminer l'origine d'un locuteur.",
+              "difficulty": 2,
+              "keywords": [
+                "accents",
+                "variétés d'anglais",
+                "compréhension"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Le verbe : temps, modalité et voix",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-ANG-OUT-02-01",
+              "description": "Choisir entre les temps (présent simple et be+ing, prétérit, present perfect, past perfect) et maîtriser les valeurs de be+ing à tous les temps.",
+              "difficulty": 3,
+              "keywords": [
+                "temps",
+                "present perfect",
+                "be+ing"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-OUT-02-02",
+              "description": "Exprimer une hypothèse passée (conditionnel passé, past perfect inversé) et un regret (should have, if only, I wish I had).",
+              "difficulty": 4,
+              "keywords": [
+                "hypothèse",
+                "regret",
+                "conditionnel passé"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-OUT-02-03",
+              "description": "Employer les auxiliaires de modalité dans un contexte passé (may/should/must/could have + V-EN) et distinguer could de was/were able to.",
+              "difficulty": 4,
+              "keywords": [
+                "modaux",
+                "passé",
+                "capacité"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-OUT-02-04",
+              "description": "Construire la voix passive, y compris avec des modaux et des phrasal verbs, et les structures causatives avec have, get et make.",
+              "difficulty": 4,
+              "keywords": [
+                "voix passive",
+                "causatif",
+                "phrasal verbs"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-OUT-02-05",
+              "description": "Exprimer des habitudes passées (would, used to à distinguer de be used to) et employer le subjonctif.",
+              "difficulty": 4,
+              "keywords": [
+                "used to",
+                "would",
+                "subjonctif"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Le groupe nominal et les pronoms",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-ANG-OUT-03-01",
+              "description": "Construire des groupes nominaux complexes et des adjectifs composés (a ten-minute break).",
+              "difficulty": 3,
+              "keywords": [
+                "groupe nominal",
+                "adjectifs composés",
+                "génitif"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-OUT-03-02",
+              "description": "Former des mots par dérivation, composition, affixation et conversion.",
+              "difficulty": 3,
+              "keywords": [
+                "formation des mots",
+                "dérivation",
+                "affixation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-OUT-03-03",
+              "description": "Comparer en distinguant dénombrables et indénombrables (as many/as much, fewer/less) et employer les déterminants distributifs (both, either, each, every).",
+              "difficulty": 3,
+              "keywords": [
+                "comparatif",
+                "dénombrable",
+                "déterminants"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-OUT-03-04",
+              "description": "Employer les pronoms possessifs, réciproques (each other, one another) et relatifs.",
+              "difficulty": 3,
+              "keywords": [
+                "pronoms",
+                "réciprocité",
+                "relatifs"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La phrase et son organisation",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-ANG-OUT-04-01",
+              "description": "Articuler un propos avec des connecteurs logiques et chronologiques et des marqueurs temporels très étendus (no sooner... than, hardly... when).",
+              "difficulty": 4,
+              "keywords": [
+                "connecteurs",
+                "marqueurs temporels",
+                "cohérence"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-OUT-04-02",
+              "description": "Construire des propositions subordonnées relatives et circonstancielles et des structures infinitives (want sb to, expect sb to).",
+              "difficulty": 3,
+              "keywords": [
+                "subordonnées",
+                "relatives",
+                "infinitif"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-OUT-04-03",
+              "description": "Passer du discours direct au discours rapporté et formuler des questions indirectes.",
+              "difficulty": 3,
+              "keywords": [
+                "discours rapporté",
+                "questions indirectes",
+                "say tell"
+              ]
+            },
+            {
+              "id": "LYC-TLE-ANG-OUT-04-04",
+              "description": "Exprimer l'intensité et l'emphase avec des adverbes de degré et l'auxiliaire do (I did visit).",
+              "difficulty": 2,
+              "keywords": [
+                "intensité",
+                "emphase",
+                "adverbes"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

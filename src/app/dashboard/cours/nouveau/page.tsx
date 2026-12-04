@@ -113,17 +113,28 @@ export default function CreateCoursePage() {
   const [draftSavedAt, setDraftSavedAt] = useState<number | null>(null);
   const [draftReady, setDraftReady] = useState(false);
 
+  // Venu de « Compétences à traiter » : titre, niveau et matière arrivent dans l'URL
+  const [prefill, setPrefill] = useState<Partial<CourseData> | null>(null);
+
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const fromUrl: Partial<CourseData> = {};
+    if (params.get("titre")) fromUrl.title = params.get("titre")!;
+    if (params.get("niveau") && educationData.levels.includes(params.get("niveau")!)) fromUrl.niveau = params.get("niveau")!;
+    if (params.get("matiere") && educationData.subjects.includes(params.get("matiere")!)) fromUrl.matiere = params.get("matiere")!;
+    const hasPrefill = Object.keys(fromUrl).length > 0;
     try {
       const raw = localStorage.getItem(DRAFT_KEY);
       const draft = raw ? (JSON.parse(raw) as Draft) : null;
       if (draft && hasContent(draft.data)) {
         setPendingDraft(draft);
+        if (hasPrefill) setPrefill(fromUrl);
         return; // on n'écrase rien tant que la personne n'a pas choisi
       }
     } catch {
       /* brouillon illisible ou navigation privée : on repart de zéro */
     }
+    if (hasPrefill) setCourseData({ ...EMPTY_COURSE, ...fromUrl });
     setDraftReady(true);
   }, []);
 
@@ -153,6 +164,7 @@ export default function CreateCoursePage() {
       /* rien à faire */
     }
     setPendingDraft(null);
+    if (prefill) setCourseData({ ...EMPTY_COURSE, ...prefill });
     setDraftReady(true);
   };
 

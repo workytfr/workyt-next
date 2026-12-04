@@ -1,0 +1,845 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "1ere",
+  "subject": "histoire-geographie",
+  "sourceReference": "Programme d'histoire-géographie de première générale (annexe 2) — arrêté du 17-1-2019, BO spécial n° 1 du 22 janvier 2019 (NOR MENE1901577A), en vigueur depuis la rentrée 2019 ; enseignement moral et civique : programme du CP à la terminale (partie « Première : Cohésion et diversité dans une société démocratique ») — arrêté du 29-5-2024, BO n° 24 du 13 juin 2024 (NOR MENE2413934A), applicable en première depuis la rentrée 2025-2026.",
+  "themes": [
+    {
+      "name": "L'Europe face aux révolutions",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "La Révolution française et l'Empire napoléonien (1789-1815)",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HG-REV-01-01",
+              "description": "Expliquer l'ampleur de la rupture révolutionnaire avec l'Ancien Régime et les principes de la modernité politique énoncés dans la Déclaration des droits de l'homme et du citoyen.",
+              "difficulty": 2,
+              "keywords": [
+                "révolution française",
+                "ddhc",
+                "ancien régime"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-REV-01-02",
+              "description": "Identifier les grands conflits et débats de la Révolution : souveraineté nationale contre souveraineté royale, journées révolutionnaires, Révolution et Église, Terreur, sans-culottes.",
+              "difficulty": 3,
+              "keywords": [
+                "terreur",
+                "souveraineté nationale",
+                "sans-culottes"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-REV-01-03",
+              "description": "Raconter le procès et la mort de Louis XVI (décembre 1792 - janvier 1793) et en mesurer la portée.",
+              "difficulty": 2,
+              "keywords": [
+                "louis xvi",
+                "procès du roi",
+                "république"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-REV-01-04",
+              "description": "Caractériser l'ordre politique autoritaire établi par Napoléon Bonaparte et les principes de la Révolution qu'il conserve, notamment à travers le Code civil de 1804.",
+              "difficulty": 3,
+              "keywords": [
+                "napoléon",
+                "code civil",
+                "empire"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-REV-01-05",
+              "description": "Expliquer la diffusion des principes révolutionnaires en Europe et la fragilité de l'Empire napoléonien face aux monarchies européennes et aux sentiments nationaux.",
+              "difficulty": 3,
+              "keywords": [
+                "grande armée",
+                "europe napoléonienne",
+                "sentiment national"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L'Europe entre restauration et révolution (1814-1848)",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HG-REV-02-01",
+              "description": "Décrire les deux expériences de monarchie constitutionnelle en France : la Restauration (Charte de 1814) et la monarchie de Juillet (Charte révisée de 1830).",
+              "difficulty": 2,
+              "keywords": [
+                "restauration",
+                "charte de 1814",
+                "monarchie de juillet"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-REV-02-02",
+              "description": "Expliquer le projet de paix durable du congrès de Vienne (1815) et le rôle de Metternich.",
+              "difficulty": 2,
+              "keywords": [
+                "congrès de vienne",
+                "metternich",
+                "1815"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-REV-02-03",
+              "description": "Montrer comment l'essor du mouvement des nationalités remet en cause l'ordre du congrès de Vienne (exemple de l'indépendance grecque et du massacre de Chios).",
+              "difficulty": 3,
+              "keywords": [
+                "nationalités",
+                "grèce",
+                "chios"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-REV-02-04",
+              "description": "Expliquer la circulation des hommes et des idées politiques (écrits, discours, associations comme la « Jeune-Italie » de Mazzini).",
+              "difficulty": 3,
+              "keywords": [
+                "mazzini",
+                "libéralisme",
+                "idées politiques"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-REV-02-05",
+              "description": "Situer et expliquer les poussées révolutionnaires de 1830 (les Trois Glorieuses) et de 1848 en France et en Europe.",
+              "difficulty": 2,
+              "keywords": [
+                "trois glorieuses",
+                "1830",
+                "printemps des peuples"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "La France dans l'Europe des nationalités : politique et société (1848-1871)",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "La Deuxième République et le Second Empire : la difficile entrée dans l'âge démocratique",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HG-NAT-01-01",
+              "description": "Expliquer les affirmations fondatrices de 1848 héritées de la Révolution : suffrage universel masculin et abolition de l'esclavage.",
+              "difficulty": 2,
+              "keywords": [
+                "1848",
+                "suffrage universel",
+                "abolition de l'esclavage"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-NAT-01-02",
+              "description": "Expliquer l'échec du projet républicain de 1848 à partir des tensions entre conservateurs et républicains, villes et campagnes, bourgeois et ouvriers.",
+              "difficulty": 3,
+              "keywords": [
+                "deuxième république",
+                "tensions sociales",
+                "lamartine"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-NAT-01-03",
+              "description": "Caractériser le Second Empire : régime autoritaire appuyé sur le suffrage universel masculin, renforcement de l'État, prospérité économique et politique de grandeur nationale.",
+              "difficulty": 3,
+              "keywords": [
+                "second empire",
+                "napoléon iii",
+                "régime autoritaire"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-NAT-01-04",
+              "description": "Identifier les oppositions au Second Empire et la répression qu'il exerce (proscription de Victor Hugo).",
+              "difficulty": 2,
+              "keywords": [
+                "opposition",
+                "victor hugo",
+                "proscription"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L'industrialisation et les mutations de la société française (1848-1914)",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HG-NAT-02-01",
+              "description": "Décrire les transformations des modes de production (mécanisation, essor du salariat) et la modernisation encouragée par le Second Empire.",
+              "difficulty": 2,
+              "keywords": [
+                "industrialisation",
+                "salariat",
+                "modernisation"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-NAT-02-02",
+              "description": "Analyser la transformation d'une ville à l'exemple du Paris haussmannien.",
+              "difficulty": 2,
+              "keywords": [
+                "haussmann",
+                "urbanisation",
+                "paris"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-NAT-02-03",
+              "description": "Expliquer l'importance de la question sociale et du mouvement ouvrier (droit de grève en 1864, fusillade de Fourmies en 1891).",
+              "difficulty": 3,
+              "keywords": [
+                "question ouvrière",
+                "droit de grève",
+                "mouvement ouvrier"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-NAT-02-04",
+              "description": "Montrer que la société française reste majoritairement rurale malgré l'industrialisation et les débuts de l'exode rural.",
+              "difficulty": 2,
+              "keywords": [
+                "monde rural",
+                "exode rural",
+                "société française"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-NAT-02-05",
+              "description": "Décrire l'immigration, la place des étrangers et l'évolution de la place des femmes dans la société française avant 1914.",
+              "difficulty": 3,
+              "keywords": [
+                "immigration",
+                "place des femmes",
+                "belle époque"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La France et la construction des unités italienne et allemande",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HG-NAT-03-01",
+              "description": "Expliquer la participation du Second Empire à la marche vers l'unité italienne et le rattachement de Nice et de la Savoie à la France.",
+              "difficulty": 3,
+              "keywords": [
+                "unité italienne",
+                "nice",
+                "savoie"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-NAT-03-02",
+              "description": "Montrer que l'unification est menée par des monarchies qui s'appuient sur le mouvement des nationalités, la guerre et la diplomatie.",
+              "difficulty": 3,
+              "keywords": [
+                "unification",
+                "nationalités",
+                "diplomatie"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-NAT-03-03",
+              "description": "Expliquer comment la guerre de 1870 entraîne la chute du Second Empire et permet l'unité allemande (proclamation du Reich en 1871).",
+              "difficulty": 2,
+              "keywords": [
+                "guerre de 1870",
+                "bismarck",
+                "reich"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "La Troisième République avant 1914 : un régime politique, un empire colonial",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "La mise en œuvre du projet républicain",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HG-REP-01-01",
+              "description": "Décrire l'instauration de la République et de la démocratie parlementaire entre 1870 et 1875.",
+              "difficulty": 2,
+              "keywords": [
+                "troisième république",
+                "1875",
+                "démocratie parlementaire"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-REP-01-02",
+              "description": "Identifier l'affirmation des libertés fondamentales et le projet d'unification de la nation autour des valeurs de 1789 (symboles, lois scolaires).",
+              "difficulty": 2,
+              "keywords": [
+                "libertés fondamentales",
+                "lois ferry",
+                "symboles républicains"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-REP-01-03",
+              "description": "Expliquer la loi de séparation des Églises et de l'État de 1905, les débats qu'elle suscite et sa mise en œuvre.",
+              "difficulty": 3,
+              "keywords": [
+                "laïcité",
+                "loi de 1905",
+                "séparation"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-REP-01-04",
+              "description": "Analyser les oppositions à la République : courants révolutionnaires (Commune de Paris), refus de la politique laïque, antisémitisme autour de l'affaire Dreyfus, nationalisme.",
+              "difficulty": 4,
+              "keywords": [
+                "commune de paris",
+                "affaire dreyfus",
+                "nationalisme"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-REP-01-05",
+              "description": "Expliquer le refus du droit de vote des femmes sous la Troisième République.",
+              "difficulty": 2,
+              "keywords": [
+                "droit de vote",
+                "femmes",
+                "suffrage"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Métropole et colonies",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HG-REP-02-01",
+              "description": "Identifier les acteurs, les motivations et les territoires de l'expansion coloniale française sous la IIIe République.",
+              "difficulty": 2,
+              "keywords": [
+                "colonisation",
+                "empire colonial",
+                "impérialisme"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-REP-02-02",
+              "description": "Présenter les débats suscités par la politique coloniale et les chocs entre puissances qu'elle provoque (Fachoda, 1898).",
+              "difficulty": 3,
+              "keywords": [
+                "fachoda",
+                "débats coloniaux",
+                "rivalités"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-REP-02-03",
+              "description": "Expliquer le cas particulier de l'Algérie, conquise de 1830 à 1847 et organisée en départements français en 1848.",
+              "difficulty": 3,
+              "keywords": [
+                "algérie",
+                "départements",
+                "conquête"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-REP-02-04",
+              "description": "Décrire le fonctionnement des sociétés coloniales : affrontements, résistances, violences, négociations, échanges, code de l'indigénat.",
+              "difficulty": 4,
+              "keywords": [
+                "société coloniale",
+                "code de l'indigénat",
+                "résistances"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "La Première Guerre mondiale : le « suicide de l'Europe » et la fin des empires européens",
+      "order": 4,
+      "chapters": [
+        {
+          "name": "La Première Guerre mondiale : un embrasement mondial, des sociétés en guerre, une difficile sortie de guerre",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HG-GUE-01-01",
+              "description": "Présenter les buts de guerre, l'extension du conflit et ses grandes étapes, du passage de la guerre de mouvement à la guerre de position jusqu'à 1918.",
+              "difficulty": 2,
+              "keywords": [
+                "grande guerre",
+                "guerre de position",
+                "marne"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-GUE-01-02",
+              "description": "Expliquer l'implication des empires coloniaux britannique et français et la désintégration de l'empire russe.",
+              "difficulty": 3,
+              "keywords": [
+                "empires coloniaux",
+                "russie",
+                "révolution russe"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-GUE-01-03",
+              "description": "Montrer l'implication des sociétés, des économies, des sciences et des techniques dans une guerre longue et la mobilisation des civils, notamment des femmes.",
+              "difficulty": 3,
+              "keywords": [
+                "guerre totale",
+                "mobilisation",
+                "civils"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-GUE-01-04",
+              "description": "Expliquer le génocide des Arméniens en le replaçant dans la situation des Arméniens depuis 1894-1896 et dans l'évolution du conflit.",
+              "difficulty": 4,
+              "keywords": [
+                "génocide",
+                "arméniens",
+                "empire ottoman"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-GUE-01-05",
+              "description": "Dresser le bilan humain et matériel de la guerre et présenter les principes de Wilson, la Société des Nations et les traités de paix qui mettent fin aux empires multinationaux.",
+              "difficulty": 3,
+              "keywords": [
+                "traités de paix",
+                "sdn",
+                "wilson"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-GUE-01-06",
+              "description": "Identifier les enjeux de mémoire de la Grande Guerre (soldat inconnu) pour les acteurs collectifs et les familles.",
+              "difficulty": 2,
+              "keywords": [
+                "mémoire",
+                "soldat inconnu",
+                "commémoration"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "La métropolisation : un processus mondial différencié",
+      "order": 5,
+      "chapters": [
+        {
+          "name": "La métropolisation dans le monde et en France",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HG-MET-01-01",
+              "description": "Expliquer le poids croissant des villes et des métropoles à l'échelle mondiale : concentration des populations, des activités et des fonctions de commandement.",
+              "difficulty": 2,
+              "keywords": [
+                "métropolisation",
+                "urbanisation",
+                "fonctions de commandement"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-MET-01-02",
+              "description": "Montrer que les métropoles sont diverses, inégalement attractives et n'exercent pas la même influence.",
+              "difficulty": 3,
+              "keywords": [
+                "métropole",
+                "attractivité",
+                "hiérarchie urbaine"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-MET-01-03",
+              "description": "Analyser la recomposition des espaces intramétropolitains (étalement urbain, nouvelles centralités) et les inégalités socio-spatiales au sein des métropoles.",
+              "difficulty": 3,
+              "keywords": [
+                "étalement urbain",
+                "centralité",
+                "inégalités"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-MET-01-04",
+              "description": "Expliquer comment la métropolisation renforce le poids de Paris et l'attractivité différenciée des métropoles régionales, métropolitaines et ultramarines.",
+              "difficulty": 3,
+              "keywords": [
+                "paris",
+                "métropoles régionales",
+                "france"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-MET-01-05",
+              "description": "Décrire l'évolution de la place des villes petites et moyennes, entre dévitalisation des centres-villes et renouveau.",
+              "difficulty": 3,
+              "keywords": [
+                "villes moyennes",
+                "dévitalisation",
+                "centre-ville"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Une diversification des espaces et des acteurs de la production",
+      "order": 6,
+      "chapters": [
+        {
+          "name": "Les espaces productifs et leurs acteurs dans le monde et en France",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HG-PROD-01-01",
+              "description": "Décrire la diversité croissante des espaces de production de richesses dans le monde, services compris.",
+              "difficulty": 2,
+              "keywords": [
+                "espace productif",
+                "production",
+                "services"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-PROD-01-02",
+              "description": "Expliquer la concentration des espaces productifs dans les métropoles et sur les littoraux et l'accroissement des flux matériels et immatériels.",
+              "difficulty": 3,
+              "keywords": [
+                "littoralisation",
+                "flux",
+                "mondialisation"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-PROD-01-03",
+              "description": "Expliquer l'organisation de la production en chaînes de valeur ajoutée et le rôle des entreprises multinationales et des acteurs publics dans l'implantation des unités productives.",
+              "difficulty": 4,
+              "keywords": [
+                "chaîne de valeur",
+                "multinationale",
+                "acteurs publics"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-PROD-01-04",
+              "description": "Montrer comment l'économie numérique élargit la diversité des espaces et des acteurs de la production.",
+              "difficulty": 3,
+              "keywords": [
+                "économie numérique",
+                "acteurs",
+                "réseaux"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-PROD-01-05",
+              "description": "Analyser les systèmes productifs français, outre-mer inclus, entre valorisation locale et intégration européenne et mondiale.",
+              "difficulty": 3,
+              "keywords": [
+                "système productif",
+                "france",
+                "intégration européenne"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Les espaces ruraux : multifonctionnalité ou fragmentation ?",
+      "order": 7,
+      "chapters": [
+        {
+          "name": "Les espaces ruraux dans le monde et en France",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HG-RUR-01-01",
+              "description": "Expliquer les recompositions des espaces ruraux entre liens étroits avec les espaces urbains et affirmation de spécificités rurales.",
+              "difficulty": 3,
+              "keywords": [
+                "espace rural",
+                "périurbanisation",
+                "ruralité"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-RUR-01-02",
+              "description": "Définir la multifonctionnalité des espaces ruraux (fonctions agricole, résidentielle, industrielle, environnementale, touristique).",
+              "difficulty": 2,
+              "keywords": [
+                "multifonctionnalité",
+                "fonctions",
+                "agriculture"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-RUR-01-03",
+              "description": "Expliquer la fragmentation des espaces ruraux et les conflits d'usages, notamment fonciers (accaparement des terres).",
+              "difficulty": 3,
+              "keywords": [
+                "fragmentation",
+                "conflits d'usages",
+                "foncier"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-RUR-01-04",
+              "description": "Décrire les transformations des espaces ruraux français : mutation des systèmes agricoles, pression urbaine, dynamiques démographiques.",
+              "difficulty": 3,
+              "keywords": [
+                "agriculture",
+                "france",
+                "démographie rurale"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-RUR-01-05",
+              "description": "Identifier les enjeux d'aménagement rural et les acteurs mobilisés, du développement local aux politiques nationales et européennes.",
+              "difficulty": 3,
+              "keywords": [
+                "aménagement",
+                "développement rural",
+                "politique européenne"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Thème conclusif : la Chine, des recompositions spatiales multiples",
+      "order": 8,
+      "chapters": [
+        {
+          "name": "La Chine : des recompositions spatiales multiples",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HG-CHN-01-01",
+              "description": "Analyser le développement de la Chine et les inégalités territoriales qu'il accentue.",
+              "difficulty": 3,
+              "keywords": [
+                "chine",
+                "développement",
+                "inégalités"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-CHN-01-02",
+              "description": "Montrer que les ressources et les environnements chinois sont sous pression (surexploitation, pollution).",
+              "difficulty": 3,
+              "keywords": [
+                "ressources",
+                "pollution",
+                "environnement"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-CHN-01-03",
+              "description": "Expliquer les recompositions spatiales de la Chine : urbanisation, littoralisation et mutations des espaces ruraux.",
+              "difficulty": 3,
+              "keywords": [
+                "urbanisation",
+                "littoralisation",
+                "espaces ruraux"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-CHN-01-04",
+              "description": "Relier ces recompositions aux évolutions démographiques, aux migrations et à l'insertion de la Chine dans la mondialisation.",
+              "difficulty": 4,
+              "keywords": [
+                "mondialisation",
+                "migrations",
+                "transitions"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Enseignement moral et civique",
+      "order": 9,
+      "chapters": [
+        {
+          "name": "Les valeurs et les principes de la République à l'épreuve de la cohésion sociale",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HG-EMC-01-01",
+              "description": "Expliquer les notions de solidarité et de fraternité et leurs conditions de mise en œuvre (impôt, assurance, assistance, redistribution).",
+              "difficulty": 2,
+              "keywords": [
+                "solidarité",
+                "fraternité",
+                "redistribution"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-EMC-01-02",
+              "description": "Montrer que les inégalités économiques et sociales peuvent présenter un danger pour la cohésion sociale et la démocratie.",
+              "difficulty": 3,
+              "keywords": [
+                "inégalités",
+                "pauvreté",
+                "cohésion sociale"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-EMC-01-03",
+              "description": "Analyser l'évolution juridique et statistique de l'égalité entre les femmes et les hommes et les résistances qu'elle rencontre.",
+              "difficulty": 3,
+              "keywords": [
+                "égalité femmes-hommes",
+                "stéréotypes",
+                "violences sexistes"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-EMC-01-04",
+              "description": "Distinguer la définition juridique des discriminations de leur ressenti et identifier les institutions qui luttent contre elles.",
+              "difficulty": 3,
+              "keywords": [
+                "discriminations",
+                "défenseur des droits",
+                "société inclusive"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-EMC-01-05",
+              "description": "Identifier les lois qui punissent le racisme, l'antisémitisme, la xénophobie et la haine anti-LGBT.",
+              "difficulty": 2,
+              "keywords": [
+                "racisme",
+                "antisémitisme",
+                "loi pleven"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-EMC-01-06",
+              "description": "Expliquer comment la laïcité permet la coexistence pacifique d'options philosophiques ou religieuses différentes (pluralisme).",
+              "difficulty": 3,
+              "keywords": [
+                "laïcité",
+                "pluralisme",
+                "loi de 1905"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La République et la Nation",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HG-EMC-02-01",
+              "description": "Expliquer l'équilibre entre l'indivisibilité de la République et son organisation décentralisée (collectivités territoriales, territoires ultramarins).",
+              "difficulty": 3,
+              "keywords": [
+                "indivisibilité",
+                "décentralisation",
+                "collectivités territoriales"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-EMC-02-02",
+              "description": "Présenter les procédures d'acquisition de la nationalité française (droit du sang, droit du sol) et les droits liés à la citoyenneté européenne.",
+              "difficulty": 2,
+              "keywords": [
+                "nationalité",
+                "droit du sol",
+                "citoyenneté européenne"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-EMC-02-03",
+              "description": "Analyser les enjeux mémoriels et le sens des commémorations dans la construction de l'identité de la Nation.",
+              "difficulty": 3,
+              "keywords": [
+                "mémoire",
+                "commémoration",
+                "devoir de mémoire"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-EMC-02-04",
+              "description": "Définir le patriotisme constitutionnel comme attachement aux principes fondateurs de la République.",
+              "difficulty": 3,
+              "keywords": [
+                "patriotisme constitutionnel",
+                "nation",
+                "principes républicains"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HG-EMC-02-05",
+              "description": "Expliquer la notion de sécurité nationale et les enjeux renouvelés de la défense (terrorisme, cybersécurité, guerres hybrides).",
+              "difficulty": 3,
+              "keywords": [
+                "défense nationale",
+                "cybersécurité",
+                "guerres hybrides"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import React, { cache } from "react";
 import { notFound, redirect } from "next/navigation";
 import dbConnect from "@/lib/mongodb";
 import Revision from "@/models/Revision";
+import CurriculumNode from "@/models/CurriculumNode";
 import { extractIdFromSlug, buildIdSlug, slugify } from "@/utils/slugify";
 
 interface PageProps {
@@ -288,6 +289,18 @@ export default async function FichePage({ params }: PageProps) {
     }
     const initialFiche = JSON.parse(JSON.stringify(ficheForClient));
 
+    // Libellés des compétences cochées par l'équipe (programme officiel)
+    const skillIds: string[] = Array.isArray(fiche.competencies) ? fiche.competencies : [];
+    const ficheSkills: { id: string; description: string; chapter: string }[] = [];
+    if (skillIds.length > 0) {
+        const nodes: any[] = await CurriculumNode.find({ "skills.skillId": { $in: skillIds } }).select("chapter skills").lean();
+        for (const node of nodes) {
+            for (const skill of node.skills || []) {
+                if (skillIds.includes(skill.skillId)) ficheSkills.push({ id: skill.skillId, description: skill.description, chapter: node.chapter });
+            }
+        }
+    }
+
     return (
         <>
             {jsonLd.map((schema, index) => (
@@ -297,7 +310,7 @@ export default async function FichePage({ params }: PageProps) {
                     dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }}
                 />
             ))}
-            <FicheView id={id} initialFiche={initialFiche} />
+            <FicheView id={id} initialFiche={initialFiche} initialSkills={ficheSkills} />
         </>
     );
 }

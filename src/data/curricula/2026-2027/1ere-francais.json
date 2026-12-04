@@ -1,0 +1,641 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "1ere",
+  "subject": "francais",
+  "sourceReference": "Programme de français de première des voies générale et technologique (annexe 2) — arrêté du 17-1-2019, NOR MENE1901575A, BO spécial n° 1 du 22 janvier 2019, version consolidée Eduscol (BO n° 18 du 30 avril 2020 et BO n° 40 du 22 octobre 2020) ; épreuves anticipées : note de service du 11-9-2026, NOR MENE2622658N, BO spécial n° 4 du 17 septembre 2026 (session 2028).",
+  "themes": [
+    {
+      "name": "Littérature : les objets d'étude",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "La poésie du XIXe au XXIe siècle",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-FR-LIT-01-01",
+              "description": "Situer une œuvre poétique dans les mouvements esthétiques du romantisme à nos jours et en dégager les changements de sensibilité et d'écriture.",
+              "difficulty": 3,
+              "keywords": [
+                "poésie",
+                "romantisme",
+                "mouvements littéraires"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-LIT-01-02",
+              "description": "Analyser la quête du sens dans l'usage que le poète fait de la langue : propriétés sémantiques, sonores, prosodiques et visuelles.",
+              "difficulty": 4,
+              "keywords": [
+                "poésie",
+                "versification",
+                "langage poétique"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-LIT-01-03",
+              "description": "Étudier la composition d'un recueil et relier l'œuvre aux textes de son parcours associé.",
+              "difficulty": 3,
+              "keywords": [
+                "recueil",
+                "composition",
+                "parcours associé"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-LIT-01-04",
+              "description": "Lire un poème de manière expressive, en restituant les valeurs rythmiques et sonores du vers.",
+              "difficulty": 2,
+              "keywords": [
+                "lecture expressive",
+                "rythme",
+                "mémorisation"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La littérature d'idées du XVIe au XVIIIe siècle",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-FR-LIT-02-01",
+              "description": "Étudier un texte d'idées dans son développement logique et le mouvement de son argumentation, en repérant ses nuances.",
+              "difficulty": 3,
+              "keywords": [
+                "argumentation",
+                "littérature d'idées",
+                "raisonnement"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-LIT-02-02",
+              "description": "Mettre en évidence les liens entre les idées, les formes et le contexte culturel, idéologique et social dans lequel elles naissent.",
+              "difficulty": 3,
+              "keywords": [
+                "contexte",
+                "idées",
+                "histoire des idées"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-LIT-02-03",
+              "description": "Situer les enjeux d'un texte d'idées dans le champ dont il traite : philosophique, politique, social, esthétique, éthique, scientifique ou religieux.",
+              "difficulty": 3,
+              "keywords": [
+                "champs de réflexion",
+                "enjeux",
+                "littérature d'idées"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-LIT-02-04",
+              "description": "Faire dialoguer textes anciens et questions contemporaines pour construire une réflexion critique.",
+              "difficulty": 4,
+              "keywords": [
+                "esprit critique",
+                "réflexion",
+                "culture humaniste"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Le roman et le récit du Moyen Âge au XXIe siècle",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-FR-LIT-03-01",
+              "description": "Situer une œuvre narrative dans l'histoire littéraire et dans son contexte de production et de réception.",
+              "difficulty": 3,
+              "keywords": [
+                "roman",
+                "contexte",
+                "réception"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-LIT-03-02",
+              "description": "Analyser la narration et la représentation du monde dans une œuvre narrative.",
+              "difficulty": 3,
+              "keywords": [
+                "narration",
+                "représentation",
+                "narrateur"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-LIT-03-03",
+              "description": "Étudier le système des personnages et les valeurs qu'ils portent.",
+              "difficulty": 3,
+              "keywords": [
+                "personnages",
+                "valeurs",
+                "vision du monde"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-LIT-03-04",
+              "description": "Analyser les caractéristiques stylistiques de l'écriture et la vision du monde propre à l'œuvre et à son époque.",
+              "difficulty": 4,
+              "keywords": [
+                "style",
+                "vision du monde",
+                "écriture"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Le théâtre du XVIIe au XXIe siècle",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-FR-LIT-04-01",
+              "description": "Caractériser les évolutions de l'écriture théâtrale en lien avec les esthétiques, les conditions de représentation et les publics.",
+              "difficulty": 3,
+              "keywords": [
+                "théâtre",
+                "esthétiques",
+                "histoire du genre"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-LIT-04-02",
+              "description": "Analyser la structure d'une pièce et la progression de l'action.",
+              "difficulty": 3,
+              "keywords": [
+                "structure",
+                "action",
+                "dramaturgie"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-LIT-04-03",
+              "description": "Analyser l'écriture du dialogue, les tensions qu'il révèle et les relations entre les personnages.",
+              "difficulty": 3,
+              "keywords": [
+                "dialogue",
+                "personnages",
+                "tensions"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-LIT-04-04",
+              "description": "Comparer différentes mises en scène d'une pièce et en mesurer les effets sur l'interprétation.",
+              "difficulty": 4,
+              "keywords": [
+                "mise en scène",
+                "interprétation",
+                "comparaison"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Étude de la langue",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Les subordonnées circonstancielles et l'expression des relations logiques",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-FR-LANG-01-01",
+              "description": "Identifier les subordonnées conjonctives compléments circonstanciels de cause, de conséquence, de but, de condition et de concession.",
+              "difficulty": 3,
+              "keywords": [
+                "subordonnée circonstancielle",
+                "cause",
+                "concession"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-LANG-01-02",
+              "description": "Reconnaître les outils grammaticaux qui introduisent ces subordonnées, y compris les plus rares.",
+              "difficulty": 3,
+              "keywords": [
+                "conjonctions",
+                "subordination",
+                "outils grammaticaux"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-LANG-01-03",
+              "description": "Remplacer une subordonnée par d'autres moyens exprimant la même relation logique (connecteur, groupe prépositionnel).",
+              "difficulty": 3,
+              "keywords": [
+                "reformulation",
+                "connecteurs",
+                "relations logiques"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-LANG-01-04",
+              "description": "Expliquer les effets argumentatifs de ces constructions dans un texte.",
+              "difficulty": 4,
+              "keywords": [
+                "argumentation",
+                "analyse",
+                "relations logiques"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L'interrogation",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-FR-LANG-02-01",
+              "description": "Identifier les différentes formes de la phrase interrogative et le niveau de langue associé.",
+              "difficulty": 2,
+              "keywords": [
+                "interrogation",
+                "niveau de langue",
+                "phrase"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-LANG-02-02",
+              "description": "Distinguer interrogation directe et interrogation indirecte.",
+              "difficulty": 2,
+              "keywords": [
+                "interrogation directe",
+                "interrogation indirecte",
+                "syntaxe"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-LANG-02-03",
+              "description": "Analyser la nature et la fonction du mot interrogatif.",
+              "difficulty": 3,
+              "keywords": [
+                "mot interrogatif",
+                "nature",
+                "fonction"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-LANG-02-04",
+              "description": "Analyser l'interrogation sous l'angle pragmatique, en reliant les actes de langage aux types de phrases.",
+              "difficulty": 4,
+              "keywords": [
+                "pragmatique",
+                "acte de langage",
+                "types de phrases"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La négation",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-FR-LANG-03-01",
+              "description": "Identifier les différentes formes de construction de la négation dans la phrase.",
+              "difficulty": 2,
+              "keywords": [
+                "négation",
+                "phrase négative",
+                "syntaxe"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-LANG-03-02",
+              "description": "Reconnaître la négation lexicale : préfixation et antonymie.",
+              "difficulty": 2,
+              "keywords": [
+                "préfixe",
+                "antonymie",
+                "lexique"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-LANG-03-03",
+              "description": "Interpréter le fonctionnement de la négation dans un texte (négation partielle, énonciation implicite, niveau de langue).",
+              "difficulty": 4,
+              "keywords": [
+                "négation",
+                "implicite",
+                "interprétation"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Analyse syntaxique : accords, verbe, phrase complexe et relatives",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-FR-LANG-04-01",
+              "description": "Justifier les accords dans le groupe nominal et entre le sujet et le verbe.",
+              "difficulty": 2,
+              "keywords": [
+                "accord",
+                "groupe nominal",
+                "sujet"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-LANG-04-02",
+              "description": "Analyser les valeurs temporelles, aspectuelles et modales d'un verbe et la concordance des temps.",
+              "difficulty": 3,
+              "keywords": [
+                "valeurs des temps",
+                "concordance",
+                "verbe"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-LANG-04-03",
+              "description": "Analyser les relations entre les propositions d'une phrase complexe (juxtaposition, coordination, subordination).",
+              "difficulty": 3,
+              "keywords": [
+                "phrase complexe",
+                "propositions",
+                "subordination"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-LANG-04-04",
+              "description": "Analyser la syntaxe d'une proposition subordonnée relative et la distinguer d'une conjonctive.",
+              "difficulty": 3,
+              "keywords": [
+                "relative",
+                "conjonctive",
+                "pronom relatif"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Épreuves anticipées de français",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Le commentaire de texte",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-FR-EAF-01-01",
+              "description": "Dégager les enjeux d'un texte littéraire inconnu et formuler un projet de lecture.",
+              "difficulty": 3,
+              "keywords": [
+                "commentaire",
+                "problématique",
+                "projet de lecture"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-EAF-01-02",
+              "description": "Organiser son commentaire en axes qui présentent de manière ordonnée ce qui a été retenu de la lecture.",
+              "difficulty": 3,
+              "keywords": [
+                "plan",
+                "axes",
+                "organisation"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-EAF-01-03",
+              "description": "Justifier son interprétation par des analyses précises de procédés et des citations.",
+              "difficulty": 4,
+              "keywords": [
+                "analyse",
+                "citations",
+                "interprétation"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-EAF-01-04",
+              "description": "Rédiger un devoir complet (introduction, développement, conclusion) dans une langue claire et correcte.",
+              "difficulty": 3,
+              "keywords": [
+                "rédaction",
+                "introduction",
+                "maîtrise de la langue"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La dissertation sur une œuvre et son parcours",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-FR-EAF-02-01",
+              "description": "Analyser un sujet portant sur une œuvre au programme et son parcours associé et en dégager la problématique.",
+              "difficulty": 3,
+              "keywords": [
+                "dissertation",
+                "sujet",
+                "problématique"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-EAF-02-02",
+              "description": "Conduire une réflexion personnelle organisée répondant à la question littéraire posée.",
+              "difficulty": 4,
+              "keywords": [
+                "plan",
+                "réflexion personnelle",
+                "argumentation"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-EAF-02-03",
+              "description": "Appuyer chaque argument sur des exemples précis tirés de l'œuvre, des textes du parcours et de ses lectures personnelles.",
+              "difficulty": 4,
+              "keywords": [
+                "exemples",
+                "œuvre",
+                "parcours associé"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-EAF-02-04",
+              "description": "Rédiger une introduction et une conclusion de dissertation et des transitions entre les parties.",
+              "difficulty": 3,
+              "keywords": [
+                "introduction",
+                "transitions",
+                "conclusion"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La contraction de texte et l'essai (voie technologique)",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-FR-EAF-03-01",
+              "description": "Repérer l'énonciation, la thèse, la composition et le mouvement d'un texte de littérature d'idées moderne ou contemporaine.",
+              "difficulty": 2,
+              "keywords": [
+                "thèse",
+                "énonciation",
+                "structure"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-EAF-03-02",
+              "description": "Contracter un texte au quart de sa longueur en reformulant fidèlement son argumentation et indiquer le nombre de mots utilisés.",
+              "difficulty": 3,
+              "keywords": [
+                "contraction",
+                "reformulation",
+                "nombre de mots"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-EAF-03-03",
+              "description": "Rédiger un essai sur la question que le texte partage avec l'œuvre et le parcours de littérature d'idées étudiés.",
+              "difficulty": 4,
+              "keywords": [
+                "essai",
+                "argumentation",
+                "littérature d'idées"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-EAF-03-04",
+              "description": "Mobiliser l'œuvre, les textes étudiés et ses lectures personnelles pour étayer son essai.",
+              "difficulty": 3,
+              "keywords": [
+                "exemples",
+                "culture personnelle",
+                "essai"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L'oral : lecture, explication linéaire et question de grammaire",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-FR-EAF-04-01",
+              "description": "Situer brièvement un texte dans l'œuvre ou le parcours associé et en proposer une lecture à voix haute juste et expressive.",
+              "difficulty": 2,
+              "keywords": [
+                "lecture à voix haute",
+                "situer le texte",
+                "oral"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-EAF-04-02",
+              "description": "Conduire l'explication linéaire d'un passage d'une vingtaine de lignes en suivant le mouvement du texte.",
+              "difficulty": 4,
+              "keywords": [
+                "explication linéaire",
+                "mouvement du texte",
+                "analyse"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-EAF-04-03",
+              "description": "Répondre à une question de grammaire portant sur l'analyse syntaxique d'une courte phrase ou d'une partie de phrase du texte.",
+              "difficulty": 3,
+              "keywords": [
+                "question de grammaire",
+                "analyse syntaxique",
+                "oral"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-EAF-04-04",
+              "description": "Constituer et maîtriser le récapitulatif des textes étudiés pour chaque objet d'étude.",
+              "difficulty": 2,
+              "keywords": [
+                "récapitulatif",
+                "révision",
+                "objets d'étude"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L'oral : présentation d'une œuvre et entretien",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-FR-EAF-05-01",
+              "description": "Présenter brièvement l'œuvre choisie parmi celles étudiées ou lues en lecture cursive et exposer les raisons de son choix.",
+              "difficulty": 2,
+              "keywords": [
+                "présentation",
+                "œuvre choisie",
+                "lecture cursive"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-EAF-05-02",
+              "description": "Dialoguer avec l'examinateur en nuançant et en étoffant sa réflexion.",
+              "difficulty": 3,
+              "keywords": [
+                "entretien",
+                "dialogue",
+                "oral"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-EAF-05-03",
+              "description": "Défendre son point de vue sur la base d'une connaissance précise de l'œuvre.",
+              "difficulty": 4,
+              "keywords": [
+                "argumentation",
+                "point de vue",
+                "connaissance de l'œuvre"
+              ]
+            },
+            {
+              "id": "LYC-1RE-FR-EAF-05-04",
+              "description": "Mettre en relation l'œuvre avec d'autres champs du savoir et d'autres arts pour exprimer une culture personnelle.",
+              "difficulty": 3,
+              "keywords": [
+                "culture personnelle",
+                "arts",
+                "ouverture"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

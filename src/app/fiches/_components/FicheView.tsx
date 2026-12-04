@@ -35,14 +35,17 @@ import { subjectToSlug, levelToSlug } from "@/utils/subjectSlug";
 import { FicheStatusChip, ficheStatusTint } from "./ficheUi";
 import AuthorLevel from "@/components/ui/AuthorLevel";
 import { FicheIcon } from "@/components/ui/WkIcons";
+import { FicheCompetencyList, FicheCompetencyPicker, isCertified, type FicheSkill } from "./FicheCompetencies";
 
 interface FicheViewProps {
     id: string;
     initialFiche?: any;
+    /** Compétences du programme cochées par l'équipe, avec leur libellé */
+    initialSkills?: FicheSkill[];
 }
 
 
-export default function FicheView({ id, initialFiche }: FicheViewProps) {
+export default function FicheView({ id, initialFiche, initialSkills = [] }: FicheViewProps) {
     const { data: session } = useSession();
     const currentUser = session?.user || null;
 
@@ -53,6 +56,7 @@ export default function FicheView({ id, initialFiche }: FicheViewProps) {
     const [isRetrying, setIsRetrying] = useState(false);
     /** Nombre de commentaires tenu à jour par la discussion (temps réel, ajouts, suppressions) */
     const [liveCommentsCount, setLiveCommentsCount] = useState<number | null>(null);
+    const [skills, setSkills] = useState<FicheSkill[]>(initialSkills);
     const like = useFicheLike(fiche?._id, fiche?.likes || 0, fiche?.likedBy, fiche?.author?._id?.toString());
 
     // `silent` : rafraîchissement en arrière-plan (pas de skeleton ni d'erreur visible).
@@ -284,6 +288,9 @@ export default function FicheView({ id, initialFiche }: FicheViewProps) {
                             )}
                         </article>
 
+                        {/* Compétences du programme : affichées une fois la fiche certifiée */}
+                        {isCertified(fiche.status) && <FicheCompetencyList skills={skills} />}
+
                         {/* Fichiers attachés (lecteur PDF intégré) */}
                         {fiche.files?.length > 0 && (
                             <section className={`${card} overflow-hidden p-5 sm:p-6`}>
@@ -348,17 +355,36 @@ export default function FicheView({ id, initialFiche }: FicheViewProps) {
                         {/* Relecture : réservé à l'équipe et à l'auteur */}
                         {(userHasPermission || isCreator) && (
                             <div className={`${card} p-5`}>
-                                <h2 className="flex items-center gap-2 text-sm font-semibold">
-                                    <Lock className="h-4 w-4" /> Actions sur la fiche
-                                </h2>
-                                <div className="mt-4 space-y-4">
+                                <div className="flex items-center justify-between gap-2">
+                                    <h2 className="font-serif-display text-xl">{userHasPermission ? "Relecture" : "Ta fiche"}</h2>
+                                    <span className="inline-flex items-center gap-1 text-xs text-[rgba(26,21,18,0.5)]">
+                                        <Lock className="h-3 w-3" /> {userHasPermission ? "Équipe" : "Visible par toi"}
+                                    </span>
+                                </div>
+                                <div className="mt-4 space-y-5">
                                     {userHasPermission && (
                                         <div>
-                                            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-[rgba(26,21,18,0.5)]">Statut</p>
+                                            <p className="mb-2 text-sm font-semibold">Statut</p>
                                             <StatusChanger
                                                 ficheId={fiche._id}
                                                 currentStatus={fiche.status}
                                                 onStatusChange={(newStatus) => setFiche((prev: any) => ({ ...prev, status: newStatus }))}
+                                            />
+                                        </div>
+                                    )}
+                                    {userHasPermission && (
+                                        <div>
+                                            <p className="mb-1 text-sm font-semibold">Compétences du programme</p>
+                                            <FicheCompetencyPicker
+                                                ficheId={fiche._id}
+                                                title={fiche.title}
+                                                content={fiche.content || ""}
+                                                level={fiche.level}
+                                                subject={fiche.subject}
+                                                status={fiche.status}
+                                                selected={skills}
+                                                token={(session as any)?.accessToken}
+                                                onSaved={setSkills}
                                             />
                                         </div>
                                     )}

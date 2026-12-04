@@ -2,8 +2,8 @@ import { Metadata } from "next";
 import ProgressionClient from "./ProgressionClient";
 
 export const metadata: Metadata = {
-  title: "Ma Progression",
-  description: "Suivez votre progression par compétence et identifiez vos lacunes",
+  title: "Ma progression",
+  description: "Ton monde, ton rang et les compétences du programme que tu maîtrises sur Workyt.",
   alternates: { canonical: "https://workyt.fr/progression" },
 };
 

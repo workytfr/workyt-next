@@ -1,0 +1,120 @@
+{
+  "version": "2026-2027",
+  "cycle": "cycle4",
+  "level": "4eme",
+  "subject": "latin",
+  "sourceReference": "Programme d'enseignement de complément de langues et cultures de l'Antiquité au cycle 4 — arrêté du 8-2-2016 (JO du 1-3-2016), NOR MENE1603855A, BO n° 11 du 17 mars 2016 ; toujours en vigueur en 2026-2027 (un projet de nouveau programme publié par le CSP en 2025 n'a pas été publié au BO). Les thèmes culturels et l'étude de la langue sont communs aux classes de 5e et de 4e : la répartition entre 5e et 4e est un choix de Workyt.",
+  "themes": [
+    {
+      "name": "Culture littéraire, historique et artistique",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "La République : histoire et institutions",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-4E-LAT-CULT-01-01", "description": "Raconter la naissance de la République et des épisodes célèbres de ses premiers siècles.", "difficulty": 2, "keywords": ["république", "histoire romaine"]},
+            {"id": "C4-4E-LAT-CULT-01-02", "description": "Expliquer la distinction entre patriciens et plébéiens et le clientélisme.", "difficulty": 2, "keywords": ["patriciens", "plébéiens", "clientélisme"]},
+            {"id": "C4-4E-LAT-CULT-01-03", "description": "Décrire les assemblées, délibérations et votes dans le monde antique.", "difficulty": 3, "keywords": ["assemblées", "vote", "institutions"]},
+            {"id": "C4-4E-LAT-CULT-01-04", "description": "Présenter de grandes figures politiques de la République.", "difficulty": 2, "keywords": ["figures politiques", "république"]}
+          ]
+        },
+        {
+          "name": "La vie publique et les loisirs",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-4E-LAT-CULT-02-01", "description": "Expliquer la condition des maîtres et des esclaves dans l'Antiquité.", "difficulty": 2, "keywords": ["esclaves", "société"]},
+            {"id": "C4-4E-LAT-CULT-02-02", "description": "Présenter le théâtre, les jeux et les loisirs publics à Rome et en Grèce.", "difficulty": 1, "keywords": ["théâtre", "jeux", "loisirs"]},
+            {"id": "C4-4E-LAT-CULT-02-03", "description": "Étudier l'expression des sentiments dans des textes antiques.", "difficulty": 3, "keywords": ["sentiments", "poésie"]}
+          ]
+        },
+        {
+          "name": "Le monde méditerranéen antique",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-4E-LAT-CULT-03-01", "description": "Raconter l'histoire de Carthage et des guerres puniques.", "difficulty": 2, "keywords": ["carthage", "guerres puniques"]},
+            {"id": "C4-4E-LAT-CULT-03-02", "description": "Expliquer des alliances et conflits entre cités dans le monde antique.", "difficulty": 3, "keywords": ["alliances", "conflits", "cités"]},
+            {"id": "C4-4E-LAT-CULT-03-03", "description": "Distinguer puissances terrestres et puissances maritimes dans le monde antique.", "difficulty": 3, "keywords": ["méditerranée", "puissances"]}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lire, comprendre, traduire",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Comprendre et commencer à traduire",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-4E-LAT-LECT-01-01", "description": "Construire sa compréhension d'un texte en tenant compte des indices repérés collectivement.", "difficulty": 2, "keywords": ["compréhension", "indices"]},
+            {"id": "C4-4E-LAT-LECT-01-02", "description": "Se repérer dans le dictionnaire latin-français pour retrouver un verbe, un nom ou un adjectif.", "difficulty": 2, "keywords": ["dictionnaire", "latin-français"]},
+            {"id": "C4-4E-LAT-LECT-01-03", "description": "Comparer plusieurs traductions d'un même texte et réfléchir à leurs effets.", "difficulty": 3, "keywords": ["traductions", "comparaison"]},
+            {"id": "C4-4E-LAT-LECT-01-04", "description": "Extraire des informations de supports variés (texte latin, traduction, image) pour interpréter un texte.", "difficulty": 3, "keywords": ["supports", "interprétation"]}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Étude de la langue",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Déclinaisons, adjectifs et pronoms",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-4E-LAT-LANG-01-01", "description": "Mémoriser et reconnaître les noms de la 3e déclinaison.", "difficulty": 3, "keywords": ["3e déclinaison", "déclinaison"]},
+            {"id": "C4-4E-LAT-LANG-01-02", "description": "Mémoriser les adjectifs de la seconde classe et observer les degrés de l'adjectif.", "difficulty": 3, "keywords": ["adjectifs", "comparatif", "superlatif"]},
+            {"id": "C4-4E-LAT-LANG-01-03", "description": "Reconnaître les pronoms et adjectifs is, ea, id ; hic, ille, iste ; idem ; ipse.", "difficulty": 3, "keywords": ["pronoms", "démonstratifs"]},
+            {"id": "C4-4E-LAT-LANG-01-04", "description": "Décliner les pronoms personnels (sauf réfléchis) et reconnaître les adjectifs possessifs.", "difficulty": 2, "keywords": ["pronoms personnels", "possessifs"]}
+          ]
+        },
+        {
+          "name": "Infectum et perfectum",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-4E-LAT-LANG-02-01", "description": "Observer l'opposition entre infectum et perfectum, du point de vue des formes et de la valeur des temps.", "difficulty": 3, "keywords": ["infectum", "perfectum"]},
+            {"id": "C4-4E-LAT-LANG-02-02", "description": "Mémoriser les temps primitifs de verbes latins de grande fréquence.", "difficulty": 3, "keywords": ["temps primitifs", "verbes"]},
+            {"id": "C4-4E-LAT-LANG-02-03", "description": "Conjuguer sum et ses composés à tous les temps de l'indicatif et l'indicatif actif des verbes réguliers au perfectum.", "difficulty": 3, "keywords": ["sum", "parfait", "indicatif"]},
+            {"id": "C4-4E-LAT-LANG-02-04", "description": "Observer les formes des verbes eo, fio, fero.", "difficulty": 3, "keywords": ["eo", "fero", "verbes irréguliers"]}
+          ]
+        },
+        {
+          "name": "La phrase latine",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-4E-LAT-LANG-03-01", "description": "Identifier les groupes syntaxiques, leurs constituants et leur fonction.", "difficulty": 2, "keywords": ["syntaxe", "fonctions"]},
+            {"id": "C4-4E-LAT-LANG-03-02", "description": "Distinguer phrase simple et phrase complexe et identifier les constituants de la phrase complexe.", "difficulty": 2, "keywords": ["phrase complexe", "propositions"]},
+            {"id": "C4-4E-LAT-LANG-03-03", "description": "Construire les compléments de lieu, de temps, de moyen, de manière, de cause et d'accompagnement.", "difficulty": 3, "keywords": ["compléments circonstanciels", "ablatif"]},
+            {"id": "C4-4E-LAT-LANG-03-04", "description": "Observer la construction de l'ablatif absolu, de la proposition infinitive et des subordonnées causales et temporelles à l'indicatif.", "difficulty": 4, "keywords": ["ablatif absolu", "proposition infinitive", "subordonnées"]}
+          ]
+        },
+        {
+          "name": "Lexique et sens des mots",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-4E-LAT-LANG-04-01", "description": "Observer le sens des préverbes et rapprocher des verbes formés avec les mêmes préverbes ou radicaux.", "difficulty": 2, "keywords": ["préverbes", "radicaux"]},
+            {"id": "C4-4E-LAT-LANG-04-02", "description": "Repérer la synonymie et la polysémie.", "difficulty": 2, "keywords": ["synonymie", "polysémie"]},
+            {"id": "C4-4E-LAT-LANG-04-03", "description": "Observer les variations de sens d'un verbe selon sa construction.", "difficulty": 3, "keywords": ["construction du verbe", "sens"]}
+          ]
+        }
+      ]
+    }
+  ]
+}

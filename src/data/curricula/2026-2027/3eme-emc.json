@@ -1,0 +1,353 @@
+{
+  "version": "2026-2027",
+  "cycle": "cycle4",
+  "level": "3eme",
+  "subject": "emc",
+  "sourceReference": "Programme d'enseignement moral et civique du CP à la terminale (annexe), arrêté du 29 mai 2024 (JO du 12 juin 2024), NOR MENE2413934A, BO n°24 du 13 juin 2024 ; applicable en 3e à la rentrée 2026-2027 (article 3). Partie « Troisième : Faire vivre la démocratie ».",
+  "themes": [
+    {
+      "name": "Les règles du jeu démocratique",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "La Constitution et la séparation des pouvoirs",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-3E-EMC-REG-01-01",
+              "description": "Expliquer que la Constitution, norme juridique fondamentale, garantit les droits et libertés et détermine la séparation des pouvoirs.",
+              "difficulty": 2,
+              "keywords": [
+                "constitution",
+                "séparation des pouvoirs",
+                "ve république"
+              ]
+            },
+            {
+              "id": "C4-3E-EMC-REG-01-02",
+              "description": "Identifier les textes à valeur constitutionnelle : DDHC, préambule de la Constitution de 1946, Charte de l'environnement.",
+              "difficulty": 2,
+              "keywords": [
+                "bloc de constitutionnalité",
+                "ddhc",
+                "charte de l'environnement"
+              ]
+            },
+            {
+              "id": "C4-3E-EMC-REG-01-03",
+              "description": "Suivre le trajet d'élaboration d'une loi pour illustrer le rôle de chaque institution.",
+              "difficulty": 3,
+              "keywords": [
+                "loi",
+                "parlement",
+                "institutions"
+              ]
+            },
+            {
+              "id": "C4-3E-EMC-REG-01-04",
+              "description": "Expliquer le contrôle de l'action du gouvernement par le Parlement, par exemple par une commission d'enquête.",
+              "difficulty": 3,
+              "keywords": [
+                "contrôle du gouvernement",
+                "parlement",
+                "commission d'enquête"
+              ]
+            },
+            {
+              "id": "C4-3E-EMC-REG-01-05",
+              "description": "Expliquer comment une question prioritaire de constitutionnalité (QPC) garantit les droits et libertés.",
+              "difficulty": 4,
+              "keywords": [
+                "qpc",
+                "conseil constitutionnel",
+                "droits et libertés"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Une République laïque et une Constitution qui évolue",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-3E-EMC-REG-02-01",
+              "description": "Expliquer que la République est laïque : l'autorité politique est indépendante des autorités religieuses.",
+              "difficulty": 2,
+              "keywords": [
+                "laïcité",
+                "république",
+                "autorités religieuses"
+              ]
+            },
+            {
+              "id": "C4-3E-EMC-REG-02-02",
+              "description": "Savoir que les autorités religieuses peuvent participer au débat public dans les limites fixées par la loi de 1905.",
+              "difficulty": 3,
+              "keywords": [
+                "loi de 1905",
+                "débat public",
+                "laïcité"
+              ]
+            },
+            {
+              "id": "C4-3E-EMC-REG-02-03",
+              "description": "Situer les principales révisions de la Constitution depuis 1958 (élection du président au suffrage universel direct, quinquennat, parité, décentralisation, Charte de l'environnement, réforme de 2008).",
+              "difficulty": 3,
+              "keywords": [
+                "révisions constitutionnelles",
+                "quinquennat",
+                "suffrage universel"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Les institutions et la citoyenneté européennes",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-3E-EMC-REG-03-01",
+              "description": "Présenter les institutions du Conseil de l'Europe et de l'Union européenne.",
+              "difficulty": 2,
+              "keywords": [
+                "union européenne",
+                "conseil de l'europe",
+                "institutions"
+              ]
+            },
+            {
+              "id": "C4-3E-EMC-REG-03-02",
+              "description": "Distinguer ce qui relève de la souveraineté des États et ce qui relève d'une logique supranationale.",
+              "difficulty": 3,
+              "keywords": [
+                "souveraineté",
+                "supranational",
+                "états membres"
+              ]
+            },
+            {
+              "id": "C4-3E-EMC-REG-03-03",
+              "description": "Savoir que les États membres de l'UE appliquent le droit de l'Union (traités, règlements, directives, décisions de la Cour de justice).",
+              "difficulty": 3,
+              "keywords": [
+                "droit européen",
+                "directives",
+                "cjue"
+              ]
+            },
+            {
+              "id": "C4-3E-EMC-REG-03-04",
+              "description": "Identifier les droits liés à la citoyenneté européenne et les juridictions devant lesquelles un citoyen peut les faire valoir.",
+              "difficulty": 3,
+              "keywords": [
+                "citoyenneté européenne",
+                "charte des droits fondamentaux",
+                "cedh"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Les acteurs du jeu démocratique et leur engagement (1) : l'opinion",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "L'opinion publique, les médias et les sondages",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-3E-EMC-OPI-01-01",
+              "description": "Expliquer le rôle de l'opinion publique en démocratie et son expression par les médias, dont les médias sociaux.",
+              "difficulty": 2,
+              "keywords": [
+                "opinion publique",
+                "médias",
+                "démocratie"
+              ]
+            },
+            {
+              "id": "C4-3E-EMC-OPI-01-02",
+              "description": "Analyser avec esprit critique la conception, la conduite et le rôle des sondages.",
+              "difficulty": 3,
+              "keywords": [
+                "sondages",
+                "esprit critique",
+                "opinion"
+              ]
+            },
+            {
+              "id": "C4-3E-EMC-OPI-01-03",
+              "description": "Distinguer croyance, opinion et savoir et montrer l'importance de l'établissement rigoureux des faits.",
+              "difficulty": 3,
+              "keywords": [
+                "croyance",
+                "opinion",
+                "savoir"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Information, désinformation et lanceurs d'alerte",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-3E-EMC-OPI-02-01",
+              "description": "Identifier des exemples de désinformation et d'opérations de déstabilisation (loi du 22 décembre 2018 contre la manipulation de l'information).",
+              "difficulty": 3,
+              "keywords": [
+                "désinformation",
+                "manipulation de l'information",
+                "loi de 2018"
+              ]
+            },
+            {
+              "id": "C4-3E-EMC-OPI-02-02",
+              "description": "Expliquer comment la désinformation peut nourrir le complotisme, en lien notamment avec le racisme et l'antisémitisme.",
+              "difficulty": 3,
+              "keywords": [
+                "complotisme",
+                "désinformation",
+                "antisémitisme"
+              ]
+            },
+            {
+              "id": "C4-3E-EMC-OPI-02-03",
+              "description": "Mesurer les enjeux de l'information à l'ère du numérique et des intelligences artificielles.",
+              "difficulty": 3,
+              "keywords": [
+                "information",
+                "numérique",
+                "intelligence artificielle"
+              ]
+            },
+            {
+              "id": "C4-3E-EMC-OPI-02-04",
+              "description": "Expliquer le rôle des lanceurs d'alerte et leur protection par la loi du 21 mars 2022, à partir de mobilisations sur les réseaux sociaux.",
+              "difficulty": 3,
+              "keywords": [
+                "lanceurs d'alerte",
+                "réseaux sociaux",
+                "mobilisation"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Les acteurs du jeu démocratique et leur engagement (2) : l'engagement collectif",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Les élections et le référendum",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-3E-EMC-ENG-01-01",
+              "description": "Identifier les différentes élections (présidentielle, législatives, sénatoriales, régionales, départementales, municipales, européennes) et leurs temporalités.",
+              "difficulty": 2,
+              "keywords": [
+                "élections",
+                "suffrage",
+                "scrutins"
+              ]
+            },
+            {
+              "id": "C4-3E-EMC-ENG-01-02",
+              "description": "Expliquer que les campagnes électorales et référendaires sont des moments de débat et que le vote, non obligatoire, marque un engagement.",
+              "difficulty": 2,
+              "keywords": [
+                "campagne électorale",
+                "référendum",
+                "vote"
+              ]
+            },
+            {
+              "id": "C4-3E-EMC-ENG-01-03",
+              "description": "Étudier une campagne électorale ou référendaire.",
+              "difficulty": 3,
+              "keywords": [
+                "campagne",
+                "débat",
+                "citoyenneté active"
+              ]
+            },
+            {
+              "id": "C4-3E-EMC-ENG-01-04",
+              "description": "Expliquer le caractère public des délibérations municipales.",
+              "difficulty": 2,
+              "keywords": [
+                "conseil municipal",
+                "délibérations",
+                "transparence"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Les formes de l'engagement",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-3E-EMC-ENG-02-01",
+              "description": "Identifier les formes traditionnelles d'engagement : engagement politique et exercice d'un mandat, engagement syndical, associatif ou humanitaire.",
+              "difficulty": 2,
+              "keywords": [
+                "engagement",
+                "syndicat",
+                "association"
+              ]
+            },
+            {
+              "id": "C4-3E-EMC-ENG-02-02",
+              "description": "Présenter l'engagement dans les institutions (armée, police, justice, éducation) et dans la démocratie scolaire.",
+              "difficulty": 2,
+              "keywords": [
+                "institutions",
+                "démocratie scolaire",
+                "délégués"
+              ]
+            },
+            {
+              "id": "C4-3E-EMC-ENG-02-03",
+              "description": "Expliquer comment la liberté de manifester permet d'exprimer des opinions et de faire pression sur les gouvernements.",
+              "difficulty": 2,
+              "keywords": [
+                "manifestation",
+                "liberté de manifester",
+                "opinions"
+              ]
+            },
+            {
+              "id": "C4-3E-EMC-ENG-02-04",
+              "description": "Suivre le parcours d'une loi, de la situation à laquelle elle répond jusqu'à son application, pour analyser le jeu des acteurs (par exemple la loi Veil de 1975).",
+              "difficulty": 4,
+              "keywords": [
+                "parcours d'une loi",
+                "loi veil",
+                "acteurs"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

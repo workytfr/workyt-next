@@ -1,0 +1,573 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "2nde",
+  "subject": "francais",
+  "sourceReference": "Programme de français de seconde générale et technologique (annexe 1) — arrêté du 17-1-2019, NOR MENE1901575A, BO spécial n° 1 du 22 janvier 2019, version consolidée Eduscol (modifications du JORF du 8 octobre 2020).",
+  "themes": [
+    {
+      "name": "Littérature : les objets d'étude",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "La poésie du Moyen Âge au XVIIIe siècle",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-FR-LIT-01-01",
+              "description": "Situer un poème dans l'histoire de la poésie du Moyen Âge au XVIIIe siècle et dans son mouvement (fin'amor, Humanisme, Pléiade, préciosité, classicisme).",
+              "difficulty": 3,
+              "keywords": [
+                "poésie",
+                "mouvements littéraires",
+                "histoire littéraire"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-LIT-01-02",
+              "description": "Analyser l'usage spécifique que la poésie fait de la langue : formes poétiques, valeurs rythmiques et sonores du vers.",
+              "difficulty": 3,
+              "keywords": [
+                "versification",
+                "formes poétiques",
+                "rythme"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-LIT-01-03",
+              "description": "Lire un poème de manière expressive et en mémoriser des passages en restituant le rythme et les sonorités du vers.",
+              "difficulty": 2,
+              "keywords": [
+                "lecture expressive",
+                "mémorisation",
+                "vers"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-LIT-01-04",
+              "description": "Présenter un exposé sur un mouvement littéraire ou sur un poète.",
+              "difficulty": 2,
+              "keywords": [
+                "exposé",
+                "poète",
+                "mouvement littéraire"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-LIT-01-05",
+              "description": "Rédiger un écrit d'appropriation : texte poétique sur le thème du parcours, appréciation personnelle justifiée, brève anthologie commentée.",
+              "difficulty": 2,
+              "keywords": [
+                "écrit d'appropriation",
+                "écriture poétique",
+                "anthologie"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La littérature d'idées et la presse du XIXe au XXIe siècle",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-FR-LIT-02-01",
+              "description": "Dégager la visée d'une argumentation, en déterminer les présupposés et l'inscrire dans un courant de pensée.",
+              "difficulty": 3,
+              "keywords": [
+                "argumentation",
+                "thèse",
+                "présupposés"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-LIT-02-02",
+              "description": "Analyser des textes et documents argumentatifs de formes variées : article, discours, essai, plaidoirie, chanson engagée.",
+              "difficulty": 3,
+              "keywords": [
+                "littérature d'idées",
+                "presse",
+                "genres argumentatifs"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-LIT-02-03",
+              "description": "Situer un débat d'idées dans son contexte en tenant compte de l'essor des médias de masse du XIXe siècle à nos jours.",
+              "difficulty": 3,
+              "keywords": [
+                "presse",
+                "médias",
+                "débat d'idées"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-LIT-02-04",
+              "description": "Participer à un débat préparé et produire un discours épidictique, judiciaire ou délibératif.",
+              "difficulty": 3,
+              "keywords": [
+                "débat",
+                "discours",
+                "oral"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-LIT-02-05",
+              "description": "Rédiger des écrits argumentatifs de diverses formes : compte rendu d'article, article de presse, réponse argumentée à un avis.",
+              "difficulty": 3,
+              "keywords": [
+                "écrit argumentatif",
+                "article de presse",
+                "écrit d'appropriation"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Le roman et le récit du XVIIIe au XXIe siècle",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-FR-LIT-03-01",
+              "description": "Lire une œuvre intégrale narrative et la situer dans l'évolution historique et culturelle des formes narratives.",
+              "difficulty": 2,
+              "keywords": [
+                "œuvre intégrale",
+                "roman",
+                "contexte"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-LIT-03-02",
+              "description": "Distinguer les formes du récit : roman, nouvelle, récit de voyage, formes du biographique, journal.",
+              "difficulty": 2,
+              "keywords": [
+                "genres narratifs",
+                "nouvelle",
+                "récit"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-LIT-03-03",
+              "description": "Analyser une question transversale au récit : personnages, lieux, temporalité, thèmes dominants, valeurs en jeu.",
+              "difficulty": 3,
+              "keywords": [
+                "personnages",
+                "narration",
+                "temporalité"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-LIT-03-04",
+              "description": "Résumer une partie d'un récit et rédiger une écriture d'invention ou d'intervention à partir d'un extrait.",
+              "difficulty": 2,
+              "keywords": [
+                "résumé",
+                "écriture d'invention",
+                "écrit d'appropriation"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Le théâtre du XVIIe au XXIe siècle",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-FR-LIT-04-01",
+              "description": "Inscrire une pièce dans le contexte de sa création et de sa réception, et dans l'histoire du genre théâtral.",
+              "difficulty": 3,
+              "keywords": [
+                "théâtre",
+                "contexte",
+                "histoire du genre"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-LIT-04-02",
+              "description": "Analyser une pièce en prenant en compte les questions de représentation et de mise en scène.",
+              "difficulty": 3,
+              "keywords": [
+                "mise en scène",
+                "représentation",
+                "dramaturgie"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-LIT-04-03",
+              "description": "Lire de façon expressive une scène en rendant les intentions, le rythme et l'enchaînement des répliques.",
+              "difficulty": 2,
+              "keywords": [
+                "lecture expressive",
+                "répliques",
+                "jeu théâtral"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-LIT-04-04",
+              "description": "Rédiger une note d'intention de mise en scène ou comparer deux mises en scène d'une même scène.",
+              "difficulty": 3,
+              "keywords": [
+                "note d'intention",
+                "mise en scène",
+                "comparaison"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Étude de la langue",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Les accords dans le groupe nominal et entre le sujet et le verbe",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-FR-LANG-01-01",
+              "description": "Appliquer les règles d'accord dans le groupe nominal.",
+              "difficulty": 1,
+              "keywords": [
+                "accord",
+                "groupe nominal",
+                "orthographe"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-LANG-01-02",
+              "description": "Accorder le verbe avec son sujet, y compris dans les cas difficiles.",
+              "difficulty": 2,
+              "keywords": [
+                "accord sujet-verbe",
+                "orthographe grammaticale",
+                "sujet"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-LANG-01-03",
+              "description": "Identifier la classe grammaticale des mots et leur fonction syntaxique dans la phrase simple.",
+              "difficulty": 2,
+              "keywords": [
+                "classes grammaticales",
+                "fonctions",
+                "phrase simple"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Le verbe : valeurs des temps et concordance",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-FR-LANG-02-01",
+              "description": "Identifier une forme verbale (mode, temps, voix).",
+              "difficulty": 1,
+              "keywords": [
+                "conjugaison",
+                "mode",
+                "temps"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-LANG-02-02",
+              "description": "Interpréter les valeurs temporelles, aspectuelles et modales des temps verbaux dans un texte.",
+              "difficulty": 3,
+              "keywords": [
+                "valeurs des temps",
+                "aspect",
+                "modalisation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-LANG-02-03",
+              "description": "Appliquer la concordance des temps et analyser le rôle des temps dans la structuration d'un récit.",
+              "difficulty": 3,
+              "keywords": [
+                "concordance des temps",
+                "récit",
+                "temps verbaux"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La phrase complexe et les propositions subordonnées relatives",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-FR-LANG-03-01",
+              "description": "Distinguer juxtaposition, coordination et subordination entre les propositions.",
+              "difficulty": 2,
+              "keywords": [
+                "phrase complexe",
+                "subordination",
+                "coordination"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-LANG-03-02",
+              "description": "Interpréter le rapport sémantique entre les propositions d'une phrase complexe pour éclairer un texte.",
+              "difficulty": 3,
+              "keywords": [
+                "phrase complexe",
+                "rapports logiques",
+                "interprétation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-LANG-03-03",
+              "description": "Analyser la structure d'une proposition subordonnée relative, notamment introduite par dont, auquel, duquel.",
+              "difficulty": 3,
+              "keywords": [
+                "subordonnée relative",
+                "pronom relatif",
+                "antécédent"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-LANG-03-04",
+              "description": "Distinguer une subordonnée relative d'une subordonnée conjonctive.",
+              "difficulty": 3,
+              "keywords": [
+                "relative",
+                "conjonctive",
+                "syntaxe"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Lexique et expression",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-FR-LANG-04-01",
+              "description": "Enrichir son lexique en mobilisant les modes de formation des mots (dérivation, composition, emprunt) et les relations lexicales (synonymie, antonymie, hyperonymie).",
+              "difficulty": 2,
+              "keywords": [
+                "lexique",
+                "formation des mots",
+                "synonymie"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-LANG-04-02",
+              "description": "Exprimer la cause, la conséquence, le but, la condition, la comparaison, l'opposition et la concession avec des outils variés.",
+              "difficulty": 3,
+              "keywords": [
+                "relations logiques",
+                "connecteurs",
+                "argumentation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-LANG-04-03",
+              "description": "Organiser le développement logique d'un propos et adapter son expression à la situation de communication.",
+              "difficulty": 3,
+              "keywords": [
+                "expression écrite",
+                "organisation",
+                "communication"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-LANG-04-04",
+              "description": "Reformuler et synthétiser un propos ; exprimer, nuancer, discuter ou réfuter une opinion.",
+              "difficulty": 3,
+              "keywords": [
+                "reformulation",
+                "synthèse",
+                "opinion"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Exercices écrits et oraux",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "L'explication de texte",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-FR-EXE-01-01",
+              "description": "Lire un texte à voix haute de manière juste et expressive.",
+              "difficulty": 1,
+              "keywords": [
+                "lecture à voix haute",
+                "oral",
+                "expressivité"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-EXE-01-02",
+              "description": "Expliquer un texte en analysant précisément ses procédés et en construisant une interprétation.",
+              "difficulty": 3,
+              "keywords": [
+                "explication de texte",
+                "analyse",
+                "interprétation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-EXE-01-03",
+              "description": "Mobiliser le vocabulaire de l'analyse littéraire (métaphore, focalisation, assonance…) pour décrire un texte.",
+              "difficulty": 2,
+              "keywords": [
+                "procédés",
+                "figures de style",
+                "analyse littéraire"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Le commentaire de texte",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-FR-EXE-02-01",
+              "description": "Dégager les enjeux d'un texte et formuler une problématique.",
+              "difficulty": 3,
+              "keywords": [
+                "problématique",
+                "enjeux",
+                "commentaire"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-EXE-02-02",
+              "description": "Construire un plan organisé en axes de lecture.",
+              "difficulty": 3,
+              "keywords": [
+                "plan",
+                "axes",
+                "commentaire"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-EXE-02-03",
+              "description": "Rédiger un paragraphe d'analyse associant citation, analyse des procédés et interprétation.",
+              "difficulty": 3,
+              "keywords": [
+                "paragraphe",
+                "citation",
+                "interprétation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-EXE-02-04",
+              "description": "Rédiger l'introduction et la conclusion d'un commentaire.",
+              "difficulty": 2,
+              "keywords": [
+                "introduction",
+                "conclusion",
+                "rédaction"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La dissertation",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-FR-EXE-03-01",
+              "description": "Analyser un sujet de dissertation portant sur une œuvre étudiée et en dégager la problématique.",
+              "difficulty": 3,
+              "keywords": [
+                "dissertation",
+                "sujet",
+                "problématique"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-EXE-03-02",
+              "description": "Construire une argumentation organisée en parties et sous-parties.",
+              "difficulty": 4,
+              "keywords": [
+                "plan",
+                "argumentation",
+                "dissertation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-EXE-03-03",
+              "description": "Appuyer ses arguments sur des exemples précis tirés de l'œuvre étudiée et de ses lectures.",
+              "difficulty": 3,
+              "keywords": [
+                "exemples",
+                "œuvre",
+                "culture littéraire"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La contraction de texte et l'essai",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-FR-EXE-04-01",
+              "description": "Repérer la thèse, les arguments et le mouvement d'un texte argumentatif.",
+              "difficulty": 2,
+              "keywords": [
+                "thèse",
+                "arguments",
+                "texte argumentatif"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-EXE-04-02",
+              "description": "Contracter un texte en reformulant fidèlement son argumentation.",
+              "difficulty": 3,
+              "keywords": [
+                "contraction",
+                "reformulation",
+                "résumé"
+              ]
+            },
+            {
+              "id": "LYC-2ND-FR-EXE-04-03",
+              "description": "Rédiger un essai argumenté sur une question en lien avec le texte et les lectures de l'année.",
+              "difficulty": 3,
+              "keywords": [
+                "essai",
+                "argumentation",
+                "réflexion personnelle"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "version": "2026-2027",
+  "cycle": "cycle4",
+  "level": "3eme",
+  "subject": "arts-plastiques",
+  "sourceReference": "Programme du cycle 4, arts plastiques — annexe 3 de l'arrêté du 9-11-2015 modifié, version issue de l'arrêté du 17-7-2020 (NOR MENE2018714A), BO n° 31 du 30 juillet 2020 ; programme en application en 5e, 4e et 3e en 2026-2027 (Éduscol). Le programme est fixé pour le cycle sans découpage annuel : la répartition des questionnements et compétences entre la 5e, la 4e et la 3e est un choix de Workyt.",
+  "themes": [
+    {
+      "name": "La représentation ; images, réalité et fiction",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "L'autonomie de l'œuvre d'art",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-3E-AP-REP-01-01", "description": "Expliquer l'autonomie de l'œuvre vis-à-vis du monde visible.", "difficulty": 3, "keywords": ["autonomie de l'œuvre", "abstraction"]},
+            {"id": "C4-3E-AP-REP-01-02", "description": "Reconnaître l'inclusion ou la mise en abyme des propres constituants d'une œuvre.", "difficulty": 4, "keywords": ["mise en abyme", "autoréférence"]},
+            {"id": "C4-3E-AP-REP-01-03", "description": "Distinguer art abstrait, informel et concret à partir d'exemples d'œuvres.", "difficulty": 3, "keywords": ["art abstrait", "art concret", "informel"]}
+          ]
+        },
+        {
+          "name": "Créer et diffuser à l'ère du numérique",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-3E-AP-REP-02-01", "description": "Identifier les incidences du numérique sur la création des images fixes et animées et sur les pratiques en deux et trois dimensions.", "difficulty": 3, "keywords": ["numérique", "images", "création"]},
+            {"id": "C4-3E-AP-REP-02-02", "description": "Relier intentions artistiques, médiums de la pratique plastique, codes et outils numériques.", "difficulty": 3, "keywords": ["intention", "outils numériques"]},
+            {"id": "C4-3E-AP-REP-02-03", "description": "Analyser les usages du numérique pour diffuser et analyser des œuvres.", "difficulty": 3, "keywords": ["diffusion", "numérique"]}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "La matérialité de l'œuvre ; l'objet et l'œuvre",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Le numérique comme processus et matériau artistiques",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-3E-AP-MAT-01-01", "description": "S'approprier des outils et des langages numériques au service de la pratique plastique.", "difficulty": 2, "keywords": ["outils numériques", "pratique plastique"]},
+            {"id": "C4-3E-AP-MAT-01-02", "description": "Faire dialoguer pratiques traditionnelles et numériques dans une création hybride.", "difficulty": 3, "keywords": ["hybridation", "pratiques traditionnelles"]},
+            {"id": "C4-3E-AP-MAT-01-03", "description": "Porter un regard critique sur le coût énergétique des usages du numérique.", "difficulty": 3, "keywords": ["coût énergétique", "esprit critique"]}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "L'œuvre, l'espace, l'auteur, le spectateur",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "L'expérience sensible de l'espace de l'œuvre",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-3E-AP-ESP-01-01", "description": "Distinguer l'espace perçu et ressenti de l'espace représenté ou construit.", "difficulty": 3, "keywords": ["espace perçu", "espace représenté"]},
+            {"id": "C4-3E-AP-ESP-01-02", "description": "Utiliser l'espace et le temps comme matériaux de l'œuvre en sollicitant les sens du spectateur.", "difficulty": 3, "keywords": ["espace", "temps", "spectateur"]},
+            {"id": "C4-3E-AP-ESP-01-03", "description": "Analyser le point de vue de l'auteur et du spectateur dans leur relation à l'espace et au temps de l'œuvre.", "difficulty": 4, "keywords": ["point de vue", "réception"]}
+          ]
+        },
+        {
+          "name": "Les métissages entre arts plastiques et technologies",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-3E-AP-ESP-02-01", "description": "Identifier les évolutions de la notion d'œuvre, d'artiste, de créateur et de public liées aux technologies numériques.", "difficulty": 3, "keywords": ["œuvre", "artiste", "public"]},
+            {"id": "C4-3E-AP-ESP-02-02", "description": "Repérer les croisements entre arts plastiques, sciences, technologies et environnements numériques.", "difficulty": 3, "keywords": ["sciences", "technologies"]},
+            {"id": "C4-3E-AP-ESP-02-03", "description": "Jouer sur la tension ou la complémentarité entre présence concrète et virtuelle de l'œuvre.", "difficulty": 4, "keywords": ["virtuel", "présence"]}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Compétences de pratique et de culture artistique",
+      "order": 4,
+      "chapters": [
+        {
+          "name": "Analyser les œuvres et se repérer dans l'histoire de l'art",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-3E-AP-PRA-01-01", "description": "Reconnaître des œuvres de domaines et d'époques variés du patrimoine national et mondial et en saisir le sens.", "difficulty": 2, "keywords": ["patrimoine", "œuvres", "époques"]},
+            {"id": "C4-3E-AP-PRA-01-02", "description": "Identifier les caractéristiques plastiques, culturelles, sémantiques et symboliques qui inscrivent une œuvre dans une aire géographique ou culturelle et un temps historique.", "difficulty": 3, "keywords": ["contexte", "analyse d'œuvre"]},
+            {"id": "C4-3E-AP-PRA-01-03", "description": "Proposer et soutenir l'analyse et l'interprétation d'une œuvre.", "difficulty": 4, "keywords": ["interprétation", "argumenter"]},
+            {"id": "C4-3E-AP-PRA-01-04", "description": "Établir des liens entre son propre travail et les œuvres ou démarches observées, et prendre part au débat suscité par le fait artistique.", "difficulty": 3, "keywords": ["liens", "débat"]}
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,679 @@
+{
+  "version": "2026-2027",
+  "cycle": "cycle3",
+  "level": "6eme",
+  "subject": "sciences-et-technologie",
+  "sourceReference": "Programme de sciences et technologie du cycle 3, arrêté du 15 juin 2023, BO n°25 du 22 juin 2023 (connaissances et compétences attendues en fin de sixième ; toujours applicable en 6e en 2026-2027 : le programme fixé par l'arrêté du 5 juin 2026, BO n°24 du 11 juin 2026, ne s'applique en 6e qu'à la rentrée 2027).",
+  "themes": [
+    {
+      "name": "Matière, mouvement, énergie, information",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "États et constitution de la matière",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-ST-MAT-01-01",
+              "description": "Comparer et trier des matériaux selon leurs propriétés physiques (conductivité thermique ou électrique, capacité à interagir avec un aimant).",
+              "difficulty": 2,
+              "keywords": [
+                "matériaux",
+                "propriétés",
+                "tri"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-MAT-01-02",
+              "description": "Mesurer des températures de changement d'état et identifier les paliers de température lors du chauffage ou du refroidissement d'un corps.",
+              "difficulty": 2,
+              "keywords": [
+                "changement d'état",
+                "température",
+                "palier"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-MAT-01-03",
+              "description": "Effectuer des conversions d'unités de masse et de volume et exploiter la proportionnalité entre la masse et le volume d'un corps homogène.",
+              "difficulty": 3,
+              "keywords": [
+                "masse",
+                "volume",
+                "proportionnalité"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-MAT-01-04",
+              "description": "Séparer des liquides non miscibles et observer le phénomène de saturation lors du mélange d'un solide dans l'eau.",
+              "difficulty": 2,
+              "keywords": [
+                "mélanges",
+                "saturation",
+                "non miscibles"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-MAT-01-05",
+              "description": "Associer les pictogrammes de sécurité aux dangers et aux risques correspondants, notamment pour les produits ménagers.",
+              "difficulty": 1,
+              "keywords": [
+                "pictogrammes",
+                "sécurité",
+                "produits ménagers"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Différents types de mouvement",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-ST-MAT-02-01",
+              "description": "Décrire un mouvement (rectiligne ou circulaire) en précisant le point de vue selon lequel il est observé.",
+              "difficulty": 1,
+              "keywords": [
+                "mouvement",
+                "point de vue",
+                "trajectoire"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-MAT-02-02",
+              "description": "Calculer la valeur de la vitesse à partir de la distance parcourue et de la durée dans le cas d'un mouvement uniforme.",
+              "difficulty": 2,
+              "keywords": [
+                "vitesse",
+                "distance",
+                "durée"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-MAT-02-03",
+              "description": "Identifier des situations où la vitesse d'un objet en mouvement est constante ou variable.",
+              "difficulty": 2,
+              "keywords": [
+                "vitesse constante",
+                "vitesse variable",
+                "mouvement"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-MAT-02-04",
+              "description": "Associer la durée d'une année à la révolution de la Terre autour du Soleil et la durée d'un jour à sa rotation autour de l'axe des pôles.",
+              "difficulty": 2,
+              "keywords": [
+                "révolution",
+                "rotation",
+                "terre"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-MAT-02-05",
+              "description": "Effectuer des conversions d'unités de distance et de temps.",
+              "difficulty": 2,
+              "keywords": [
+                "conversions",
+                "unités",
+                "distance"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Ressources en énergie et conversions d'énergie",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-ST-MAT-03-01",
+              "description": "Identifier différentes formes d'énergie (de pesanteur, cinétique, chimique, thermique, électrique, nucléaire, lumineuse) dans des situations variées.",
+              "difficulty": 2,
+              "keywords": [
+                "formes d'énergie",
+                "énergie cinétique",
+                "énergie électrique"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-MAT-03-02",
+              "description": "Réaliser un dispositif de conversion d'énergie et le représenter par une chaîne énergétique.",
+              "difficulty": 3,
+              "keywords": [
+                "conversion",
+                "chaîne énergétique",
+                "énergie"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-MAT-03-03",
+              "description": "Différencier les ressources en énergie selon leur caractère renouvelable ou non à l'échelle de la vie humaine.",
+              "difficulty": 2,
+              "keywords": [
+                "ressources",
+                "renouvelable",
+                "non renouvelable"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-MAT-03-04",
+              "description": "Rechercher des informations sur les conséquences environnementales de l'utilisation des ressources en énergie (gaz à effet de serre, déchets).",
+              "difficulty": 2,
+              "keywords": [
+                "environnement",
+                "gaz à effet de serre",
+                "déchets"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Signal et information : lumière et électricité",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-ST-MAT-04-01",
+              "description": "Interpréter l'alternance du jour et de la nuit pour un observateur sur Terre à l'aide d'une modélisation.",
+              "difficulty": 2,
+              "keywords": [
+                "jour et nuit",
+                "modélisation",
+                "lumière"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-MAT-04-02",
+              "description": "Associer l'alternance des saisons à l'inclinaison du Soleil et à la durée du jour.",
+              "difficulty": 3,
+              "keywords": [
+                "saisons",
+                "inclinaison",
+                "durée du jour"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-MAT-04-03",
+              "description": "Réaliser un circuit électrique à une boucle avec un convertisseur d'énergie ou un capteur et en donner le schéma normalisé.",
+              "difficulty": 2,
+              "keywords": [
+                "circuit électrique",
+                "schéma normalisé",
+                "capteur"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-MAT-04-04",
+              "description": "Rechercher les règles de sécurité électrique et les prendre en compte dans son activité.",
+              "difficulty": 1,
+              "keywords": [
+                "sécurité électrique",
+                "risques",
+                "électricité"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-MAT-04-05",
+              "description": "Identifier différents signaux (sonore, lumineux, électrique) et citer des applications permettant de transmettre une information.",
+              "difficulty": 1,
+              "keywords": [
+                "signal",
+                "information",
+                "transmission"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Le vivant, sa diversité et les fonctions qui le caractérisent",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Panorama du monde vivant",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-ST-VIV-01-01",
+              "description": "Réaliser et représenter des observations microscopiques de cellules et identifier la cellule comme unité commune à tous les êtres vivants.",
+              "difficulty": 2,
+              "keywords": [
+                "cellule",
+                "microscope",
+                "observation"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-VIV-01-02",
+              "description": "Classer des espèces, établir des liens de parenté et lire des arbres de parenté simples.",
+              "difficulty": 3,
+              "keywords": [
+                "classification",
+                "parenté",
+                "arbre"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-VIV-01-03",
+              "description": "Mettre en relation différents types de classification (utilitaire, écologique, phylogénétique) et leurs objectifs.",
+              "difficulty": 3,
+              "keywords": [
+                "classification",
+                "phylogénétique",
+                "espèces"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-VIV-01-04",
+              "description": "Déterminer des espèces actuelles ou fossiles avec une clé de détermination et caractériser la diversité au sein d'une espèce.",
+              "difficulty": 2,
+              "keywords": [
+                "clé de détermination",
+                "fossiles",
+                "diversité"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-VIV-01-05",
+              "description": "Placer les grandes crises biologiques sur une échelle des temps et comparer biodiversité actuelle et passée.",
+              "difficulty": 3,
+              "keywords": [
+                "crises biologiques",
+                "échelle des temps",
+                "biodiversité"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Alimentation humaine",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-ST-VIV-02-01",
+              "description": "Exploiter des informations sur l'alimentation humaine pour identifier des comportements favorables à la santé.",
+              "difficulty": 1,
+              "keywords": [
+                "alimentation",
+                "santé",
+                "besoins"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-VIV-02-02",
+              "description": "Relier la diversité des aliments aux cultures et sociétés humaines et à leur mode de production.",
+              "difficulty": 2,
+              "keywords": [
+                "aliments",
+                "cultures",
+                "production"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-VIV-02-03",
+              "description": "Réaliser une transformation alimentaire impliquant des micro-organismes (fermentation) et identifier des paramètres d'influence.",
+              "difficulty": 2,
+              "keywords": [
+                "fermentation",
+                "micro-organismes",
+                "transformation"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-VIV-02-04",
+              "description": "Relier les procédés de conservation des aliments (salaison, froid, stérilisation) à la limitation des risques sanitaires.",
+              "difficulty": 2,
+              "keywords": [
+                "conservation",
+                "hygiène",
+                "risques sanitaires"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Cycle de vie et reproduction des êtres vivants",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-ST-VIV-03-01",
+              "description": "Mettre en évidence le rôle de la pollinisation dans la transformation de la fleur en fruit et des ovules en graines.",
+              "difficulty": 2,
+              "keywords": [
+                "pollinisation",
+                "fleur",
+                "fruit"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-VIV-03-02",
+              "description": "Relier l'abondance des pollinisateurs à certaines cultures et comprendre l'impact des pesticides sur eux.",
+              "difficulty": 3,
+              "keywords": [
+                "pollinisateurs",
+                "pesticides",
+                "coopération"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-VIV-03-03",
+              "description": "Localiser les principaux organes de l'appareil reproducteur humain et les associer à leurs fonctions.",
+              "difficulty": 2,
+              "keywords": [
+                "appareil reproducteur",
+                "organes",
+                "fonctions"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-VIV-03-04",
+              "description": "Caractériser les modifications morphologiques, comportementales et physiologiques de la puberté.",
+              "difficulty": 2,
+              "keywords": [
+                "puberté",
+                "transformations",
+                "corps"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-VIV-03-05",
+              "description": "Caractériser la fécondation interne et le développement vivipare, et distinguer reproduction et sexualité humaine.",
+              "difficulty": 3,
+              "keywords": [
+                "fécondation",
+                "grossesse",
+                "sexualité"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Les objets techniques au cœur de la société",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Les objets techniques : besoins, fonctions et représentation",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-ST-OBJ-01-01",
+              "description": "Identifier un besoin et lui associer des objets techniques qui y répondent, en distinguant objet technique et objet naturel.",
+              "difficulty": 1,
+              "keywords": [
+                "besoin",
+                "objet technique",
+                "objet naturel"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-OBJ-01-02",
+              "description": "Repérer les évolutions d'un objet technique selon son contexte (historique, géographique, économique, culturel, technologique).",
+              "difficulty": 2,
+              "keywords": [
+                "évolution",
+                "innovation",
+                "contexte"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-OBJ-01-03",
+              "description": "Distinguer besoin, fonctions techniques et solutions technologiques.",
+              "difficulty": 2,
+              "keywords": [
+                "fonction technique",
+                "solution technologique",
+                "besoin"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-OBJ-01-04",
+              "description": "Décrire un objet technique par un croquis et un schéma de fonctionnement en identifiant ses sous-ensembles et ses matériaux.",
+              "difficulty": 2,
+              "keywords": [
+                "croquis",
+                "schéma",
+                "matériaux"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Démarche de conception et de réalisation d'un objet technique",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-ST-OBJ-02-01",
+              "description": "Rechercher et comparer des solutions à un problème technique à l'aide de croquis en prenant en compte une contrainte.",
+              "difficulty": 2,
+              "keywords": [
+                "problème technique",
+                "contrainte",
+                "solutions"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-OBJ-02-02",
+              "description": "Choisir un matériau en fonction de ses propriétés physiques.",
+              "difficulty": 2,
+              "keywords": [
+                "matériau",
+                "propriétés",
+                "choix"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-OBJ-02-03",
+              "description": "Identifier les étapes du cycle de vie d'un objet technique et faire des choix raisonnés selon leurs conséquences environnementales.",
+              "difficulty": 3,
+              "keywords": [
+                "cycle de vie",
+                "environnement",
+                "conception"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-OBJ-02-04",
+              "description": "Planifier et réaliser en équipe une maquette simple puis vérifier qu'elle répond au problème posé.",
+              "difficulty": 2,
+              "keywords": [
+                "maquette",
+                "projet",
+                "équipe"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Programmation d'objets techniques",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-ST-OBJ-03-01",
+              "description": "Identifier la chaîne d'information et la chaîne d'action d'un objet programmable.",
+              "difficulty": 3,
+              "keywords": [
+                "chaîne d'information",
+                "chaîne d'action",
+                "objet programmable"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-OBJ-03-02",
+              "description": "Repérer les capteurs et les actionneurs présents dans un objet programmable.",
+              "difficulty": 2,
+              "keywords": [
+                "capteurs",
+                "actionneurs",
+                "robot"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-OBJ-03-03",
+              "description": "Coder un algorithme simple en programmation par blocs agissant sur le comportement d'un objet technique.",
+              "difficulty": 3,
+              "keywords": [
+                "algorithme",
+                "programmation par blocs",
+                "robot"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-OBJ-03-04",
+              "description": "Comprendre un programme simple, le traduire en langage naturel et le critiquer au regard du comportement obtenu.",
+              "difficulty": 3,
+              "keywords": [
+                "programme",
+                "langage naturel",
+                "algorithme"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "La Terre, une planète peuplée par des êtres vivants",
+      "order": 4,
+      "chapters": [
+        {
+          "name": "La Terre, une planète singulière et active",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-ST-TER-01-01",
+              "description": "Décrire les conditions qui permettent la vie sur Terre (atmosphère, température, eau liquide) en lien avec sa place dans le système solaire.",
+              "difficulty": 2,
+              "keywords": [
+                "système solaire",
+                "conditions de vie",
+                "eau liquide"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-TER-01-02",
+              "description": "Distinguer la météorologie du climat.",
+              "difficulty": 1,
+              "keywords": [
+                "météorologie",
+                "climat",
+                "différence"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-TER-01-03",
+              "description": "Construire une argumentation sur le réchauffement climatique récent à partir de données et le relier à la hausse des gaz à effet de serre due aux activités humaines.",
+              "difficulty": 3,
+              "keywords": [
+                "réchauffement climatique",
+                "gaz à effet de serre",
+                "argumentation"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-TER-01-04",
+              "description": "Décrire des conséquences du réchauffement climatique sur le peuplement des milieux et citer des stratégies d'atténuation ou d'adaptation.",
+              "difficulty": 3,
+              "keywords": [
+                "atténuation",
+                "adaptation",
+                "peuplement"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-TER-01-05",
+              "description": "Identifier un risque naturel à partir d'un exemple et les modalités de prévention associées.",
+              "difficulty": 2,
+              "keywords": [
+                "risque naturel",
+                "prévention",
+                "séisme"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Écosystème : structure, fonctionnement et dynamique",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-ST-TER-02-01",
+              "description": "Comparer deux écosystèmes (aquatique et terrestre) pour établir un lien entre le milieu et son peuplement.",
+              "difficulty": 2,
+              "keywords": [
+                "écosystème",
+                "milieu",
+                "peuplement"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-TER-02-02",
+              "description": "Relier les changements de peuplement au cours des saisons aux variations des paramètres physiques et biologiques.",
+              "difficulty": 3,
+              "keywords": [
+                "saisons",
+                "peuplement",
+                "adaptations"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-TER-02-03",
+              "description": "Justifier la place des végétaux à la base des chaînes alimentaires par leur production primaire et leurs besoins (lumière, eau, sels minéraux, dioxyde de carbone).",
+              "difficulty": 3,
+              "keywords": [
+                "chaîne alimentaire",
+                "végétaux",
+                "production primaire"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-TER-02-04",
+              "description": "Expliquer le rôle des êtres vivants du sol, notamment des micro-organismes, dans la décomposition de la matière organique.",
+              "difficulty": 2,
+              "keywords": [
+                "décomposeurs",
+                "matière organique",
+                "sol"
+              ]
+            },
+            {
+              "id": "C3-6E-ST-TER-02-05",
+              "description": "Justifier la nécessité d'une exploitation raisonnée des ressources dans une perspective de développement durable.",
+              "difficulty": 2,
+              "keywords": [
+                "développement durable",
+                "ressources",
+                "biodiversité"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

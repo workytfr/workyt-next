@@ -1,0 +1,862 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "2nde",
+  "subject": "mathematiques",
+  "sourceReference": "Programme d'enseignement de mathématiques de la classe de seconde générale et technologique — arrêté du 26-2-2026 (JO du 27-3-2026), NOR MENE2602914A, BO n° 14 du 2 avril 2026 ; en application à la rentrée 2026-2027.",
+  "themes": [
+    {
+      "name": "Nombres et calculs, algèbre",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Arithmétique",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-MATH-NCA-01-01",
+              "description": "Modéliser et résoudre des problèmes mobilisant les notions de multiple, de diviseur, de nombre pair et de nombre impair.",
+              "difficulty": 2,
+              "keywords": [
+                "multiple",
+                "diviseur",
+                "pair",
+                "impair"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-NCA-01-02",
+              "description": "Utiliser la définition « a est multiple de b s'il existe un entier k tel que a = kb » et les notations ℕ et ℤ.",
+              "difficulty": 2,
+              "keywords": [
+                "entier",
+                "multiple",
+                "définition"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-NCA-01-03",
+              "description": "Présenter une fraction sous forme irréductible.",
+              "difficulty": 1,
+              "keywords": [
+                "fraction",
+                "irréductible",
+                "simplification"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-NCA-01-04",
+              "description": "Démontrer que la somme de deux multiples de a est un multiple de a et que le carré d'un nombre impair est impair.",
+              "difficulty": 3,
+              "keywords": [
+                "démonstration",
+                "multiple",
+                "impair"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-NCA-01-05",
+              "description": "Écrire un algorithme déterminant si un entier naturel a est multiple d'un entier naturel b.",
+              "difficulty": 3,
+              "keywords": [
+                "algorithme",
+                "multiple",
+                "python"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Nombres réels et intervalles",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-MATH-NCA-02-01",
+              "description": "Lire l'abscisse d'un nombre réel sur une droite graduée et placer un nombre réel d'abscisse donnée.",
+              "difficulty": 1,
+              "keywords": [
+                "droite graduée",
+                "abscisse",
+                "nombres réels"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-NCA-02-02",
+              "description": "Représenter un intervalle de la droite numérique et déterminer si un nombre réel appartient à un intervalle donné.",
+              "difficulty": 1,
+              "keywords": [
+                "intervalle",
+                "appartenance",
+                "notation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-NCA-02-03",
+              "description": "Utiliser la valeur absolue pour exprimer la distance entre deux réels et résoudre une inéquation du type |x – a| ⩽ r.",
+              "difficulty": 3,
+              "keywords": [
+                "valeur absolue",
+                "distance",
+                "intervalle"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-NCA-02-04",
+              "description": "Donner un encadrement d'un nombre réel par des décimaux, d'amplitude donnée.",
+              "difficulty": 2,
+              "keywords": [
+                "encadrement",
+                "décimaux",
+                "amplitude"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-NCA-02-05",
+              "description": "Arrondir un résultat en donnant le nombre de chiffres significatifs adapté à la situation étudiée.",
+              "difficulty": 2,
+              "keywords": [
+                "arrondi",
+                "chiffres significatifs",
+                "approximation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-NCA-02-06",
+              "description": "Distinguer nombres décimaux, rationnels et irrationnels (1/3 n'est pas décimal, √2 est irrationnel).",
+              "difficulty": 3,
+              "keywords": [
+                "rationnel",
+                "irrationnel",
+                "ensembles de nombres"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Calcul algébrique",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-MATH-NCA-03-01",
+              "description": "Effectuer des calculs numériques ou littéraux mettant en jeu des puissances, des racines carrées et des écritures fractionnaires.",
+              "difficulty": 2,
+              "keywords": [
+                "puissances",
+                "racines carrées",
+                "fractions"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-NCA-03-02",
+              "description": "Exprimer une variable en fonction des autres dans une relation simple (U = RI, d = vt, S = πr², ax + by = c…).",
+              "difficulty": 2,
+              "keywords": [
+                "formule",
+                "isoler",
+                "variable"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-NCA-03-03",
+              "description": "Choisir la forme la plus adaptée (factorisée, développée réduite) d'une expression en vue de la résolution d'un problème.",
+              "difficulty": 3,
+              "keywords": [
+                "factoriser",
+                "développer",
+                "expression"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-NCA-03-04",
+              "description": "Comparer deux quantités par leur différence ou par leur rapport et interpréter cette comparaison en termes de variation additive ou multiplicative.",
+              "difficulty": 2,
+              "keywords": [
+                "comparaison",
+                "différence",
+                "ratio"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-NCA-03-05",
+              "description": "Utiliser les règles sur les inégalités : somme d'inégalités, produit d'une inégalité par un réel positif ou négatif.",
+              "difficulty": 2,
+              "keywords": [
+                "inégalités",
+                "ordre",
+                "comparaison"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Équations, inéquations et tableaux de signes",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-MATH-NCA-04-01",
+              "description": "Résoudre une équation du premier degré (ax = b, a + x = b, ax + b = cx + d) et une équation du type x² = a.",
+              "difficulty": 1,
+              "keywords": [
+                "équation",
+                "premier degré",
+                "carré"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-NCA-04-02",
+              "description": "Résoudre une inéquation du premier degré et écrire l'ensemble des solutions sous forme d'intervalle.",
+              "difficulty": 2,
+              "keywords": [
+                "inéquation",
+                "premier degré",
+                "intervalle"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-NCA-04-03",
+              "description": "Modéliser un problème par une équation ou une inéquation.",
+              "difficulty": 3,
+              "keywords": [
+                "modélisation",
+                "équation",
+                "inéquation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-NCA-04-04",
+              "description": "Résoudre une équation produit nul A(x)B(x) = 0.",
+              "difficulty": 2,
+              "keywords": [
+                "produit nul",
+                "équation",
+                "factorisation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-NCA-04-05",
+              "description": "Étudier le signe d'une expression de la forme A(x)B(x) ou A(x)/B(x) à l'aide d'un tableau de signes pour résoudre une inéquation.",
+              "difficulty": 3,
+              "keywords": [
+                "tableau de signes",
+                "inéquation",
+                "quotient"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-NCA-04-06",
+              "description": "Résoudre une équation quotient A(x)/B(x) = k en tenant compte de l'ensemble de définition de l'expression.",
+              "difficulty": 3,
+              "keywords": [
+                "équation quotient",
+                "ensemble de définition",
+                "valeur interdite"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Géométrie",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Vecteurs",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-MATH-GEO-01-01",
+              "description": "Représenter la somme de deux vecteurs à partir de représentants de même origine et utiliser la relation de Chasles.",
+              "difficulty": 2,
+              "keywords": [
+                "vecteurs",
+                "somme",
+                "chasles"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-GEO-01-02",
+              "description": "Représenter un vecteur dont on connaît les coordonnées et lire les coordonnées d'un vecteur.",
+              "difficulty": 1,
+              "keywords": [
+                "coordonnées",
+                "vecteur",
+                "repère"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-GEO-01-03",
+              "description": "Calculer les coordonnées d'une somme de vecteurs et d'un produit d'un vecteur par un nombre réel.",
+              "difficulty": 2,
+              "keywords": [
+                "coordonnées",
+                "produit par un réel",
+                "somme"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-GEO-01-04",
+              "description": "Calculer la distance entre deux points et les coordonnées du milieu d'un segment.",
+              "difficulty": 2,
+              "keywords": [
+                "distance",
+                "milieu",
+                "norme"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-GEO-01-05",
+              "description": "Caractériser l'alignement et le parallélisme par la colinéarité de vecteurs, à l'aide du déterminant.",
+              "difficulty": 3,
+              "keywords": [
+                "colinéarité",
+                "déterminant",
+                "alignement"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-GEO-01-06",
+              "description": "Résoudre des problèmes de géométrie en choisissant une méthode adaptée (vectorielle, repérée ou géométrique).",
+              "difficulty": 4,
+              "keywords": [
+                "problème",
+                "géométrie",
+                "vecteurs"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Droites du plan",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-MATH-GEO-02-01",
+              "description": "Déterminer une équation de droite à partir de deux points, d'un point et d'un vecteur directeur, ou d'un point et de la pente.",
+              "difficulty": 3,
+              "keywords": [
+                "équation de droite",
+                "vecteur directeur",
+                "pente"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-GEO-02-02",
+              "description": "Déterminer la pente ou un vecteur directeur d'une droite donnée par une équation ou par une représentation graphique.",
+              "difficulty": 2,
+              "keywords": [
+                "pente",
+                "coefficient directeur",
+                "vecteur directeur"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-GEO-02-03",
+              "description": "Tracer une droite connaissant son équation cartésienne ou réduite.",
+              "difficulty": 1,
+              "keywords": [
+                "tracer",
+                "équation réduite",
+                "équation cartésienne"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-GEO-02-04",
+              "description": "Établir que trois points sont alignés ou non.",
+              "difficulty": 2,
+              "keywords": [
+                "alignement",
+                "points",
+                "colinéarité"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-GEO-02-05",
+              "description": "Déterminer si deux droites sont parallèles ou sécantes et calculer le point d'intersection de deux droites sécantes données par leur équation réduite.",
+              "difficulty": 3,
+              "keywords": [
+                "parallèles",
+                "sécantes",
+                "intersection"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fonctions",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Généralités sur les fonctions",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-MATH-FCT-01-01",
+              "description": "Déterminer l'ensemble de définition (domaine d'étude) d'une fonction.",
+              "difficulty": 2,
+              "keywords": [
+                "ensemble de définition",
+                "domaine",
+                "fonction"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-FCT-01-02",
+              "description": "Exploiter l'équation y = f(x) d'une courbe : appartenance d'un point, calcul de coordonnées.",
+              "difficulty": 1,
+              "keywords": [
+                "courbe représentative",
+                "image",
+                "antécédent"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-FCT-01-03",
+              "description": "Modéliser par une fonction une situation issue des mathématiques, des autres disciplines ou de la vie courante.",
+              "difficulty": 3,
+              "keywords": [
+                "modélisation",
+                "fonction",
+                "problème"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-FCT-01-04",
+              "description": "Résoudre une équation ou une inéquation du type f(x) = k ou f(x) < k par une méthode graphique, algébrique ou logicielle.",
+              "difficulty": 2,
+              "keywords": [
+                "résolution graphique",
+                "équation",
+                "inéquation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-FCT-01-05",
+              "description": "Résoudre graphiquement ou à l'aide d'un outil numérique une équation ou une inéquation du type f(x) = g(x) ou f(x) < g(x).",
+              "difficulty": 3,
+              "keywords": [
+                "résolution graphique",
+                "courbes",
+                "outil numérique"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fonctions de référence",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-MATH-FCT-02-01",
+              "description": "Connaître les définitions et les courbes représentatives des fonctions valeur absolue, carré et inverse.",
+              "difficulty": 1,
+              "keywords": [
+                "fonction carré",
+                "fonction inverse",
+                "valeur absolue"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-FCT-02-02",
+              "description": "Connaître et utiliser les fonctions racine carrée et cube et leurs courbes représentatives.",
+              "difficulty": 2,
+              "keywords": [
+                "racine carrée",
+                "fonction cube",
+                "courbe"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-FCT-02-03",
+              "description": "Pour les fonctions de référence, résoudre graphiquement ou algébriquement une équation ou une inéquation du type f(x) = k ou f(x) < k.",
+              "difficulty": 3,
+              "keywords": [
+                "fonctions de référence",
+                "équation",
+                "inéquation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-FCT-02-04",
+              "description": "Comparer f(a) et f(b) numériquement ou graphiquement pour une fonction de référence f.",
+              "difficulty": 2,
+              "keywords": [
+                "comparaison",
+                "images",
+                "variations"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-FCT-02-05",
+              "description": "Établir les variations des fonctions carré et inverse et la position relative des courbes d'équation y = x et y = x² pour x ⩾ 0.",
+              "difficulty": 4,
+              "keywords": [
+                "démonstration",
+                "position relative",
+                "variations"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Variations et extremums",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-MATH-FCT-03-01",
+              "description": "Relier la représentation graphique d'une fonction et son tableau de variations.",
+              "difficulty": 1,
+              "keywords": [
+                "tableau de variations",
+                "croissance",
+                "décroissance"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-FCT-03-02",
+              "description": "Déterminer graphiquement les extremums d'une fonction sur un intervalle.",
+              "difficulty": 2,
+              "keywords": [
+                "maximum",
+                "minimum",
+                "extremum"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-FCT-03-03",
+              "description": "Pour une fonction affine f(x) = mx + p, interpréter m et p et relier sens de variation, signe et droite représentative.",
+              "difficulty": 2,
+              "keywords": [
+                "fonction affine",
+                "coefficient directeur",
+                "signe"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-FCT-03-04",
+              "description": "Décrire les variations d'une fonction donnée par une formule à l'aide d'un logiciel, de la calculatrice ou de Python.",
+              "difficulty": 2,
+              "keywords": [
+                "outil numérique",
+                "variations",
+                "python"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-FCT-03-05",
+              "description": "Traiter un problème d'optimisation à l'aide des variations d'une fonction.",
+              "difficulty": 4,
+              "keywords": [
+                "optimisation",
+                "extremum",
+                "problème"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Statistiques et probabilités",
+      "order": 4,
+      "chapters": [
+        {
+          "name": "Proportions et évolutions",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-MATH-SP-01-01",
+              "description": "Exploiter la relation entre effectifs, proportions et pourcentages.",
+              "difficulty": 1,
+              "keywords": [
+                "proportion",
+                "pourcentage",
+                "effectif"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-SP-01-02",
+              "description": "Traiter des situations simples mettant en jeu des pourcentages de pourcentages.",
+              "difficulty": 2,
+              "keywords": [
+                "pourcentage de pourcentage",
+                "proportion",
+                "sous-population"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-SP-01-03",
+              "description": "Calculer une variation absolue, un coefficient multiplicateur et un taux d'évolution, et passer de l'un à l'autre.",
+              "difficulty": 2,
+              "keywords": [
+                "taux d'évolution",
+                "coefficient multiplicateur",
+                "variation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-SP-01-04",
+              "description": "Calculer le taux d'évolution global de plusieurs évolutions successives et un taux d'évolution réciproque.",
+              "difficulty": 3,
+              "keywords": [
+                "évolutions successives",
+                "évolution réciproque",
+                "taux global"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Statistiques descriptives",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-MATH-SP-02-01",
+              "description": "Calculer la moyenne d'une série regroupée en classes à partir des moyennes et des effectifs de chaque classe (moyenne pondérée).",
+              "difficulty": 2,
+              "keywords": [
+                "moyenne pondérée",
+                "classes",
+                "série statistique"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-SP-02-02",
+              "description": "Déterminer la classe médiane et estimer la médiane d'une série regroupée en classes.",
+              "difficulty": 3,
+              "keywords": [
+                "médiane",
+                "classe médiane",
+                "histogramme"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-SP-02-03",
+              "description": "Calculer et interpréter l'écart type d'une série statistique et utiliser la linéarité de la moyenne.",
+              "difficulty": 3,
+              "keywords": [
+                "écart type",
+                "dispersion",
+                "moyenne"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-SP-02-04",
+              "description": "Décrire les différences entre deux séries à l'aide d'indicateurs (moyenne-écart type, médiane-écart interquartile) et de représentations graphiques.",
+              "difficulty": 3,
+              "keywords": [
+                "comparaison",
+                "boîte à moustaches",
+                "indicateurs"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-SP-02-05",
+              "description": "Étudier l'influence sur la moyenne et la médiane de l'ajout ou de la suppression d'une valeur.",
+              "difficulty": 2,
+              "keywords": [
+                "moyenne",
+                "médiane",
+                "valeur extrême"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Croisement de deux variables qualitatives",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-MATH-SP-03-01",
+              "description": "Lire et construire un tableau croisé d'effectifs de deux variables qualitatives.",
+              "difficulty": 1,
+              "keywords": [
+                "tableau croisé",
+                "effectifs",
+                "variables qualitatives"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-SP-03-02",
+              "description": "Calculer des fréquences conditionnelles et des fréquences marginales.",
+              "difficulty": 2,
+              "keywords": [
+                "fréquence conditionnelle",
+                "fréquence marginale",
+                "tableau croisé"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-SP-03-03",
+              "description": "Compléter un tableau croisé par des raisonnements sur les effectifs ou à l'aide de fréquences conditionnelles.",
+              "difficulty": 3,
+              "keywords": [
+                "tableau croisé",
+                "raisonnement",
+                "fréquences"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-SP-03-04",
+              "description": "Programmer le filtrage d'individus selon un critère (ET, OU, NON) et le calcul de fréquences à partir d'un fichier de données.",
+              "difficulty": 4,
+              "keywords": [
+                "python",
+                "base de données",
+                "filtre"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Probabilités conditionnelles",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-MATH-SP-04-01",
+              "description": "Observer la loi des grands nombres à l'aide d'une simulation sur Python ou tableur.",
+              "difficulty": 2,
+              "keywords": [
+                "loi des grands nombres",
+                "simulation",
+                "fréquence"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-SP-04-02",
+              "description": "Construire un arbre pondéré ou un tableau en lien avec une situation et passer de la langue naturelle au registre symbolique.",
+              "difficulty": 2,
+              "keywords": [
+                "arbre pondéré",
+                "tableau",
+                "modélisation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-SP-04-03",
+              "description": "Calculer une probabilité conditionnelle à partir d'un tableau croisé d'effectifs ou d'un arbre de probabilité.",
+              "difficulty": 3,
+              "keywords": [
+                "probabilité conditionnelle",
+                "tableau croisé",
+                "arbre"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-SP-04-04",
+              "description": "Interpréter les pondérations d'un arbre et calculer la probabilité d'un chemin en multipliant les probabilités des branches.",
+              "difficulty": 3,
+              "keywords": [
+                "arbre pondéré",
+                "intersection",
+                "chemin"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-SP-04-05",
+              "description": "Distinguer en situation P_A(B) et P_B(A), par exemple dans des situations de type « faux positifs ».",
+              "difficulty": 4,
+              "keywords": [
+                "inversion du conditionnement",
+                "faux positifs",
+                "test diagnostique"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Algorithmique et programmation",
+      "order": 5,
+      "chapters": [
+        {
+          "name": "Algorithmique et programmation en Python",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-MATH-ALGO-01-01",
+              "description": "Choisir ou déterminer le type d'une variable (entier, flottant, chaîne de caractères) et écrire une affectation.",
+              "difficulty": 1,
+              "keywords": [
+                "variable",
+                "type",
+                "affectation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-ALGO-01-02",
+              "description": "Concevoir une séquence d'instructions et une instruction conditionnelle.",
+              "difficulty": 2,
+              "keywords": [
+                "instruction conditionnelle",
+                "si alors",
+                "python"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-ALGO-01-03",
+              "description": "Programmer, dans des cas simples, une boucle bornée (for) et une boucle non bornée (while).",
+              "difficulty": 3,
+              "keywords": [
+                "boucle for",
+                "boucle while",
+                "python"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-ALGO-01-04",
+              "description": "Écrire et appeler des fonctions simples ; lire, comprendre, modifier ou compléter des fonctions plus complexes.",
+              "difficulty": 3,
+              "keywords": [
+                "fonction",
+                "python",
+                "algorithme"
+              ]
+            },
+            {
+              "id": "LYC-2ND-MATH-ALGO-01-05",
+              "description": "Écrire une fonction renvoyant le résultat d'une expérience aléatoire ou d'une répétition d'expériences aléatoires indépendantes.",
+              "difficulty": 3,
+              "keywords": [
+                "simulation",
+                "aléatoire",
+                "python"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

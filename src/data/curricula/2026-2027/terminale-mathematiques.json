@@ -1,0 +1,952 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "terminale",
+  "track": "generale",
+  "subject": "mathematiques",
+  "sourceReference": "Programme de l'enseignement de spécialité de mathématiques de la classe terminale de la voie générale — arrêté du 19-7-2019 (JO du 23-7-2019), NOR MENE1921246A, BO spécial n° 8 du 25 juillet 2019 ; en vigueur depuis la rentrée 2020 et toujours applicable en terminale en 2026-2027 (le programme publié au BO n° 14 du 2 avril 2026 ne s'applique en terminale qu'à la rentrée 2027).",
+  "themes": [
+    {
+      "name": "Algèbre et géométrie",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Combinatoire et dénombrement",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MATH-AG-01-01",
+              "description": "Dans un problème de dénombrement, utiliser une représentation adaptée (ensembles, arbres, tableaux, diagrammes) et reconnaître les objets à dénombrer.",
+              "difficulty": 2,
+              "keywords": [
+                "dénombrement",
+                "arbre",
+                "représentation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-AG-01-02",
+              "description": "Utiliser le principe additif et le principe multiplicatif pour dénombrer une réunion d'ensembles disjoints ou un produit cartésien.",
+              "difficulty": 2,
+              "keywords": [
+                "principe multiplicatif",
+                "produit cartésien",
+                "k-uplet"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-AG-01-03",
+              "description": "Dénombrer les k-uplets, les k-uplets d'éléments distincts et les permutations d'un ensemble fini à n éléments, en utilisant la notation n!.",
+              "difficulty": 3,
+              "keywords": [
+                "permutation",
+                "factorielle",
+                "k-uplet"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-AG-01-04",
+              "description": "Dénombrer les parties d'un ensemble à n éléments et les combinaisons de k éléments, et calculer un coefficient binomial.",
+              "difficulty": 3,
+              "keywords": [
+                "combinaison",
+                "coefficient binomial",
+                "parties"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-AG-01-05",
+              "description": "Utiliser la symétrie des coefficients binomiaux, la relation de Pascal et le triangle de Pascal.",
+              "difficulty": 3,
+              "keywords": [
+                "triangle de pascal",
+                "relation de pascal",
+                "coefficient binomial"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-AG-01-06",
+              "description": "Effectuer des dénombrements simples dans des situations issues de divers domaines scientifiques (informatique, génétique, théorie des jeux, probabilités).",
+              "difficulty": 3,
+              "keywords": [
+                "dénombrement",
+                "modélisation",
+                "probabilités"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Vecteurs, droites et plans de l'espace",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MATH-AG-02-01",
+              "description": "Représenter des combinaisons linéaires de vecteurs donnés de l'espace.",
+              "difficulty": 2,
+              "keywords": [
+                "vecteur",
+                "combinaison linéaire",
+                "espace"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-AG-02-02",
+              "description": "Exploiter une figure pour exprimer un vecteur comme combinaison linéaire de vecteurs.",
+              "difficulty": 2,
+              "keywords": [
+                "combinaison linéaire",
+                "figure",
+                "vecteur"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-AG-02-03",
+              "description": "Décrire la position relative de deux droites, d'une droite et d'un plan, de deux plans.",
+              "difficulty": 3,
+              "keywords": [
+                "position relative",
+                "droite",
+                "plan"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-AG-02-04",
+              "description": "Lire sur une figure si deux vecteurs d'un plan ou trois vecteurs de l'espace forment une base, et lire la décomposition d'un vecteur dans une base.",
+              "difficulty": 3,
+              "keywords": [
+                "base",
+                "décomposition",
+                "repère"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-AG-02-05",
+              "description": "Étudier géométriquement des problèmes simples de configurations dans l'espace (alignement, colinéarité, parallélisme, coplanarité).",
+              "difficulty": 3,
+              "keywords": [
+                "colinéarité",
+                "coplanarité",
+                "parallélisme"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Produit scalaire, orthogonalité et distances dans l'espace",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MATH-AG-03-01",
+              "description": "Calculer un produit scalaire de deux vecteurs de l'espace, notamment à l'aide de leurs coordonnées dans une base orthonormée, et en déduire une norme ou une distance.",
+              "difficulty": 2,
+              "keywords": [
+                "produit scalaire",
+                "norme",
+                "base orthonormée"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-AG-03-02",
+              "description": "Utiliser le produit scalaire pour démontrer une orthogonalité, pour calculer un angle ou une longueur dans l'espace.",
+              "difficulty": 3,
+              "keywords": [
+                "orthogonalité",
+                "angle",
+                "produit scalaire"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-AG-03-03",
+              "description": "Utiliser la projection orthogonale pour déterminer la distance d'un point à une droite ou à un plan.",
+              "difficulty": 4,
+              "keywords": [
+                "projeté orthogonal",
+                "distance",
+                "plan"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-AG-03-04",
+              "description": "Résoudre des problèmes impliquant des grandeurs et mesures dans l'espace : longueur, angle, aire, volume.",
+              "difficulty": 3,
+              "keywords": [
+                "longueur",
+                "aire",
+                "volume"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-AG-03-05",
+              "description": "Étudier des problèmes de configuration dans l'espace : orthogonalité de deux droites, d'une droite et d'un plan, lieux géométriques simples comme le plan médiateur de deux points.",
+              "difficulty": 4,
+              "keywords": [
+                "orthogonalité",
+                "vecteur normal",
+                "plan médiateur"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Représentations paramétriques et équations cartésiennes",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MATH-AG-04-01",
+              "description": "Déterminer une représentation paramétrique d'une droite et reconnaître une droite donnée par une représentation paramétrique.",
+              "difficulty": 2,
+              "keywords": [
+                "représentation paramétrique",
+                "droite",
+                "vecteur directeur"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-AG-04-02",
+              "description": "Déterminer l'équation cartésienne d'un plan dont on connaît un vecteur normal et un point ; reconnaître un plan donné par une équation cartésienne et préciser un vecteur normal.",
+              "difficulty": 3,
+              "keywords": [
+                "équation cartésienne",
+                "vecteur normal",
+                "plan"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-AG-04-03",
+              "description": "Déterminer les coordonnées du projeté orthogonal d'un point sur un plan donné par une équation cartésienne, ou sur une droite donnée par un point et un vecteur directeur.",
+              "difficulty": 4,
+              "keywords": [
+                "projeté orthogonal",
+                "coordonnées",
+                "équation cartésienne"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-AG-04-04",
+              "description": "Traduire par un système d'équations linéaires un problème de géométrie repérée (base, coordonnées d'un vecteur, alignement, coplanarité, intersection de droites ou de plans), le résoudre dans des cas simples et interpréter géométriquement les solutions.",
+              "difficulty": 4,
+              "keywords": [
+                "système linéaire",
+                "intersection",
+                "géométrie repérée"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Analyse",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Suites, limites et raisonnement par récurrence",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MATH-ANA-01-01",
+              "description": "Raisonner par récurrence pour établir une propriété d'une suite.",
+              "difficulty": 3,
+              "keywords": [
+                "récurrence",
+                "suite",
+                "démonstration"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-01-02",
+              "description": "Établir la convergence d'une suite ou sa divergence vers +∞ ou -∞, en utilisant les opérations sur les limites, les théorèmes de comparaison et le théorème des gendarmes.",
+              "difficulty": 3,
+              "keywords": [
+                "limite de suite",
+                "convergence",
+                "théorème des gendarmes"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-01-03",
+              "description": "Déterminer le comportement d'une suite géométrique (qⁿ) selon la valeur du réel q.",
+              "difficulty": 2,
+              "keywords": [
+                "suite géométrique",
+                "limite",
+                "raison"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-01-04",
+              "description": "Utiliser le théorème de convergence monotone : toute suite croissante majorée (ou décroissante minorée) converge.",
+              "difficulty": 3,
+              "keywords": [
+                "suite monotone",
+                "majorée",
+                "convergence"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-01-05",
+              "description": "Étudier des phénomènes d'évolution modélisables par une suite.",
+              "difficulty": 3,
+              "keywords": [
+                "modélisation",
+                "suite",
+                "évolution"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-01-06",
+              "description": "Écrire un algorithme de recherche de seuil ou de recherche de valeurs approchées (π, e, √2, ln 2…).",
+              "difficulty": 3,
+              "keywords": [
+                "algorithme",
+                "seuil",
+                "valeur approchée"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Limites de fonctions",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MATH-ANA-02-01",
+              "description": "Déterminer la limite finie ou infinie d'une fonction en +∞, en -∞ ou en un point, en utilisant les limites des fonctions de référence et les opérations sur les limites.",
+              "difficulty": 2,
+              "keywords": [
+                "limite",
+                "fonction",
+                "opérations"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-02-02",
+              "description": "Lever une indétermination en factorisant le terme prépondérant d'une somme ou en utilisant les croissances comparées.",
+              "difficulty": 3,
+              "keywords": [
+                "forme indéterminée",
+                "croissances comparées",
+                "terme prépondérant"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-02-03",
+              "description": "Déterminer une limite à l'aide de majorations, de minorations ou d'encadrements (théorèmes de comparaison).",
+              "difficulty": 3,
+              "keywords": [
+                "comparaison",
+                "encadrement",
+                "limite"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-02-04",
+              "description": "Faire le lien entre l'existence d'une asymptote parallèle à un axe et celle de la limite correspondante.",
+              "difficulty": 2,
+              "keywords": [
+                "asymptote",
+                "limite",
+                "courbe"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-02-05",
+              "description": "Utiliser en contexte la composition des limites.",
+              "difficulty": 3,
+              "keywords": [
+                "composition",
+                "limite",
+                "fonction composée"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Dérivation et convexité",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MATH-ANA-03-01",
+              "description": "Calculer la dérivée d'une fonction donnée par une formule simple mettant en jeu opérations algébriques et composition, en utilisant (v∘u)' = (v'∘u) × u'.",
+              "difficulty": 3,
+              "keywords": [
+                "dérivée",
+                "fonction composée",
+                "calcul"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-03-02",
+              "description": "Calculer la fonction dérivée, déterminer les limites et étudier les variations d'une fonction construite simplement à partir des fonctions de référence.",
+              "difficulty": 3,
+              "keywords": [
+                "étude de fonction",
+                "variations",
+                "limites"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-03-03",
+              "description": "Calculer une dérivée seconde et l'utiliser pour étudier la convexité d'une fonction et déterminer un point d'inflexion.",
+              "difficulty": 3,
+              "keywords": [
+                "dérivée seconde",
+                "convexité",
+                "point d'inflexion"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-03-04",
+              "description": "Lire sur une représentation graphique de f, de f' ou de f'' les intervalles où f est convexe ou concave et les points d'inflexion.",
+              "difficulty": 2,
+              "keywords": [
+                "convexe",
+                "concave",
+                "lecture graphique"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-03-05",
+              "description": "Esquisser l'allure de la courbe représentative d'une fonction f à partir de tableaux de variations de f, de f' ou de f''.",
+              "difficulty": 3,
+              "keywords": [
+                "courbe",
+                "tableau de variations",
+                "allure"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-03-06",
+              "description": "Démontrer des inégalités en utilisant la convexité d'une fonction (position de la courbe par rapport à ses tangentes et à ses sécantes).",
+              "difficulty": 4,
+              "keywords": [
+                "inégalité",
+                "convexité",
+                "tangente"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Continuité et théorème des valeurs intermédiaires",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MATH-ANA-04-01",
+              "description": "Définir la continuité d'une fonction en un point par les limites et savoir que toute fonction dérivable est continue.",
+              "difficulty": 2,
+              "keywords": [
+                "continuité",
+                "limite",
+                "dérivabilité"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-04-02",
+              "description": "Étudier les solutions d'une équation du type f(x) = k (existence, unicité, encadrement) à l'aide du théorème des valeurs intermédiaires, notamment pour une fonction continue strictement monotone.",
+              "difficulty": 3,
+              "keywords": [
+                "valeurs intermédiaires",
+                "équation",
+                "bijection"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-04-03",
+              "description": "Utiliser l'image d'une suite convergente par une fonction continue pour déterminer une limite.",
+              "difficulty": 3,
+              "keywords": [
+                "suite convergente",
+                "fonction continue",
+                "limite"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-04-04",
+              "description": "Pour une fonction continue f d'un intervalle dans lui-même, étudier une suite définie par une relation de récurrence uₙ₊₁ = f(uₙ).",
+              "difficulty": 4,
+              "keywords": [
+                "suite récurrente",
+                "point fixe",
+                "continuité"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-04-05",
+              "description": "Mettre en œuvre la méthode de dichotomie (ou la méthode de Newton) pour obtenir une valeur approchée d'une solution.",
+              "difficulty": 3,
+              "keywords": [
+                "dichotomie",
+                "algorithme",
+                "valeur approchée"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fonction logarithme népérien",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MATH-ANA-05-01",
+              "description": "Définir la fonction ln comme réciproque de la fonction exponentielle et faire le lien entre leurs courbes représentatives.",
+              "difficulty": 2,
+              "keywords": [
+                "logarithme",
+                "exponentielle",
+                "réciproque"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-05-02",
+              "description": "Utiliser les propriétés algébriques du logarithme et l'équation fonctionnelle de l'exponentielle ou du logarithme pour transformer une écriture.",
+              "difficulty": 2,
+              "keywords": [
+                "propriétés algébriques",
+                "logarithme",
+                "calcul"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-05-03",
+              "description": "Résoudre une équation ou une inéquation faisant intervenir les fonctions exponentielle et logarithme.",
+              "difficulty": 3,
+              "keywords": [
+                "équation",
+                "inéquation",
+                "logarithme"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-05-04",
+              "description": "Dériver une fonction faisant intervenir ln, étudier ses variations et déterminer ses limites, notamment à l'aide des croissances comparées en 0 et en +∞.",
+              "difficulty": 3,
+              "keywords": [
+                "dérivée",
+                "limites",
+                "croissances comparées"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-05-05",
+              "description": "Dans le cadre d'une résolution de problème, utiliser les propriétés des fonctions exponentielle et logarithme.",
+              "difficulty": 4,
+              "keywords": [
+                "résolution de problème",
+                "logarithme",
+                "exponentielle"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fonctions sinus et cosinus",
+          "order": 6,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MATH-ANA-06-01",
+              "description": "Connaître les dérivées, les variations et les courbes représentatives des fonctions sinus et cosinus.",
+              "difficulty": 2,
+              "keywords": [
+                "sinus",
+                "cosinus",
+                "dérivée"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-06-02",
+              "description": "Résoudre une équation du type cos(x) = a et une inéquation de la forme cos(x) ≤ a sur [-π ; π].",
+              "difficulty": 3,
+              "keywords": [
+                "équation trigonométrique",
+                "cosinus",
+                "inéquation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-06-03",
+              "description": "Étudier une fonction simple définie à partir de fonctions trigonométriques pour déterminer des variations ou un optimum, notamment dans un problème géométrique.",
+              "difficulty": 4,
+              "keywords": [
+                "trigonométrie",
+                "variations",
+                "optimum"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Primitives et équations différentielles",
+          "order": 7,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MATH-ANA-07-01",
+              "description": "Définir une primitive comme solution de l'équation différentielle y' = f et savoir que deux primitives d'une même fonction sur un intervalle diffèrent d'une constante.",
+              "difficulty": 2,
+              "keywords": [
+                "primitive",
+                "équation différentielle",
+                "constante"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-07-02",
+              "description": "Calculer une primitive en utilisant les primitives des fonctions de référence et les fonctions de la forme (v'∘u) × u'.",
+              "difficulty": 3,
+              "keywords": [
+                "primitive",
+                "fonctions de référence",
+                "composée"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-07-03",
+              "description": "Résoudre l'équation différentielle y' = ay, où a est un réel, et connaître l'allure des courbes des solutions.",
+              "difficulty": 2,
+              "keywords": [
+                "y' = ay",
+                "exponentielle",
+                "solution"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-07-04",
+              "description": "Pour une équation différentielle y' = ay + b (a ≠ 0), déterminer une solution particulière constante puis toutes les solutions.",
+              "difficulty": 3,
+              "keywords": [
+                "y' = ay + b",
+                "solution particulière",
+                "équation différentielle"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-07-05",
+              "description": "Pour une équation différentielle y' = ay + f, déterminer toutes les solutions à partir d'une solution particulière donnée.",
+              "difficulty": 4,
+              "keywords": [
+                "équation différentielle",
+                "solution particulière",
+                "second membre"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Calcul intégral",
+          "order": 8,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MATH-ANA-08-01",
+              "description": "Estimer graphiquement ou encadrer une intégrale ou une valeur moyenne, notamment par la méthode des rectangles.",
+              "difficulty": 2,
+              "keywords": [
+                "intégrale",
+                "aire",
+                "méthode des rectangles"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-08-02",
+              "description": "Calculer une intégrale à l'aide d'une primitive ou à l'aide d'une intégration par parties.",
+              "difficulty": 3,
+              "keywords": [
+                "intégrale",
+                "primitive",
+                "intégration par parties"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-08-03",
+              "description": "Utiliser la linéarité, la positivité, la relation de Chasles et majorer (minorer) une intégrale à partir d'une inégalité entre fonctions.",
+              "difficulty": 3,
+              "keywords": [
+                "linéarité",
+                "chasles",
+                "inégalité"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-08-04",
+              "description": "Calculer l'aire du domaine compris entre deux courbes.",
+              "difficulty": 3,
+              "keywords": [
+                "aire",
+                "entre deux courbes",
+                "intégrale"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-08-05",
+              "description": "Étudier une suite d'intégrales, vérifiant éventuellement une relation de récurrence.",
+              "difficulty": 5,
+              "keywords": [
+                "suite d'intégrales",
+                "récurrence",
+                "intégrale"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ANA-08-06",
+              "description": "Interpréter une intégrale ou une valeur moyenne dans un contexte issu d'une autre discipline.",
+              "difficulty": 3,
+              "keywords": [
+                "valeur moyenne",
+                "interprétation",
+                "modélisation"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Probabilités",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Succession d'épreuves indépendantes et loi binomiale",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MATH-PROBA-01-01",
+              "description": "Modéliser une situation par une succession d'épreuves indépendantes, ou de deux ou trois épreuves quelconques, et la représenter par un arbre.",
+              "difficulty": 2,
+              "keywords": [
+                "arbre pondéré",
+                "épreuves indépendantes",
+                "modélisation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-PROBA-01-02",
+              "description": "Calculer une probabilité en utilisant l'indépendance, des probabilités conditionnelles et la formule des probabilités totales.",
+              "difficulty": 3,
+              "keywords": [
+                "probabilité conditionnelle",
+                "probabilités totales",
+                "indépendance"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-PROBA-01-03",
+              "description": "Modéliser une situation par un schéma de Bernoulli et par une loi binomiale B(n, p).",
+              "difficulty": 2,
+              "keywords": [
+                "schéma de bernoulli",
+                "loi binomiale",
+                "épreuve de bernoulli"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-PROBA-01-04",
+              "description": "Calculer P(X = k), P(X ≤ k) ou P(k ≤ X ≤ k') pour une variable binomiale X, au besoin à l'aide d'un algorithme ou de la calculatrice.",
+              "difficulty": 3,
+              "keywords": [
+                "loi binomiale",
+                "calcul de probabilité",
+                "coefficient binomial"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-PROBA-01-05",
+              "description": "Utiliser la loi binomiale pour résoudre un problème de seuil, de comparaison ou d'optimisation, ou chercher un intervalle I tel que P(X ∈ I) soit inférieure à α ou supérieure à 1 - α.",
+              "difficulty": 4,
+              "keywords": [
+                "seuil",
+                "intervalle",
+                "loi binomiale"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Sommes de variables aléatoires",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MATH-PROBA-02-01",
+              "description": "Représenter une variable aléatoire comme somme de variables aléatoires plus simples.",
+              "difficulty": 3,
+              "keywords": [
+                "variable aléatoire",
+                "somme",
+                "décomposition"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-PROBA-02-02",
+              "description": "Calculer l'espérance d'une variable aléatoire, notamment en utilisant la linéarité de l'espérance.",
+              "difficulty": 2,
+              "keywords": [
+                "espérance",
+                "linéarité",
+                "variable aléatoire"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-PROBA-02-03",
+              "description": "Calculer la variance d'une variable aléatoire, notamment en l'exprimant comme somme de variables aléatoires indépendantes, et utiliser V(aX) = a²V(X).",
+              "difficulty": 3,
+              "keywords": [
+                "variance",
+                "indépendance",
+                "écart type"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-PROBA-02-04",
+              "description": "Déterminer l'espérance, la variance et l'écart type d'une loi binomiale.",
+              "difficulty": 2,
+              "keywords": [
+                "loi binomiale",
+                "espérance",
+                "variance"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-PROBA-02-05",
+              "description": "Calculer l'espérance, la variance et l'écart type de la somme Sₙ et de la moyenne Mₙ d'un échantillon de taille n d'une loi de probabilité.",
+              "difficulty": 4,
+              "keywords": [
+                "échantillon",
+                "moyenne",
+                "variance"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Concentration et loi des grands nombres",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MATH-PROBA-03-01",
+              "description": "Appliquer l'inégalité de Bienaymé-Tchebychev pour majorer la probabilité d'un écart à l'espérance.",
+              "difficulty": 3,
+              "keywords": [
+                "bienaymé-tchebychev",
+                "écart type",
+                "dispersion"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-PROBA-03-02",
+              "description": "Utiliser l'inégalité de concentration pour la moyenne d'un échantillon d'une variable aléatoire.",
+              "difficulty": 4,
+              "keywords": [
+                "inégalité de concentration",
+                "échantillon",
+                "moyenne"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-PROBA-03-03",
+              "description": "Appliquer l'inégalité de Bienaymé-Tchebychev pour définir une taille d'échantillon en fonction de la précision et du risque choisis.",
+              "difficulty": 4,
+              "keywords": [
+                "taille d'échantillon",
+                "précision",
+                "risque"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-PROBA-03-04",
+              "description": "Interpréter la loi des grands nombres et la comparer à des simulations d'échantillons d'une variable aléatoire.",
+              "difficulty": 3,
+              "keywords": [
+                "loi des grands nombres",
+                "simulation",
+                "échantillon"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Algorithmique et programmation",
+      "order": 4,
+      "chapters": [
+        {
+          "name": "Listes en Python",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-MATH-ALGO-01-01",
+              "description": "Générer une liste en extension, par ajouts successifs ou en compréhension.",
+              "difficulty": 2,
+              "keywords": [
+                "liste",
+                "compréhension",
+                "python"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ALGO-01-02",
+              "description": "Manipuler les éléments d'une liste (ajouter, supprimer…) et leurs indices.",
+              "difficulty": 2,
+              "keywords": [
+                "liste",
+                "indice",
+                "python"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ALGO-01-03",
+              "description": "Parcourir une liste et itérer sur ses éléments.",
+              "difficulty": 2,
+              "keywords": [
+                "parcours",
+                "boucle",
+                "liste"
+              ]
+            },
+            {
+              "id": "LYC-TLE-MATH-ALGO-01-04",
+              "description": "Écrire un algorithme ou une fonction Python, en langage naturel ou en Python, en découpant une tâche complexe en tâches plus simples (programmation modulaire).",
+              "difficulty": 3,
+              "keywords": [
+                "algorithme",
+                "fonction",
+                "programmation modulaire"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

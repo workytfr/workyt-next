@@ -1,0 +1,340 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "1ere",
+  "track": "generale",
+  "subject": "humanites-litterature-philosophie",
+  "sourceReference": "Programme d'enseignement de spécialité d'humanités, littérature et philosophie de la classe de première de la voie générale — arrêté du 17-1-2019, BO spécial n° 1 du 22 janvier 2019 (NOR MENE1901578A), en vigueur depuis la rentrée 2019.",
+  "themes": [
+    {
+      "name": "Semestre 1 : Les pouvoirs de la parole (de l'Antiquité à l'Âge classique)",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "L'art de la parole",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HLP-PAR-01-01",
+              "description": "Définir la rhétorique comme art réglé de la parole et de l'éloquence et en présenter les divisions classiques.",
+              "difficulty": 2,
+              "keywords": [
+                "rhétorique",
+                "éloquence",
+                "art oratoire"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HLP-PAR-01-02",
+              "description": "Distinguer les genres de discours et les parties du discours, ainsi que les qualités et la culture attendues de l'orateur.",
+              "difficulty": 3,
+              "keywords": [
+                "genres de discours",
+                "parties du discours",
+                "orateur"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HLP-PAR-01-03",
+              "description": "Repérer, apprécier et analyser les procédés et les effets de l'art de la parole dans un texte ou un discours.",
+              "difficulty": 3,
+              "keywords": [
+                "procédés rhétoriques",
+                "analyse de texte",
+                "effets"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HLP-PAR-01-04",
+              "description": "Situer les prises de parole dans leurs contextes historiques, sociaux et institutionnels (assemblée, procès, cérémonie).",
+              "difficulty": 3,
+              "keywords": [
+                "contexte",
+                "parole publique",
+                "antiquité"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HLP-PAR-01-05",
+              "description": "Mettre en œuvre soi-même ces procédés dans des expressions écrites et orales bien construites.",
+              "difficulty": 4,
+              "keywords": [
+                "argumentation",
+                "expression orale",
+                "discours"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L'autorité de la parole",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HLP-PAR-02-01",
+              "description": "Expliquer comment, en Grèce ancienne, le poète invoquant la Muse apparaît comme maître de vérité et garant de la mémoire.",
+              "difficulty": 3,
+              "keywords": [
+                "muse",
+                "poète",
+                "vérité"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HLP-PAR-02-02",
+              "description": "Analyser les formes de la parole autorisée : politique, religieuse, savante, didactique.",
+              "difficulty": 3,
+              "keywords": [
+                "parole politique",
+                "parole religieuse",
+                "autorité"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HLP-PAR-02-03",
+              "description": "Identifier les principes, les valeurs et les stratégies par lesquels une parole établit l'autorité qu'elle revendique.",
+              "difficulty": 4,
+              "keywords": [
+                "légitimité",
+                "stratégies",
+                "valeurs"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HLP-PAR-02-04",
+              "description": "Réfléchir aux règles de la parole publique, aux codes sociaux de la communication et aux rapports entre parole et action.",
+              "difficulty": 4,
+              "keywords": [
+                "parole et action",
+                "codes sociaux",
+                "réflexion philosophique"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Les séductions de la parole",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HLP-PAR-03-01",
+              "description": "Analyser le pouvoir de la parole de plaire, de séduire et d'émouvoir (persuader, plaire, émouvoir).",
+              "difficulty": 3,
+              "keywords": [
+                "persuasion",
+                "émotion",
+                "séduction"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HLP-PAR-03-02",
+              "description": "Étudier la parole poétique, la mise en scène de la parole et les procédés de fiction (fable, parabole, allégorie).",
+              "difficulty": 3,
+              "keywords": [
+                "parole poétique",
+                "fable",
+                "allégorie"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HLP-PAR-03-03",
+              "description": "Interroger les valeurs du véridique, du sincère et de l'authentique dans la communication verbale.",
+              "difficulty": 4,
+              "keywords": [
+                "vérité",
+                "sincérité",
+                "authenticité"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HLP-PAR-03-04",
+              "description": "Analyser la parole séductrice, les procédés d'emprise et les déclarations d'amour.",
+              "difficulty": 3,
+              "keywords": [
+                "emprise",
+                "manipulation",
+                "déclaration d'amour"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HLP-PAR-03-05",
+              "description": "Expliquer le procès en sophistique et en mensonge fait par le philosophe à l'orateur et au poète.",
+              "difficulty": 5,
+              "keywords": [
+                "sophistique",
+                "platon",
+                "philosophie et rhétorique"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Semestre 2 : Les représentations du monde (Renaissance, Âge classique, Lumières)",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Découverte du monde et pluralité des cultures",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HLP-MON-01-01",
+              "description": "Expliquer les bouleversements liés à la découverte de nouvelles terres et au changement des dimensions du monde (révolution astronomique, instruments d'optique).",
+              "difficulty": 3,
+              "keywords": [
+                "grandes découvertes",
+                "révolution astronomique",
+                "renaissance"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HLP-MON-01-02",
+              "description": "Montrer comment la violence des conquêtes et des guerres de religion a suscité un regard critique sur les sociétés européennes.",
+              "difficulty": 3,
+              "keywords": [
+                "conquêtes",
+                "regard critique",
+                "altérité"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HLP-MON-01-03",
+              "description": "Expliquer le passage d'un monde clos et ordonné à un espace ouvert, voire infini, et la remise en question de la place de l'homme dans l'univers.",
+              "difficulty": 4,
+              "keywords": [
+                "univers infini",
+                "place de l'homme",
+                "métaphysique"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HLP-MON-01-04",
+              "description": "Analyser des récits de voyage, des fictions et des essais de critique sociale qui mettent en scène la rencontre de cultures lointaines.",
+              "difficulty": 3,
+              "keywords": [
+                "récit de voyage",
+                "montaigne",
+                "relativisme"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Décrire, figurer, imaginer",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HLP-MON-02-01",
+              "description": "Analyser les formes de la représentation du monde dans les sciences, la philosophie, les lettres et les arts.",
+              "difficulty": 3,
+              "keywords": [
+                "représentation",
+                "arts",
+                "sciences"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HLP-MON-02-02",
+              "description": "Expliquer le rôle du livre imprimé et le goût pour les inventaires du monde (histoire naturelle, atlas, idéal encyclopédique).",
+              "difficulty": 2,
+              "keywords": [
+                "imprimerie",
+                "encyclopédie",
+                "cartographie"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HLP-MON-02-03",
+              "description": "Expliquer l'invention de la perspective en peinture et les enjeux de la représentation dans les arts visuels.",
+              "difficulty": 3,
+              "keywords": [
+                "perspective",
+                "peinture",
+                "arts visuels"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HLP-MON-02-04",
+              "description": "Analyser les problématiques de l'imitation en poésie et en littérature et le rôle de l'imagination et de la fiction dans les savoirs.",
+              "difficulty": 4,
+              "keywords": [
+                "imitation",
+                "imagination",
+                "fiction"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L'homme et l'animal",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-HLP-MON-03-01",
+              "description": "Montrer que la relation à l'animal révèle la place que l'homme s'attribue dans la nature et dans le monde.",
+              "difficulty": 2,
+              "keywords": [
+                "homme",
+                "animal",
+                "nature"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HLP-MON-03-02",
+              "description": "Expliquer la remise en question de la frontière entre l'homme et l'animal, de Montaigne à Buffon.",
+              "difficulty": 3,
+              "keywords": [
+                "montaigne",
+                "buffon",
+                "frontière homme-animal"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HLP-MON-03-03",
+              "description": "Présenter la querelle de « l'animal-machine » et les débats sur l'intelligence et la communication animales.",
+              "difficulty": 4,
+              "keywords": [
+                "animal-machine",
+                "descartes",
+                "intelligence animale"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HLP-MON-03-04",
+              "description": "Analyser les ressemblances et les dissemblances entre hommes et bêtes chez le fabuliste et le naturaliste.",
+              "difficulty": 3,
+              "keywords": [
+                "la fontaine",
+                "fable",
+                "naturaliste"
+              ]
+            },
+            {
+              "id": "LYC-1RE-HLP-MON-03-05",
+              "description": "Relier ces textes à des questions actuelles : exploitation animale, droits des animaux, cultures animales.",
+              "difficulty": 3,
+              "keywords": [
+                "droits des animaux",
+                "éthique",
+                "exploitation animale"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

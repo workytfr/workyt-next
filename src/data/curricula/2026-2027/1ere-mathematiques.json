@@ -1,0 +1,852 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "1ere",
+  "track": "generale",
+  "subject": "mathematiques",
+  "sourceReference": "Programme d'enseignement de spécialité de mathématiques de la classe de première de la voie générale — arrêté du 26-2-2026 (JO du 27-3-2026), NOR MENE2602917A, BO n° 14 du 2 avril 2026 ; en application à la rentrée 2026-2027.",
+  "themes": [
+    {
+      "name": "Algèbre",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Suites numériques",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-MATH-ALG-01-01",
+              "description": "Passer, dans l'étude d'une suite, du registre de la langue naturelle aux registres algébrique et graphique, et inversement.",
+              "difficulty": 2,
+              "keywords": [
+                "suite",
+                "registres",
+                "représentation"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-ALG-01-02",
+              "description": "Déterminer une relation explicite ou une relation de récurrence pour une suite définie par un motif géométrique ou une question de dénombrement.",
+              "difficulty": 3,
+              "keywords": [
+                "récurrence",
+                "formule explicite",
+                "modélisation"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-ALG-01-03",
+              "description": "Calculer des termes d'une suite définie explicitement, par récurrence ou par un algorithme.",
+              "difficulty": 1,
+              "keywords": [
+                "termes",
+                "récurrence",
+                "algorithme"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-ALG-01-04",
+              "description": "Pour une suite arithmétique ou géométrique, calculer le terme général, la somme de termes consécutifs et déterminer le sens de variation.",
+              "difficulty": 3,
+              "keywords": [
+                "suite arithmétique",
+                "suite géométrique",
+                "somme"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-ALG-01-05",
+              "description": "Modéliser un phénomène discret à croissance linéaire par une suite arithmétique et à croissance exponentielle par une suite géométrique.",
+              "difficulty": 3,
+              "keywords": [
+                "modélisation",
+                "taux constant",
+                "évolution"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-ALG-01-06",
+              "description": "Conjecturer, dans des cas simples, la limite éventuelle d'une suite (finie, infinie ou absence de limite).",
+              "difficulty": 3,
+              "keywords": [
+                "limite",
+                "conjecture",
+                "seuil"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Second degré",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-MATH-ALG-02-01",
+              "description": "Étudier le signe d'une fonction polynôme du second degré donnée sous forme factorisée.",
+              "difficulty": 2,
+              "keywords": [
+                "signe",
+                "forme factorisée",
+                "trinôme"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-ALG-02-02",
+              "description": "Déterminer les fonctions polynômes du second degré s'annulant en deux nombres réels distincts.",
+              "difficulty": 3,
+              "keywords": [
+                "racines",
+                "somme et produit",
+                "polynôme"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-ALG-02-03",
+              "description": "Factoriser une fonction polynôme du second degré en diversifiant les stratégies : racine évidente, somme et produit des racines, identité remarquable, formules générales.",
+              "difficulty": 3,
+              "keywords": [
+                "factorisation",
+                "racine évidente",
+                "discriminant"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-ALG-02-04",
+              "description": "Déterminer la forme canonique dans des cas simples par la méthode de complétion du carré.",
+              "difficulty": 3,
+              "keywords": [
+                "forme canonique",
+                "complétion du carré",
+                "trinôme"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-ALG-02-05",
+              "description": "Résoudre une équation du second degré à l'aide du discriminant et étudier le signe du trinôme.",
+              "difficulty": 3,
+              "keywords": [
+                "discriminant",
+                "équation",
+                "signe"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-ALG-02-06",
+              "description": "Choisir la forme adaptée (développée, canonique, factorisée) pour résoudre un problème : équation, inéquation, optimisation, variations.",
+              "difficulty": 4,
+              "keywords": [
+                "forme adaptée",
+                "optimisation",
+                "problème"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Analyse",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Dérivation",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-MATH-ANA-01-01",
+              "description": "Calculer un taux de variation et la pente d'une sécante.",
+              "difficulty": 2,
+              "keywords": [
+                "taux de variation",
+                "sécante",
+                "pente"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-ANA-01-02",
+              "description": "Interpréter le nombre dérivé en contexte : pente d'une tangente, vitesse instantanée, coût marginal.",
+              "difficulty": 2,
+              "keywords": [
+                "nombre dérivé",
+                "tangente",
+                "vitesse instantanée"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-ANA-01-03",
+              "description": "Déterminer graphiquement un nombre dérivé par la pente de la tangente et construire la tangente connaissant le nombre dérivé.",
+              "difficulty": 2,
+              "keywords": [
+                "nombre dérivé",
+                "lecture graphique",
+                "tangente"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-ANA-01-04",
+              "description": "Déterminer l'équation de la tangente en un point à la courbe représentative d'une fonction.",
+              "difficulty": 3,
+              "keywords": [
+                "équation de tangente",
+                "nombre dérivé",
+                "courbe"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-ANA-01-05",
+              "description": "Calculer une valeur approchée de f(a + h) par l'approximation affine f(a) + f'(a)h.",
+              "difficulty": 3,
+              "keywords": [
+                "approximation linéaire",
+                "valeur approchée",
+                "tangente"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-ANA-01-06",
+              "description": "Calculer une fonction dérivée à l'aide des dérivées usuelles et des opérations (somme, produit, inverse, quotient).",
+              "difficulty": 3,
+              "keywords": [
+                "fonction dérivée",
+                "dérivées usuelles",
+                "quotient"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Applications de la dérivation",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-MATH-ANA-02-01",
+              "description": "Étudier les variations d'une fonction à l'aide du signe de sa dérivée et déterminer ses extremums.",
+              "difficulty": 3,
+              "keywords": [
+                "variations",
+                "signe de la dérivée",
+                "extremum"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-ANA-02-02",
+              "description": "Résoudre un problème d'optimisation.",
+              "difficulty": 4,
+              "keywords": [
+                "optimisation",
+                "maximum",
+                "minimum"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-ANA-02-03",
+              "description": "Exploiter les variations d'une fonction pour établir une inégalité ou étudier la position relative de deux courbes.",
+              "difficulty": 4,
+              "keywords": [
+                "inégalité",
+                "position relative",
+                "courbes"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-ANA-02-04",
+              "description": "Étudier, en lien avec la dérivation, une fonction polynôme du second degré : variations, extremum, allure selon le signe de a.",
+              "difficulty": 3,
+              "keywords": [
+                "second degré",
+                "parabole",
+                "variations"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-ANA-02-05",
+              "description": "Reconnaître une fonction paire ou impaire algébriquement et graphiquement.",
+              "difficulty": 2,
+              "keywords": [
+                "parité",
+                "fonction paire",
+                "fonction impaire"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fonction exponentielle",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-MATH-ANA-03-01",
+              "description": "Connaître la définition de la fonction exponentielle (f' = f, f(0) = 1), son signe, ses variations et sa courbe.",
+              "difficulty": 2,
+              "keywords": [
+                "exponentielle",
+                "définition",
+                "courbe"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-ANA-03-02",
+              "description": "Transformer une expression en utilisant les propriétés algébriques de la fonction exponentielle.",
+              "difficulty": 2,
+              "keywords": [
+                "exponentielle",
+                "propriétés algébriques",
+                "calcul"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-ANA-03-03",
+              "description": "Dériver la fonction t ↦ e^(at) pour a réel.",
+              "difficulty": 2,
+              "keywords": [
+                "dérivée",
+                "exponentielle",
+                "eat"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-ANA-03-04",
+              "description": "Représenter graphiquement les fonctions t ↦ e^(kt) et t ↦ e^(–kt) pour k > 0.",
+              "difficulty": 2,
+              "keywords": [
+                "exponentielle",
+                "représentation graphique",
+                "croissance"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-ANA-03-05",
+              "description": "Modéliser une situation par une croissance ou une décroissance exponentielle et faire le lien avec les suites géométriques.",
+              "difficulty": 4,
+              "keywords": [
+                "modélisation",
+                "décroissance radioactive",
+                "suite géométrique"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Trigonométrie",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-MATH-ANA-04-01",
+              "description": "Utiliser le radian et calculer une longueur d'arc sur le cercle trigonométrique.",
+              "difficulty": 2,
+              "keywords": [
+                "radian",
+                "longueur d'arc",
+                "cercle trigonométrique"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-ANA-04-02",
+              "description": "Placer sur le cercle trigonométrique le point image d'un nombre réel (enroulement de la droite).",
+              "difficulty": 2,
+              "keywords": [
+                "cercle trigonométrique",
+                "enroulement",
+                "point image"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-ANA-04-03",
+              "description": "Déterminer, par lecture du cercle trigonométrique, le cosinus et le sinus des valeurs remarquables et des angles associés.",
+              "difficulty": 3,
+              "keywords": [
+                "cosinus",
+                "sinus",
+                "valeurs remarquables"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-ANA-04-04",
+              "description": "Relier le cosinus et le sinus d'un réel au cosinus et au sinus dans un triangle rectangle.",
+              "difficulty": 2,
+              "keywords": [
+                "triangle rectangle",
+                "cosinus",
+                "sinus"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Géométrie",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Produit scalaire",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-MATH-GEO-01-01",
+              "description": "Calculer un produit scalaire en choisissant la méthode adaptée : projection orthogonale, coordonnées, normes et angle, normes seules.",
+              "difficulty": 3,
+              "keywords": [
+                "produit scalaire",
+                "projection orthogonale",
+                "coordonnées"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-GEO-01-02",
+              "description": "Utiliser le produit scalaire pour démontrer une orthogonalité.",
+              "difficulty": 2,
+              "keywords": [
+                "orthogonalité",
+                "produit scalaire",
+                "vecteurs"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-GEO-01-03",
+              "description": "Calculer un angle ou une longueur à l'aide du produit scalaire et de la formule d'Al-Kashi.",
+              "difficulty": 3,
+              "keywords": [
+                "al-kashi",
+                "angle",
+                "longueur"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-GEO-01-04",
+              "description": "Utiliser la bilinéarité, la symétrie et le développement de ‖u + v‖² et ‖u – v‖².",
+              "difficulty": 3,
+              "keywords": [
+                "bilinéarité",
+                "norme",
+                "développement"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-GEO-01-05",
+              "description": "Utiliser le produit scalaire pour résoudre un problème géométrique, notamment l'ensemble des points M tels que MA·MB = 0.",
+              "difficulty": 4,
+              "keywords": [
+                "problème",
+                "cercle de diamètre",
+                "produit scalaire"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Géométrie repérée",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-MATH-GEO-02-01",
+              "description": "Déterminer une équation cartésienne d'une droite connaissant un point et un vecteur normal.",
+              "difficulty": 2,
+              "keywords": [
+                "vecteur normal",
+                "équation cartésienne",
+                "droite"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-GEO-02-02",
+              "description": "Déterminer les coordonnées du projeté orthogonal d'un point sur une droite.",
+              "difficulty": 4,
+              "keywords": [
+                "projeté orthogonal",
+                "droite",
+                "coordonnées"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-GEO-02-03",
+              "description": "Déterminer et utiliser l'équation d'un cercle donné par son centre et son rayon.",
+              "difficulty": 2,
+              "keywords": [
+                "équation de cercle",
+                "centre",
+                "rayon"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-GEO-02-04",
+              "description": "Reconnaître une équation de cercle et en déterminer le centre et le rayon.",
+              "difficulty": 3,
+              "keywords": [
+                "équation de cercle",
+                "forme canonique",
+                "rayon"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-GEO-02-05",
+              "description": "Utiliser un repère orthonormé pour étudier une configuration géométrique.",
+              "difficulty": 3,
+              "keywords": [
+                "repère orthonormé",
+                "configuration",
+                "coordonnées"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Probabilités et statistiques",
+      "order": 4,
+      "chapters": [
+        {
+          "name": "Probabilités conditionnelles et indépendance",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-MATH-PS-01-01",
+              "description": "Calculer des probabilités conditionnelles à partir d'un tableau croisé d'effectifs ou d'un arbre pondéré et distinguer P(A ∩ B), P_A(B) et P_B(A).",
+              "difficulty": 2,
+              "keywords": [
+                "probabilité conditionnelle",
+                "arbre pondéré",
+                "intersection"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-PS-01-02",
+              "description": "Calculer, dans des cas simples, une probabilité à l'aide de la formule des probabilités totales.",
+              "difficulty": 3,
+              "keywords": [
+                "probabilités totales",
+                "partition",
+                "arbre"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-PS-01-03",
+              "description": "Utiliser ou justifier l'indépendance de deux événements.",
+              "difficulty": 3,
+              "keywords": [
+                "indépendance",
+                "événements",
+                "probabilité"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-PS-01-04",
+              "description": "Représenter la succession de deux épreuves indépendantes par un arbre ou un tableau.",
+              "difficulty": 2,
+              "keywords": [
+                "épreuves indépendantes",
+                "arbre",
+                "tableau"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-PS-01-05",
+              "description": "Pour n ⩽ 4, représenter l'arbre associé à la répétition de n épreuves de Bernoulli indépendantes et identiques afin de calculer des probabilités.",
+              "difficulty": 3,
+              "keywords": [
+                "bernoulli",
+                "répétition",
+                "arbre"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Variables aléatoires",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-MATH-PS-02-01",
+              "description": "Interpréter et utiliser les notations {X = a}, {X ⩽ a}, P(X = a), P(X ⩽ a) en passant de la langue naturelle au registre symbolique.",
+              "difficulty": 2,
+              "keywords": [
+                "variable aléatoire",
+                "notations",
+                "événement"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-PS-02-02",
+              "description": "Modéliser une situation à l'aide d'une variable aléatoire.",
+              "difficulty": 3,
+              "keywords": [
+                "modélisation",
+                "variable aléatoire",
+                "univers"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-PS-02-03",
+              "description": "Déterminer la loi de probabilité d'une variable aléatoire.",
+              "difficulty": 2,
+              "keywords": [
+                "loi de probabilité",
+                "tableau",
+                "variable aléatoire"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-PS-02-04",
+              "description": "Calculer une espérance, une variance et un écart type, en utilisant si besoin la linéarité de l'espérance et la formule de König-Huygens.",
+              "difficulty": 3,
+              "keywords": [
+                "espérance",
+                "variance",
+                "écart type"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-PS-02-05",
+              "description": "Utiliser l'espérance dans la résolution d'un problème (mise pour un jeu équitable, etc.).",
+              "difficulty": 4,
+              "keywords": [
+                "espérance",
+                "jeu équitable",
+                "problème"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Échantillonnage et simulation",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-MATH-PS-03-01",
+              "description": "Simuler une variable aléatoire avec Python ou un tableur.",
+              "difficulty": 2,
+              "keywords": [
+                "simulation",
+                "python",
+                "tableur"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-PS-03-02",
+              "description": "Lire, comprendre et écrire une fonction Python renvoyant la moyenne d'un échantillon de taille n d'une variable aléatoire.",
+              "difficulty": 3,
+              "keywords": [
+                "échantillon",
+                "moyenne",
+                "python"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-PS-03-03",
+              "description": "Étudier sur des exemples la distance entre la moyenne d'un échantillon simulé et l'espérance de la variable aléatoire.",
+              "difficulty": 3,
+              "keywords": [
+                "échantillon",
+                "espérance",
+                "fluctuation"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-PS-03-04",
+              "description": "Simuler N échantillons de taille n et calculer la proportion des cas où l'écart entre la moyenne m et μ est inférieur ou égal à 2σ/√n.",
+              "difficulty": 4,
+              "keywords": [
+                "échantillonnage",
+                "écart type",
+                "simulation"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Parties transversales",
+      "order": 5,
+      "chapters": [
+        {
+          "name": "Automatismes",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-MATH-TRV-01-01",
+              "description": "Appliquer un taux d'évolution pour calculer une valeur finale ou initiale et calculer un taux d'évolution en pourcentage.",
+              "difficulty": 1,
+              "keywords": [
+                "taux d'évolution",
+                "pourcentage",
+                "valeur initiale"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-TRV-01-02",
+              "description": "Calculer le taux d'évolution équivalent à plusieurs évolutions successives et un taux d'évolution réciproque.",
+              "difficulty": 2,
+              "keywords": [
+                "évolutions successives",
+                "évolution réciproque",
+                "taux"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-TRV-01-03",
+              "description": "Résoudre une équation produit nul et déterminer le signe d'une expression du premier degré ou d'une expression factorisée du second degré.",
+              "difficulty": 2,
+              "keywords": [
+                "produit nul",
+                "signe",
+                "factorisation"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-TRV-01-04",
+              "description": "Résoudre graphiquement une équation ou une inéquation et lire graphiquement le signe ou le tableau de variations d'une fonction.",
+              "difficulty": 1,
+              "keywords": [
+                "lecture graphique",
+                "signe",
+                "variations"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-TRV-01-05",
+              "description": "Tracer une droite, lire son équation réduite et déterminer un coefficient directeur à partir de deux points.",
+              "difficulty": 1,
+              "keywords": [
+                "droite",
+                "équation réduite",
+                "coefficient directeur"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-TRV-01-06",
+              "description": "Lire un graphique statistique, passer du graphique aux données et calculer des indicateurs statistiques.",
+              "difficulty": 1,
+              "keywords": [
+                "graphique",
+                "statistiques",
+                "indicateurs"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Algorithmique : les listes",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-MATH-TRV-02-01",
+              "description": "Générer une liste en extension, par ajouts successifs ou en compréhension.",
+              "difficulty": 2,
+              "keywords": [
+                "liste",
+                "compréhension",
+                "python"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-TRV-02-02",
+              "description": "Manipuler les éléments d'une liste (ajouter, supprimer…) et leurs indices.",
+              "difficulty": 2,
+              "keywords": [
+                "liste",
+                "indice",
+                "append"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-TRV-02-03",
+              "description": "Parcourir une liste et itérer sur ses éléments.",
+              "difficulty": 2,
+              "keywords": [
+                "parcours",
+                "boucle",
+                "liste"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-TRV-02-04",
+              "description": "Écrire un algorithme de calcul de termes, de sommes de termes ou de seuil pour une suite.",
+              "difficulty": 3,
+              "keywords": [
+                "algorithme",
+                "suite",
+                "seuil"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Logique et raisonnement",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-MATH-TRV-03-01",
+              "description": "Formuler une implication, sa réciproque et sa contraposée, et employer « condition nécessaire » et « condition suffisante ».",
+              "difficulty": 3,
+              "keywords": [
+                "implication",
+                "réciproque",
+                "contraposée"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-TRV-03-02",
+              "description": "Utiliser les quantificateurs, repérer les quantifications implicites et formuler la négation d'une proposition quantifiée.",
+              "difficulty": 3,
+              "keywords": [
+                "quantificateurs",
+                "négation",
+                "proposition"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-TRV-03-03",
+              "description": "Mobiliser un contre-exemple pour montrer qu'une proposition est fausse.",
+              "difficulty": 2,
+              "keywords": [
+                "contre-exemple",
+                "proposition",
+                "logique"
+              ]
+            },
+            {
+              "id": "LYC-1RE-MATH-TRV-03-04",
+              "description": "Conduire un raisonnement par disjonction des cas, par l'absurde ou par contraposée.",
+              "difficulty": 4,
+              "keywords": [
+                "raisonnement",
+                "absurde",
+                "disjonction des cas"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

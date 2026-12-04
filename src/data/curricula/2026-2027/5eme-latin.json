@@ -1,0 +1,119 @@
+{
+  "version": "2026-2027",
+  "cycle": "cycle4",
+  "level": "5eme",
+  "subject": "latin",
+  "sourceReference": "Programme d'enseignement de complément de langues et cultures de l'Antiquité au cycle 4 — arrêté du 8-2-2016 (JO du 1-3-2016), NOR MENE1603855A, BO n° 11 du 17 mars 2016 ; toujours en vigueur en 2026-2027 (un projet de nouveau programme publié par le CSP en 2025 n'a pas été publié au BO). Les thèmes culturels et l'étude de la langue sont communs aux classes de 5e et de 4e : la répartition entre 5e et 4e est un choix de Workyt.",
+  "themes": [
+    {
+      "name": "Culture littéraire, historique et artistique",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Les origines de Rome et ses figures héroïques",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-5E-LAT-CULT-01-01", "description": "Raconter des légendes de fondation de cités antiques (Carthage, Marseille, Athènes, Mycènes, Rome).", "difficulty": 2, "keywords": ["légendes de fondation", "rome"]},
+            {"id": "C4-5E-LAT-CULT-01-02", "description": "Retracer le parcours légendaire de Troie au Latium.", "difficulty": 2, "keywords": ["troie", "latium", "légendes"]},
+            {"id": "C4-5E-LAT-CULT-01-03", "description": "Décrire le site de la ville de Rome, son urbanisation et les influences étrusques.", "difficulty": 2, "keywords": ["rome", "étrusques", "urbanisation"]},
+            {"id": "C4-5E-LAT-CULT-01-04", "description": "Présenter les premiers rois de Rome et des épisodes célèbres de la Rome royale.", "difficulty": 2, "keywords": ["rois de rome", "royauté"]}
+          ]
+        },
+        {
+          "name": "La vie privée des Romains",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-5E-LAT-CULT-02-01", "description": "Décrire la famille romaine : filiation, place des femmes, âges de la vie.", "difficulty": 2, "keywords": ["famille", "femmes", "âges de la vie"]},
+            {"id": "C4-5E-LAT-CULT-02-02", "description": "Décrire l'habitat et la vie quotidienne des Romains.", "difficulty": 1, "keywords": ["habitat", "vie quotidienne", "domus"]},
+            {"id": "C4-5E-LAT-CULT-02-03", "description": "Présenter l'éducation et la formation dans l'Antiquité (magisters, rhéteurs).", "difficulty": 2, "keywords": ["éducation", "école"]}
+          ]
+        },
+        {
+          "name": "Dieux, rites et fêtes",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-5E-LAT-CULT-03-01", "description": "Présenter la religion romaine : divinités, rites et fêtes.", "difficulty": 2, "keywords": ["religion romaine", "dieux", "rites"]},
+            {"id": "C4-5E-LAT-CULT-03-02", "description": "Mettre en regard les figures grecques et romaines de divinités.", "difficulty": 2, "keywords": ["dieux grecs", "dieux romains", "mythologie"]},
+            {"id": "C4-5E-LAT-CULT-03-03", "description": "Repérer l'influence de récits et d'œuvres antiques dans des productions culturelles d'autres époques.", "difficulty": 3, "keywords": ["réception", "influence", "œuvres"]}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lire, comprendre, traduire",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Entrer dans un texte latin",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-5E-LAT-LECT-01-01", "description": "Lire oralement un texte latin.", "difficulty": 1, "keywords": ["lecture", "prononciation"]},
+            {"id": "C4-5E-LAT-LECT-01-02", "description": "Utiliser une traduction pour repérer et comprendre des éléments du texte en langue ancienne.", "difficulty": 2, "keywords": ["traduction", "repérage"]},
+            {"id": "C4-5E-LAT-LECT-01-03", "description": "Repérer des indices signifiants pour émettre des hypothèses de lecture.", "difficulty": 2, "keywords": ["indices", "hypothèses"]},
+            {"id": "C4-5E-LAT-LECT-01-04", "description": "Identifier un réseau lexical dans un texte.", "difficulty": 2, "keywords": ["réseau lexical", "vocabulaire"]}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Étude de la langue",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Prononciation, alphabets et mots latins",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-5E-LAT-LANG-01-01", "description": "Connaître la prononciation du latin.", "difficulty": 1, "keywords": ["prononciation", "latin"]},
+            {"id": "C4-5E-LAT-LANG-01-02", "description": "Connaître l'alphabet grec et sa prononciation.", "difficulty": 2, "keywords": ["alphabet grec", "grec"]},
+            {"id": "C4-5E-LAT-LANG-01-03", "description": "Expliquer des expressions latines présentes en français (curriculum vitae, casus belli, post meridiem, agenda).", "difficulty": 1, "keywords": ["expressions latines", "français"]}
+          ]
+        },
+        {
+          "name": "Une langue à déclinaison : 1re et 2e déclinaisons",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-5E-LAT-LANG-02-01", "description": "Comprendre le fonctionnement d'une langue à déclinaison en reliant cas et fonctions.", "difficulty": 2, "keywords": ["déclinaison", "cas", "fonctions"]},
+            {"id": "C4-5E-LAT-LANG-02-02", "description": "Mémoriser et reconnaître les noms de la 1re et de la 2e déclinaison.", "difficulty": 2, "keywords": ["1re déclinaison", "2e déclinaison"]},
+            {"id": "C4-5E-LAT-LANG-02-03", "description": "Mémoriser et accorder les adjectifs de la première classe.", "difficulty": 3, "keywords": ["adjectifs", "accord"]},
+            {"id": "C4-5E-LAT-LANG-02-04", "description": "Utiliser ses connaissances de la morphologie nominale pour accéder au sens d'une phrase.", "difficulty": 3, "keywords": ["morphologie", "sens"]}
+          ]
+        },
+        {
+          "name": "Le verbe latin : présent, imparfait, futur",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-5E-LAT-LANG-03-01", "description": "Distinguer dans une forme verbale le radical, la marque de mode-temps et la marque de personne.", "difficulty": 2, "keywords": ["radical", "désinences"]},
+            {"id": "C4-5E-LAT-LANG-03-02", "description": "Connaître les marques de personne de l'indicatif actif et de l'impératif présent actif.", "difficulty": 2, "keywords": ["indicatif", "impératif", "personnes"]},
+            {"id": "C4-5E-LAT-LANG-03-03", "description": "Conjuguer sum et ses composés aux temps de l'infectum de l'indicatif.", "difficulty": 3, "keywords": ["sum", "infectum"]},
+            {"id": "C4-5E-LAT-LANG-03-04", "description": "Conjuguer à l'indicatif actif (présent, imparfait, futur) les verbes des conjugaisons régulières.", "difficulty": 3, "keywords": ["conjugaison", "présent", "imparfait"]}
+          ]
+        },
+        {
+          "name": "Lexique et familles de mots",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-5E-LAT-LANG-04-01", "description": "Regrouper des mots par champ sémantique et par famille lexicale.", "difficulty": 1, "keywords": ["champ sémantique", "famille de mots"]},
+            {"id": "C4-5E-LAT-LANG-04-02", "description": "Relier des mots latins à leurs dérivés français et à d'autres langues européennes.", "difficulty": 2, "keywords": ["étymologie", "dérivés"]},
+            {"id": "C4-5E-LAT-LANG-04-03", "description": "Utiliser manuels, lexiques et dictionnaires comme outils pour vérifier ses connaissances.", "difficulty": 2, "keywords": ["lexique", "outils"]}
+          ]
+        }
+      ]
+    }
+  ]
+}

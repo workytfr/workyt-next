@@ -1,0 +1,603 @@
+{
+  "version": "2026-2027",
+  "cycle": "cycle4",
+  "level": "3eme",
+  "subject": "anglais",
+  "sourceReference": "Langues vivantes (étrangères ou régionales) du programme du cycle 4 (annexe 3), arrêté du 9 novembre 2015 modifié par l'arrêté du 17 juillet 2020, NOR MENE2018714A, BO n°31 du 30 juillet 2020 ; toujours applicable en 3e en 2026-2027 : le programme d'anglais fixé par l'arrêté du 5 mai 2025 (BO n°22 du 29 mai 2025) ne s'applique en 3e qu'à la rentrée 2028-2029. Attendus de fin de cycle 4 en LV1 : au moins A2 dans les cinq activités langagières, B1 visé dans plusieurs d'entre elles.",
+  "themes": [
+    {
+      "name": "Activités langagières",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Écouter et comprendre",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-3E-ANG-ACT-01-01",
+              "description": "Repérer des indices extralinguistiques ou linguistiques pour identifier la situation d'énonciation et déduire le sens d'un message.",
+              "difficulty": 2,
+              "keywords": [
+                "indices",
+                "situation d'énonciation",
+                "oral"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-ACT-01-02",
+              "description": "Comprendre les points essentiels d'un bref message oral ou d'une conversation sur des sujets familiers.",
+              "difficulty": 2,
+              "keywords": [
+                "compréhension orale",
+                "conversation",
+                "message"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-ACT-01-03",
+              "description": "Comprendre un message oral en continu sur un point d'intérêt personnel et suivre une discussion sur un sujet familier ou d'actualité.",
+              "difficulty": 3,
+              "keywords": [
+                "discussion",
+                "actualité",
+                "écoute"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-ACT-01-04",
+              "description": "Comprendre les grandes lignes d'un débat contradictoire et le plan général d'un exposé court.",
+              "difficulty": 4,
+              "keywords": [
+                "débat",
+                "exposé",
+                "grandes lignes"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Lire",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-3E-ANG-ACT-02-01",
+              "description": "Comprendre de courts textes simples sur des sujets concrets courants.",
+              "difficulty": 2,
+              "keywords": [
+                "lecture",
+                "textes courts",
+                "compréhension"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-ACT-02-02",
+              "description": "Trouver un renseignement précis dans des documents simples (prospectus, menus, annonces, horaires).",
+              "difficulty": 1,
+              "keywords": [
+                "informations",
+                "documents",
+                "repérage"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-ACT-02-03",
+              "description": "Saisir la trame narrative d'un récit clairement structuré.",
+              "difficulty": 2,
+              "keywords": [
+                "récit",
+                "trame narrative",
+                "lecture"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-ACT-02-04",
+              "description": "Comprendre un récit factuel et l'expression de sentiments et de souhaits dans une correspondance avec un pair.",
+              "difficulty": 3,
+              "keywords": [
+                "correspondance",
+                "sentiments",
+                "récit factuel"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Réagir et dialoguer",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-3E-ANG-ACT-03-01",
+              "description": "Établir un contact social et gérer des échanges de type social très courts.",
+              "difficulty": 1,
+              "keywords": [
+                "contact social",
+                "échanges",
+                "dialogue"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-ACT-03-02",
+              "description": "Demander et fournir des renseignements et dialoguer sur des sujets familiers ou des situations courantes.",
+              "difficulty": 2,
+              "keywords": [
+                "renseignements",
+                "dialogue",
+                "situations courantes"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-ACT-03-03",
+              "description": "Exprimer ses sentiments et réagir spontanément à des sentiments exprimés.",
+              "difficulty": 3,
+              "keywords": [
+                "sentiments",
+                "réagir",
+                "spontanéité"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-ACT-03-04",
+              "description": "Reformuler un élément d'une conversation pour quelqu'un qui n'a pas compris et synthétiser l'essentiel d'un document.",
+              "difficulty": 3,
+              "keywords": [
+                "reformuler",
+                "synthétiser",
+                "médiation"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-ACT-03-05",
+              "description": "Faire face avec une langue simple à la plupart des situations d'un voyage.",
+              "difficulty": 3,
+              "keywords": [
+                "voyage",
+                "situations",
+                "communication"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Parler en continu",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-3E-ANG-ACT-04-01",
+              "description": "Présenter et décrire des évènements, des activités passées et des expériences personnelles.",
+              "difficulty": 2,
+              "keywords": [
+                "présenter",
+                "décrire",
+                "expériences"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-ACT-04-02",
+              "description": "Se raconter : origine, famille, voyages, imaginaire, projets.",
+              "difficulty": 2,
+              "keywords": [
+                "se raconter",
+                "famille",
+                "projets"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-ACT-04-03",
+              "description": "Expliquer à d'autres un fait culturel.",
+              "difficulty": 3,
+              "keywords": [
+                "fait culturel",
+                "expliquer",
+                "exposé"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-ACT-04-04",
+              "description": "Exprimer son opinion personnelle sur une œuvre ou un fait de société et argumenter.",
+              "difficulty": 4,
+              "keywords": [
+                "opinion",
+                "argumenter",
+                "débat"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-ACT-04-05",
+              "description": "Formuler des hypothèses sur un contenu, un évènement ou une expérience future.",
+              "difficulty": 3,
+              "keywords": [
+                "hypothèses",
+                "futur",
+                "oral"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Écrire et réagir à l'écrit",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-3E-ANG-ACT-05-01",
+              "description": "Écrire un court récit, une biographie imaginaire ou un poème court et simple.",
+              "difficulty": 2,
+              "keywords": [
+                "récit",
+                "biographie",
+                "poème"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-ACT-05-02",
+              "description": "Écrire des notes et des lettres personnelles pour demander ou transmettre des informations.",
+              "difficulty": 2,
+              "keywords": [
+                "lettre",
+                "message",
+                "informations"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-ACT-05-03",
+              "description": "Rédiger en réaction à un message ou à une situation vécue.",
+              "difficulty": 3,
+              "keywords": [
+                "réaction",
+                "rédaction",
+                "message"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-ACT-05-04",
+              "description": "Prendre des notes, les mettre en forme, résumer et rendre compte.",
+              "difficulty": 3,
+              "keywords": [
+                "prise de notes",
+                "résumé",
+                "compte rendu"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-ACT-05-05",
+              "description": "Écrire une histoire, un article, une publicité ou un texte à la manière de.",
+              "difficulty": 3,
+              "keywords": [
+                "écriture créative",
+                "article",
+                "publicité"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Connaissances culturelles",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Langages",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-3E-ANG-CULT-01-01",
+              "description": "Lire et commenter des graphiques, schémas, cartes, logos et tableaux en lien avec des codes socioculturels.",
+              "difficulty": 2,
+              "keywords": [
+                "graphiques",
+                "cartes",
+                "codes socioculturels"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-CULT-01-02",
+              "description": "Analyser des médias, des modes de communication, des réseaux sociaux et des publicités du monde anglophone.",
+              "difficulty": 3,
+              "keywords": [
+                "médias",
+                "réseaux sociaux",
+                "publicité"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-CULT-01-03",
+              "description": "Décrire et commenter une œuvre (peinture, chanson, poésie, cinéma, théâtre, BD).",
+              "difficulty": 3,
+              "keywords": [
+                "langages artistiques",
+                "œuvre",
+                "commenter"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "École et société",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-3E-ANG-CULT-02-01",
+              "description": "Comparer le système scolaire d'un pays anglophone avec le système français.",
+              "difficulty": 2,
+              "keywords": [
+                "système scolaire",
+                "comparaison",
+                "école"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-CULT-02-02",
+              "description": "Décrire la place de l'environnement dans le quotidien des élèves (eau, déchets et recyclage, énergie, consommation responsable).",
+              "difficulty": 2,
+              "keywords": [
+                "environnement",
+                "recyclage",
+                "consommation responsable"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-CULT-02-03",
+              "description": "Présenter des activités scolaires et extrascolaires et des métiers, notamment liés à l'environnement.",
+              "difficulty": 2,
+              "keywords": [
+                "loisirs",
+                "métiers",
+                "monde du travail"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Voyages et migrations",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-3E-ANG-CULT-03-01",
+              "description": "Présenter un voyage scolaire ou touristique et évoquer le tourisme écoresponsable et l'empreinte carbone.",
+              "difficulty": 2,
+              "keywords": [
+                "voyage",
+                "tourisme",
+                "empreinte carbone"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-CULT-03-02",
+              "description": "Évoquer l'exil, la migration et l'émigration à partir de documents.",
+              "difficulty": 3,
+              "keywords": [
+                "migration",
+                "exil",
+                "émigration"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-CULT-03-03",
+              "description": "Mobiliser l'imaginaire, le rêve et le fantastique pour raconter.",
+              "difficulty": 3,
+              "keywords": [
+                "imaginaire",
+                "rêve",
+                "fantastique"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Rencontres avec d'autres cultures",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-3E-ANG-CULT-04-01",
+              "description": "Situer des repères historiques et géographiques et présenter un patrimoine historique, naturel ou architectural.",
+              "difficulty": 2,
+              "keywords": [
+                "repères",
+                "patrimoine",
+                "histoire"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-CULT-04-02",
+              "description": "Percevoir les spécificités culturelles des pays anglophones en dépassant stéréotypes et clichés.",
+              "difficulty": 3,
+              "keywords": [
+                "stéréotypes",
+                "clichés",
+                "interculturel"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-CULT-04-03",
+              "description": "Présenter les parcs nationaux, la biodiversité, le climat et les énergies renouvelables d'un pays anglophone.",
+              "difficulty": 2,
+              "keywords": [
+                "parcs nationaux",
+                "biodiversité",
+                "énergies renouvelables"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-CULT-04-04",
+              "description": "Réfléchir aux questions d'inclusion et d'exclusion à partir de documents.",
+              "difficulty": 3,
+              "keywords": [
+                "inclusion",
+                "exclusion",
+                "société"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Connaissances linguistiques",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Le groupe nominal et le groupe verbal",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-3E-ANG-LING-01-01",
+              "description": "Employer les pronoms personnels compléments et réfléchis.",
+              "difficulty": 2,
+              "keywords": [
+                "pronoms",
+                "réfléchis",
+                "groupe nominal"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-LING-01-02",
+              "description": "Utiliser les articles et les quantifieurs.",
+              "difficulty": 2,
+              "keywords": [
+                "articles",
+                "quantifieurs",
+                "détermination"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-LING-01-03",
+              "description": "Exprimer le présent, le passé et l'avenir avec les temps adaptés.",
+              "difficulty": 2,
+              "keywords": [
+                "temps",
+                "passé",
+                "futur"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-LING-01-04",
+              "description": "Employer les modaux pour exprimer la capacité, l'obligation, le conseil ou la probabilité.",
+              "difficulty": 3,
+              "keywords": [
+                "modaux",
+                "obligation",
+                "conseil"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-LING-01-05",
+              "description": "Utiliser le passif et les principales constructions verbales.",
+              "difficulty": 3,
+              "keywords": [
+                "passif",
+                "construction des verbes",
+                "voix passive"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Énoncés simples et complexes",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-3E-ANG-LING-02-01",
+              "description": "Relier des énoncés par coordination et à l'aide de connecteurs.",
+              "difficulty": 2,
+              "keywords": [
+                "coordination",
+                "connecteurs",
+                "phrase"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-LING-02-02",
+              "description": "Construire des phrases complexes avec subordonnées et pronoms relatifs.",
+              "difficulty": 3,
+              "keywords": [
+                "subordination",
+                "relatifs",
+                "phrase complexe"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-LING-02-03",
+              "description": "Rapporter des paroles au discours indirect et formuler une interrogation indirecte.",
+              "difficulty": 4,
+              "keywords": [
+                "discours indirect",
+                "interrogation indirecte",
+                "paroles rapportées"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Phonologie",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-3E-ANG-LING-03-01",
+              "description": "Prendre conscience des régularités de la langue orale.",
+              "difficulty": 2,
+              "keywords": [
+                "phonologie",
+                "régularités",
+                "oral"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-LING-03-02",
+              "description": "Percevoir les variations phoniques et phonologiques entre les usages de l'anglais (accents).",
+              "difficulty": 3,
+              "keywords": [
+                "accents",
+                "variations",
+                "prononciation"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-LING-03-03",
+              "description": "Mettre en voix son discours par la prononciation, l'intonation et la gestuelle adéquates.",
+              "difficulty": 2,
+              "keywords": [
+                "intonation",
+                "prononciation",
+                "mise en voix"
+              ]
+            },
+            {
+              "id": "C4-3E-ANG-LING-03-04",
+              "description": "Viser la fluidité et l'intelligibilité dans la production orale, sans chercher l'accent natif.",
+              "difficulty": 2,
+              "keywords": [
+                "fluidité",
+                "intelligibilité",
+                "production orale"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

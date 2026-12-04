@@ -1,0 +1,791 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "1ere",
+  "subject": "enseignement-scientifique",
+  "sourceReference": "Programme d'enseignement scientifique de la classe de première de la voie générale — arrêté du 17-1-2019, BO spécial n° 1 du 22 janvier 2019 (NOR MENE1901573A) ; programme de mathématiques intégré à l'enseignement scientifique en classe de première générale — arrêté du 26-2-2026 (JO du 27-3-2026), NOR MENE2602916A, BO n° 14 du 2 avril 2026, remplaçant l'annexe de l'arrêté du 6-7-2022 ; en application à la rentrée 2026-2027.",
+  "themes": [
+    {
+      "name": "Une longue histoire de la matière",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Les éléments chimiques et la radioactivité",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-ES-MAT-01-01",
+              "description": "Produire et analyser des représentations graphiques de l'abondance des éléments chimiques dans l'Univers, la Terre et les êtres vivants.",
+              "difficulty": 2,
+              "keywords": [
+                "éléments chimiques",
+                "abondance",
+                "nucléosynthèse"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-MAT-01-02",
+              "description": "Reconnaître, à partir de son équation, si une réaction nucléaire stellaire relève d'une fusion ou d'une fission.",
+              "difficulty": 2,
+              "keywords": [
+                "fusion",
+                "fission",
+                "réaction nucléaire"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-MAT-01-03",
+              "description": "Calculer le nombre de noyaux restants au bout de n demi-vies et estimer la durée nécessaire pour obtenir une proportion donnée de noyaux restants.",
+              "difficulty": 3,
+              "keywords": [
+                "demi-vie",
+                "radioactivité",
+                "décroissance"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-MAT-01-04",
+              "description": "Déterminer une demi-vie à l'aide d'une représentation graphique.",
+              "difficulty": 2,
+              "keywords": [
+                "demi-vie",
+                "graphique",
+                "désintégration"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-MAT-01-05",
+              "description": "Utiliser une décroissance radioactive pour une datation (exemple du carbone 14).",
+              "difficulty": 3,
+              "keywords": [
+                "datation",
+                "carbone 14",
+                "radioactivité"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Des édifices ordonnés : les cristaux",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-ES-MAT-02-01",
+              "description": "Relier l'organisation de la maille au niveau microscopique à la structure du cristal au niveau macroscopique (exemple du chlorure de sodium).",
+              "difficulty": 2,
+              "keywords": [
+                "cristal",
+                "maille",
+                "chlorure de sodium"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-MAT-02-02",
+              "description": "Représenter en perspective cavalière la maille des réseaux cubique simple et cubique à faces centrées.",
+              "difficulty": 3,
+              "keywords": [
+                "cubique simple",
+                "cubique faces centrées",
+                "perspective cavalière"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-MAT-02-03",
+              "description": "Dénombrer les atomes par maille, calculer la compacité et la masse volumique d'un cristal.",
+              "difficulty": 4,
+              "keywords": [
+                "compacité",
+                "masse volumique",
+                "maille"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-MAT-02-04",
+              "description": "Distinguer, en termes d'échelle et d'organisation spatiale, maille, cristal, minéral et roche.",
+              "difficulty": 2,
+              "keywords": [
+                "minéral",
+                "roche",
+                "échelle"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-MAT-02-05",
+              "description": "Mettre en relation la structure amorphe ou cristalline d'une roche et les conditions de son refroidissement.",
+              "difficulty": 3,
+              "keywords": [
+                "verre",
+                "solide amorphe",
+                "refroidissement"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Une structure complexe : la cellule vivante",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-ES-MAT-03-01",
+              "description": "Analyser et interpréter des documents historiques relatifs à la théorie cellulaire et au rôle du microscope.",
+              "difficulty": 2,
+              "keywords": [
+                "théorie cellulaire",
+                "microscope",
+                "histoire des sciences"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-MAT-03-02",
+              "description": "Situer les ordres de grandeur : atome, molécule, organite, cellule, organisme.",
+              "difficulty": 1,
+              "keywords": [
+                "ordres de grandeur",
+                "cellule",
+                "échelle"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-MAT-03-03",
+              "description": "Relier l'échelle de la cellule et celle de la molécule à l'exemple de la membrane plasmique.",
+              "difficulty": 3,
+              "keywords": [
+                "membrane plasmique",
+                "bicouche lipidique",
+                "protéines"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-MAT-03-04",
+              "description": "Schématiser la membrane plasmique à partir de molécules dont les parties hydrophile et lipophile sont identifiées.",
+              "difficulty": 3,
+              "keywords": [
+                "hydrophile",
+                "lipophile",
+                "schéma"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Le Soleil, notre source d'énergie",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Le rayonnement solaire et le bilan radiatif terrestre",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-ES-SOL-01-01",
+              "description": "Déterminer la masse solaire transformée chaque seconde en énergie à partir de la puissance rayonnée par le Soleil (relation d'Einstein).",
+              "difficulty": 3,
+              "keywords": [
+                "fusion",
+                "équivalence masse-énergie",
+                "soleil"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-SOL-01-02",
+              "description": "Appliquer la loi de Wien pour déterminer la température de surface d'une étoile à partir de la longueur d'onde d'émission maximale.",
+              "difficulty": 3,
+              "keywords": [
+                "loi de wien",
+                "corps noir",
+                "spectre"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-SOL-01-03",
+              "description": "Expliquer comment la puissance solaire reçue par unité de surface dépend de l'heure, de la saison et de la latitude.",
+              "difficulty": 2,
+              "keywords": [
+                "puissance solaire",
+                "saisons",
+                "latitude"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-SOL-01-04",
+              "description": "Calculer la proportion de la puissance émise par le Soleil qui atteint la Terre et la puissance reçue par le sol connaissant l'albédo.",
+              "difficulty": 4,
+              "keywords": [
+                "albédo",
+                "puissance reçue",
+                "bilan radiatif"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-SOL-01-05",
+              "description": "Représenter les rayonnements reçus et émis par le sol et expliquer qualitativement l'influence de l'albédo et de l'effet de serre sur la température moyenne.",
+              "difficulty": 3,
+              "keywords": [
+                "effet de serre",
+                "infrarouge",
+                "équilibre dynamique"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La photosynthèse et le bilan thermique du corps humain",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-ES-SOL-02-01",
+              "description": "Expliquer que la photosynthèse permet la synthèse de matière organique à partir d'eau, de sels minéraux et de dioxyde de carbone grâce à l'énergie solaire.",
+              "difficulty": 2,
+              "keywords": [
+                "photosynthèse",
+                "matière organique",
+                "énergie solaire"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-SOL-02-02",
+              "description": "Comparer les spectres d'absorption et d'action photosynthétique d'un végétal et schématiser les échanges d'énergie au niveau d'une feuille.",
+              "difficulty": 3,
+              "keywords": [
+                "spectre d'absorption",
+                "spectre d'action",
+                "feuille"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-SOL-02-03",
+              "description": "Discuter l'origine biologique d'un combustible fossile à partir de son étude.",
+              "difficulty": 3,
+              "keywords": [
+                "combustibles fossiles",
+                "sédiments",
+                "matière organique"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-SOL-02-04",
+              "description": "Représenter les échanges d'énergie entre l'organisme et le milieu extérieur et expliquer la stabilité de la température du corps.",
+              "difficulty": 2,
+              "keywords": [
+                "bilan thermique",
+                "respiration cellulaire",
+                "température corporelle"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-SOL-02-05",
+              "description": "Utiliser des données sur l'apport énergétique des aliments dans un bilan d'énergie correspondant à des activités variées.",
+              "difficulty": 3,
+              "keywords": [
+                "apport énergétique",
+                "aliments",
+                "puissance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "La Terre, un astre singulier",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "La forme de la Terre",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-ES-TER-01-01",
+              "description": "Calculer la longueur du méridien terrestre par la méthode d'Ératosthène.",
+              "difficulty": 3,
+              "keywords": [
+                "ératosthène",
+                "méridien",
+                "angle"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-TER-01-02",
+              "description": "Calculer une longueur par la méthode de triangulation utilisée par Delambre et Méchain.",
+              "difficulty": 4,
+              "keywords": [
+                "triangulation",
+                "delambre",
+                "méchain"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-TER-01-03",
+              "description": "Calculer le rayon de la Terre à partir de la longueur du méridien, ainsi que la longueur d'un arc de méridien et d'un arc de parallèle.",
+              "difficulty": 3,
+              "keywords": [
+                "rayon terrestre",
+                "latitude",
+                "longitude"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-TER-01-04",
+              "description": "Comparer, à l'aide d'un système d'information géographique, les longueurs de différents chemins reliant deux points de la surface terrestre.",
+              "difficulty": 3,
+              "keywords": [
+                "grand cercle",
+                "sig",
+                "plus court chemin"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L'âge de la Terre et la Terre dans l'Univers",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-ES-TER-02-01",
+              "description": "Interpréter des documents présentant les arguments historiques utilisés pour comprendre l'âge de la Terre.",
+              "difficulty": 3,
+              "keywords": [
+                "âge de la terre",
+                "sédimentation",
+                "refroidissement"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-TER-02-02",
+              "description": "Identifier les théories impliquées dans la controverse scientifique sur l'âge de la Terre.",
+              "difficulty": 3,
+              "keywords": [
+                "controverse",
+                "kelvin",
+                "radioactivité"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-TER-02-03",
+              "description": "Interpréter des documents présentant des arguments historiques pour discuter la théorie héliocentrique.",
+              "difficulty": 3,
+              "keywords": [
+                "héliocentrisme",
+                "géocentrisme",
+                "copernic"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-TER-02-04",
+              "description": "Interpréter l'aspect de la Lune dans le ciel en fonction de sa position par rapport à la Terre et au Soleil.",
+              "difficulty": 2,
+              "keywords": [
+                "phases de la lune",
+                "lune",
+                "référentiel géocentrique"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Son et musique, porteurs d'information",
+      "order": 4,
+      "chapters": [
+        {
+          "name": "Le son, phénomène vibratoire, et l'audition",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-ES-SON-01-01",
+              "description": "Utiliser un logiciel pour produire des sons purs et composés et visualiser le spectre d'un son (fréquence fondamentale, harmoniques).",
+              "difficulty": 2,
+              "keywords": [
+                "son pur",
+                "harmoniques",
+                "spectre"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-SON-01-02",
+              "description": "Relier puissance sonore par unité de surface et niveau d'intensité sonore exprimé en décibels.",
+              "difficulty": 3,
+              "keywords": [
+                "intensité sonore",
+                "décibel",
+                "échelle logarithmique"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-SON-01-03",
+              "description": "Relier qualitativement la fréquence fondamentale du signal émis et la longueur d'une corde vibrante.",
+              "difficulty": 2,
+              "keywords": [
+                "corde vibrante",
+                "fréquence",
+                "instrument"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-SON-01-04",
+              "description": "Relier l'organisation de l'oreille externe et moyenne à la réception et à la transmission de la vibration sonore.",
+              "difficulty": 2,
+              "keywords": [
+                "oreille",
+                "tympan",
+                "audition"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-SON-01-05",
+              "description": "Relier la structure des cellules ciliées et l'intensité du son au risque encouru par l'oreille interne.",
+              "difficulty": 3,
+              "keywords": [
+                "cellules ciliées",
+                "surdité",
+                "risque auditif"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-SON-01-06",
+              "description": "Interpréter des données d'imagerie cérébrale relatives au traitement de l'information sonore.",
+              "difficulty": 3,
+              "keywords": [
+                "aires cérébrales",
+                "imagerie",
+                "perception"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La musique ou l'art de faire entendre les nombres",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-ES-SON-02-01",
+              "description": "Définir un intervalle par le rapport des fréquences fondamentales et identifier octave et quinte.",
+              "difficulty": 2,
+              "keywords": [
+                "intervalle",
+                "octave",
+                "quinte"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-SON-02-02",
+              "description": "Calculer des puissances et des quotients en lien avec le cycle des quintes (gammes de Pythagore).",
+              "difficulty": 3,
+              "keywords": [
+                "cycle des quintes",
+                "gamme de pythagore",
+                "puissances"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-SON-02-03",
+              "description": "Mettre en place un raisonnement mathématique pour prouver que le cycle des quintes est infini.",
+              "difficulty": 5,
+              "keywords": [
+                "démonstration",
+                "cycle des quintes",
+                "raisonnement"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-SON-02-04",
+              "description": "Utiliser la racine douzième de 2 pour partager l'octave en douze intervalles égaux (gamme tempérée).",
+              "difficulty": 4,
+              "keywords": [
+                "tempérament égal",
+                "racine douzième",
+                "irrationnel"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Le son, une information à coder",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-ES-SON-03-01",
+              "description": "Expliquer la numérisation d'un son par échantillonnage et quantification.",
+              "difficulty": 2,
+              "keywords": [
+                "numérisation",
+                "échantillonnage",
+                "quantification"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-SON-03-02",
+              "description": "Justifier le choix des paramètres de numérisation d'un son, la fréquence d'échantillonnage devant être au moins double de celle du son.",
+              "difficulty": 3,
+              "keywords": [
+                "fréquence d'échantillonnage",
+                "fidélité",
+                "signal analogique"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-SON-03-03",
+              "description": "Estimer la taille d'un fichier audio.",
+              "difficulty": 3,
+              "keywords": [
+                "fichier audio",
+                "taille",
+                "octets"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-SON-03-04",
+              "description": "Calculer un taux de compression et comparer les caractéristiques et la qualité de fichiers audio compressés.",
+              "difficulty": 3,
+              "keywords": [
+                "compression",
+                "perte d'information",
+                "mp3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mathématiques intégrées à l'enseignement scientifique",
+      "order": 5,
+      "chapters": [
+        {
+          "name": "Analyse de l'information chiffrée : statistiques à deux variables",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-ES-MATH-01-01",
+              "description": "Analyser le croisement de deux caractères qualitatifs à l'aide d'un tableau croisé d'effectifs et de représentations graphiques.",
+              "difficulty": 2,
+              "keywords": [
+                "tableau croisé",
+                "caractères qualitatifs",
+                "diagramme"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-MATH-01-02",
+              "description": "Utiliser un tableur pour représenter des données sous forme de tableau ou de diagramme.",
+              "difficulty": 2,
+              "keywords": [
+                "tableur",
+                "données",
+                "représentation graphique"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-MATH-01-03",
+              "description": "Représenter deux caractères quantitatifs par un nuage de points et calculer les coordonnées du point moyen.",
+              "difficulty": 2,
+              "keywords": [
+                "nuage de points",
+                "point moyen",
+                "statistique bivariée"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-MATH-01-04",
+              "description": "Déterminer et utiliser un ajustement affine pour interpoler ou extrapoler des valeurs inconnues.",
+              "difficulty": 3,
+              "keywords": [
+                "ajustement affine",
+                "interpolation",
+                "extrapolation"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Phénomènes aléatoires : probabilités conditionnelles et indépendance",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-ES-MATH-02-01",
+              "description": "Calculer des probabilités conditionnelles à l'aide d'un tableau croisé d'effectifs ou d'un arbre pondéré.",
+              "difficulty": 3,
+              "keywords": [
+                "probabilité conditionnelle",
+                "arbre pondéré",
+                "tableau croisé"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-MATH-02-02",
+              "description": "Distinguer P(A ∩ B), P_A(B) et P_B(A) dans une situation concrète (tests médicaux, faux positifs).",
+              "difficulty": 3,
+              "keywords": [
+                "intersection",
+                "faux positifs",
+                "probabilités"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-MATH-02-03",
+              "description": "Utiliser ou justifier l'indépendance de deux événements.",
+              "difficulty": 3,
+              "keywords": [
+                "indépendance",
+                "événements",
+                "probabilités"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-MATH-02-04",
+              "description": "Représenter par un arbre la répétition de n épreuves de Bernoulli identiques et indépendantes (n ≤ 4) pour calculer des probabilités.",
+              "difficulty": 4,
+              "keywords": [
+                "bernoulli",
+                "arbre",
+                "répétition"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Variation linéaire et modélisation quadratique",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-ES-MATH-03-01",
+              "description": "Reconnaître un phénomène discret ou continu de croissance linéaire et le modéliser par une suite arithmétique ou une fonction affine.",
+              "difficulty": 2,
+              "keywords": [
+                "croissance linéaire",
+                "suite arithmétique",
+                "fonction affine"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-MATH-03-02",
+              "description": "Calculer un terme de rang donné d'une suite arithmétique définie par une relation fonctionnelle ou de récurrence.",
+              "difficulty": 2,
+              "keywords": [
+                "suite arithmétique",
+                "récurrence",
+                "terme"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-MATH-03-03",
+              "description": "Réaliser et exploiter la représentation graphique d'une suite arithmétique ou d'une fonction affine et résoudre un problème de seuil.",
+              "difficulty": 3,
+              "keywords": [
+                "représentation graphique",
+                "seuil",
+                "coefficient directeur"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-MATH-03-04",
+              "description": "Associer une parabole à une expression de degré 2 et déterminer ses éléments caractéristiques (axe de symétrie, sommet, variations).",
+              "difficulty": 3,
+              "keywords": [
+                "parabole",
+                "second degré",
+                "sommet"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-MATH-03-05",
+              "description": "Utiliser la forme factorisée d'un polynôme de degré 2 pour trouver ses racines et étudier son signe.",
+              "difficulty": 3,
+              "keywords": [
+                "forme factorisée",
+                "racines",
+                "signe"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Variation exponentielle",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-1RE-ES-MATH-04-01",
+              "description": "Reconnaître un phénomène discret ou continu de croissance ou décroissance exponentielle et le modéliser.",
+              "difficulty": 3,
+              "keywords": [
+                "croissance exponentielle",
+                "modélisation",
+                "taux constant"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-MATH-04-02",
+              "description": "Calculer un terme de rang donné d'une suite géométrique définie par une relation fonctionnelle ou de récurrence.",
+              "difficulty": 2,
+              "keywords": [
+                "suite géométrique",
+                "raison",
+                "terme"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-MATH-04-03",
+              "description": "Calculer un taux d'évolution moyen correspondant à n évolutions successives.",
+              "difficulty": 3,
+              "keywords": [
+                "taux d'évolution moyen",
+                "pourcentage",
+                "évolutions successives"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-MATH-04-04",
+              "description": "Réaliser et exploiter la représentation graphique d'une suite géométrique ou d'une fonction exponentielle x ↦ a^x.",
+              "difficulty": 3,
+              "keywords": [
+                "fonction exponentielle",
+                "représentation graphique",
+                "variations"
+              ]
+            },
+            {
+              "id": "LYC-1RE-ES-MATH-04-05",
+              "description": "Estimer des ordres de grandeur et résoudre un problème de seuil pour une quantité en croissance ou décroissance exponentielle.",
+              "difficulty": 4,
+              "keywords": [
+                "seuil",
+                "ordre de grandeur",
+                "décroissance"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

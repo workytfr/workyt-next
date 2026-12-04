@@ -1,0 +1,364 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "terminale",
+  "track": "generale",
+  "subject": "humanites-litterature-philosophie",
+  "sourceReference": "Programme d'enseignement de spécialité d'humanités, littérature et philosophie de la classe terminale de la voie générale — arrêté du 19-7-2019 (NOR MENE1921255A), BO spécial n° 8 du 25 juillet 2019, annexe ; en vigueur depuis la rentrée 2020, applicable en 2026-2027.",
+  "themes": [
+    {
+      "name": "Semestre 1 – La recherche de soi (du romantisme au XXe siècle)",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Éducation, transmission et émancipation",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HLP-SOI-01-01",
+              "description": "Expliquer la double rupture opérée par les Lumières avec les modèles d'éducation humanistes (primat des choses sur les mots, éducation centrée sur l'utile, attention aux manières de penser des enfants).",
+              "difficulty": 3,
+              "keywords": [
+                "lumières",
+                "éducation",
+                "rousseau"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HLP-SOI-01-02",
+              "description": "Présenter l'idée d'un système d'éducation publique, clé de la démocratie et des libertés dans la lignée de Condorcet.",
+              "difficulty": 3,
+              "keywords": [
+                "condorcet",
+                "instruction publique",
+                "démocratie"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HLP-SOI-01-03",
+              "description": "Analyser dans des récits du XIXe siècle, romancés ou autobiographiques, ce qu'un individu est devenu à partir de ce qu'il a reçu et de ce avec quoi il a rompu.",
+              "difficulty": 3,
+              "keywords": [
+                "souvenirs d'école",
+                "autobiographie",
+                "roman de formation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HLP-SOI-01-04",
+              "description": "Réfléchir, à partir de textes, aux âges de la vie, aux parts respectives de la famille, de l'école et de la société dans l'éducation, et à l'aspiration à la liberté face aux institutions et aux traditions.",
+              "difficulty": 4,
+              "keywords": [
+                "émancipation",
+                "liberté",
+                "transmission"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Les expressions de la sensibilité",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HLP-SOI-02-01",
+              "description": "Expliquer l'affirmation des droits de la sensibilité au XVIIIe siècle (Diderot, Rousseau, Goethe) et l'attention des romantismes aux mouvements de l'âme.",
+              "difficulty": 3,
+              "keywords": [
+                "sensibilité",
+                "romantisme",
+                "sentiments"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HLP-SOI-02-02",
+              "description": "Analyser la restitution littéraire et artistique des perceptions subjectives, des passions et des pensées, y compris dans les courants réaliste et naturaliste.",
+              "difficulty": 3,
+              "keywords": [
+                "subjectivité",
+                "réalisme",
+                "naturalisme"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HLP-SOI-02-03",
+              "description": "Présenter l'exploration philosophique et psychologique de la conscience, de l'expérience du corps, des relations entre sensibilité et intelligence et de l'émotion esthétique.",
+              "difficulty": 4,
+              "keywords": [
+                "conscience",
+                "émotion esthétique",
+                "psychologie"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HLP-SOI-02-04",
+              "description": "Réfléchir à la manière d'exprimer l'expérience intime d'un sujet et aux rapports entre expérience privée et langage commun.",
+              "difficulty": 4,
+              "keywords": [
+                "langage",
+                "vie intérieure",
+                "expression"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Les métamorphoses du moi",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HLP-SOI-03-01",
+              "description": "Interroger la notion de « moi » : réalité, unité et identité, connaissance de soi.",
+              "difficulty": 4,
+              "keywords": [
+                "moi",
+                "identité",
+                "connaissance de soi"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HLP-SOI-03-02",
+              "description": "Identifier les figures de la subjectivité dans la culture du « long XIXe siècle » (1789-1914).",
+              "difficulty": 3,
+              "keywords": [
+                "subjectivité",
+                "xixe siècle",
+                "individu"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HLP-SOI-03-03",
+              "description": "Analyser la part de la société et du regard des autres dans la définition du moi.",
+              "difficulty": 3,
+              "keywords": [
+                "regard d'autrui",
+                "société",
+                "individu moderne"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HLP-SOI-03-04",
+              "description": "Expliquer comment écrivains, artistes et penseurs mettent en scène les déchirements de l'individualité moderne, et l'influence de la psychanalyse sur la culture du XXe siècle.",
+              "difficulty": 4,
+              "keywords": [
+                "psychanalyse",
+                "inconscient",
+                "modernité"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Semestre 2 – L'Humanité en question (période contemporaine, XXe-XXIe siècles)",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Création, continuités et ruptures",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HLP-HUM-01-01",
+              "description": "Présenter les ruptures et transgressions des avant-gardes du XXe siècle (expressionnisme, futurisme, Dada, surréalisme) et leurs manifestes.",
+              "difficulty": 2,
+              "keywords": [
+                "avant-gardes",
+                "surréalisme",
+                "manifestes"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HLP-HUM-01-02",
+              "description": "Expliquer l'idée d'une crise de la rationalité liée aux bouleversements des savoirs et aux courants philosophiques de rupture.",
+              "difficulty": 4,
+              "keywords": [
+                "crise de la rationalité",
+                "phénoménologie",
+                "sciences"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HLP-HUM-01-03",
+              "description": "Analyser l'héritage du modernisme dans les arts (éclatement des formes, métissage, expérimentations) et les critiques qui lui sont adressées.",
+              "difficulty": 3,
+              "keywords": [
+                "modernisme",
+                "expérimentation",
+                "formes"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HLP-HUM-01-04",
+              "description": "Discuter l'existence de ruptures radicales en art, en littérature ou dans la pensée face à la persistance de l'ancien.",
+              "difficulty": 4,
+              "keywords": [
+                "rupture",
+                "tradition",
+                "patrimoine"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Histoire et violence",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HLP-HUM-02-01",
+              "description": "Analyser comment les destructions et massacres du XXe siècle ont changé notre vision de l'Humanité et de l'histoire.",
+              "difficulty": 3,
+              "keywords": [
+                "xxe siècle",
+                "guerres mondiales",
+                "humanisme"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HLP-HUM-02-02",
+              "description": "Discuter si la violence est irréductible ou si l'histoire tend vers des relations pacifiées par le droit et les institutions.",
+              "difficulty": 4,
+              "keywords": [
+                "violence",
+                "droit",
+                "philosophie de l'histoire"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HLP-HUM-02-03",
+              "description": "Distinguer les formes de violence : types de guerre, régimes politiques oppressifs ou totalitaires, violences sociales.",
+              "difficulty": 3,
+              "keywords": [
+                "formes de violence",
+                "totalitarisme",
+                "guerre"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HLP-HUM-02-04",
+              "description": "Analyser les pouvoirs de la littérature face à la violence : témoignage, engagement et dénonciation, expression de l'inhumain.",
+              "difficulty": 3,
+              "keywords": [
+                "témoignage",
+                "littérature engagée",
+                "inhumain"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L'humain et ses limites",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HLP-HUM-03-01",
+              "description": "Analyser la question « Jusqu'où peut-on aller ? » face à l'extension des capacités humaines par la technique (numérique, génétique, intelligence artificielle).",
+              "difficulty": 3,
+              "keywords": [
+                "technique",
+                "progrès",
+                "intelligence artificielle"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HLP-HUM-03-02",
+              "description": "Expliquer l'envers des progrès techniques : nouvelles dépendances, changement d'échelle des destructions, question écologique.",
+              "difficulty": 3,
+              "keywords": [
+                "dépendances",
+                "écologie",
+                "destruction"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HLP-HUM-03-03",
+              "description": "Réfléchir à la définition de l'humain et de la vie humaine désirable face aux biotechnologies (homme « réparé », « augmenté »).",
+              "difficulty": 4,
+              "keywords": [
+                "transhumanisme",
+                "biotechnologies",
+                "finitude"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HLP-HUM-03-04",
+              "description": "Analyser les imaginaires contemporains (dystopies, mondes post-humains) et la question de la sociabilité dans l'univers numérique.",
+              "difficulty": 3,
+              "keywords": [
+                "dystopie",
+                "post-humain",
+                "réseaux numériques"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Compétences de lecture, d'interprétation et d'argumentation",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Lire, interpréter et argumenter",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-HLP-COMP-01-01",
+              "description": "Lire et interpréter des œuvres et des textes littéraires et philosophiques, intégraux ou en extraits, français ou traduits.",
+              "difficulty": 3,
+              "keywords": [
+                "interprétation",
+                "lecture",
+                "œuvres"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HLP-COMP-01-02",
+              "description": "Analyser un problème ou un objet complexe en croisant approches littéraire et philosophique.",
+              "difficulty": 4,
+              "keywords": [
+                "approche croisée",
+                "problématisation",
+                "analyse"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HLP-COMP-01-03",
+              "description": "Comparer des problématiques contemporaines avec des problématiques plus anciennes à partir d'œuvres significatives.",
+              "difficulty": 4,
+              "keywords": [
+                "comparaison",
+                "conscience historique",
+                "culture humaniste"
+              ]
+            },
+            {
+              "id": "LYC-TLE-HLP-COMP-01-04",
+              "description": "Argumenter à l'oral et à l'écrit en précisant sa pensée et en explicitant son raisonnement pour convaincre.",
+              "difficulty": 3,
+              "keywords": [
+                "argumentation",
+                "oral",
+                "raisonnement"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

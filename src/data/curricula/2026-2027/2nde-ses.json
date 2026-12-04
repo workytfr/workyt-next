@@ -1,0 +1,413 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "2nde",
+  "subject": "ses",
+  "sourceReference": "Programme de sciences économiques et sociales de seconde générale et technologique, arrêté du 17 janvier 2019, BO spécial n°1 du 22 janvier 2019 (NOR MENE1901638A), en vigueur depuis la rentrée 2019.",
+  "themes": [
+    {
+      "name": "Comment les économistes, les sociologues et les politistes raisonnent-ils et travaillent-ils ?",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Les démarches des sciences sociales",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-SES-DEM-01-01",
+              "description": "Identifier la question de base de l'économie (allocation efficace des ressources rares), celles de la sociologie et celle de la science politique.",
+              "difficulty": 2,
+              "keywords": [
+                "économie",
+                "sociologie",
+                "science politique"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SES-DEM-01-02",
+              "description": "Comprendre que ces disciplines réalisent des enquêtes et utilisent des données et des modèles.",
+              "difficulty": 2,
+              "keywords": [
+                "enquêtes",
+                "données",
+                "modèles"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SES-DEM-01-03",
+              "description": "Distinguer causalité et corrélation et mettre en évidence un lien de causalité à partir d'exemples.",
+              "difficulty": 3,
+              "keywords": [
+                "causalité",
+                "corrélation",
+                "raisonnement"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Science économique",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Comment crée-t-on des richesses et comment les mesure-t-on ?",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-SES-ECO-01-01",
+              "description": "Illustrer la diversité des producteurs (entreprises, administrations, économie sociale et solidaire) et distinguer production marchande et non marchande.",
+              "difficulty": 1,
+              "keywords": [
+                "producteurs",
+                "production marchande",
+                "économie sociale et solidaire"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SES-ECO-01-02",
+              "description": "Savoir que la production résulte de la combinaison de travail, de capital, de technologie et de ressources naturelles.",
+              "difficulty": 1,
+              "keywords": [
+                "facteurs de production",
+                "travail",
+                "capital"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SES-ECO-01-03",
+              "description": "Connaître les principaux indicateurs de création de richesses de l'entreprise (chiffre d'affaires, valeur ajoutée, bénéfice).",
+              "difficulty": 2,
+              "keywords": [
+                "chiffre d'affaires",
+                "valeur ajoutée",
+                "bénéfice"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SES-ECO-01-04",
+              "description": "Savoir que le PIB correspond à la somme des valeurs ajoutées et que la croissance économique est sa variation.",
+              "difficulty": 2,
+              "keywords": [
+                "pib",
+                "croissance",
+                "valeur ajoutée"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SES-ECO-01-05",
+              "description": "Identifier les limites du PIB (inégalités de revenus) et les principales limites écologiques de la croissance.",
+              "difficulty": 3,
+              "keywords": [
+                "limites du pib",
+                "inégalités",
+                "écologie"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Comment se forment les prix sur un marché ?",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-SES-ECO-02-01",
+              "description": "Illustrer la notion de marché par des exemples.",
+              "difficulty": 1,
+              "keywords": [
+                "marché",
+                "offre",
+                "demande"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SES-ECO-02-02",
+              "description": "Expliquer que, dans un modèle simple, la demande décroît avec le prix et l'offre croît avec le prix.",
+              "difficulty": 2,
+              "keywords": [
+                "demande",
+                "offre",
+                "prix"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SES-ECO-02-03",
+              "description": "Représenter les courbes d'offre et de demande pour identifier le prix et la quantité d'équilibre.",
+              "difficulty": 3,
+              "keywords": [
+                "équilibre",
+                "graphique",
+                "prix d'équilibre"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SES-ECO-02-04",
+              "description": "Expliquer, à l'aide d'un exemple, les effets d'une taxe ou d'une subvention sur l'équilibre du marché.",
+              "difficulty": 4,
+              "keywords": [
+                "taxe",
+                "subvention",
+                "équilibre"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sociologie et science politique",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Comment devenons-nous des acteurs sociaux ?",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-SES-SOC-01-01",
+              "description": "Savoir que la socialisation est un processus.",
+              "difficulty": 1,
+              "keywords": [
+                "socialisation",
+                "processus",
+                "normes"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SES-SOC-01-02",
+              "description": "Illustrer la pluralité des instances de socialisation et le rôle de la famille, de l'école, des médias et du groupe des pairs.",
+              "difficulty": 2,
+              "keywords": [
+                "instances de socialisation",
+                "famille",
+                "pairs"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SES-SOC-01-03",
+              "description": "Illustrer le caractère différencié de la socialisation selon le milieu social et le genre.",
+              "difficulty": 3,
+              "keywords": [
+                "milieu social",
+                "genre",
+                "socialisation différenciée"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Comment s'organise la vie politique ?",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-SES-SOC-02-01",
+              "description": "Connaître les principales spécificités du pouvoir politique.",
+              "difficulty": 2,
+              "keywords": [
+                "pouvoir politique",
+                "état",
+                "légitimité"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SES-SOC-02-02",
+              "description": "Connaître les principales institutions de la Ve République et le principe de séparation des pouvoirs (exécutif, législatif, judiciaire).",
+              "difficulty": 2,
+              "keywords": [
+                "institutions",
+                "ve république",
+                "séparation des pouvoirs"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SES-SOC-02-03",
+              "description": "Expliquer comment les modes de scrutin (proportionnel, majoritaire) déterminent la représentation et structurent la vie politique.",
+              "difficulty": 3,
+              "keywords": [
+                "modes de scrutin",
+                "proportionnel",
+                "majoritaire"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SES-SOC-02-04",
+              "description": "Identifier la contribution des différents acteurs de la vie politique (partis politiques, société civile organisée, médias).",
+              "difficulty": 2,
+              "keywords": [
+                "partis politiques",
+                "société civile",
+                "médias"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Regards croisés",
+      "order": 4,
+      "chapters": [
+        {
+          "name": "Quelles relations entre le diplôme, l'emploi et le salaire ?",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-SES-RC-01-01",
+              "description": "Expliquer que la poursuite d'études est un investissement en capital humain dont la rentabilité s'apprécie en salaire, en accès à l'emploi et en capabilités.",
+              "difficulty": 3,
+              "keywords": [
+                "capital humain",
+                "diplôme",
+                "capabilités"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SES-RC-01-02",
+              "description": "Savoir que le manque de qualification est une cause du chômage.",
+              "difficulty": 1,
+              "keywords": [
+                "qualification",
+                "chômage",
+                "emploi"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SES-RC-01-03",
+              "description": "Expliquer que le salaire dépend du niveau de formation mais peut varier à diplôme égal (expérience, type d'entreprise, genre).",
+              "difficulty": 2,
+              "keywords": [
+                "salaire",
+                "formation",
+                "inégalités"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SES-RC-01-04",
+              "description": "Comprendre que les chances d'accès aux formations diplômantes sont socialement différenciées.",
+              "difficulty": 3,
+              "keywords": [
+                "inégalités scolaires",
+                "origine sociale",
+                "formation"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Données quantitatives et représentations graphiques",
+      "order": 5,
+      "chapters": [
+        {
+          "name": "Calculer et interpréter des données chiffrées",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-SES-QUANT-01-01",
+              "description": "Calculer et interpréter une proportion et un pourcentage de répartition.",
+              "difficulty": 1,
+              "keywords": [
+                "proportion",
+                "pourcentage",
+                "répartition"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SES-QUANT-01-02",
+              "description": "Calculer et interpréter un taux de variation, un taux de variation cumulé et un coefficient multiplicateur.",
+              "difficulty": 2,
+              "keywords": [
+                "taux de variation",
+                "coefficient multiplicateur",
+                "évolution"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SES-QUANT-01-03",
+              "description": "Calculer et interpréter un indice simple.",
+              "difficulty": 2,
+              "keywords": [
+                "indice simple",
+                "base 100",
+                "évolution"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SES-QUANT-01-04",
+              "description": "Calculer et interpréter une moyenne arithmétique simple et pondérée.",
+              "difficulty": 2,
+              "keywords": [
+                "moyenne",
+                "moyenne pondérée",
+                "statistiques"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Lire et interpréter des données et des graphiques",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-SES-QUANT-02-01",
+              "description": "Lire et interpréter un indice synthétique et une médiane.",
+              "difficulty": 2,
+              "keywords": [
+                "indice synthétique",
+                "médiane",
+                "statistiques"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SES-QUANT-02-02",
+              "description": "Distinguer valeur nominale et valeur réelle.",
+              "difficulty": 3,
+              "keywords": [
+                "valeur nominale",
+                "valeur réelle",
+                "inflation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SES-QUANT-02-03",
+              "description": "Lire et interpréter un tableau à double entrée.",
+              "difficulty": 2,
+              "keywords": [
+                "tableau à double entrée",
+                "lecture",
+                "données"
+              ]
+            },
+            {
+              "id": "LYC-2ND-SES-QUANT-02-04",
+              "description": "Lire et interpréter des diagrammes de répartition et des séries chronologiques.",
+              "difficulty": 1,
+              "keywords": [
+                "graphiques",
+                "séries chronologiques",
+                "diagrammes"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

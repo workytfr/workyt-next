@@ -1,0 +1,663 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "2nde",
+  "subject": "physique-chimie",
+  "sourceReference": "Programme de physique-chimie de seconde générale et technologique, arrêté du 17 janvier 2019, BO spécial n°1 du 22 janvier 2019 (NOR MENE1901634A), en vigueur depuis la rentrée 2019.",
+  "themes": [
+    {
+      "name": "Constitution et transformations de la matière",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Corps purs et mélanges",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-PC-MAT-01-01",
+              "description": "Identifier une espèce chimique par ses températures de changement d'état, sa masse volumique ou par des tests chimiques.",
+              "difficulty": 2,
+              "keywords": [
+                "espèce chimique",
+                "masse volumique",
+                "identification"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-MAT-01-02",
+              "description": "Citer les tests chimiques de présence d'eau, de dihydrogène, de dioxygène et de dioxyde de carbone.",
+              "difficulty": 1,
+              "keywords": [
+                "tests chimiques",
+                "dioxygène",
+                "dioxyde de carbone"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-MAT-01-03",
+              "description": "Distinguer un mélange d'un corps pur à partir de données expérimentales.",
+              "difficulty": 2,
+              "keywords": [
+                "corps pur",
+                "mélange",
+                "expérience"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-MAT-01-04",
+              "description": "Citer la composition approchée de l'air et établir la composition d'un échantillon à partir de données expérimentales.",
+              "difficulty": 2,
+              "keywords": [
+                "composition",
+                "air",
+                "pourcentage"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-MAT-01-05",
+              "description": "Citer la masse volumique de l'eau liquide et la comparer à celles d'autres corps purs et mélanges.",
+              "difficulty": 1,
+              "keywords": [
+                "masse volumique",
+                "eau",
+                "comparaison"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Les solutions aqueuses",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-PC-MAT-02-01",
+              "description": "Identifier le soluté et le solvant d'une solution à partir de sa composition ou de son mode de préparation.",
+              "difficulty": 1,
+              "keywords": [
+                "soluté",
+                "solvant",
+                "solution"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-MAT-02-02",
+              "description": "Distinguer la masse volumique d'un échantillon et la concentration en masse d'un soluté.",
+              "difficulty": 2,
+              "keywords": [
+                "concentration en masse",
+                "masse volumique",
+                "solution"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-MAT-02-03",
+              "description": "Déterminer la concentration en masse d'un soluté à partir du mode opératoire d'une dissolution ou d'une dilution.",
+              "difficulty": 3,
+              "keywords": [
+                "dissolution",
+                "dilution",
+                "concentration"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-MAT-02-04",
+              "description": "Déterminer une concentration en masse à l'aide d'une gamme d'étalonnage.",
+              "difficulty": 3,
+              "keywords": [
+                "dosage",
+                "étalonnage",
+                "concentration"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L'atome : noyau et cortège électronique",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-PC-MAT-03-01",
+              "description": "Qualifier une entité chimique (molécule, atome, anion, cation) à partir de sa formule chimique.",
+              "difficulty": 1,
+              "keywords": [
+                "entités chimiques",
+                "ion",
+                "molécule"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-MAT-03-02",
+              "description": "Citer l'ordre de grandeur de la taille d'un atome et comparer la taille et la masse d'un atome et de son noyau.",
+              "difficulty": 2,
+              "keywords": [
+                "atome",
+                "noyau",
+                "ordre de grandeur"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-MAT-03-03",
+              "description": "Établir l'écriture conventionnelle d'un noyau à partir de sa composition et inversement.",
+              "difficulty": 2,
+              "keywords": [
+                "numéro atomique",
+                "nombre de masse",
+                "noyau"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-MAT-03-04",
+              "description": "Déterminer la configuration électronique, les électrons de valence d'un atome (Z ≤ 18) et la position de l'élément dans le tableau périodique.",
+              "difficulty": 3,
+              "keywords": [
+                "configuration électronique",
+                "électrons de valence",
+                "tableau périodique"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Vers des entités plus stables et quantité de matière",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-PC-MAT-04-01",
+              "description": "Établir le lien entre stabilité chimique et configuration électronique de valence d'un gaz noble.",
+              "difficulty": 3,
+              "keywords": [
+                "gaz nobles",
+                "stabilité",
+                "valence"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-MAT-04-02",
+              "description": "Déterminer la charge des ions monoatomiques courants à partir du tableau périodique et écrire leur formule.",
+              "difficulty": 2,
+              "keywords": [
+                "ions monoatomiques",
+                "charge",
+                "formule"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-MAT-04-03",
+              "description": "Décrire et exploiter le schéma de Lewis d'une molécule.",
+              "difficulty": 3,
+              "keywords": [
+                "schéma de lewis",
+                "doublets",
+                "liaison"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-MAT-04-04",
+              "description": "Déterminer la masse d'une entité à partir de sa formule brute.",
+              "difficulty": 2,
+              "keywords": [
+                "masse",
+                "entité",
+                "formule brute"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-MAT-04-05",
+              "description": "Déterminer le nombre d'entités et la quantité de matière (en mol) d'une espèce dans un échantillon de masse donnée.",
+              "difficulty": 3,
+              "keywords": [
+                "mole",
+                "quantité de matière",
+                "entités"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Transformations physiques",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-PC-MAT-05-01",
+              "description": "Citer des exemples de changements d'état et établir l'écriture symbolique d'un changement d'état.",
+              "difficulty": 1,
+              "keywords": [
+                "changement d'état",
+                "écriture symbolique",
+                "transformation physique"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-MAT-05-02",
+              "description": "Distinguer fusion et dissolution.",
+              "difficulty": 1,
+              "keywords": [
+                "fusion",
+                "dissolution",
+                "distinction"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-MAT-05-03",
+              "description": "Identifier le sens du transfert thermique lors d'un changement d'état et le relier aux termes endothermique et exothermique.",
+              "difficulty": 2,
+              "keywords": [
+                "transfert thermique",
+                "endothermique",
+                "exothermique"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-MAT-05-04",
+              "description": "Exploiter la relation entre l'énergie transférée lors d'un changement d'état et l'énergie massique de changement d'état.",
+              "difficulty": 3,
+              "keywords": [
+                "énergie massique",
+                "changement d'état",
+                "énergie"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Transformations chimiques",
+          "order": 6,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-PC-MAT-06-01",
+              "description": "Modéliser une transformation par une réaction chimique, établir et ajuster son équation.",
+              "difficulty": 2,
+              "keywords": [
+                "réaction chimique",
+                "équation",
+                "ajuster"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-MAT-06-02",
+              "description": "Identifier le réactif limitant à partir des quantités de matière et de l'équation de réaction, et reconnaître une espèce spectatrice.",
+              "difficulty": 3,
+              "keywords": [
+                "réactif limitant",
+                "stœchiométrie",
+                "espèce spectatrice"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-MAT-06-03",
+              "description": "Déterminer le caractère endothermique ou exothermique d'une transformation chimique par le suivi d'une température.",
+              "difficulty": 2,
+              "keywords": [
+                "endothermique",
+                "exothermique",
+                "température"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-MAT-06-04",
+              "description": "Mettre en œuvre un montage à reflux et une chromatographie sur couche mince pour synthétiser et identifier une espèce chimique présente dans la nature.",
+              "difficulty": 3,
+              "keywords": [
+                "synthèse",
+                "chauffage à reflux",
+                "chromatographie"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Transformations nucléaires",
+          "order": 7,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-PC-MAT-07-01",
+              "description": "Identifier des isotopes.",
+              "difficulty": 1,
+              "keywords": [
+                "isotopes",
+                "noyau",
+                "nucléaire"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-MAT-07-02",
+              "description": "Relier l'énergie convertie dans le Soleil et dans une centrale nucléaire à des réactions nucléaires.",
+              "difficulty": 2,
+              "keywords": [
+                "soleil",
+                "centrale nucléaire",
+                "énergie"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-MAT-07-03",
+              "description": "Identifier la nature physique, chimique ou nucléaire d'une transformation à partir de sa description ou de son écriture symbolique.",
+              "difficulty": 3,
+              "keywords": [
+                "transformation nucléaire",
+                "transformation chimique",
+                "transformation physique"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mouvement et interactions",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Décrire un mouvement",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-PC-MVT-01-01",
+              "description": "Choisir un référentiel et expliquer l'influence de ce choix sur la description du mouvement d'un système.",
+              "difficulty": 2,
+              "keywords": [
+                "référentiel",
+                "relativité",
+                "mouvement"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-MVT-01-02",
+              "description": "Décrire le mouvement d'un système par celui d'un point et caractériser différentes trajectoires.",
+              "difficulty": 2,
+              "keywords": [
+                "trajectoire",
+                "point",
+                "système"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-MVT-01-03",
+              "description": "Définir le vecteur vitesse moyenne et approcher le vecteur vitesse d'un point à partir du vecteur déplacement.",
+              "difficulty": 3,
+              "keywords": [
+                "vecteur vitesse",
+                "vecteur déplacement",
+                "vitesse moyenne"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-MVT-01-04",
+              "description": "Caractériser un mouvement rectiligne uniforme ou non uniforme.",
+              "difficulty": 2,
+              "keywords": [
+                "mouvement rectiligne",
+                "uniforme",
+                "chronophotographie"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-MVT-01-05",
+              "description": "Représenter les positions successives et les vecteurs vitesse d'un point à l'aide d'un langage de programmation.",
+              "difficulty": 4,
+              "keywords": [
+                "programmation",
+                "python",
+                "vecteurs"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Forces et principe d'inertie",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-PC-MVT-02-01",
+              "description": "Modéliser l'action d'un système extérieur par une force représentée par un vecteur (norme, direction, sens).",
+              "difficulty": 2,
+              "keywords": [
+                "force",
+                "vecteur",
+                "modélisation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-MVT-02-02",
+              "description": "Exploiter le principe des actions réciproques et distinguer actions à distance et actions de contact.",
+              "difficulty": 2,
+              "keywords": [
+                "actions réciproques",
+                "troisième loi de newton",
+                "contact"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-MVT-02-03",
+              "description": "Utiliser l'expression vectorielle de la force d'interaction gravitationnelle et du poids.",
+              "difficulty": 3,
+              "keywords": [
+                "gravitation",
+                "poids",
+                "interaction"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-MVT-02-04",
+              "description": "Exploiter le principe d'inertie ou sa contraposée pour en déduire la nature du mouvement ou des informations sur les forces.",
+              "difficulty": 4,
+              "keywords": [
+                "principe d'inertie",
+                "forces",
+                "mouvement"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-MVT-02-05",
+              "description": "Relier la variation du vecteur vitesse d'un système à l'existence de forces extérieures dont la somme est non nulle.",
+              "difficulty": 4,
+              "keywords": [
+                "variation de vitesse",
+                "somme des forces",
+                "dynamique"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ondes et signaux",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Émission et perception d'un son",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-PC-OND-01-01",
+              "description": "Décrire l'émission d'un signal sonore par la mise en vibration d'un objet et expliquer le rôle du milieu matériel dans sa propagation.",
+              "difficulty": 1,
+              "keywords": [
+                "son",
+                "vibration",
+                "propagation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-OND-01-02",
+              "description": "Citer une valeur approchée de la vitesse du son dans l'air et mesurer la vitesse d'un signal sonore.",
+              "difficulty": 2,
+              "keywords": [
+                "vitesse du son",
+                "mesure",
+                "air"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-OND-01-03",
+              "description": "Définir et déterminer la période et la fréquence d'un signal sonore périodique à partir de sa représentation temporelle.",
+              "difficulty": 3,
+              "keywords": [
+                "période",
+                "fréquence",
+                "signal périodique"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-OND-01-04",
+              "description": "Relier la fréquence à la hauteur et la forme du signal au timbre, et citer les domaines des sons audibles, infrasons et ultrasons.",
+              "difficulty": 2,
+              "keywords": [
+                "hauteur",
+                "timbre",
+                "ultrasons"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-OND-01-05",
+              "description": "Exploiter une échelle de niveau d'intensité sonore et citer les dangers de l'exposition sonore.",
+              "difficulty": 2,
+              "keywords": [
+                "intensité sonore",
+                "décibel",
+                "danger"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Vision et image",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-PC-OND-02-01",
+              "description": "Citer la vitesse de la lumière dans le vide ou dans l'air et caractériser un rayonnement monochromatique par sa longueur d'onde.",
+              "difficulty": 2,
+              "keywords": [
+                "vitesse de la lumière",
+                "longueur d'onde",
+                "monochromatique"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-OND-02-02",
+              "description": "Caractériser le spectre d'un corps chaud et exploiter un spectre de raies.",
+              "difficulty": 3,
+              "keywords": [
+                "spectre",
+                "raies",
+                "corps chaud"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-OND-02-03",
+              "description": "Exploiter les lois de Snell-Descartes pour la réflexion et la réfraction et expliquer la dispersion de la lumière par un prisme.",
+              "difficulty": 3,
+              "keywords": [
+                "snell-descartes",
+                "réfraction",
+                "dispersion"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-OND-02-04",
+              "description": "Déterminer graphiquement l'image d'un objet par une lentille mince convergente et calculer le grandissement.",
+              "difficulty": 3,
+              "keywords": [
+                "lentille convergente",
+                "image",
+                "grandissement"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-OND-02-05",
+              "description": "Modéliser l'œil à l'aide du modèle de l'œil réduit.",
+              "difficulty": 2,
+              "keywords": [
+                "œil",
+                "modèle",
+                "vision"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Signaux et capteurs",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-PC-OND-03-01",
+              "description": "Exploiter la loi des mailles et la loi des nœuds dans un circuit comportant au plus deux mailles.",
+              "difficulty": 3,
+              "keywords": [
+                "loi des mailles",
+                "loi des nœuds",
+                "circuit"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-OND-03-02",
+              "description": "Représenter et exploiter la caractéristique tension-courant d'un dipôle.",
+              "difficulty": 3,
+              "keywords": [
+                "caractéristique",
+                "dipôle",
+                "tension"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-OND-03-03",
+              "description": "Utiliser la loi d'Ohm.",
+              "difficulty": 2,
+              "keywords": [
+                "loi d'ohm",
+                "résistance",
+                "intensité"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-OND-03-04",
+              "description": "Mesurer une grandeur physique à l'aide d'un capteur électrique résistif et d'une courbe d'étalonnage.",
+              "difficulty": 3,
+              "keywords": [
+                "capteur",
+                "étalonnage",
+                "mesure"
+              ]
+            },
+            {
+              "id": "LYC-2ND-PC-OND-03-05",
+              "description": "Citer des exemples de capteurs présents dans les objets de la vie quotidienne.",
+              "difficulty": 1,
+              "keywords": [
+                "capteurs",
+                "vie quotidienne",
+                "exemples"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,998 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "terminale",
+  "track": "generale",
+  "subject": "physique-chimie",
+  "sourceReference": "Programme de l'enseignement de spécialité de physique-chimie de la classe terminale de la voie générale — arrêté du 19-7-2019 (JO du 23-7-2019), NOR MENE1921249A, BO spécial n° 8 du 25 juillet 2019 ; en vigueur depuis la rentrée 2020.",
+  "themes": [
+    {
+      "name": "Mesure et incertitudes",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Mesure et incertitudes",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-PC-MES-01-01",
+              "description": "Exploiter une série de mesures indépendantes d'une grandeur physique : histogramme, moyenne et écart-type, et évaluer qualitativement leur dispersion.",
+              "difficulty": 2,
+              "keywords": [
+                "série de mesures",
+                "écart-type",
+                "histogramme"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MES-01-02",
+              "description": "Évaluer une incertitude-type par une approche statistique (type A) ou par une autre approche (type B), en discutant l'influence de l'instrument et du protocole.",
+              "difficulty": 3,
+              "keywords": [
+                "incertitude-type",
+                "type a",
+                "type b"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MES-01-03",
+              "description": "Évaluer, à l'aide d'une formule fournie, l'incertitude-type d'une grandeur s'exprimant en fonction d'autres grandeurs (incertitudes-types composées).",
+              "difficulty": 4,
+              "keywords": [
+                "incertitude composée",
+                "propagation",
+                "formule"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MES-01-04",
+              "description": "Écrire le résultat d'une mesure avec un nombre adapté de chiffres significatifs.",
+              "difficulty": 2,
+              "keywords": [
+                "chiffres significatifs",
+                "résultat de mesure",
+                "écriture"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MES-01-05",
+              "description": "Comparer le résultat d'une mesure à une valeur de référence à l'aide du quotient |m_mes - m_ref| / u(m).",
+              "difficulty": 3,
+              "keywords": [
+                "valeur de référence",
+                "quotient",
+                "comparaison"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Constitution et transformations de la matière",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Réactions acide-base et force des acides et des bases",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-PC-MAT-01-01",
+              "description": "Identifier un transfert d'ion hydrogène, les couples acide-base mis en jeu et établir l'équation d'une réaction acide-base.",
+              "difficulty": 2,
+              "keywords": [
+                "acide-base",
+                "brönsted",
+                "couple"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-01-02",
+              "description": "Représenter le schéma de Lewis et la formule semi-développée d'un acide carboxylique, d'un ion carboxylate, d'une amine et d'un ion ammonium, et identifier une espèce amphotère.",
+              "difficulty": 3,
+              "keywords": [
+                "schéma de lewis",
+                "amphotère",
+                "acide carboxylique"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-01-03",
+              "description": "Associer les constantes KA et Ke aux équations de réaction correspondantes et estimer la constante d'acidité d'un couple à l'aide d'une mesure de pH.",
+              "difficulty": 3,
+              "keywords": [
+                "constante d'acidité",
+                "produit ionique",
+                "pka"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-01-04",
+              "description": "Associer le caractère fort d'un acide ou d'une base à sa transformation quasi-totale avec l'eau, prévoir la composition finale d'une solution d'acide fort ou faible et comparer la force d'acides ou de bases.",
+              "difficulty": 4,
+              "keywords": [
+                "acide fort",
+                "acide faible",
+                "taux d'avancement"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-01-05",
+              "description": "Représenter et exploiter un diagramme de prédominance ou de distribution d'un couple acide-base, et justifier le choix d'un indicateur coloré.",
+              "difficulty": 3,
+              "keywords": [
+                "diagramme de prédominance",
+                "indicateur coloré",
+                "pka"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-01-06",
+              "description": "Citer des solutions courantes d'acides et de bases et les propriétés d'une solution tampon.",
+              "difficulty": 1,
+              "keywords": [
+                "solution tampon",
+                "acide chlorhydrique",
+                "soude"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Déterminer la composition d'un système : méthodes physiques et titrages",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-PC-MAT-02-01",
+              "description": "Déterminer le pH d'une solution à partir de la concentration en ions oxonium H3O+ avec pH = -log([H3O+]/c°), et inversement.",
+              "difficulty": 2,
+              "keywords": [
+                "ph",
+                "ion oxonium",
+                "logarithme décimal"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-02-02",
+              "description": "Exploiter la loi de Beer-Lambert, la loi de Kohlrausch ou l'équation d'état du gaz parfait pour déterminer une concentration ou une quantité de matière, et citer leurs domaines de validité.",
+              "difficulty": 3,
+              "keywords": [
+                "beer-lambert",
+                "kohlrausch",
+                "concentration"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-02-03",
+              "description": "Exploiter un spectre d'absorption infrarouge ou UV-visible, à partir de données tabulées, pour identifier un groupe caractéristique ou une espèce chimique.",
+              "difficulty": 3,
+              "keywords": [
+                "spectroscopie",
+                "infrarouge",
+                "uv-visible"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-02-04",
+              "description": "Réaliser une solution de concentration donnée à partir d'une solution de titre massique et de densité fournis.",
+              "difficulty": 2,
+              "keywords": [
+                "titre massique",
+                "densité",
+                "dilution"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-02-05",
+              "description": "Établir la composition du système au cours d'un titrage et exploiter un titrage pour déterminer une quantité de matière, une concentration ou une masse.",
+              "difficulty": 3,
+              "keywords": [
+                "titrage",
+                "équivalence",
+                "quantité de matière"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-02-06",
+              "description": "Mettre en œuvre le suivi pH-métrique ou conductimétrique d'un titrage et justifier qualitativement l'évolution de la pente d'une courbe de titrage conductimétrique.",
+              "difficulty": 4,
+              "keywords": [
+                "titrage ph-métrique",
+                "conductimétrie",
+                "courbe de titrage"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Cinétique chimique",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-PC-MAT-03-01",
+              "description": "Justifier le choix d'un capteur de suivi temporel et distinguer transformations lentes et rapides.",
+              "difficulty": 2,
+              "keywords": [
+                "suivi temporel",
+                "capteur",
+                "transformation lente"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-03-02",
+              "description": "Identifier, à partir de données expérimentales, des facteurs cinétiques (température, concentration) et un catalyseur, et citer les propriétés d'un catalyseur.",
+              "difficulty": 2,
+              "keywords": [
+                "facteurs cinétiques",
+                "catalyseur",
+                "température"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-03-03",
+              "description": "Déterminer une vitesse volumique de disparition d'un réactif ou d'apparition d'un produit, ou un temps de demi-réaction.",
+              "difficulty": 3,
+              "keywords": [
+                "vitesse volumique",
+                "temps de demi-réaction",
+                "concentration"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-03-04",
+              "description": "Identifier, à partir de données expérimentales, si l'évolution d'une concentration suit une loi de vitesse d'ordre 1.",
+              "difficulty": 4,
+              "keywords": [
+                "loi de vitesse",
+                "ordre 1",
+                "modélisation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-03-05",
+              "description": "À partir d'un mécanisme réactionnel fourni, identifier un intermédiaire réactionnel et un catalyseur, établir l'équation de la réaction et représenter les flèches courbes d'un acte élémentaire.",
+              "difficulty": 4,
+              "keywords": [
+                "mécanisme réactionnel",
+                "flèche courbe",
+                "acte élémentaire"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-03-06",
+              "description": "Interpréter l'influence des concentrations et de la température sur la vitesse d'un acte élémentaire en termes de fréquence et d'efficacité des chocs.",
+              "difficulty": 3,
+              "keywords": [
+                "chocs efficaces",
+                "interprétation microscopique",
+                "vitesse"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Radioactivité et décroissance radioactive",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-PC-MAT-04-01",
+              "description": "Déterminer, à partir d'un diagramme (N,Z), les isotopes radioactifs d'un élément.",
+              "difficulty": 2,
+              "keywords": [
+                "diagramme (n,z)",
+                "isotope",
+                "stabilité"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-04-02",
+              "description": "Écrire l'équation d'une réaction nucléaire à l'aide des lois de conservation et identifier le type de radioactivité (α, β, γ).",
+              "difficulty": 2,
+              "keywords": [
+                "réaction nucléaire",
+                "lois de conservation",
+                "radioactivité"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-04-03",
+              "description": "Établir l'expression de l'évolution temporelle d'une population de noyaux radioactifs en résolvant une équation différentielle du premier ordre.",
+              "difficulty": 4,
+              "keywords": [
+                "loi de décroissance",
+                "constante radioactive",
+                "équation différentielle"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-04-04",
+              "description": "Exploiter la loi et une courbe de décroissance radioactive (temps de demi-vie, activité).",
+              "difficulty": 3,
+              "keywords": [
+                "demi-vie",
+                "activité",
+                "décroissance"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-04-05",
+              "description": "Expliquer le principe de la datation à l'aide de noyaux radioactifs et dater un événement.",
+              "difficulty": 3,
+              "keywords": [
+                "datation",
+                "radioactivité naturelle",
+                "demi-vie"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-04-06",
+              "description": "Citer des applications médicales de la radioactivité et des méthodes de protection contre les rayonnements ionisants.",
+              "difficulty": 1,
+              "keywords": [
+                "applications médicales",
+                "radioprotection",
+                "rayonnements ionisants"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Équilibre chimique et piles",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-PC-MAT-05-01",
+              "description": "Relier le caractère non total d'une transformation à la présence de tous les réactifs et produits à l'état final (équilibre dynamique) et déterminer un taux d'avancement final.",
+              "difficulty": 3,
+              "keywords": [
+                "équilibre chimique",
+                "taux d'avancement",
+                "transformation non totale"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-05-02",
+              "description": "Calculer un quotient de réaction Qr et déterminer le sens d'évolution spontanée d'un système en le comparant à la constante d'équilibre K(T).",
+              "difficulty": 3,
+              "keywords": [
+                "quotient de réaction",
+                "constante d'équilibre",
+                "sens d'évolution"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-05-03",
+              "description": "Déterminer le quotient de réaction à l'état final d'un système et montrer son indépendance vis-à-vis de la composition initiale à température donnée.",
+              "difficulty": 4,
+              "keywords": [
+                "quotient de réaction",
+                "état final",
+                "constante d'équilibre"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-05-04",
+              "description": "Justifier la séparation des réactifs dans deux demi-piles et l'utilisation d'un pont salin, et modéliser et schématiser le fonctionnement d'une pile.",
+              "difficulty": 3,
+              "keywords": [
+                "pile",
+                "pont salin",
+                "électrode"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-05-05",
+              "description": "Déterminer la capacité électrique d'une pile à partir de sa constitution initiale.",
+              "difficulty": 4,
+              "keywords": [
+                "capacité électrique",
+                "pile",
+                "quantité d'électricité"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-05-06",
+              "description": "Citer des oxydants et réducteurs usuels (eau de Javel, dioxygène, dichlore, acide ascorbique, dihydrogène, métaux) et justifier le caractère réducteur des métaux du bloc s.",
+              "difficulty": 2,
+              "keywords": [
+                "oxydant",
+                "réducteur",
+                "oxydo-réduction"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Électrolyse et stockage de l'énergie chimique",
+          "order": 6,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-PC-MAT-06-01",
+              "description": "Modéliser et schématiser les transferts d'électrons aux électrodes d'un électrolyseur par des réactions électrochimiques.",
+              "difficulty": 3,
+              "keywords": [
+                "électrolyse",
+                "électrode",
+                "transfert d'électrons"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-06-02",
+              "description": "Identifier les produits formés lors du passage forcé d'un courant dans un électrolyseur.",
+              "difficulty": 3,
+              "keywords": [
+                "électrolyseur",
+                "transformation forcée",
+                "produits"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-06-03",
+              "description": "Relier la durée de l'électrolyse, l'intensité du courant et les quantités de matière de produits formés.",
+              "difficulty": 4,
+              "keywords": [
+                "intensité",
+                "durée",
+                "quantité de matière"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-06-04",
+              "description": "Citer des dispositifs mettant en jeu des conversions et stockages d'énergie chimique (piles, accumulateurs, organismes chlorophylliens) et les enjeux sociétaux associés.",
+              "difficulty": 1,
+              "keywords": [
+                "stockage d'énergie",
+                "accumulateur",
+                "conversion"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Synthèse organique",
+          "order": 7,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-PC-MAT-07-01",
+              "description": "Exploiter des règles de nomenclature fournies pour nommer une espèce chimique (esters, amines, amides, halogénoalcanes) ou représenter l'entité associée.",
+              "difficulty": 2,
+              "keywords": [
+                "nomenclature",
+                "famille fonctionnelle",
+                "formule topologique"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-07-02",
+              "description": "Représenter des formules topologiques d'isomères de constitution à partir d'une formule brute ou semi-développée.",
+              "difficulty": 3,
+              "keywords": [
+                "isomérie",
+                "formule topologique",
+                "constitution"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-07-03",
+              "description": "Identifier le motif d'un polymère et citer des polymères naturels et synthétiques et leurs utilisations.",
+              "difficulty": 2,
+              "keywords": [
+                "polymère",
+                "motif",
+                "polymérisation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-07-04",
+              "description": "Identifier les opérations réalisées pour optimiser la vitesse de formation d'un produit et justifier l'augmentation du rendement (excès d'un réactif, élimination d'un produit).",
+              "difficulty": 3,
+              "keywords": [
+                "optimisation",
+                "rendement",
+                "vitesse"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-07-05",
+              "description": "Élaborer une séquence réactionnelle de synthèse à partir d'une banque de réactions, en identifiant les types de réactions (oxydo-réduction, acide-base, substitution, addition, élimination) et les étapes de protection/déprotection.",
+              "difficulty": 5,
+              "keywords": [
+                "synthèse multi-étapes",
+                "protection",
+                "types de réactions"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MAT-07-06",
+              "description": "Discuter l'impact environnemental d'une synthèse et proposer des améliorations (énergie, sous-produits, choix des réactifs et solvants).",
+              "difficulty": 3,
+              "keywords": [
+                "chimie verte",
+                "synthèse écoresponsable",
+                "impact environnemental"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mouvement et interactions",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Description d'un mouvement",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-PC-MVT-01-01",
+              "description": "Définir les vecteurs vitesse et accélération comme dérivées par rapport au temps des vecteurs position et vitesse.",
+              "difficulty": 2,
+              "keywords": [
+                "vecteur vitesse",
+                "vecteur accélération",
+                "dérivée"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MVT-01-02",
+              "description": "Établir les coordonnées cartésiennes des vecteurs vitesse et accélération à partir des coordonnées du vecteur position et/ou du vecteur vitesse.",
+              "difficulty": 3,
+              "keywords": [
+                "coordonnées",
+                "cinématique",
+                "équations horaires"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MVT-01-03",
+              "description": "Citer et exploiter les coordonnées des vecteurs vitesse et accélération dans le repère de Frenet pour un mouvement circulaire.",
+              "difficulty": 3,
+              "keywords": [
+                "repère de frenet",
+                "mouvement circulaire",
+                "accélération normale"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MVT-01-04",
+              "description": "Caractériser le vecteur accélération pour les mouvements rectiligne, rectiligne uniforme, rectiligne uniformément accéléré, circulaire et circulaire uniforme.",
+              "difficulty": 2,
+              "keywords": [
+                "mouvement rectiligne",
+                "mouvement circulaire",
+                "accélération"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MVT-01-05",
+              "description": "Exploiter une vidéo ou une chronophotographie pour déterminer les coordonnées du vecteur position en fonction du temps et en déduire les vecteurs vitesse et accélération.",
+              "difficulty": 3,
+              "keywords": [
+                "chronophotographie",
+                "pointage vidéo",
+                "vecteur position"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Deuxième loi de Newton et mouvement dans un champ uniforme",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-PC-MVT-02-01",
+              "description": "Justifier qualitativement la position du centre de masse d'un système et discuter du caractère galiléen d'un référentiel.",
+              "difficulty": 2,
+              "keywords": [
+                "centre de masse",
+                "référentiel galiléen",
+                "système"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MVT-02-02",
+              "description": "Utiliser la deuxième loi de Newton pour en déduire le vecteur accélération du centre de masse ou la somme des forces appliquées au système.",
+              "difficulty": 3,
+              "keywords": [
+                "deuxième loi de newton",
+                "forces",
+                "accélération"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MVT-02-03",
+              "description": "Établir et exploiter les équations horaires du mouvement dans un champ de pesanteur ou un champ électrique uniforme, montrer que le mouvement est plan et établir l'équation de la trajectoire.",
+              "difficulty": 4,
+              "keywords": [
+                "équations horaires",
+                "trajectoire",
+                "chute libre"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MVT-02-04",
+              "description": "Discuter de l'influence des grandeurs physiques sur le champ électrique créé par un condensateur plan et décrire le principe d'un accélérateur linéaire de particules chargées.",
+              "difficulty": 3,
+              "keywords": [
+                "champ électrique",
+                "condensateur plan",
+                "accélérateur"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MVT-02-05",
+              "description": "Exploiter la conservation de l'énergie mécanique ou le théorème de l'énergie cinétique dans le cas du mouvement dans un champ uniforme.",
+              "difficulty": 3,
+              "keywords": [
+                "énergie mécanique",
+                "énergie cinétique",
+                "conservation"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mouvement dans un champ de gravitation",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-PC-MVT-03-01",
+              "description": "Déterminer les caractéristiques des vecteurs vitesse et accélération du centre de masse d'un système en mouvement circulaire dans un champ de gravitation newtonien.",
+              "difficulty": 3,
+              "keywords": [
+                "gravitation",
+                "satellite",
+                "mouvement circulaire"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MVT-03-02",
+              "description": "Énoncer et exploiter les lois de Kepler pour le mouvement des satellites et des planètes.",
+              "difficulty": 2,
+              "keywords": [
+                "lois de kepler",
+                "orbite",
+                "planète"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MVT-03-03",
+              "description": "Établir et exploiter la troisième loi de Kepler dans le cas du mouvement circulaire, et déterminer une période de révolution.",
+              "difficulty": 4,
+              "keywords": [
+                "troisième loi de kepler",
+                "période de révolution",
+                "satellite géostationnaire"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mécanique des fluides",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-PC-MVT-04-01",
+              "description": "Expliquer qualitativement l'origine de la poussée d'Archimède et utiliser son expression vectorielle.",
+              "difficulty": 2,
+              "keywords": [
+                "poussée d'archimède",
+                "fluide",
+                "force"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MVT-04-02",
+              "description": "Exploiter la conservation du débit volumique pour déterminer la vitesse d'un fluide incompressible.",
+              "difficulty": 3,
+              "keywords": [
+                "débit volumique",
+                "fluide incompressible",
+                "vitesse"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-MVT-04-03",
+              "description": "Exploiter la relation de Bernoulli, fournie, pour étudier qualitativement puis quantitativement l'écoulement d'un fluide incompressible en régime permanent (effet Venturi).",
+              "difficulty": 4,
+              "keywords": [
+                "relation de bernoulli",
+                "effet venturi",
+                "écoulement"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "L'énergie : conversions et transferts",
+      "order": 4,
+      "chapters": [
+        {
+          "name": "Thermodynamique : gaz parfait et bilans d'énergie",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-PC-ENE-01-01",
+              "description": "Relier qualitativement les grandeurs macroscopiques mesurées aux propriétés microscopiques, exploiter l'équation d'état du gaz parfait et identifier quelques limites du modèle.",
+              "difficulty": 2,
+              "keywords": [
+                "gaz parfait",
+                "équation d'état",
+                "pression"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-ENE-01-02",
+              "description": "Citer les contributions microscopiques à l'énergie interne et distinguer, dans un bilan, la variation d'énergie du système des transferts (travail, transfert thermique) avec l'extérieur (premier principe).",
+              "difficulty": 3,
+              "keywords": [
+                "premier principe",
+                "énergie interne",
+                "transfert thermique"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-ENE-01-03",
+              "description": "Exploiter l'expression ΔU = C·ΔT de la variation d'énergie interne d'un système incompressible pour effectuer un bilan énergétique.",
+              "difficulty": 3,
+              "keywords": [
+                "capacité thermique",
+                "énergie interne",
+                "bilan"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-ENE-01-04",
+              "description": "Caractériser les trois modes de transfert thermique et exploiter la relation entre flux thermique, résistance thermique et écart de température.",
+              "difficulty": 3,
+              "keywords": [
+                "conduction",
+                "flux thermique",
+                "résistance thermique"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-ENE-01-05",
+              "description": "Effectuer un bilan d'énergie pour estimer la température terrestre moyenne (loi de Stefan-Boltzmann donnée) et discuter l'influence de l'albédo et de l'effet de serre.",
+              "difficulty": 4,
+              "keywords": [
+                "bilan radiatif",
+                "albédo",
+                "effet de serre"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-ENE-01-06",
+              "description": "Établir, avec la loi de Newton fournie, l'expression de la température d'un système incompressible au contact d'un thermostat en fonction du temps.",
+              "difficulty": 4,
+              "keywords": [
+                "loi de newton",
+                "équation différentielle",
+                "temps caractéristique"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ondes et signaux",
+      "order": 5,
+      "chapters": [
+        {
+          "name": "Phénomènes ondulatoires : son, diffraction, interférences, effet Doppler",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-PC-OND-01-01",
+              "description": "Exploiter l'expression du niveau d'intensité sonore d'un signal et illustrer l'atténuation géométrique et par absorption.",
+              "difficulty": 3,
+              "keywords": [
+                "niveau d'intensité sonore",
+                "décibel",
+                "atténuation"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-OND-01-02",
+              "description": "Caractériser le phénomène de diffraction et exploiter la relation donnant l'angle caractéristique de diffraction en fonction de la longueur d'onde et de la taille de l'ouverture.",
+              "difficulty": 3,
+              "keywords": [
+                "diffraction",
+                "angle caractéristique",
+                "longueur d'onde"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-OND-01-03",
+              "description": "Caractériser le phénomène d'interférences et établir les conditions d'interférences constructives et destructives de deux ondes issues de sources ponctuelles en phase.",
+              "difficulty": 3,
+              "keywords": [
+                "interférences",
+                "différence de marche",
+                "déphasage"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-OND-01-04",
+              "description": "Prévoir les lieux d'interférences constructives et destructives dans le cas des trous d'Young et établir puis exploiter l'expression de l'interfrange.",
+              "difficulty": 4,
+              "keywords": [
+                "trous d'young",
+                "interfrange",
+                "chemin optique"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-OND-01-05",
+              "description": "Décrire et interpréter qualitativement les manifestations de l'effet Doppler.",
+              "difficulty": 2,
+              "keywords": [
+                "effet doppler",
+                "fréquence",
+                "émetteur mobile"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-OND-01-06",
+              "description": "Établir et exploiter l'expression du décalage Doppler (observateur fixe, émetteur mobile, à une dimension) pour déterminer une vitesse.",
+              "difficulty": 4,
+              "keywords": [
+                "décalage doppler",
+                "vitesse",
+                "onde acoustique"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Lunette astronomique et photons",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-PC-OND-02-01",
+              "description": "Représenter le schéma d'une lunette afocale modélisée par deux lentilles minces convergentes, identifier l'objectif et l'oculaire et tracer le faisceau issu d'un objet à l'infini.",
+              "difficulty": 3,
+              "keywords": [
+                "lunette astronomique",
+                "lentille convergente",
+                "afocal"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-OND-02-02",
+              "description": "Établir l'expression du grossissement d'une lunette afocale et exploiter les caractéristiques d'une lunette commerciale.",
+              "difficulty": 3,
+              "keywords": [
+                "grossissement",
+                "lunette",
+                "distance focale"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-OND-02-03",
+              "description": "Décrire l'effet photoélectrique, ses caractéristiques et son importance historique, et l'interpréter à l'aide du modèle particulaire de la lumière.",
+              "difficulty": 2,
+              "keywords": [
+                "effet photoélectrique",
+                "photon",
+                "modèle particulaire"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-OND-02-04",
+              "description": "Établir, par un bilan d'énergie, la relation entre l'énergie cinétique des électrons, la fréquence et le travail d'extraction.",
+              "difficulty": 4,
+              "keywords": [
+                "travail d'extraction",
+                "énergie du photon",
+                "énergie cinétique"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-OND-02-05",
+              "description": "Expliquer qualitativement le fonctionnement d'une cellule photoélectrique, citer des applications de l'interaction photon-matière et déterminer le rendement d'une cellule photovoltaïque.",
+              "difficulty": 3,
+              "keywords": [
+                "cellule photovoltaïque",
+                "rendement",
+                "photon-matière"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Dynamique d'un système électrique : le circuit RC",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-TLE-PC-OND-03-01",
+              "description": "Relier l'intensité d'un courant électrique en régime variable au débit de charges.",
+              "difficulty": 2,
+              "keywords": [
+                "intensité",
+                "débit de charges",
+                "régime variable"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-OND-03-02",
+              "description": "Identifier des situations de comportement capacitif, citer des ordres de grandeur de capacités et utiliser la relation entre charge et tension q = C·u.",
+              "difficulty": 2,
+              "keywords": [
+                "condensateur",
+                "capacité",
+                "charge"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-OND-03-03",
+              "description": "Établir et résoudre l'équation différentielle vérifiée par la tension aux bornes d'un condensateur lors de sa charge par une source idéale de tension et lors de sa décharge.",
+              "difficulty": 4,
+              "keywords": [
+                "circuit rc",
+                "équation différentielle",
+                "charge du condensateur"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-OND-03-04",
+              "description": "Déterminer le temps caractéristique d'un dipôle RC et étudier la réponse d'un dispositif modélisé par un dipôle RC.",
+              "difficulty": 3,
+              "keywords": [
+                "temps caractéristique",
+                "dipôle rc",
+                "régime transitoire"
+              ]
+            },
+            {
+              "id": "LYC-TLE-PC-OND-03-05",
+              "description": "Expliquer le principe de fonctionnement de quelques capteurs capacitifs.",
+              "difficulty": 2,
+              "keywords": [
+                "capteur capacitif",
+                "condensateur",
+                "application"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

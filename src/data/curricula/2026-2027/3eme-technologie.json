@@ -1,0 +1,563 @@
+{
+  "version": "2026-2027",
+  "cycle": "cycle4",
+  "level": "3eme",
+  "subject": "technologie",
+  "sourceReference": "Programme de technologie du cycle 4, arrêté du 9 février 2024 (JO du 28 février 2024), NOR MENE2402802A, BO n°9 du 29 février 2024 ; applicable en 5e depuis la rentrée 2024, en 4e depuis la rentrée 2025 et en 3e à la rentrée 2026 (article 2). Compétences tirées des repères de progressivité de la classe de 3e et des connaissances associées.",
+  "themes": [
+    {
+      "name": "Les objets et les systèmes techniques : usages et interactions",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Innovations, sciences et société",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-3E-TECH-USA-01-01",
+              "description": "Identifier les innovations de rupture attachées à l'évolution d'un objet technique.",
+              "difficulty": 3,
+              "keywords": [
+                "innovation de rupture",
+                "évolution",
+                "objet technique"
+              ]
+            },
+            {
+              "id": "C4-3E-TECH-USA-01-02",
+              "description": "Mettre en relation une découverte scientifique avec ses développements technologiques et leurs effets sur la société.",
+              "difficulty": 3,
+              "keywords": [
+                "découverte scientifique",
+                "technologie",
+                "société"
+              ]
+            },
+            {
+              "id": "C4-3E-TECH-USA-01-03",
+              "description": "Exprimer dans un argumentaire court l'incidence d'un objet technique sur la société et celle des contraintes sociétales sur les objets.",
+              "difficulty": 3,
+              "keywords": [
+                "argumentaire",
+                "incidence",
+                "contraintes sociétales"
+              ]
+            },
+            {
+              "id": "C4-3E-TECH-USA-01-04",
+              "description": "Analyser les incidences sociétales d'une intelligence artificielle, notamment ses biais.",
+              "difficulty": 3,
+              "keywords": [
+                "intelligence artificielle",
+                "biais",
+                "société"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Usages et impacts du numérique",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-3E-TECH-USA-02-01",
+              "description": "Exprimer dans un argumentaire court le rôle du développement stratégique du numérique dans la société et les environnements professionnels.",
+              "difficulty": 3,
+              "keywords": [
+                "numérique",
+                "métiers",
+                "argumentaire"
+              ]
+            },
+            {
+              "id": "C4-3E-TECH-USA-02-02",
+              "description": "Expliquer les incidences liées au stockage, au flux des données et aux réseaux d'information.",
+              "difficulty": 3,
+              "keywords": [
+                "stockage",
+                "flux de données",
+                "incidences"
+              ]
+            },
+            {
+              "id": "C4-3E-TECH-USA-02-03",
+              "description": "Protéger ses données personnelles : identification, authentification et traces numériques.",
+              "difficulty": 2,
+              "keywords": [
+                "données personnelles",
+                "authentification",
+                "cybersécurité"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L'objet technique dans son environnement",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-3E-TECH-USA-03-01",
+              "description": "Décrire l'expérience de l'utilisateur d'un objet technique à l'aide de modes de représentation choisis (croquis, schéma, graphique, algorithme, modélisation).",
+              "difficulty": 3,
+              "keywords": [
+                "expérience utilisateur",
+                "représentation",
+                "modélisation"
+              ]
+            },
+            {
+              "id": "C4-3E-TECH-USA-03-02",
+              "description": "Identifier les interacteurs extérieurs et les exigences (normes, cahier des charges, labels) auxquels répond un objet technique.",
+              "difficulty": 2,
+              "keywords": [
+                "interacteurs",
+                "cahier des charges",
+                "normes"
+              ]
+            },
+            {
+              "id": "C4-3E-TECH-USA-03-03",
+              "description": "Expliquer l'ergonomie d'un objet technique au regard de son usage.",
+              "difficulty": 2,
+              "keywords": [
+                "ergonomie",
+                "usage",
+                "conception"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Choisir un objet technique : cycle de vie et performances",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-3E-TECH-USA-04-01",
+              "description": "Établir une liste d'objets techniques possibles pour répondre à un besoin.",
+              "difficulty": 2,
+              "keywords": [
+                "besoin",
+                "solutions",
+                "choix"
+              ]
+            },
+            {
+              "id": "C4-3E-TECH-USA-04-02",
+              "description": "Choisir un objet technique et argumenter ce choix au regard de son cycle de vie et des trois piliers du développement durable.",
+              "difficulty": 3,
+              "keywords": [
+                "cycle de vie",
+                "développement durable",
+                "argumenter"
+              ]
+            },
+            {
+              "id": "C4-3E-TECH-USA-04-03",
+              "description": "Évaluer des objets techniques selon des critères identifiés (caractéristiques, performances, coût, indice de réparabilité).",
+              "difficulty": 3,
+              "keywords": [
+                "critères",
+                "indice de réparabilité",
+                "coût"
+              ]
+            },
+            {
+              "id": "C4-3E-TECH-USA-04-04",
+              "description": "Définir et mettre en œuvre un protocole pour mesurer une caractéristique ou une performance d'un objet technique.",
+              "difficulty": 4,
+              "keywords": [
+                "protocole",
+                "mesure",
+                "performance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Structure, fonctionnement, comportement des objets et des systèmes techniques",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Chaînes d'énergie et d'information",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-3E-TECH-STR-01-01",
+              "description": "Élaborer, à l'aide d'un schéma bloc, la chaîne d'énergie d'un objet technique.",
+              "difficulty": 3,
+              "keywords": [
+                "schéma bloc",
+                "chaîne d'énergie",
+                "modélisation"
+              ]
+            },
+            {
+              "id": "C4-3E-TECH-STR-01-02",
+              "description": "Décrire un objet technique en caractérisant sa chaîne d'information.",
+              "difficulty": 3,
+              "keywords": [
+                "chaîne d'information",
+                "capteurs",
+                "traitement"
+              ]
+            },
+            {
+              "id": "C4-3E-TECH-STR-01-03",
+              "description": "Associer des grandeurs analogiques issues d'un objet technique à des données exploitables.",
+              "difficulty": 4,
+              "keywords": [
+                "grandeurs analogiques",
+                "numérisation",
+                "données"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La représentation numérique des données",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-3E-TECH-STR-02-01",
+              "description": "Représenter sous forme de données les informations de diverses natures utilisées par un objet technique.",
+              "difficulty": 3,
+              "keywords": [
+                "données",
+                "représentation",
+                "information"
+              ]
+            },
+            {
+              "id": "C4-3E-TECH-STR-02-02",
+              "description": "Expliquer la représentation binaire des booléens, des caractères (code ASCII étendu) et des nombres entiers naturels.",
+              "difficulty": 3,
+              "keywords": [
+                "binaire",
+                "bit",
+                "code ascii"
+              ]
+            },
+            {
+              "id": "C4-3E-TECH-STR-02-03",
+              "description": "Identifier la mise en forme, la transmission ou le stockage des données dans des fichiers (texte, image, nombre).",
+              "difficulty": 3,
+              "keywords": [
+                "fichiers",
+                "stockage",
+                "transmission"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Internet et le routage",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-3E-TECH-STR-03-01",
+              "description": "Identifier et représenter la circulation d'une information dans le réseau Internet.",
+              "difficulty": 3,
+              "keywords": [
+                "internet",
+                "circulation",
+                "réseau"
+              ]
+            },
+            {
+              "id": "C4-3E-TECH-STR-03-02",
+              "description": "Justifier la nécessité d'un protocole de routage pour faire communiquer plusieurs réseaux à partir d'une table de routage donnée.",
+              "difficulty": 4,
+              "keywords": [
+                "routage",
+                "table de routage",
+                "routeur"
+              ]
+            },
+            {
+              "id": "C4-3E-TECH-STR-03-03",
+              "description": "Expliquer le rôle et la structure d'une adresse IP et le rôle d'un routeur et d'un serveur.",
+              "difficulty": 3,
+              "keywords": [
+                "adresse ip",
+                "routeur",
+                "serveur"
+              ]
+            },
+            {
+              "id": "C4-3E-TECH-STR-03-04",
+              "description": "Utiliser la notion de débit et ses ordres de grandeur.",
+              "difficulty": 2,
+              "keywords": [
+                "débit",
+                "ordres de grandeur",
+                "réseau"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Dépannage, réparation, matériaux et procédés",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-3E-TECH-STR-04-01",
+              "description": "Formuler des hypothèses expliquant le dysfonctionnement d'un objet technique.",
+              "difficulty": 3,
+              "keywords": [
+                "hypothèses",
+                "dysfonctionnement",
+                "diagnostic"
+              ]
+            },
+            {
+              "id": "C4-3E-TECH-STR-04-02",
+              "description": "Proposer un protocole de dépannage puis de réparation et le mettre en œuvre sur un système défectueux.",
+              "difficulty": 3,
+              "keywords": [
+                "dépannage",
+                "réparation",
+                "protocole"
+              ]
+            },
+            {
+              "id": "C4-3E-TECH-STR-04-03",
+              "description": "Réaliser une pièce sur mesure pour réparer un objet technique.",
+              "difficulty": 3,
+              "keywords": [
+                "pièce sur mesure",
+                "fabrication",
+                "réparation"
+              ]
+            },
+            {
+              "id": "C4-3E-TECH-STR-04-04",
+              "description": "Justifier le choix d'un matériau et de son procédé de mise en forme au regard des contraintes techniques et environnementales.",
+              "difficulty": 3,
+              "keywords": [
+                "matériau",
+                "procédé",
+                "contraintes"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Comprendre et modifier un programme",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-3E-TECH-STR-05-01",
+              "description": "Déterminer les données utilisées et produites par un programme associé à une fonctionnalité en vue de le modifier.",
+              "difficulty": 3,
+              "keywords": [
+                "données",
+                "programme",
+                "fonctionnalité"
+              ]
+            },
+            {
+              "id": "C4-3E-TECH-STR-05-02",
+              "description": "Programmer un algorithme lié à une nouvelle fonctionnalité.",
+              "difficulty": 4,
+              "keywords": [
+                "algorithme",
+                "programmation",
+                "nouvelle fonctionnalité"
+              ]
+            },
+            {
+              "id": "C4-3E-TECH-STR-05-03",
+              "description": "Modifier et tester le programme associé à une nouvelle fonctionnalité d'un objet technique.",
+              "difficulty": 3,
+              "keywords": [
+                "test",
+                "programme",
+                "modification"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Création, conception, réalisation, innovations",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Projet technique et prototypage",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-3E-TECH-CRE-01-01",
+              "description": "Élaborer un processus de conception et de réalisation dans une durée, avec des tâches identifiées.",
+              "difficulty": 3,
+              "keywords": [
+                "projet",
+                "planification",
+                "revue de projet"
+              ]
+            },
+            {
+              "id": "C4-3E-TECH-CRE-01-02",
+              "description": "Proposer et fabriquer un ensemble de solutions pour produire un nouvel objet technique.",
+              "difficulty": 4,
+              "keywords": [
+                "prototype",
+                "conception",
+                "écoconception"
+              ]
+            },
+            {
+              "id": "C4-3E-TECH-CRE-01-03",
+              "description": "Choisir un matériau constitutif d'un objet ou d'un système technique.",
+              "difficulty": 3,
+              "keywords": [
+                "choix des matériaux",
+                "empreinte carbone",
+                "recyclage"
+              ]
+            },
+            {
+              "id": "C4-3E-TECH-CRE-01-04",
+              "description": "Choisir une source d'énergie pour un objet technique.",
+              "difficulty": 3,
+              "keywords": [
+                "source d'énergie",
+                "choix",
+                "énergie"
+              ]
+            },
+            {
+              "id": "C4-3E-TECH-CRE-01-05",
+              "description": "Choisir les constituants et assembler un prototype.",
+              "difficulty": 3,
+              "keywords": [
+                "constituants",
+                "assemblage",
+                "prototype"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Modélisation, fabrication et validation",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-3E-TECH-CRE-02-01",
+              "description": "Modéliser une forme voulue, choisir les moyens et produire cette forme.",
+              "difficulty": 3,
+              "keywords": [
+                "modélisation 3d",
+                "fabrication",
+                "impression 3d"
+              ]
+            },
+            {
+              "id": "C4-3E-TECH-CRE-02-02",
+              "description": "Interfacer deux objets techniques communicants.",
+              "difficulty": 4,
+              "keywords": [
+                "objets communicants",
+                "interface",
+                "réseau"
+              ]
+            },
+            {
+              "id": "C4-3E-TECH-CRE-02-03",
+              "description": "Mettre en œuvre une simulation pour valider la tenue mécanique d'un matériau.",
+              "difficulty": 3,
+              "keywords": [
+                "simulation",
+                "tenue mécanique",
+                "flexion"
+              ]
+            },
+            {
+              "id": "C4-3E-TECH-CRE-02-04",
+              "description": "Proposer un protocole de test pour valider la tenue mécanique d'un matériau et les performances d'un objet technique.",
+              "difficulty": 3,
+              "keywords": [
+                "protocole de test",
+                "performances",
+                "validation"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Concevoir et mettre au point un programme",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C4-3E-TECH-CRE-03-01",
+              "description": "Élaborer ou concevoir un algorithme permettant de répondre au besoin visé.",
+              "difficulty": 3,
+              "keywords": [
+                "algorithme",
+                "conception",
+                "besoin"
+              ]
+            },
+            {
+              "id": "C4-3E-TECH-CRE-03-02",
+              "description": "Traduire un algorithme en un programme structuré (sous-programmes ou fonctions), le tester et le mettre au point.",
+              "difficulty": 4,
+              "keywords": [
+                "sous-programmes",
+                "fonctions",
+                "mise au point"
+              ]
+            },
+            {
+              "id": "C4-3E-TECH-CRE-03-03",
+              "description": "Réaliser et mettre au point un programme commandant un système réel incluant une interaction entre un humain et une machine.",
+              "difficulty": 4,
+              "keywords": [
+                "système réel",
+                "interface humain-machine",
+                "programmation"
+              ]
+            },
+            {
+              "id": "C4-3E-TECH-CRE-03-04",
+              "description": "Faire le lien entre la programmation graphique par blocs et la programmation textuelle.",
+              "difficulty": 3,
+              "keywords": [
+                "programmation par blocs",
+                "programmation textuelle",
+                "langage"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

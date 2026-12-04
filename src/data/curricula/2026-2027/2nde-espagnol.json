@@ -1,0 +1,653 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "2nde",
+  "subject": "espagnol",
+  "sourceReference": "Programme d'espagnol pour les classes de lycée général et technologique (annexe 10), arrêté du 5 mai 2025 (JO du 28-5-2025), NOR MENE2504621A, BO n° 22 du 29 mai 2025 ; en application en classe de seconde depuis la rentrée 2025-2026 (cet arrêté abroge, pour les langues vivantes étrangères, l'arrêté du 17 janvier 2019). Niveaux visés en fin de seconde : A2+ en LVB, B1+ en LVA. Cinq axes sur six à traiter, dont obligatoirement l'axe 6.",
+  "themes": [
+    {
+      "name": "Repères culturels",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Axe 1. Représentation de soi et rapport à autrui",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ESP-CULT-01-01",
+              "description": "Analyser un portrait ou un autoportrait comme trace de l'histoire personnelle et de la société.",
+              "difficulty": 3,
+              "keywords": [
+                "portrait",
+                "autoportrait",
+                "identité"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-CULT-01-02",
+              "description": "Expliquer comment se construit le sentiment d'appartenance à un groupe.",
+              "difficulty": 3,
+              "keywords": [
+                "appartenance",
+                "groupe",
+                "identité"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-CULT-01-03",
+              "description": "Montrer en quoi la langue peut être un marqueur d'identité.",
+              "difficulty": 3,
+              "keywords": [
+                "langue",
+                "identité",
+                "monde hispanique"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-CULT-01-04",
+              "description": "Mobiliser le lexique de la description et de la relation à l'autre (ser, estar, soler, gustar, llevarse bien/mal, la autoestima, etc.).",
+              "difficulty": 2,
+              "keywords": [
+                "lexique",
+                "description",
+                "relation"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 2. Vivre entre générations",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ESP-CULT-02-01",
+              "description": "Présenter l'histoire comme héritage transmis entre générations.",
+              "difficulty": 3,
+              "keywords": [
+                "héritage",
+                "histoire",
+                "générations"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-CULT-02-02",
+              "description": "Décrire les liens familiaux et s'interroger sur la famille (« Famille(s), les liens du sang ? »).",
+              "difficulty": 2,
+              "keywords": [
+                "famille",
+                "liens familiaux",
+                "parenté"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-CULT-02-03",
+              "description": "Présenter des actions qui consolident les liens intergénérationnels.",
+              "difficulty": 3,
+              "keywords": [
+                "intergénérationnel",
+                "solidarité",
+                "convivencia"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-CULT-02-04",
+              "description": "Mobiliser le lexique des générations et de la convivialité (los abuelos, convivir, la brecha generacional, etc.).",
+              "difficulty": 2,
+              "keywords": [
+                "lexique",
+                "générations",
+                "famille"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 3. Le passé dans le présent",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ESP-CULT-03-01",
+              "description": "Identifier les traces d'un héritage culturel (vestiges, monuments, écrits, récits, commémorations) en Espagne et en Amérique hispanique.",
+              "difficulty": 3,
+              "keywords": [
+                "patrimoine",
+                "vestiges",
+                "héritage culturel"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-CULT-03-02",
+              "description": "Présenter des fêtes traditionnelles qui rythment le calendrier du monde hispanique.",
+              "difficulty": 2,
+              "keywords": [
+                "fêtes",
+                "traditions",
+                "calendrier"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-CULT-03-03",
+              "description": "Expliquer comment le récit national est célébré, réinterprété ou contesté, et comment un pays tire les leçons des pages sombres de son histoire.",
+              "difficulty": 4,
+              "keywords": [
+                "récit national",
+                "mémoire",
+                "dictature"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-CULT-03-04",
+              "description": "Mobiliser le lexique du passé et de la mémoire (el patrimonio, la herencia, conmemorar, preservar, etc.).",
+              "difficulty": 2,
+              "keywords": [
+                "lexique",
+                "mémoire",
+                "patrimoine"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 4. Défis et transitions",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ESP-CULT-04-01",
+              "description": "Expliquer comment la ville de demain peut répondre aux défis environnementaux et sociaux.",
+              "difficulty": 3,
+              "keywords": [
+                "ville",
+                "environnement",
+                "défis"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-CULT-04-02",
+              "description": "Présenter des formes d'engagement de la jeunesse dans le monde hispanique.",
+              "difficulty": 3,
+              "keywords": [
+                "engagement",
+                "jeunesse",
+                "mobilisation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-CULT-04-03",
+              "description": "Analyser les différentes facettes du tourisme et ses évolutions.",
+              "difficulty": 3,
+              "keywords": [
+                "tourisme",
+                "transition",
+                "enjeux"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-CULT-04-04",
+              "description": "Mobiliser le lexique des défis et transitions (el desafío, el calentamiento global, el desarrollo sostenible, la desigualdad, etc.).",
+              "difficulty": 2,
+              "keywords": [
+                "lexique",
+                "climat",
+                "développement durable"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 5. Créer et recréer",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ESP-CULT-05-01",
+              "description": "Analyser la réinterprétation ou le détournement d'une œuvre d'art connue.",
+              "difficulty": 3,
+              "keywords": [
+                "art",
+                "réinterprétation",
+                "détournement"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-CULT-05-02",
+              "description": "Expliquer en quoi la mode peut être à l'image de la société.",
+              "difficulty": 3,
+              "keywords": [
+                "mode",
+                "société",
+                "création"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-CULT-05-03",
+              "description": "Présenter un conte ou une légende du monde hispanique et ses réécritures d'hier à aujourd'hui.",
+              "difficulty": 3,
+              "keywords": [
+                "conte",
+                "légende",
+                "réécriture"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-CULT-05-04",
+              "description": "Mobiliser le lexique de la création artistique (la pintura, el lienzo, recrear, una obra maestra, etc.).",
+              "difficulty": 2,
+              "keywords": [
+                "lexique",
+                "art",
+                "création"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Axe 6. L'Espagne au-delà des clichés",
+          "order": 6,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ESP-CULT-06-01",
+              "description": "Identifier les stéréotypes sur la culture espagnole et les dépasser.",
+              "difficulty": 2,
+              "keywords": [
+                "clichés",
+                "stéréotypes",
+                "espagne"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-CULT-06-02",
+              "description": "Décrire la diversité des paysages et des régions d'Espagne (terres du nord, meseta, montagnes, côtes méditerranéenne et atlantique).",
+              "difficulty": 2,
+              "keywords": [
+                "paysages",
+                "régions",
+                "géographie"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-CULT-06-03",
+              "description": "Présenter Madrid, une capitale attractive et effervescente.",
+              "difficulty": 2,
+              "keywords": [
+                "madrid",
+                "capitale",
+                "ville"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-CULT-06-04",
+              "description": "Expliquer en quoi la mer est une ressource de premier ordre pour l'Espagne.",
+              "difficulty": 3,
+              "keywords": [
+                "mer",
+                "ressource",
+                "côtes"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Activités langagières",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Compréhension de l'oral et de l'écrit",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ESP-ACT-01-01",
+              "description": "Repérer et comprendre les informations principales de documents authentiques en espagnol (textes, conversations, émissions) portant sur des sujets familiers.",
+              "difficulty": 2,
+              "keywords": [
+                "compréhension",
+                "document authentique",
+                "information"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-ACT-01-02",
+              "description": "Formuler des hypothèses sur le contenu d'un document à partir des indices paratextuels et du contexte, puis les confronter à ce qui a été compris.",
+              "difficulty": 2,
+              "keywords": [
+                "hypothèse",
+                "paratexte",
+                "stratégie"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-ACT-01-03",
+              "description": "Identifier le thème et la progression d'un récit grâce aux champs lexicaux, aux temps, aux marqueurs spatiotemporels et aux articulations logiques.",
+              "difficulty": 3,
+              "keywords": [
+                "champ lexical",
+                "récit",
+                "connecteur"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-ACT-01-04",
+              "description": "Distinguer dans un document ce qui relève de l'information et ce qui relève de la prise de position de l'auteur.",
+              "difficulty": 4,
+              "keywords": [
+                "opinion",
+                "point de vue",
+                "auteur"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-ACT-01-05",
+              "description": "Prendre des notes, classer et hiérarchiser des informations pour répondre à une problématique.",
+              "difficulty": 3,
+              "keywords": [
+                "prise de notes",
+                "problématique",
+                "hiérarchiser"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Expression orale et écrite",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ESP-ACT-02-01",
+              "description": "Présenter, décrire et caractériser des personnes, des lieux, des objets, des activités et des expériences personnelles.",
+              "difficulty": 2,
+              "keywords": [
+                "décrire",
+                "présenter",
+                "expression"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-ACT-02-02",
+              "description": "Raconter une histoire ou une expérience en lien avec les thématiques étudiées en situant les faits dans le temps et dans l'espace.",
+              "difficulty": 3,
+              "keywords": [
+                "raconter",
+                "récit",
+                "marqueurs temporels"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-ACT-02-03",
+              "description": "Exprimer ses goûts et ses préférences et justifier son opinion en faisant des comparaisons simples et directes.",
+              "difficulty": 2,
+              "keywords": [
+                "opinion",
+                "justifier",
+                "comparer"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-ACT-02-04",
+              "description": "Organiser son propos à l'aide de connecteurs logiques et chronologiques courants.",
+              "difficulty": 3,
+              "keywords": [
+                "connecteurs",
+                "organisation",
+                "cohérence"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-ACT-02-05",
+              "description": "Exprimer une intention, un projet ou une hypothèse à l'aide de quelques expressions simples de la condition.",
+              "difficulty": 3,
+              "keywords": [
+                "projet",
+                "hypothèse",
+                "condition"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Interaction orale et écrite, médiation",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ESP-ACT-03-01",
+              "description": "Poser des questions, y répondre et échanger des idées et des renseignements sur des sujets familiers.",
+              "difficulty": 2,
+              "keywords": [
+                "interaction",
+                "questions",
+                "échange"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-ACT-03-02",
+              "description": "Exprimer son accord ou son désaccord de manière variée et demander des précisions ou des clarifications.",
+              "difficulty": 3,
+              "keywords": [
+                "accord",
+                "désaccord",
+                "clarification"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-ACT-03-03",
+              "description": "Utiliser les formules de politesse et d'adresse pour saluer, remercier, ouvrir et clore un échange, y compris à l'écrit.",
+              "difficulty": 1,
+              "keywords": [
+                "politesse",
+                "formules",
+                "échange"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-ACT-03-04",
+              "description": "Transmettre les informations pertinentes d'un texte informatif court et simple (médiation), y compris des informations d'ordre culturel.",
+              "difficulty": 3,
+              "keywords": [
+                "médiation",
+                "transmettre",
+                "reformuler"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-ACT-03-05",
+              "description": "Compenser un manque de lexique par une reformulation, une périphrase ou le recours à son répertoire plurilingue.",
+              "difficulty": 3,
+              "keywords": [
+                "reformulation",
+                "périphrase",
+                "stratégie"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Outils linguistiques",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Phonologie et prosodie",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ESP-OUT-01-01",
+              "description": "Respecter le schéma accentuel des mots (oxytons, paroxytons, proparoxytons) et de la phrase.",
+              "difficulty": 2,
+              "keywords": [
+                "accent tonique",
+                "accentuation",
+                "prononciation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-OUT-01-02",
+              "description": "Prononcer tous les phonèmes en maîtrisant le lien phonie/graphie (synalèphe, fusion de syllabes, h muet).",
+              "difficulty": 2,
+              "keywords": [
+                "phonèmes",
+                "graphie",
+                "prononciation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-OUT-01-03",
+              "description": "Adopter le schéma intonatif des phrases déclarative, exclamative, interrogative et injonctive.",
+              "difficulty": 2,
+              "keywords": [
+                "intonation",
+                "phrase",
+                "oral"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-OUT-01-04",
+              "description": "Accentuer correctement la forme enclitique et segmenter l'énoncé avec un débit adapté.",
+              "difficulty": 3,
+              "keywords": [
+                "enclise",
+                "débit",
+                "segmentation"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Le verbe : présent, passés, futur et subjonctif",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ESP-OUT-02-01",
+              "description": "Conjuguer au présent de l'indicatif les verbes réguliers, à diphtongue, à affaiblissement, à modification orthographique et les irréguliers courants.",
+              "difficulty": 2,
+              "keywords": [
+                "présent",
+                "diphtongue",
+                "irréguliers"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-OUT-02-02",
+              "description": "Conjuguer et employer l'imparfait, le passé simple et le passé composé.",
+              "difficulty": 3,
+              "keywords": [
+                "imparfait",
+                "passé simple",
+                "passé composé"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-OUT-02-03",
+              "description": "Conjuguer et employer le futur simple, le conditionnel et l'impératif (ordre et défense avec no + subjonctif).",
+              "difficulty": 3,
+              "keywords": [
+                "futur",
+                "conditionnel",
+                "impératif"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-OUT-02-04",
+              "description": "Conjuguer et employer le présent du subjonctif et le subjonctif imparfait des verbes réguliers et irréguliers courants.",
+              "difficulty": 4,
+              "keywords": [
+                "subjonctif",
+                "subjonctif imparfait",
+                "conjugaison"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-OUT-02-05",
+              "description": "Exprimer les états de l'action : estar + gérondif, seguir + gérondif, volver a + infinitif.",
+              "difficulty": 3,
+              "keywords": [
+                "gérondif",
+                "estar",
+                "aspect"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Le nom, les pronoms et la phrase",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-ESP-OUT-03-01",
+              "description": "Effectuer les accords de genre et de nombre et utiliser les articles définis et indéfinis, en tenant compte de l'absence de partitif.",
+              "difficulty": 2,
+              "keywords": [
+                "accord",
+                "article",
+                "genre"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-OUT-03-02",
+              "description": "Utiliser les pronoms personnels (dont usted et l'enclise), les possessifs, les démonstratifs et les quantificateurs (poco, mucho, muy).",
+              "difficulty": 3,
+              "keywords": [
+                "pronoms",
+                "usted",
+                "enclise"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-OUT-03-03",
+              "description": "Utiliser la préposition a devant un complément d'objet direct de personne déterminé.",
+              "difficulty": 2,
+              "keywords": [
+                "préposition a",
+                "complément",
+                "syntaxe"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-OUT-03-04",
+              "description": "Exprimer la comparaison, l'obligation personnelle (tener que) et impersonnelle (hay que), et la volonté (quiero que + subjonctif).",
+              "difficulty": 3,
+              "keywords": [
+                "comparatif",
+                "obligation",
+                "volonté"
+              ]
+            },
+            {
+              "id": "LYC-2ND-ESP-OUT-03-05",
+              "description": "Situer dans le temps et l'espace à l'aide de marqueurs (aquí, allí, antes de, después de, hace tres siglos) et exprimer des dates.",
+              "difficulty": 2,
+              "keywords": [
+                "marqueurs temporels",
+                "dates",
+                "espace"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

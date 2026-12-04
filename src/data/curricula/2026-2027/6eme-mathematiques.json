@@ -1,0 +1,848 @@
+{
+  "version": "2026-2027",
+  "cycle": "cycle3",
+  "level": "6eme",
+  "subject": "mathematiques",
+  "sourceReference": "Arrêté du 10 avril 2025, BO n°16 du 17 avril 2025",
+  "themes": [
+    {
+      "name": "Nombres, calcul et résolution de problèmes",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Nombres entiers et décimaux",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-MATH-NC-01-01",
+              "description": "Connaître la valeur des chiffres selon leur rang et les liens entre les unités de numération (unité, dizaine, centaine, millier, dixième, centième, millième)",
+              "difficulty": 1,
+              "keywords": [
+                "numération",
+                "rang",
+                "unités de numération"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-NC-01-02",
+              "description": "Lire, écrire et utiliser de grands nombres entiers, jusqu'au milliard",
+              "difficulty": 1,
+              "keywords": [
+                "grands nombres",
+                "milliard"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-NC-01-03",
+              "description": "Reconnaître un nombre décimal et associer ses différentes écritures : écriture à virgule, fraction, nombre mixte, pourcentage",
+              "difficulty": 2,
+              "keywords": [
+                "nombre décimal",
+                "fraction décimale",
+                "nombre mixte"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-NC-01-04",
+              "description": "Placer sur une demi-droite graduée un point d'abscisse décimale et repérer un nombre décimal sur une demi-droite graduée",
+              "difficulty": 2,
+              "keywords": [
+                "demi-droite graduée",
+                "abscisse",
+                "repérage"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-NC-01-05",
+              "description": "Comparer deux nombres décimaux et ordonner une liste de nombres décimaux",
+              "difficulty": 1,
+              "keywords": [
+                "comparer",
+                "ranger",
+                "nombres décimaux"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-NC-01-06",
+              "description": "Donner la valeur arrondie d'un nombre à l'unité, au dixième ou au centième, et encadrer ou intercaler un nombre décimal entre deux décimaux",
+              "difficulty": 2,
+              "keywords": [
+                "arrondi",
+                "encadrement",
+                "intercaler"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Opérations sur les nombres décimaux",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-MATH-NC-02-01",
+              "description": "Additionner et soustraire des nombres décimaux",
+              "difficulty": 1,
+              "keywords": [
+                "addition",
+                "soustraction",
+                "nombres décimaux"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-NC-02-02",
+              "description": "Multiplier un nombre entier ou décimal par 0,1, 0,01 et 0,001 et faire le lien avec la division par 10, 100 et 1 000",
+              "difficulty": 2,
+              "keywords": [
+                "multiplication",
+                "division par 10",
+                "numération"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-NC-02-03",
+              "description": "Calculer le produit de deux nombres décimaux en comprenant le sens de cette multiplication, et l'utiliser pour résoudre des problèmes",
+              "difficulty": 2,
+              "keywords": [
+                "multiplication",
+                "produit",
+                "nombres décimaux"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-NC-02-04",
+              "description": "Contrôler un résultat de calcul à l'aide d'un ordre de grandeur",
+              "difficulty": 2,
+              "keywords": [
+                "ordre de grandeur",
+                "contrôle",
+                "estimation"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-NC-02-05",
+              "description": "Effectuer la division euclidienne d'un nombre entier par un nombre entier inférieur à 100 et résoudre des problèmes qui la mobilisent",
+              "difficulty": 2,
+              "keywords": [
+                "division euclidienne",
+                "quotient",
+                "reste"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-NC-02-06",
+              "description": "Diviser un nombre décimal par un nombre entier non nul inférieur à 10 et résoudre des problèmes de division décimale",
+              "difficulty": 3,
+              "keywords": [
+                "division décimale",
+                "quotient",
+                "problèmes"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fractions : sens et comparaison",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-MATH-NC-03-01",
+              "description": "Relier une fraction au résultat exact de la division de son numérateur par son dénominateur (fraction quotient)",
+              "difficulty": 2,
+              "keywords": [
+                "fraction",
+                "quotient",
+                "division"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-NC-03-02",
+              "description": "Compléter des égalités à trous multiplicatives en utilisant la définition du quotient a/b",
+              "difficulty": 2,
+              "keywords": [
+                "égalité à trous",
+                "quotient",
+                "fraction"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-NC-03-03",
+              "description": "Placer une fraction sur une demi-droite graduée dans des cas simples et graduer un segment de longueur donnée",
+              "difficulty": 2,
+              "keywords": [
+                "demi-droite graduée",
+                "fraction",
+                "graduation"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-NC-03-04",
+              "description": "Reconnaître si une fraction représente un nombre entier, un nombre décimal non entier ou un nombre non décimal",
+              "difficulty": 3,
+              "keywords": [
+                "fraction",
+                "nombre décimal",
+                "nombre non décimal"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-NC-03-05",
+              "description": "Appliquer une fraction à un nombre entier à l'aide d'une multiplication",
+              "difficulty": 2,
+              "keywords": [
+                "fraction",
+                "opérateur",
+                "multiplication"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-NC-03-06",
+              "description": "Établir des égalités de fractions, comparer et encadrer des fractions, ordonner des fractions ou des nombres mixtes",
+              "difficulty": 2,
+              "keywords": [
+                "fractions égales",
+                "comparer",
+                "nombre mixte"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Calculs avec les fractions et pourcentages",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-MATH-NC-04-01",
+              "description": "Additionner et soustraire des fractions",
+              "difficulty": 2,
+              "keywords": [
+                "fraction",
+                "addition",
+                "soustraction"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-NC-04-02",
+              "description": "Multiplier une fraction par un nombre entier",
+              "difficulty": 2,
+              "keywords": [
+                "fraction",
+                "multiplication"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-NC-04-03",
+              "description": "Résoudre et inventer des problèmes mettant en jeu des fractions",
+              "difficulty": 3,
+              "keywords": [
+                "fraction",
+                "problèmes"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-NC-04-04",
+              "description": "Connaître la définition d'un pourcentage et en comprendre le sens",
+              "difficulty": 1,
+              "keywords": [
+                "pourcentage",
+                "définition"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-NC-04-05",
+              "description": "Calculer une proportion (rapport entre une partie et le tout) et l'exprimer sous forme de pourcentage dans des cas simples",
+              "difficulty": 3,
+              "keywords": [
+                "pourcentage",
+                "proportion"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-NC-04-06",
+              "description": "Appliquer un pourcentage à une grandeur ou à un nombre",
+              "difficulty": 2,
+              "keywords": [
+                "pourcentage",
+                "appliquer un pourcentage"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Initiation à la pensée algébrique",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-MATH-NC-05-01",
+              "description": "Résoudre des problèmes mettant en jeu des nombres inconnus exprimés à l'aide de mots, de dessins ou de lettres",
+              "difficulty": 3,
+              "keywords": [
+                "nombre inconnu",
+                "pensée algébrique",
+                "problèmes"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-NC-05-02",
+              "description": "Utiliser des modèles pré-algébriques, comme les schémas en barre, pour résoudre des problèmes algébriques",
+              "difficulty": 3,
+              "keywords": [
+                "schéma en barre",
+                "modèle pré-algébrique"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-NC-05-03",
+              "description": "Identifier la structure d'un motif évolutif en repérant une régularité",
+              "difficulty": 2,
+              "keywords": [
+                "motif évolutif",
+                "régularité",
+                "suite"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Grandeurs et mesures",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Périmètres et aires",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-MATH-GM-01-01",
+              "description": "Convertir une longueur entre le mètre, ses multiples et ses sous-multiples (du kilomètre au millimètre)",
+              "difficulty": 1,
+              "keywords": [
+                "longueur",
+                "conversion",
+                "mètre"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-GM-01-02",
+              "description": "Calculer le périmètre d'un carré, d'un rectangle et de figures composées",
+              "difficulty": 2,
+              "keywords": [
+                "périmètre",
+                "carré",
+                "rectangle"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-GM-01-03",
+              "description": "Savoir que le périmètre d'un disque est proportionnel à son diamètre et utiliser sa formule pour le calculer",
+              "difficulty": 2,
+              "keywords": [
+                "périmètre du disque",
+                "diamètre",
+                "formule"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-GM-01-04",
+              "description": "Résoudre des problèmes impliquant des longueurs",
+              "difficulty": 2,
+              "keywords": [
+                "longueur",
+                "problèmes"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-GM-01-05",
+              "description": "Effectuer des conversions d'unités d'aire (m², dm², cm²)",
+              "difficulty": 2,
+              "keywords": [
+                "aire",
+                "conversion",
+                "unités d'aire"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-GM-01-06",
+              "description": "Connaître et utiliser les formules de l'aire d'un carré et d'un rectangle",
+              "difficulty": 2,
+              "keywords": [
+                "aire",
+                "carré",
+                "rectangle"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Volumes et vision dans l'espace",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-MATH-GM-02-01",
+              "description": "Connaître l'unité centimètre cube",
+              "difficulty": 1,
+              "keywords": [
+                "volume",
+                "centimètre cube"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-GM-02-02",
+              "description": "Comparer des volumes",
+              "difficulty": 2,
+              "keywords": [
+                "volume",
+                "comparer"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-GM-02-03",
+              "description": "Déterminer un volume en dénombrant les cubes d'un assemblage",
+              "difficulty": 2,
+              "keywords": [
+                "volume",
+                "assemblage de cubes",
+                "dénombrement"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-GM-02-04",
+              "description": "Identifier pyramides, boules, cubes, cylindres, pavés, cônes et prismes droits dans un ensemble de solides",
+              "difficulty": 1,
+              "keywords": [
+                "solides",
+                "prisme droit",
+                "pyramide"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-GM-02-05",
+              "description": "Passer d'un assemblage de cubes à ses représentations en deux dimensions, et inversement",
+              "difficulty": 3,
+              "keywords": [
+                "vision dans l'espace",
+                "représentation",
+                "assemblage de cubes"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Horaires et durées",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-MATH-GM-03-01",
+              "description": "Lire l'heure et connaître les relations entre jour, heure, minute et seconde",
+              "difficulty": 1,
+              "keywords": [
+                "heure",
+                "durée",
+                "unités de temps"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-GM-03-02",
+              "description": "Effectuer des calculs sur des horaires et des durées",
+              "difficulty": 2,
+              "keywords": [
+                "horaire",
+                "durée",
+                "calcul"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-GM-03-03",
+              "description": "Convertir des durées, notamment entre le système sexagésimal et le système décimal",
+              "difficulty": 3,
+              "keywords": [
+                "conversion",
+                "durée",
+                "sexagésimal"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-GM-03-04",
+              "description": "Résoudre des problèmes impliquant des horaires et des durées",
+              "difficulty": 2,
+              "keywords": [
+                "horaire",
+                "durée",
+                "problèmes"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Espace et géométrie",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Distances, cercles et médiatrice",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-MATH-EG-01-01",
+              "description": "Connaître et utiliser la définition de la distance entre deux points et celle du milieu d'un segment",
+              "difficulty": 1,
+              "keywords": [
+                "distance",
+                "milieu",
+                "segment"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-EG-01-02",
+              "description": "Connaître les définitions d'un cercle, d'un disque, d'un rayon, d'un diamètre et d'une corde",
+              "difficulty": 1,
+              "keywords": [
+                "cercle",
+                "disque",
+                "rayon",
+                "corde"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-EG-01-03",
+              "description": "Comprendre la définition d'un cercle et celle d'un disque comme ensembles de points et résoudre des problèmes de distances à un point",
+              "difficulty": 3,
+              "keywords": [
+                "cercle",
+                "ensemble de points",
+                "distance"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-EG-01-04",
+              "description": "Connaître la définition de la médiatrice d'un segment",
+              "difficulty": 2,
+              "keywords": [
+                "médiatrice",
+                "segment"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-EG-01-05",
+              "description": "Utiliser la propriété caractéristique de la médiatrice pour construire et résoudre des problèmes",
+              "difficulty": 3,
+              "keywords": [
+                "médiatrice",
+                "propriété caractéristique",
+                "équidistance"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Angles, bissectrice et triangles",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-MATH-EG-02-01",
+              "description": "Connaître et utiliser le lexique et les notations des angles : droit, plat, plein, nul, aigu, obtus, opposés par le sommet, adjacents, supplémentaires",
+              "difficulty": 1,
+              "keywords": [
+                "angle",
+                "vocabulaire",
+                "angles adjacents"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-EG-02-02",
+              "description": "Mesurer un angle et construire un angle de mesure donnée",
+              "difficulty": 1,
+              "keywords": [
+                "angle",
+                "rapporteur",
+                "mesure"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-EG-02-03",
+              "description": "Connaître la définition de la bissectrice d'un angle saillant et l'utiliser pour construire et résoudre des problèmes",
+              "difficulty": 2,
+              "keywords": [
+                "bissectrice",
+                "angle"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-EG-02-04",
+              "description": "Construire des triangles et savoir que trois longueurs ne permettent pas toujours de construire un triangle",
+              "difficulty": 2,
+              "keywords": [
+                "triangle",
+                "construction",
+                "compas"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-EG-02-05",
+              "description": "Connaître la somme des angles d'un triangle et les propriétés angulaires des triangles rectangle, isocèle et équilatéral pour calculer des angles",
+              "difficulty": 3,
+              "keywords": [
+                "somme des angles",
+                "triangle isocèle",
+                "triangle équilatéral"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-EG-02-06",
+              "description": "Savoir que les médiatrices d'un triangle sont concourantes et construire le cercle circonscrit à un triangle",
+              "difficulty": 3,
+              "keywords": [
+                "cercle circonscrit",
+                "médiatrices",
+                "triangle"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Symétrie axiale",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-MATH-EG-03-01",
+              "description": "Reconnaître si une figure possède un ou plusieurs axes de symétrie",
+              "difficulty": 1,
+              "keywords": [
+                "axe de symétrie",
+                "figure"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-EG-03-02",
+              "description": "Connaître la définition du symétrique d'un point par rapport à une droite",
+              "difficulty": 2,
+              "keywords": [
+                "symétrie axiale",
+                "symétrique d'un point"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-EG-03-03",
+              "description": "Utiliser les propriétés de la symétrie axiale pour construire le symétrique d'une figure, y compris sur papier uni",
+              "difficulty": 2,
+              "keywords": [
+                "symétrie axiale",
+                "construction",
+                "propriétés"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Organisation et gestion de données et probabilités",
+      "order": 4,
+      "chapters": [
+        {
+          "name": "Données et probabilités",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-MATH-OGD-01-01",
+              "description": "Planifier une enquête, recueillir des données et consigner des mesures dans un tableau",
+              "difficulty": 2,
+              "keywords": [
+                "enquête",
+                "données",
+                "tableau"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-OGD-01-02",
+              "description": "Lire un tableau, un diagramme en barres, un diagramme circulaire ou une courbe",
+              "difficulty": 1,
+              "keywords": [
+                "diagramme",
+                "tableau",
+                "lecture de données"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-OGD-01-03",
+              "description": "Construire un tableau simple pour présenter des données et filtrer les données d'un tableau selon un critère",
+              "difficulty": 2,
+              "keywords": [
+                "tableau",
+                "filtrer",
+                "données"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-OGD-01-04",
+              "description": "Savoir que la probabilité d'un évènement est un nombre compris entre 0 et 1",
+              "difficulty": 2,
+              "keywords": [
+                "probabilité",
+                "évènement"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-OGD-01-05",
+              "description": "Calculer des probabilités dans des situations simples d'équiprobabilité et les exprimer par une fraction, un décimal ou un pourcentage",
+              "difficulty": 3,
+              "keywords": [
+                "probabilité",
+                "équiprobabilité",
+                "fraction"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-OGD-01-06",
+              "description": "Comparer les résultats d'une expérience aléatoire répétée à une probabilité calculée",
+              "difficulty": 3,
+              "keywords": [
+                "expérience aléatoire",
+                "fréquence",
+                "probabilité"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "La proportionnalité",
+      "order": 5,
+      "chapters": [
+        {
+          "name": "Proportionnalité",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-MATH-PR-01-01",
+              "description": "Connaître la définition de la proportionnalité entre deux grandeurs et la relier à des expressions de la vie courante comme « prix au kilo »",
+              "difficulty": 2,
+              "keywords": [
+                "proportionnalité",
+                "grandeurs",
+                "prix au kilo"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-PR-01-02",
+              "description": "Identifier si une situation relève du modèle de la proportionnalité",
+              "difficulty": 2,
+              "keywords": [
+                "proportionnalité",
+                "situation"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-PR-01-03",
+              "description": "Résoudre un problème de proportionnalité en choisissant une procédure adaptée : linéarité multiplicative ou additive, retour à l'unité",
+              "difficulty": 3,
+              "keywords": [
+                "linéarité",
+                "retour à l'unité",
+                "proportionnalité"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-PR-01-04",
+              "description": "Représenter une situation de proportionnalité à l'aide d'un tableau ou de notations symboliques",
+              "difficulty": 2,
+              "keywords": [
+                "tableau de proportionnalité",
+                "représentation"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-PR-01-05",
+              "description": "Résoudre des problèmes simples d'échelles",
+              "difficulty": 3,
+              "keywords": [
+                "échelle",
+                "proportionnalité"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Initiation à la pensée informatique",
+      "order": 6,
+      "chapters": [
+        {
+          "name": "Instructions et programmation",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "C3-6E-MATH-PI-01-01",
+              "description": "Identifier une instruction ou une séquence d'instructions",
+              "difficulty": 1,
+              "keywords": [
+                "instruction",
+                "algorithme"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-PI-01-02",
+              "description": "Produire et exécuter une séquence d'instructions",
+              "difficulty": 2,
+              "keywords": [
+                "séquence d'instructions",
+                "programme"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-PI-01-03",
+              "description": "Répéter à la main une séquence d'instructions pour accomplir une tâche imposée",
+              "difficulty": 2,
+              "keywords": [
+                "répétition",
+                "boucle",
+                "instructions"
+              ]
+            },
+            {
+              "id": "C3-6E-MATH-PI-01-04",
+              "description": "Programmer la construction d'un chemin simple",
+              "difficulty": 2,
+              "keywords": [
+                "programmation",
+                "déplacement",
+                "scratch"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

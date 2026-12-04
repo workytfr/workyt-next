@@ -2154,3 +2154,30 @@ html, body {
   .wk-nav-btn:active { transform: none; }
 }
 @keyframes wk-fade-in { from { opacity: 0; } }
+
+/* Page Progression : la Brume sur la carte du programme (voir la Légende).
+   Dégradés seuls, sans filter: blur, pour rester léger avec beaucoup de cases. */
+.wk-brume {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 50% at 25% 35%, rgba(141, 135, 173, 0.55), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 75% 70%, rgba(141, 135, 173, 0.45), transparent 70%),
+    rgba(236, 234, 243, 0.75);
+  transition: opacity 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+/* La Brume qui revient dérive doucement : c'est l'état à remarquer */
+.wk-brume-drift { animation: wk-brume-drift 9s ease-in-out infinite alternate; }
+@keyframes wk-brume-drift {
+  from { transform: translateX(-6%); }
+  to { transform: translateX(6%); }
+}
+@keyframes wk-place-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.wk-place-in { animation: wk-place-in 0.2s cubic-bezier(0.23, 1, 0.32, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .wk-brume-drift, .wk-place-in { animation: none; }
+}

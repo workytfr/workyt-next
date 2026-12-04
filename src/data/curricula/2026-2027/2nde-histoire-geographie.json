@@ -1,0 +1,637 @@
+{
+  "version": "2026-2027",
+  "cycle": "lycee",
+  "level": "2nde",
+  "subject": "histoire-geographie",
+  "sourceReference": "Programme d'histoire-géographie de seconde générale et technologique (annexe 1), arrêté du 17 janvier 2019, BO spécial n°1 du 22 janvier 2019 (NOR MENE1901577A), en vigueur depuis la rentrée 2019.",
+  "themes": [
+    {
+      "name": "Histoire : grandes étapes de la formation du monde moderne",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "La Méditerranée antique : les empreintes grecques et romaines",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-HG-HIST-01-01",
+              "description": "Expliquer la division de l'histoire en grandes périodes et leurs dates-clés (476, 1453/1492, 1789) et montrer que toute périodisation est un choix.",
+              "difficulty": 2,
+              "keywords": [
+                "périodisation",
+                "chronologie",
+                "dates-clés"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-HIST-01-02",
+              "description": "Expliquer, à partir de l'exemple de Périclès, comment Athènes associe régime démocratique et empire maritime.",
+              "difficulty": 3,
+              "keywords": [
+                "athènes",
+                "démocratie",
+                "périclès"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-HIST-01-03",
+              "description": "Expliquer comment Rome développe un empire territorial immense où se brassent les héritages culturels et religieux méditerranéens.",
+              "difficulty": 3,
+              "keywords": [
+                "empire romain",
+                "héritages",
+                "méditerranée"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-HIST-01-04",
+              "description": "Présenter le principat d'Auguste et la naissance de l'empire romain.",
+              "difficulty": 2,
+              "keywords": [
+                "auguste",
+                "principat",
+                "empire"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-HIST-01-05",
+              "description": "Expliquer comment Constantin gouverne un empire qui se christianise et se réorganise territorialement.",
+              "difficulty": 3,
+              "keywords": [
+                "constantin",
+                "christianisation",
+                "empire romain"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "La Méditerranée médiévale : espace d'échanges et de conflits à la croisée de trois civilisations",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-HG-HIST-02-01",
+              "description": "Identifier les grands ensembles de civilisation de la Méditerranée médiévale marqués par les monothéismes juif, chrétien et musulman.",
+              "difficulty": 2,
+              "keywords": [
+                "civilisations",
+                "monothéismes",
+                "moyen âge"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-HIST-02-02",
+              "description": "Expliquer les contacts et les heurts entre Chrétienté et Islam, à partir de l'exemple de Bernard de Clairvaux et de la deuxième croisade.",
+              "difficulty": 3,
+              "keywords": [
+                "croisades",
+                "chrétienté",
+                "islam"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-HIST-02-03",
+              "description": "Montrer l'hétérogénéité religieuse et politique entre Rome et Byzance et au sein du monde musulman.",
+              "difficulty": 3,
+              "keywords": [
+                "byzance",
+                "rome",
+                "monde musulman"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-HIST-02-04",
+              "description": "Montrer la persistance de la circulation des biens, des hommes et des idées en Méditerranée, à partir de l'exemple de Venise.",
+              "difficulty": 2,
+              "keywords": [
+                "venise",
+                "commerce",
+                "échanges"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L'ouverture atlantique : les conséquences de la découverte du « Nouveau Monde »",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-HG-HIST-03-01",
+              "description": "Expliquer le basculement des échanges de la Méditerranée vers l'Atlantique après 1453 et 1492.",
+              "difficulty": 2,
+              "keywords": [
+                "atlantique",
+                "1492",
+                "grandes découvertes"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-HIST-03-02",
+              "description": "Décrire la constitution d'empires coloniaux et la circulation de l'or et de l'argent des Amériques vers l'Europe.",
+              "difficulty": 3,
+              "keywords": [
+                "empires coloniaux",
+                "or et argent",
+                "mondialisation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-HIST-03-03",
+              "description": "Expliquer le devenir des populations des Amériques (conquête, choc microbien, métissage) et l'enjeu de la controverse de Valladolid.",
+              "difficulty": 3,
+              "keywords": [
+                "amérindiens",
+                "las casas",
+                "valladolid"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-HIST-03-04",
+              "description": "Expliquer le développement de l'économie sucrière et de l'esclavage dans les îles portugaises et au Brésil.",
+              "difficulty": 3,
+              "keywords": [
+                "esclavage",
+                "économie sucrière",
+                "brésil"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Renaissance, Humanisme et réformes religieuses : les mutations de l'Europe",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-HG-HIST-04-01",
+              "description": "Expliquer les conséquences de l'invention de l'imprimerie et de sa diffusion.",
+              "difficulty": 2,
+              "keywords": [
+                "imprimerie",
+                "diffusion",
+                "renaissance"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-HIST-04-02",
+              "description": "Caractériser l'humanisme et le nouveau rapport aux textes de la tradition, à partir de l'exemple d'Érasme.",
+              "difficulty": 2,
+              "keywords": [
+                "humanisme",
+                "érasme",
+                "antiquité"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-HIST-04-03",
+              "description": "Montrer la vision renouvelée de l'homme dans les arts, à partir de l'exemple de Michel-Ange et de la chapelle Sixtine (1508).",
+              "difficulty": 2,
+              "keywords": [
+                "michel-ange",
+                "renaissance",
+                "arts"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-HIST-04-04",
+              "description": "Expliquer la réforme protestante ouverte par Luther en 1517 et la réforme catholique.",
+              "difficulty": 3,
+              "keywords": [
+                "luther",
+                "réforme protestante",
+                "réforme catholique"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L'affirmation de l'État dans le royaume de France",
+          "order": 5,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-HG-HIST-05-01",
+              "description": "Expliquer le rôle de la guerre et de l'extension du territoire dans l'affirmation du pouvoir monarchique.",
+              "difficulty": 3,
+              "keywords": [
+                "monarchie",
+                "guerre",
+                "territoire"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-HIST-05-02",
+              "description": "Expliquer le développement de l'administration royale à partir de l'ordonnance de Villers-Cotterêts (1539).",
+              "difficulty": 2,
+              "keywords": [
+                "villers-cotterêts",
+                "administration",
+                "état"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-HIST-05-03",
+              "description": "Expliquer les liens entre pouvoir monarchique et conflits religieux, à partir de l'édit de Nantes et de sa révocation.",
+              "difficulty": 3,
+              "keywords": [
+                "édit de nantes",
+                "protestants",
+                "conflits religieux"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-HIST-05-04",
+              "description": "Caractériser la politique maritime et mercantiliste de Colbert et la société de cour à Versailles.",
+              "difficulty": 3,
+              "keywords": [
+                "colbert",
+                "mercantilisme",
+                "versailles"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-HIST-05-05",
+              "description": "Expliquer la volonté du pouvoir royal de soumettre la noblesse et identifier les limites de l'autorité royale.",
+              "difficulty": 3,
+              "keywords": [
+                "noblesse",
+                "absolutisme",
+                "limites"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Le modèle britannique et son influence",
+          "order": 6,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-HG-HIST-06-01",
+              "description": "Expliquer l'affirmation des droits du Parlement face à la Couronne anglaise (Habeas Corpus, révolution de 1688, Bill of Rights).",
+              "difficulty": 3,
+              "keywords": [
+                "habeas corpus",
+                "bill of rights",
+                "parlement"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-HIST-06-02",
+              "description": "Montrer l'influence du régime britannique sur les philosophes des Lumières, à partir de l'exemple de Voltaire et des Lettres philosophiques.",
+              "difficulty": 3,
+              "keywords": [
+                "voltaire",
+                "lumières",
+                "modèle britannique"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-HIST-06-03",
+              "description": "Expliquer la naissance des États-Unis d'Amérique et la rédaction de leur constitution, à partir de l'exemple de Washington.",
+              "difficulty": 3,
+              "keywords": [
+                "états-unis",
+                "constitution",
+                "washington"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-HIST-06-04",
+              "description": "Identifier les limites de l'application des principes démocratiques aux États-Unis (esclaves, Indiens d'Amérique).",
+              "difficulty": 2,
+              "keywords": [
+                "esclaves",
+                "indiens d'amérique",
+                "limites"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-HIST-06-05",
+              "description": "Expliquer l'influence de l'intervention française en Amérique sur les esprits et sur la situation financière du royaume.",
+              "difficulty": 3,
+              "keywords": [
+                "intervention française",
+                "finances",
+                "royaume"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Les Lumières et le développement des sciences",
+          "order": 7,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-HG-HIST-07-01",
+              "description": "Expliquer l'essor de l'esprit scientifique au XVIIe siècle, à partir de l'exemple de Galilée.",
+              "difficulty": 2,
+              "keywords": [
+                "galilée",
+                "esprit scientifique",
+                "xviie siècle"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-HIST-07-02",
+              "description": "Expliquer la diffusion de l'esprit scientifique au XVIIIe siècle, notamment par l'Encyclopédie.",
+              "difficulty": 2,
+              "keywords": [
+                "encyclopédie",
+                "lumières",
+                "diffusion"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-HIST-07-03",
+              "description": "Expliquer le rôle des physiocrates et des nouvelles techniques aux origines de la « révolution industrielle » (machine de Newcomen, 1712).",
+              "difficulty": 3,
+              "keywords": [
+                "physiocrates",
+                "newcomen",
+                "révolution industrielle"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-HIST-07-04",
+              "description": "Montrer le rôle des femmes dans la vie scientifique et culturelle, à partir de l'exemple d'Émilie du Châtelet.",
+              "difficulty": 2,
+              "keywords": [
+                "émilie du châtelet",
+                "femmes",
+                "sciences"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Tensions, mutations et crispations de la société d'ordres",
+          "order": 8,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-HG-HIST-08-01",
+              "description": "Expliquer le poids de la fiscalité et des droits féodaux sur le monde paysan et l'évolution de sa condition (révolte des Va-nu-pieds, 1639).",
+              "difficulty": 3,
+              "keywords": [
+                "paysans",
+                "fiscalité",
+                "va-nu-pieds"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-HIST-08-02",
+              "description": "Montrer que le monde urbain mêle hiérarchies juridiques traditionnelles et hiérarchies économiques nouvelles (riches et pauvres à Paris).",
+              "difficulty": 3,
+              "keywords": [
+                "société d'ordres",
+                "ville",
+                "hiérarchies"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-HIST-08-03",
+              "description": "Expliquer le maintien de l'influence de la noblesse et le rôle des femmes d'influence, par exemple dans les salons.",
+              "difficulty": 2,
+              "keywords": [
+                "noblesse",
+                "salons",
+                "femmes"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-HIST-08-04",
+              "description": "Expliquer le lien entre les ports français, l'économie de plantation et la traite.",
+              "difficulty": 3,
+              "keywords": [
+                "traite",
+                "ports",
+                "économie de plantation"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Géographie : environnement, développement, mobilité : les défis d'un monde en transition",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Sociétés et environnements : des équilibres fragiles",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-HG-GEO-01-01",
+              "description": "Analyser la vulnérabilité des sociétés face aux risques.",
+              "difficulty": 3,
+              "keywords": [
+                "risques",
+                "vulnérabilité",
+                "sociétés"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-GEO-01-02",
+              "description": "Expliquer les tensions et les modes de gestion d'une ressource majeure sous pression (l'eau ou les ressources énergétiques).",
+              "difficulty": 3,
+              "keywords": [
+                "ressources",
+                "eau",
+                "énergie"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-GEO-01-03",
+              "description": "Localiser les grands foyers de peuplement et les principaux milieux à l'échelle mondiale.",
+              "difficulty": 1,
+              "keywords": [
+                "peuplement",
+                "milieux",
+                "carte"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-GEO-01-04",
+              "description": "Étudier un cas d'environnement fragile (changement climatique dans un espace densément peuplé, Arctique, forêt amazonienne ou Alpes).",
+              "difficulty": 2,
+              "keywords": [
+                "changement climatique",
+                "arctique",
+                "amazonie"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-GEO-01-05",
+              "description": "Expliquer la valorisation et la protection des milieux métropolitains et ultramarins en France.",
+              "difficulty": 2,
+              "keywords": [
+                "france",
+                "outre-mer",
+                "protection"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Territoires, populations et développement : quels défis ?",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-HG-GEO-02-01",
+              "description": "Expliquer la transition démographique et les défis du nombre et du vieillissement.",
+              "difficulty": 2,
+              "keywords": [
+                "transition démographique",
+                "vieillissement",
+                "population"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-GEO-02-02",
+              "description": "Analyser la relation entre développement et inégalités.",
+              "difficulty": 3,
+              "keywords": [
+                "développement",
+                "inégalités",
+                "idh"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-GEO-02-03",
+              "description": "Montrer, à partir d'études de cas (Brésil, Inde, Russie, Japon), qu'il n'existe pas un modèle unique de développement.",
+              "difficulty": 3,
+              "keywords": [
+                "trajectoires",
+                "brésil",
+                "inde"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-GEO-02-04",
+              "description": "Décrire les dynamiques démographiques et les inégalités socio-économiques des territoires français et les actions qui y répondent.",
+              "difficulty": 2,
+              "keywords": [
+                "france",
+                "dynamiques démographiques",
+                "inégalités"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Des mobilités généralisées",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-HG-GEO-03-01",
+              "description": "Expliquer les facteurs et les enjeux des migrations internationales pour les espaces de départ et d'arrivée.",
+              "difficulty": 2,
+              "keywords": [
+                "migrations internationales",
+                "flux",
+                "enjeux"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-GEO-03-02",
+              "description": "Distinguer les différents types de migrations (travail, études, migrations forcées, réfugiés).",
+              "difficulty": 2,
+              "keywords": [
+                "migrants",
+                "réfugiés",
+                "mobilités"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-GEO-03-03",
+              "description": "Expliquer l'essor et la diffusion des mobilités touristiques internationales.",
+              "difficulty": 2,
+              "keywords": [
+                "tourisme",
+                "mobilités touristiques",
+                "mondialisation"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-GEO-03-04",
+              "description": "Analyser les mobilités, les réseaux de transport et les enjeux d'aménagement en France métropolitaine et ultramarine.",
+              "difficulty": 3,
+              "keywords": [
+                "transports",
+                "aménagement",
+                "france"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "L'Afrique australe : un espace en profonde mutation",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {
+              "id": "LYC-2ND-HG-GEO-04-01",
+              "description": "Expliquer comment les milieux d'Afrique australe sont valorisés pour leurs ressources et soumis à une pression accrue.",
+              "difficulty": 2,
+              "keywords": [
+                "afrique australe",
+                "milieux",
+                "ressources"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-GEO-04-02",
+              "description": "Analyser la diversité et la rapidité des transitions (démographique, économique, urbaine, environnementale) en Afrique australe.",
+              "difficulty": 3,
+              "keywords": [
+                "transitions",
+                "développement",
+                "afrique australe"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-GEO-04-03",
+              "description": "Expliquer les inégalités et les logiques ségrégatives qui marquent la région.",
+              "difficulty": 3,
+              "keywords": [
+                "inégalités",
+                "ségrégation",
+                "afrique du sud"
+              ]
+            },
+            {
+              "id": "LYC-2ND-HG-GEO-04-04",
+              "description": "Décrire les flux migratoires et les mobilités touristiques (écotourisme, safaris) qui remodèlent ces territoires.",
+              "difficulty": 2,
+              "keywords": [
+                "migrations",
+                "écotourisme",
+                "mobilités"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

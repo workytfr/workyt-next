@@ -8,6 +8,7 @@ import Revision from "@/models/Revision";
 import User from "@/models/User";
 import PointTransaction from "@/models/PointTransaction";
 import Report from "@/models/Report";
+import { normalizeText, wordStartRegex, scoreTitle } from "@/lib/searchQuery";
 import { generateSignedUrl, extractFileKeyFromUrl, deleteFileFromStorage } from "@/lib/b2Utils";
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/authOptions';
@@ -78,24 +79,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
 
         const totalAnswers = await Answer.countDocuments({ question: resolvedParams.id });
 
-        // 🔹 Extraction des mots-clés du titre pour rechercher des fiches de révision
-        // Échapper les caractères spéciaux de regex pour éviter les erreurs
-        const escapeRegex = (str: string) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const titleWords = question.title
-            .split(" ")
-            .slice(0, 4)
-            .map((word: string) => escapeRegex(word))
-            .join("|");
-
-        const relatedRevisions = await Revision.find({
-            subject: question.subject,
-            level: question.classLevel,
-            title: { $regex: titleWords, $options: "i" },
-        })
-            .populate("author", "username points")
-            .select("title content author likes createdAt")
-            .sort({ likes: -1 })
-            .limit(2);
+        const relatedRevisions = await findRelatedRevisions(question);
 
         return NextResponse.json({
             success: true,
@@ -265,4 +249,55 @@ export async function DELETE(
             { status: 500 }
         );
     }
+}
+/*
+ * Fiches liées à une question du forum.
+ *
+ * Avant : les 4 premiers mots du titre, mots vides compris, cherchés n'importe
+ * où dans le titre des fiches. « Je comprends pas la première partie » trouvait
+ * donc toute fiche contenant « la » ou « pa ». On ne garde maintenant que les
+ * mots qui portent le sujet, cherchés en début de mot, et on classe les fiches
+ * par nombre de mots en commun. Aucune fiche ne vaut mieux qu'une fiche hors sujet.
+ */
+
+/** Mots fréquents dans les titres du forum qui ne disent rien du sujet. */
+const FORUM_NOISE = new Set([
+    // demande d'aide
+    "aide", "aider", "besoin", "svp", "stp", "help", "urgent", "bonjour", "salut", "merci",
+    "question", "questions", "probleme", "comprend", "comprends", "comprendre", "explication",
+    "expliquer", "peux", "peut", "pouvez", "quelqu", "personne", "faire", "fait", "trouve",
+    "trouver", "savoir", "sais", "veux", "voudrais", "pourriez", "aidez",
+    // travail scolaire en général
+    "exercice", "exercices", "exo", "exos", "devoir", "devoirs", "controle", "dm", "cours",
+    "chapitre", "lecon", "partie", "correction", "corriger", "methode", "fiche", "revision",
+    // niveaux : déjà filtrés par le champ level
+    "seconde", "premiere", "terminale", "college", "lycee", "sixieme", "cinquieme",
+    "quatrieme", "troisieme", "6eme", "5eme", "4eme", "3eme", "2nde", "1ere", "tle", "bac", "brevet",
+    // petits mots que tokenize laisse passer
+    "pas", "plus", "mon", "mes", "les", "avec", "sans", "cette", "comme", "tout", "tous", "elle",
+    "est", "sont", "avoir", "etre", "quel", "quelle", "quels", "quelles", "pourquoi",
+]);
+
+async function findRelatedRevisions(question: { title: string; subject: string; classLevel: string }) {
+    // Tout le titre (le sujet arrive souvent en fin de phrase), 6 mots utiles au plus
+    const keywords = [
+        ...new Set(normalizeText(question.title).split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !FORUM_NOISE.has(w))),
+    ].slice(0, 6);
+    if (keywords.length === 0) return [];
+
+    const candidates = await Revision.find({
+        subject: question.subject,
+        level: question.classLevel,
+        $or: keywords.map((k) => ({ title: wordStartRegex(k) })),
+    })
+        .populate("author", "username points")
+        .select("title content author likes createdAt")
+        .limit(30)
+        .lean<{ title: string; likes?: number }[]>();
+
+    return candidates
+        .map((r) => ({ r, score: scoreTitle(r.title, "", keywords) }))
+        .sort((a, b) => b.score - a.score || (b.r.likes ?? 0) - (a.r.likes ?? 0))
+        .slice(0, 2)
+        .map((x) => x.r);
 }

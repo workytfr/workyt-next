@@ -1,0 +1,96 @@
+{
+  "version": "2026-2027",
+  "cycle": "cycle4",
+  "level": "3eme",
+  "subject": "education-musicale",
+  "sourceReference": "Programme du cycle 4, éducation musicale — annexe 3 de l'arrêté du 9-11-2015 modifié, version issue de l'arrêté du 17-7-2020 (NOR MENE2018714A), BO n° 31 du 30 juillet 2020 ; programme en application en 5e, 4e et 3e en 2026-2027 (Éduscol). Le programme est fixé pour le cycle sans découpage annuel : la répartition des six domaines de connaissances (timbre et espace, dynamique, temps et rythme, forme, successif et simultané, styles) et des compétences entre la 5e, la 4e et la 3e est un choix de Workyt.",
+  "themes": [
+    {
+      "name": "Écouter, comparer, construire une culture musicale et artistique",
+      "order": 1,
+      "chapters": [
+        {
+          "name": "Le successif et le simultané",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-3E-MUS-ECO-01-01", "description": "Identifier, décrire et commenter une organisation musicale complexe.", "difficulty": 4, "keywords": ["organisation musicale", "analyse"]},
+            {"id": "C4-3E-MUS-ECO-01-02", "description": "Décrire la superposition et l'enchaînement des éléments musicaux avec le lexique du successif et du simultané.", "difficulty": 3, "keywords": ["successif", "simultané", "polyphonie"]},
+            {"id": "C4-3E-MUS-ECO-01-03", "description": "Analyser des œuvres musicales en utilisant un vocabulaire précis.", "difficulty": 3, "keywords": ["analyse", "vocabulaire"]}
+          ]
+        },
+        {
+          "name": "Les styles et les repères historiques",
+          "order": 2,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-3E-MUS-ECO-02-01", "description": "Mobiliser des repères permettant d'identifier les principaux styles musicaux.", "difficulty": 3, "keywords": ["styles", "repères"]},
+            {"id": "C4-3E-MUS-ECO-02-02", "description": "Situer et comparer des musiques de styles proches ou éloignés dans l'espace et dans le temps.", "difficulty": 3, "keywords": ["styles", "histoire de la musique"]},
+            {"id": "C4-3E-MUS-ECO-02-03", "description": "Mettre en lien des caractéristiques musicales avec des contextes historiques, sociologiques, techniques et culturels.", "difficulty": 4, "keywords": ["contexte", "marqueurs stylistiques"]},
+            {"id": "C4-3E-MUS-ECO-02-04", "description": "Connaître quelques grandes œuvres du patrimoine français, européen, occidental et non occidental.", "difficulty": 2, "keywords": ["patrimoine", "œuvres"]}
+          ]
+        },
+        {
+          "name": "Enregistrement, numérique et diffusion",
+          "order": 3,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-3E-MUS-ECO-03-01", "description": "Percevoir et décrire les qualités artistiques et techniques d'un enregistrement.", "difficulty": 3, "keywords": ["enregistrement", "qualité sonore"]},
+            {"id": "C4-3E-MUS-ECO-03-02", "description": "Comparer des standards numériques d'enregistrement et de diffusion (MP3, WAV) et expliquer la notion de compression du son.", "difficulty": 3, "keywords": ["mp3", "wav", "compression"]},
+            {"id": "C4-3E-MUS-ECO-03-03", "description": "Identifier les apports du numérique à la création et à la diffusion musicales.", "difficulty": 2, "keywords": ["numérique", "diffusion"]},
+            {"id": "C4-3E-MUS-ECO-03-04", "description": "Respecter les sources, les droits d'auteur et utiliser des sons libres de droit.", "difficulty": 2, "keywords": ["droits d'auteur", "sons libres"]}
+          ]
+        },
+        {
+          "name": "Les métiers de la musique",
+          "order": 4,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-3E-MUS-ECO-04-01", "description": "Connaître des repères sur le monde professionnel de la musique et du spectacle vivant.", "difficulty": 2, "keywords": ["métiers", "spectacle vivant"]},
+            {"id": "C4-3E-MUS-ECO-04-02", "description": "Distinguer les postures de créateur, d'interprète et d'auditeur.", "difficulty": 2, "keywords": ["créateur", "interprète", "auditeur"]},
+            {"id": "C4-3E-MUS-ECO-04-03", "description": "Rechercher et présenter un type de formation musicale, une catégorie ou un style en argumentant ses choix.", "difficulty": 3, "keywords": ["recherche", "présentation"]}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Réaliser des projets musicaux d'interprétation ou de création",
+      "order": 2,
+      "chapters": [
+        {
+          "name": "Mener un projet musical jusqu'à sa présentation",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-3E-MUS-INT-01-01", "description": "Définir les caractéristiques musicales d'un projet puis en assurer la mise en œuvre en mobilisant les ressources adaptées.", "difficulty": 3, "keywords": ["projet musical", "mise en œuvre"]},
+            {"id": "C4-3E-MUS-INT-01-02", "description": "Concevoir, créer et réaliser une pièce musicale en référence à un style, une œuvre ou une contrainte de diffusion.", "difficulty": 4, "keywords": ["création", "style"]},
+            {"id": "C4-3E-MUS-INT-01-03", "description": "Concevoir une playlist d'œuvres répondant à des objectifs artistiques.", "difficulty": 2, "keywords": ["playlist", "choix"]}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Échanger, partager, argumenter et débattre",
+      "order": 3,
+      "chapters": [
+        {
+          "name": "Argumenter et débattre",
+          "order": 1,
+          "estimatedHours": 0,
+          "examFrequency": 0,
+          "skills": [
+            {"id": "C4-3E-MUS-ARG-01-01", "description": "Problématiser l'écoute d'une ou de plusieurs œuvres.", "difficulty": 4, "keywords": ["problématiser", "écoute"]},
+            {"id": "C4-3E-MUS-ARG-01-02", "description": "Argumenter une critique adossée à une analyse objective.", "difficulty": 3, "keywords": ["argumenter", "critique"]},
+            {"id": "C4-3E-MUS-ARG-01-03", "description": "Présenter et justifier des choix d'interprétation et de création et défendre un point de vue.", "difficulty": 3, "keywords": ["justifier", "point de vue"]},
+            {"id": "C4-3E-MUS-ARG-01-04", "description": "Transférer sur un projet musical les conclusions d'un débat sur une œuvre ou une esthétique.", "difficulty": 4, "keywords": ["débat", "projet"]}
+          ]
+        }
+      ]
+    }
+  ]
+}
