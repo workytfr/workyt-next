@@ -807,6 +807,7 @@ export const KEY: KeyEntry[] = [
     { fiction: "Les Veilleurs", reel: "Le suivi avec un bénévole", href: "/suivi" },
     { fiction: "Les guetteurs", reel: "Le blog", href: "https://blog.workyt.fr", external: true },
     { fiction: "Les mondes et les rangs", reel: "Ta progression", href: "/progression" },
+    { fiction: "La Brume qui revient sur la carte", reel: "Les compétences à réviser", href: "/progression" },
     { fiction: "La forge et l'échoppe", reel: "La conversion et la boutique de gemmes", href: "/gems" },
     { fiction: "Les marchands d'au-delà des murs", reel: "Les offres partenaires", href: "/partenaires" },
 ];

@@ -58,6 +58,12 @@ export async function GET(req: NextRequest) {
 
         const { cycle, currentGrade, track, specialities } = profile;
 
+        // Seules les matières qui ont un programme en base pour la classe de
+        // l'élève : la page Progression filtre sur cette classe, une matière sans
+        // chapitre n'y afficherait qu'un écran vide (EPS, « langues-vivantes »…).
+        const withProgramme = new Set<string>(await CurriculumNode.distinct('subject', { cycle, level: currentGrade }));
+        const keep = (list: string[]) => list.filter((s) => withProgramme.has(s));
+
         // Collège : matières statiques du cycle
         if (cycle === 'cycle3' || cycle === 'cycle4') {
             const staticSubjects = COLLEGE_SUBJECTS[cycle] || [];
@@ -65,7 +71,7 @@ export async function GET(req: NextRequest) {
             const dbSubjects = await CurriculumNode.distinct('subject', { cycle });
             const merged = [...new Set([...staticSubjects, ...dbSubjects])].sort();
             return NextResponse.json({
-                subjects: merged,
+                subjects: keep(merged),
                 source: 'cycle',
                 cycle,
             });
@@ -83,7 +89,7 @@ export async function GET(req: NextRequest) {
                 });
                 subjects = [...new Set([...subjects, ...dbSubjects])].sort();
                 return NextResponse.json({
-                    subjects,
+                    subjects: keep(subjects),
                     source: 'lycee-2nde',
                 });
             }
@@ -91,19 +97,21 @@ export async function GET(req: NextRequest) {
             // 1ère/Term générale : tronc commun + spécialités choisies
             if (track === 'generale' && specialities && specialities.length > 0) {
                 subjects = [...subjects, ...specialities];
-                // Chercher aussi dans la BDD les matières importées pour ces spé
+                // Matières en base pour ce niveau : les enseignements communs (sans
+                // track) et les spécialités de l'élève seulement. Avant, toute
+                // matière marquée « generale » s'affichait, donc toutes les spécialités.
                 const dbSubjects = await CurriculumNode.distinct('subject', {
                     cycle: 'lycee',
-                    level: { $in: ['1ere', 'terminale', currentGrade] },
+                    level: currentGrade,
                     $or: [
-                        { track: 'generale' },
                         { track: { $exists: false } },
+                        { track: null },
                         { subject: { $in: specialities } },
                     ],
                 });
                 subjects = [...new Set([...subjects, ...dbSubjects])].sort();
                 return NextResponse.json({
-                    subjects,
+                    subjects: keep(subjects),
                     source: 'lycee-generale',
                     specialities,
                 });
@@ -124,7 +132,7 @@ export async function GET(req: NextRequest) {
                     subjects = [...new Set([...subjects, ...dbSubjects])].sort();
                 }
                 return NextResponse.json({
-                    subjects,
+                    subjects: keep(subjects),
                     source: `lycee-${track}`,
                 });
             }
@@ -133,7 +141,7 @@ export async function GET(req: NextRequest) {
             const dbSubjects = await CurriculumNode.distinct('subject', { cycle: 'lycee' });
             subjects = [...new Set([...subjects, ...dbSubjects])].sort();
             return NextResponse.json({
-                subjects,
+                subjects: keep(subjects),
                 source: 'lycee-all',
             });
         }
