@@ -63,6 +63,11 @@ export function tokenRegex(token: string): RegExp {
     return new RegExp(tokenPattern(token), "i");
 }
 
+/** Comme tokenRegex, mais seulement en début de mot : « art » ne trouve pas « partie ». */
+export function wordStartRegex(token: string): RegExp {
+    return new RegExp("(?:^|[\\s'’(-])" + tokenPattern(token), "i");
+}
+
 /**
  * Filtre MongoDB : chaque mot (mode "all") ou au moins un mot (mode "any")
  * doit apparaître dans l'un des champs donnés.
