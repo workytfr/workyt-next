@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
-import { Button } from "@/components/ui/button";
 import { TrashIcon, ExclamationTriangleIcon } from "@radix-ui/react-icons";
 import {
     AlertDialog,
@@ -71,15 +70,14 @@ export default function DeleteFicheButton({
     return (
         <AlertDialog>
             <AlertDialogTrigger asChild>
-                <Button 
-                    variant="destructive" 
-                    size="sm"
+                <button
+                    type="button"
                     disabled={isDeleting}
-                    className="flex items-center gap-2"
+                    className="inline-flex items-center gap-1.5 rounded-full px-1 py-1 text-sm font-semibold text-[#c2272d] transition-[opacity,transform] duration-150 ease-out hover:opacity-80 active:scale-[0.97] disabled:opacity-50"
                 >
                     <TrashIcon className="h-4 w-4" />
-                    {isDeleting ? "Suppression..." : "Supprimer"}
-                </Button>
+                    {isDeleting ? "Suppression…" : "Supprimer la fiche"}
+                </button>
             </AlertDialogTrigger>
             <AlertDialogContent>
                 <AlertDialogHeader>
