@@ -28,6 +28,12 @@ export const metadata: Metadata = {
 
 const VOLUNTEER_ROLES = ["Helpeur", "Rédacteur", "Correcteur", "Modérateur", "Admin"];
 
+/**
+ * Questions d'élèves traitées par les bénévoles sur le serveur Discord, qui n'est
+ * pas relié à la base. Valeur comptée à la main : à mettre à jour de temps en temps.
+ */
+const DISCORD_ANSWERED_QUESTIONS = 400;
+
 /** Instant du calcul (page régénérée toutes les heures) et date d'il y a un an */
 function window12Months() {
     const now = new Date();
@@ -52,11 +58,15 @@ export default async function ImpactPage() {
     const fr = (n: number) => n.toLocaleString("fr-FR");
     const updated = now.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
 
-    const people: [number, string, string][] = [
-        [activeMembers, "membres actifs", "venus sur Workyt au cours des 12 derniers mois"],
-        [answeredQuestions, "questions résolues", "questions du forum qui ont reçu au moins une réponse, depuis le lancement"],
-        [mentoredStudents, "élèves suivis", "accompagnés en 1-à-1 par un bénévole de l'association"],
-        [volunteers, "bénévoles actifs", "Helpeurs, rédacteurs, correcteurs et modérateurs venus dans les 12 derniers mois"],
+    const people: [string, string, string][] = [
+        [fr(activeMembers), "membres actifs", "venus sur Workyt au cours des 12 derniers mois"],
+        [
+            `${fr(answeredQuestions + DISCORD_ANSWERED_QUESTIONS)}+`,
+            "questions résolues",
+            `${fr(answeredQuestions)} sur le forum du site et plus de ${fr(DISCORD_ANSWERED_QUESTIONS)} sur notre serveur Discord, depuis le lancement`,
+        ],
+        [fr(mentoredStudents), "élèves suivis", "accompagnés en 1-à-1 par un bénévole de l'association"],
+        [fr(volunteers), "bénévoles actifs", "Helpeurs, rédacteurs, correcteurs et modérateurs venus dans les 12 derniers mois"],
     ];
     const content: [number, string][] = [
         [courses, "cours publiés"],
@@ -85,7 +95,7 @@ export default async function ImpactPage() {
                             >
                                 <dt className="sr-only">{label}</dt>
                                 <dd>
-                                    <span className="font-serif-display block text-[clamp(2.4rem,6vw,3.5rem)] leading-none tabular-nums">{fr(value)}</span>
+                                    <span className="font-serif-display block text-[clamp(2.4rem,6vw,3.5rem)] leading-none tabular-nums">{value}</span>
                                     <span className="mt-2 block font-semibold">{label}</span>
                                     <span className={`mt-1 block text-sm ${i === 0 ? "text-white/80" : "text-[rgba(26,21,18,0.6)]"}`}>{detail}</span>
                                 </dd>
@@ -117,7 +127,7 @@ export default async function ImpactPage() {
 
                 <p className="mt-12 border-t border-[rgba(26,21,18,0.08)] pt-5 text-xs text-[rgba(26,21,18,0.55)]">
                     Chiffres calculés automatiquement à partir de la base de Workyt, mis à jour toutes les heures (dernier calcul le{" "}
-                    {updated}). Aucune donnée personnelle n&apos;est publiée : seulement des totaux.
+                    {updated}). Le nombre de questions traitées sur Discord est compté à part. Aucune donnée personnelle n&apos;est publiée : seulement des totaux.
                 </p>
             </div>
         </div>
