@@ -1,6 +1,13 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import ReactMarkdown from "react-markdown";
+import rehypeKatex from "rehype-katex";
+import remarkMath from "remark-math";
+import remarkGfm from "remark-gfm";
+import { CheckCircle } from "lucide-react";
+import { markdownCodeComponents } from "@/components/ui/CodeBlock";
+import DifficultyBadge from "./DifficultyBadge";
+import "katex/dist/katex.min.css";
 
 interface IExercise {
     _id: string;
@@ -20,27 +27,52 @@ interface ExerciseDetailProps {
     onClose: () => void;
 }
 
+const PROSE =
+    "prose max-w-none text-[var(--dash-text)] leading-relaxed prose-headings:font-[family-name:var(--dash-font-display)] prose-headings:font-normal prose-p:my-3";
+
+function Markdown({ children }: { children: string }) {
+    return (
+        <div className={PROSE}>
+            <ReactMarkdown rehypePlugins={[rehypeKatex]} remarkPlugins={[remarkMath, remarkGfm]} components={markdownCodeComponents}>
+                {children}
+            </ReactMarkdown>
+        </div>
+    );
+}
+
+/** Aperçu d'un exercice tel que l'élève le lit : énoncé, puis correction. */
 export default function ExerciseDetail({ exercise, onClose }: ExerciseDetailProps) {
     return (
-        <div className="p-6">
-            <h2 className="text-3xl font-bold mb-4">{exercise.title}</h2>
-            <div className="mb-6">
-                <p className="text-lg">{exercise.content}</p>
-            </div>
-            {exercise.image && (
-                <div className="mb-6">
-                    <img src={exercise.image} alt="Illustration de l'exercice" className="w-full object-contain" />
-                </div>
-            )}
-            <div className="mb-6">
-                <h3 className="text-2xl font-semibold mb-2">Correction</h3>
-                <p className="mb-4">{exercise.correction.text}</p>
-                {exercise.correction.image && (
-                    <img src={exercise.correction.image} alt="Illustration de la correction" className="w-full object-contain" />
+        <div className="space-y-6 pt-2">
+            <DifficultyBadge level={exercise.difficulty} />
+
+            <section>
+                <p className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--dash-text-tertiary)]">Énoncé</p>
+                <Markdown>{exercise.content}</Markdown>
+                {exercise.image && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={exercise.image} alt="Illustration de l'exercice" className="mt-4 w-full rounded-2xl border border-[var(--dash-border)] object-contain" />
                 )}
-            </div>
+            </section>
+
+            {(exercise.correction?.text || exercise.correction?.image) && (
+                <section className="rounded-2xl border border-[var(--dash-border)] bg-[var(--dash-bg-secondary)] p-5">
+                    <p className="mb-2 flex items-center gap-2 font-semibold">
+                        <CheckCircle className="h-4 w-4 text-[#2c7a1c]" />
+                        Correction
+                    </p>
+                    {exercise.correction.text && <Markdown>{exercise.correction.text}</Markdown>}
+                    {exercise.correction.image && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={exercise.correction.image} alt="Illustration de la correction" className="mt-4 w-full rounded-2xl border border-[var(--dash-border)] object-contain" />
+                    )}
+                </section>
+            )}
+
             <div className="flex justify-end">
-                <Button onClick={onClose}>Fermer</Button>
+                <button type="button" onClick={onClose} className="dash-button dash-button-secondary active:scale-[0.97]">
+                    Fermer
+                </button>
             </div>
         </div>
     );

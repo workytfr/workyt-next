@@ -2,18 +2,13 @@
 
 import { hasRole } from "@/lib/userRoles";
 import React, { useState, useEffect, useCallback } from "react";
-import { Button } from "@/components/ui/button";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/Table";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Badge } from "@/components/ui/Badge";
-import { Pencil, Trash2, Plus, Loader2, Download, BookOpen, FileText, Video, Users, Calendar, Volume2, VolumeX } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Pencil, Trash2, Plus, Loader2, Download, BookOpen, Paperclip, Volume2, VolumeX } from "lucide-react";
 import { useSession } from "next-auth/react";
 import { handleApiError } from "@/utils/apiErrorHandler";
 import LessonForm from "./../_components/LessonForm";
 import { ILesson } from "@/models/Lesson";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/Tooltip";
 import AdvancedPagination from "@/components/ui/AdvancedPagination";
-import LessonAdvancedSearch from "@/components/ui/LessonAdvancedSearch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/Select";
 import {
     ToastProvider,
@@ -23,55 +18,75 @@ import {
     ToastClose,
 } from "@/components/ui/UseToast";
 import CourseHierarchyNav from "../_components/CourseHierarchyNav";
+import SectionCoverage, { useSectionCoverage, type SectionCoverageRow } from "../_components/SectionCoverage";
+import {
+    IconAction,
+    SearchField,
+    MineToggle,
+    FilterPill,
+    ListSkeleton,
+    ListEmpty,
+    CoursePath,
+} from "../_components/ContentListParts";
 
-interface SearchFilters {
-    query: string;
-    status: string;
-    courseId: string;
-    sectionId: string;
-    authorId: string;
-    sortBy: string;
-    sortOrder: "asc" | "desc";
-    hasMedia: boolean;
+const STATUSES = ["Validée", "En attente de correction", "En cours de rédaction", "Brouillon"] as const;
+
+/** Couleurs des statuts, dans la palette Workyt (vert validé, orange en attente…). */
+const STATUS_STYLE: Record<string, { bg: string; fg: string; dot: string }> = {
+    "Validée": { bg: "#eaf7e4", fg: "#2c7a1c", dot: "#3f8a1f" },
+    "En attente de correction": { bg: "var(--dash-warning-light)", fg: "var(--dash-warning)", dot: "#f59e0b" },
+    "En cours de rédaction": { bg: "var(--dash-info-light)", fg: "var(--dash-info)", dot: "#2f86b3" },
+    "Brouillon": { bg: "var(--dash-bg-secondary)", fg: "var(--dash-text-secondary)", dot: "#97938e" },
+};
+
+const SORTS = [
+    { value: "order", label: "Ordre du cours", order: "asc" },
+    { value: "updatedAt", label: "Modifiées récemment", order: "desc" },
+] as const;
+
+type FormState =
+    | { mode: "create"; section?: SectionCoverageRow }
+    | { mode: "edit"; lesson: ILesson }
+    | null;
+
+function StatusDot({ status }: { status: string }) {
+    return (
+        <span
+            className="h-2 w-2 shrink-0 rounded-full"
+            style={{ background: STATUS_STYLE[status]?.dot ?? "#97938e" }}
+        />
+    );
 }
 
 export default function LessonsPage() {
     const { data: session, update } = useSession();
     const [lessons, setLessons] = useState<ILesson[]>([]);
-    const [selectedLesson, setSelectedLesson] = useState<ILesson | undefined>(undefined);
-    const [isDialogOpen, setDialogOpen] = useState(false);
+    const [form, setForm] = useState<FormState>(null);
     const [isFormDirty, setIsFormDirty] = useState(false);
-    const [loadingLessons, setLoadingLessons] = useState(false);
+    const [loadingLessons, setLoadingLessons] = useState(true);
     const [ttsLoading, setTtsLoading] = useState<string | null>(null);
     const [page, setPage] = useState(1);
     const [itemsPerPage, setItemsPerPage] = useState(10);
     const [totalLessons, setTotalLessons] = useState(0);
     const [totalPages, setTotalPages] = useState(0);
+    const [reloadKey, setReloadKey] = useState(0);
     const isAdmin = hasRole(session?.user, "Admin");
-    const [myLessonsOnly, setMyLessonsOnly] = useState(false);
+    const canChangeStatus = hasRole(session?.user, "Admin", "Correcteur");
+    // « Mes leçons » coché par défaut pour les non-Admins, tant que l'utilisateur n'a pas choisi
+    const [mineChoice, setMyLessonsOnly] = useState<boolean | null>(null);
+    const myLessonsOnly = mineChoice ?? (!!session?.user && !isAdmin);
+    const userId = session?.user?.id;
 
     // Hierarchy nav state
     const [selectedCourseId, setSelectedCourseId] = useState("");
     const [selectedSectionId, setSelectedSectionId] = useState("");
 
-    const [filters, setFilters] = useState<SearchFilters>({
-        query: "",
-        status: "all",
-        courseId: "all",
-        sectionId: "all",
-        authorId: "all",
-        sortBy: "order",
-        sortOrder: "asc",
-        hasMedia: false
-    });
+    // Filtres
+    const [query, setQuery] = useState("");
+    const [status, setStatus] = useState("all");
+    const [sortBy, setSortBy] = useState<(typeof SORTS)[number]["value"]>("order");
 
-    // Activer "Mes leçons" par défaut pour les non-Admins
-    useEffect(() => {
-        if (session?.user?.role && !hasRole(session.user, "Admin") && session.user.id) {
-            setMyLessonsOnly(true);
-            setFilters(prev => ({ ...prev, authorId: session.user.id }));
-        }
-    }, [session?.user?.role, session?.user?.id]);
+    const coverage = useSectionCoverage(selectedCourseId, reloadKey);
 
     // Gestion du Toast
     const [toastOpen, setToastOpen] = useState(false);
@@ -86,26 +101,24 @@ export default function LessonsPage() {
     };
 
     const buildApiUrl = useCallback(() => {
-        // Hierarchy nav takes priority over filter dropdowns for course/section
-        const effectiveCourseId = selectedCourseId || (filters.courseId === "all" ? "" : filters.courseId);
-        const effectiveSectionId = selectedSectionId || (filters.sectionId === "all" ? "" : filters.sectionId);
+        const sort = SORTS.find((s) => s.value === sortBy) ?? SORTS[0];
         const params = new URLSearchParams({
             page: page.toString(),
             limit: itemsPerPage.toString(),
-            search: filters.query,
-            status: filters.status === "all" ? "" : filters.status,
-            courseId: effectiveCourseId,
-            sectionId: effectiveSectionId,
-            authorId: filters.authorId === "all" ? "" : filters.authorId,
-            sortBy: filters.sortBy,
-            sortOrder: filters.sortOrder,
-            hasMedia: filters.hasMedia.toString(),
+            search: query,
+            status: status === "all" ? "" : status,
+            courseId: selectedCourseId,
+            sectionId: selectedSectionId,
+            authorId: myLessonsOnly && userId ? userId : "",
+            sortBy: sort.value,
+            sortOrder: sort.order,
         });
         return `/api/lessons?${params.toString()}`;
-    }, [page, itemsPerPage, filters, selectedCourseId, selectedSectionId]);
+    }, [page, itemsPerPage, query, status, selectedCourseId, selectedSectionId, myLessonsOnly, userId, sortBy]);
 
     // Chargement des leçons avec pagination et filtres
     useEffect(() => {
+        let cancelled = false;
         async function fetchLessons() {
             if (!session?.accessToken) return;
             setLoadingLessons(true);
@@ -115,13 +128,11 @@ export default function LessonsPage() {
                         Authorization: `Bearer ${session.accessToken}`,
                     },
                 });
-                
+
                 // Vérifier si le JWT est expiré et forcer la déconnexion si nécessaire
                 const wasLoggedOut = await handleApiError(res);
-                if (wasLoggedOut) {
-                    return; // La déconnexion a été déclenchée, on arrête ici
-                }
-                
+                if (wasLoggedOut || cancelled) return;
+
                 if (res.ok) {
                     const data = await res.json();
                     setLessons(data.lessons || []);
@@ -133,11 +144,25 @@ export default function LessonsPage() {
             } catch (error) {
                 console.error("Erreur lors du chargement des leçons :", error);
             } finally {
-                setLoadingLessons(false);
+                if (!cancelled) setLoadingLessons(false);
             }
         }
         fetchLessons();
-    }, [buildApiUrl, session?.accessToken, update]);
+        return () => {
+            cancelled = true;
+        };
+    }, [buildApiUrl, session?.accessToken, reloadKey]);
+
+    const handleCourseChange = (courseId: string) => {
+        setSelectedCourseId(courseId);
+        setSelectedSectionId("");
+        setPage(1);
+    };
+
+    const handleSectionChange = (sectionId: string) => {
+        setSelectedSectionId(sectionId);
+        setPage(1);
+    };
 
     // Suppression d'une leçon
     const handleDelete = async (id: string) => {
@@ -156,11 +181,15 @@ export default function LessonsPage() {
             }
             if (res.ok) {
                 setLessons((prev) => prev.filter((lesson) => String(lesson._id) !== id));
+                setReloadKey((k) => k + 1);
+                showToast({ title: "Leçon supprimée" });
             } else {
                 console.error("Erreur lors de la suppression :", await res.text());
+                showToast({ title: "Erreur lors de la suppression", variant: "destructive" });
             }
         } catch (error) {
             console.error("Erreur réseau lors de la suppression :", error);
+            showToast({ title: "Erreur réseau", variant: "destructive" });
         }
     };
 
@@ -273,22 +302,6 @@ export default function LessonsPage() {
         }
     };
 
-    // Gestion des filtres
-    const handleFiltersChange = (newFilters: SearchFilters) => {
-        setFilters(newFilters);
-        setPage(1); // Retour à la première page lors du changement de filtres
-    };
-
-    // Gestion de la pagination
-    const handlePageChange = (newPage: number) => {
-        setPage(newPage);
-    };
-
-    const handleItemsPerPageChange = (newItemsPerPage: number) => {
-        setItemsPerPage(newItemsPerPage);
-        setPage(1); // Retour à la première page
-    };
-
     // Export des données
     const handleExport = () => {
         const csvContent = [
@@ -316,290 +329,244 @@ export default function LessonsPage() {
         document.body.removeChild(link);
     };
 
+    const closeForm = () => {
+        if (isFormDirty && !window.confirm("Vous avez des modifications non sauvegardées. Voulez-vous vraiment fermer ?")) {
+            return;
+        }
+        setForm(null);
+        setIsFormDirty(false);
+    };
+
+    const filtersActive = query !== "" || status !== "all" || selectedSectionId !== "";
+    const summary = coverage.data?.summary;
+
     return (
         <ToastProvider>
-            <div className="space-y-6">
-            {/* En-tête avec statistiques */}
-            <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+            <div className="space-y-6 pb-12">
+            {/* En-tête */}
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                 <div>
-                    <h1 className="text-3xl font-bold">Gestion des Leçons</h1>
-                    <p className="text-gray-600">Gérez les leçons de la plateforme</p>
+                    <h1 className="dash-main-title">Leçons</h1>
+                    <p className="dash-main-subtitle">
+                        {summary
+                            ? `${summary.lessons} leçon${summary.lessons > 1 ? "s" : ""} ${selectedCourseId ? "dans ce cours" : "sur Workyt"} · ${summary.emptyLessons} section${summary.emptyLessons > 1 ? "s" : ""} sans leçon`
+                            : "Le cœur des cours : ce que les élèves lisent, section par section."}
+                    </p>
                 </div>
-                
+
                 <div className="flex gap-2">
-                    <Button variant="outline" onClick={handleExport} disabled={loadingLessons}>
-                        <Download className="mr-2 h-4 w-4" />
-                        Exporter
-                    </Button>
-                    <Dialog
-                        open={isDialogOpen}
-                        onOpenChange={(open) => {
-                            if (!open && isFormDirty) {
-                                const confirmed = window.confirm(
-                                    "Vous avez des modifications non sauvegardées. Voulez-vous vraiment fermer ?"
-                                );
-                                if (!confirmed) return;
-                            }
-                            setDialogOpen(open);
-                            if (!open) {
-                                setSelectedLesson(undefined);
-                                setIsFormDirty(false);
-                            }
-                        }}
+                    <button
+                        type="button"
+                        onClick={handleExport}
+                        disabled={loadingLessons || lessons.length === 0}
+                        className="dash-button dash-button-secondary active:scale-[0.97] disabled:opacity-50"
                     >
-                        <DialogTrigger asChild>
-                            <Button>
-                                <Plus className="mr-2 h-4 w-4" /> Ajouter une leçon
-                            </Button>
-                        </DialogTrigger>
-                        <DialogContent className="max-w-[95vw] w-[95vw] h-[95vh] max-h-[95vh] p-0 flex flex-col gap-0 overflow-hidden">
-                            <DialogHeader className="px-6 py-4 border-b shrink-0">
-                                <DialogTitle>
-                                    {selectedLesson ? "Modifier la leçon" : "Ajouter une nouvelle leçon"}
-                                </DialogTitle>
-                                {/* Lue par les lecteurs d'écran ; sans elle, Radix signale un dialogue sans description */}
-                                <DialogDescription className="sr-only">
-                                    Choisis le cours et la section, écris la leçon, puis enregistre.
-                                </DialogDescription>
-                            </DialogHeader>
-                            <LessonForm
-                                lesson={selectedLesson}
-                                onDirtyChange={setIsFormDirty}
-                                onSuccess={(newLesson: ILesson) => {
-                                    setLessons((prev) =>
-                                        selectedLesson
-                                            ? prev.map((l) => (String(l._id) === String(newLesson._id) ? newLesson : l))
-                                            : [...prev, newLesson]
-                                    );
-                                    setIsFormDirty(false);
-                                    setDialogOpen(false);
-                                    setSelectedLesson(undefined);
-                                }}
-                            />
-                        </DialogContent>
-                    </Dialog>
+                        <Download className="h-4 w-4" />
+                        <span className="hidden sm:inline">Exporter</span>
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => setForm({ mode: "create" })}
+                        className="dash-button dash-button-primary active:scale-[0.97]"
+                    >
+                        <Plus className="h-4 w-4" /> Ajouter une leçon
+                    </button>
                 </div>
             </div>
 
-            {/* Navigation hiérarchique */}
             <CourseHierarchyNav
                 selectedCourseId={selectedCourseId}
                 selectedSectionId={selectedSectionId}
-                onCourseChange={(courseId) => { setSelectedCourseId(courseId); setPage(1); }}
-                onSectionChange={(sectionId) => { setSelectedSectionId(sectionId); setPage(1); }}
+                onCourseChange={handleCourseChange}
+                onSectionChange={handleSectionChange}
+                showSectionFilter={false}
             />
 
-            {/* Toggle "Mes leçons" */}
-            <div className="bg-white rounded-lg shadow p-4">
-                <div className="flex items-center space-x-2">
-                    <input
-                        type="checkbox"
-                        id="myLessons"
-                        checked={myLessonsOnly}
-                        onChange={(e) => {
-                            const checked = e.target.checked;
-                            setMyLessonsOnly(checked);
-                            handleFiltersChange({
-                                ...filters,
-                                authorId: checked && session?.user?.id ? session.user.id : "all",
-                            });
-                        }}
-                        className="rounded"
-                    />
-                    <label htmlFor="myLessons" className="text-sm font-medium text-gray-700">
-                        Mes leçons uniquement
-                    </label>
+            {selectedCourseId && (
+                <SectionCoverage
+                    kind="lessons"
+                    data={coverage.data}
+                    loading={coverage.loading}
+                    selectedSectionId={selectedSectionId}
+                    onSelectSection={handleSectionChange}
+                    onAdd={(section) => setForm({ mode: "create", section })}
+                />
+            )}
+
+            {/* Liste */}
+            <section className="overflow-hidden rounded-3xl border border-[var(--dash-border)] bg-white">
+                <div className="space-y-2 border-b border-[var(--dash-border-light)] p-3">
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                        <SearchField
+                            value={query}
+                            onChange={(v) => { setQuery(v); setPage(1); }}
+                            placeholder="Rechercher une leçon…"
+                        />
+                        <MineToggle
+                            checked={myLessonsOnly}
+                            onChange={(v) => { setMyLessonsOnly(v); setPage(1); }}
+                            label="Mes leçons"
+                        />
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                        <FilterPill active={status === "all"} onClick={() => { setStatus("all"); setPage(1); }}>
+                            <span className="px-1.5">Tous les statuts</span>
+                        </FilterPill>
+                        {STATUSES.map((s) => (
+                            <FilterPill
+                                key={s}
+                                active={status === s}
+                                onClick={() => { setStatus(status === s ? "all" : s); setPage(1); }}
+                            >
+                                <span className="flex items-center gap-2 px-1.5">
+                                    <StatusDot status={s} />
+                                    {s}
+                                </span>
+                            </FilterPill>
+                        ))}
+                        <span className="mx-1 hidden h-5 w-px bg-[var(--dash-border)] sm:block" aria-hidden />
+                        {SORTS.map((s) => (
+                            <FilterPill key={s.value} active={sortBy === s.value} onClick={() => { setSortBy(s.value); setPage(1); }}>
+                                <span className="px-1.5">{s.label}</span>
+                            </FilterPill>
+                        ))}
+                        <span className="ml-auto px-2 text-sm tabular-nums text-[var(--dash-text-tertiary)]">
+                            {loadingLessons ? "…" : `${totalLessons} résultat${totalLessons > 1 ? "s" : ""}`}
+                        </span>
+                    </div>
                 </div>
-            </div>
 
-            {/* Barre de recherche et filtres */}
-            <LessonAdvancedSearch
-                onFiltersChange={handleFiltersChange}
-                isLoading={loadingLessons}
-                totalResults={totalLessons}
-            />
+                {loadingLessons ? (
+                    <ListSkeleton />
+                ) : lessons.length === 0 ? (
+                    <ListEmpty
+                        icon={<BookOpen className="h-7 w-7" />}
+                        title="Aucune leçon ici"
+                        text={
+                            filtersActive || myLessonsOnly
+                                ? "Aucune leçon ne correspond à ces filtres. Élargis la recherche ou décoche « Mes leçons »."
+                                : "Pas encore de leçon. Écris la première."
+                        }
+                        action={
+                            <button
+                                type="button"
+                                onClick={() => setForm({ mode: "create" })}
+                                className="dash-button dash-button-secondary dash-button-sm active:scale-[0.97]"
+                            >
+                                <Plus className="h-4 w-4" /> Ajouter une leçon
+                            </button>
+                        }
+                    />
+                ) : (
+                    <ul className="divide-y divide-[var(--dash-border-light)]">
+                        {lessons.map((lesson) => {
+                            const id = String(lesson._id);
+                            const section = lesson.sectionId as any;
+                            const style = STATUS_STYLE[lesson.status] ?? STATUS_STYLE["Brouillon"];
+                            const media = lesson.media?.length || 0;
+                            return (
+                                <li
+                                    key={id}
+                                    className="flex items-center gap-3 px-4 py-3 transition-colors duration-150 hover:bg-[var(--dash-paper)] sm:gap-4"
+                                >
+                                    <span
+                                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--dash-bg-secondary)] font-[family-name:var(--dash-font-display)] text-base tabular-nums text-[var(--dash-text-secondary)]"
+                                        title={`Ordre dans la section : ${lesson.order}`}
+                                    >
+                                        {lesson.order}
+                                    </span>
+                                    <div className="min-w-0 flex-1">
+                                        <button
+                                            type="button"
+                                            onClick={() => setForm({ mode: "edit", lesson })}
+                                            className="block max-w-full truncate text-left text-[0.9375rem] font-semibold text-[var(--dash-text)] hover:text-[var(--dash-accent-hover)]"
+                                        >
+                                            {lesson.title}
+                                        </button>
+                                        <CoursePath course={section?.courseId?.title} section={section?.title} />
+                                    </div>
 
-            {/* Table des leçons */}
-            <div className="bg-white rounded-lg shadow">
-                <Table>
-                    <TableHeader>
-                        <TableRow>
-                            <TableHead>Leçon</TableHead>
-                            <TableHead>Informations</TableHead>
-                            <TableHead>Statut</TableHead>
-                            <TableHead>Média</TableHead>
-                            <TableHead>Auteur</TableHead>
-                            <TableHead>Actions</TableHead>
-                        </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                        {loadingLessons ? (
-                            <TableRow>
-                                <TableCell colSpan={6} className="text-center py-8">
-                                    <Loader2 className="animate-spin w-6 h-6 mx-auto" />
-                                    <p className="mt-2 text-gray-500">Chargement des leçons...</p>
-                                </TableCell>
-                            </TableRow>
-                        ) : lessons.length > 0 ? (
-                            lessons.map((lesson) => (
-                                <TableRow key={String(lesson._id)}>
-                                    <TableCell>
-                                        <div className="space-y-1">
-                                            <div className="font-medium text-gray-900">{lesson.title}</div>
-                                            <div className="text-sm text-gray-500">
-                                                Ordre: {lesson.order}
-                                            </div>
-                                        </div>
-                                    </TableCell>
-                                    <TableCell>
-                                        <div className="space-y-1">
-                                            <div className="flex items-center text-sm">
-                                                <BookOpen className="h-4 w-4 mr-2 text-gray-400" />
-                                                {(lesson.sectionId as any)?.courseId?.title || 'Cours inconnu'}
-                                            </div>
-                                            <div className="flex items-center text-sm text-gray-500">
-                                                <FileText className="h-4 w-4 mr-2" />
-                                                {(lesson.sectionId as any)?.title || 'Section inconnue'}
-                                            </div>
-                                            <div className="flex items-center text-sm text-gray-500">
-                                                <Calendar className="h-4 w-4 mr-2" />
-                                                {lesson.createdAt ? new Date(lesson.createdAt).toLocaleDateString('fr-FR') : 'Date inconnue'}
-                                            </div>
-                                        </div>
-                                    </TableCell>
-                                    <TableCell>
-                                        {hasRole(session?.user, "Admin", "Correcteur") ? (
+                                    {/* Statut */}
+                                    <div className="hidden md:block">
+                                        {canChangeStatus ? (
                                             <Select
                                                 value={lesson.status}
-                                                onValueChange={(newValue) => handleStatusChange(String(lesson._id), newValue)}
-                                                disabled={loadingLessons}
+                                                onValueChange={(v) => handleStatusChange(id, v)}
                                             >
-                                                <SelectTrigger className="w-[180px]">
-                                                    <SelectValue placeholder="Choisir un statut" />
+                                                <SelectTrigger
+                                                    aria-label="Statut de la leçon"
+                                                    className="h-8 w-auto gap-2 rounded-full border-0 px-3 text-xs font-semibold shadow-none focus:ring-2 focus:ring-[var(--dash-accent)]"
+                                                    style={{ background: style.bg, color: style.fg }}
+                                                >
+                                                    <SelectValue />
                                                 </SelectTrigger>
                                                 <SelectContent>
-                                                    <SelectItem value="En attente de correction">En attente de correction</SelectItem>
-                                                    <SelectItem value="En cours de rédaction">En cours de rédaction</SelectItem>
-                                                    <SelectItem value="Validée">Validée</SelectItem>
-                                                    <SelectItem value="Brouillon">Brouillon</SelectItem>
+                                                    {STATUSES.map((s) => (
+                                                        <SelectItem key={s} value={s}>{s}</SelectItem>
+                                                    ))}
                                                 </SelectContent>
                                             </Select>
                                         ) : (
-                                            <Badge 
-                                                className={`${
-                                                    lesson.status === 'Validée' ? 'bg-green-500 text-white' :
-                                                    lesson.status === 'En attente de correction' ? 'bg-yellow-500 text-white' :
-                                                    lesson.status === 'En cours de rédaction' ? 'bg-blue-500 text-white' :
-                                                    'bg-gray-500 text-white'
-                                                } whitespace-nowrap px-2 py-1 text-sm`}
+                                            <span
+                                                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold"
+                                                style={{ background: style.bg, color: style.fg }}
                                             >
+                                                <StatusDot status={lesson.status} />
                                                 {lesson.status}
-                                            </Badge>
-                                        )}
-                                    </TableCell>
-                                    <TableCell>
-                                        <div className="flex items-center gap-2">
-                                            <Video className="h-4 w-4 text-gray-400" />
-                                            <span className="text-sm">
-                                                {lesson.media?.length || 0} fichier{(lesson.media?.length || 0) !== 1 ? 's' : ''}
                                             </span>
-                                        </div>
-                                        {lesson.media && lesson.media.length > 0 && (
-                                            <Tooltip>
-                                                <TooltipTrigger asChild>
-                                                    <span className="cursor-pointer text-xs text-blue-600">
-                                                        Voir les fichiers
-                                                    </span>
-                                                </TooltipTrigger>
-                                                <TooltipContent className="max-w-xs p-2 text-sm">
-                                                    <ul className="list-disc pl-4">
-                                                        {lesson.media.slice(0, 3).map((media, idx) => (
-                                                            <li key={idx}>{media.split('/').pop()}</li>
-                                                        ))}
-                                                        {lesson.media.length > 3 && (
-                                                            <li>... et {lesson.media.length - 3} autres</li>
-                                                        )}
-                                                    </ul>
-                                                </TooltipContent>
-                                            </Tooltip>
                                         )}
-                                    </TableCell>
-                                    <TableCell>
-                                        <div className="flex items-center gap-2">
-                                            <Users className="h-4 w-4 text-gray-400" />
-                                            <div className="text-sm">
-                                                {(lesson.author as any)?.name || 'Auteur inconnu'}
-                                            </div>
-                                        </div>
-                                    </TableCell>
-                                    <TableCell>
-                                        <div className="flex gap-1">
-                                            <Button
-                                                variant="ghost"
-                                                size="sm"
-                                                onClick={() => {
-                                                    setSelectedLesson(lesson);
-                                                    setDialogOpen(true);
-                                                }}
-                                                disabled={loadingLessons}
-                                            >
-                                                <Pencil className="w-4 h-4" />
-                                            </Button>
-                                            {isAdmin && (
-                                                <Tooltip>
-                                                    <TooltipTrigger asChild>
-                                                        <Button
-                                                            variant="ghost"
-                                                            size="sm"
-                                                            className={lesson.audioUrl ? "text-green-600 hover:text-red-500" : "text-gray-400 hover:text-blue-600"}
-                                                            onClick={() =>
-                                                                lesson.audioUrl
-                                                                    ? handleDeleteTTS(String(lesson._id))
-                                                                    : handleGenerateTTS(String(lesson._id))
-                                                            }
-                                                            disabled={ttsLoading === (String(lesson._id))}
-                                                        >
-                                                            {ttsLoading === (String(lesson._id)) ? (
-                                                                <Loader2 className="w-4 h-4 animate-spin" />
-                                                            ) : lesson.audioUrl ? (
-                                                                <Volume2 className="w-4 h-4" />
-                                                            ) : (
-                                                                <VolumeX className="w-4 h-4" />
-                                                            )}
-                                                        </Button>
-                                                    </TooltipTrigger>
-                                                    <TooltipContent>
-                                                        {lesson.audioUrl ? "Supprimer l'audio" : "Générer l'audio TTS"}
-                                                    </TooltipContent>
-                                                </Tooltip>
-                                            )}
-                                            <Button
-                                                variant="ghost"
-                                                size="sm"
-                                                className="text-red-500 hover:text-red-700"
-                                                onClick={() => handleDelete(String(lesson._id))}
-                                                disabled={loadingLessons}
-                                            >
-                                                <Trash2 className="w-4 h-4" />
-                                            </Button>
-                                        </div>
-                                    </TableCell>
-                                </TableRow>
-                            ))
-                        ) : (
-                            <TableRow>
-                                <TableCell colSpan={6} className="text-center py-8">
-                                    <div className="text-gray-500">
-                                        <BookOpen className="w-12 h-12 mx-auto mb-2 text-gray-300" />
-                                        <p>Aucune leçon trouvée</p>
-                                        <p className="text-sm">Essayez de modifier vos critères de recherche</p>
                                     </div>
-                                </TableCell>
-                            </TableRow>
-                        )}
-                    </TableBody>
-                </Table>
-            </div>
+
+                                    {/* Médias + audio */}
+                                    <div className="hidden w-16 items-center gap-2 text-xs tabular-nums text-[var(--dash-text-tertiary)] lg:flex">
+                                        <span
+                                            className="inline-flex items-center gap-1"
+                                            title={media ? lesson.media!.map((m) => m.split("/").pop()).join("\n") : "Aucun fichier"}
+                                        >
+                                            <Paperclip className="h-3.5 w-3.5" />
+                                            {media}
+                                        </span>
+                                        {lesson.audioUrl && (
+                                            <span title="Audio disponible" className="text-[#2c7a1c]">
+                                                <Volume2 className="h-3.5 w-3.5" />
+                                            </span>
+                                        )}
+                                    </div>
+
+                                    <div className="hidden w-32 truncate text-sm text-[var(--dash-text-secondary)] xl:block">
+                                        {(lesson.author as any)?.name || "Auteur inconnu"}
+                                    </div>
+
+                                    <div className="flex shrink-0 items-center">
+                                        <IconAction label="Modifier la leçon" onClick={() => setForm({ mode: "edit", lesson })}>
+                                            <Pencil className="h-4 w-4" />
+                                        </IconAction>
+                                        {isAdmin && (
+                                            <IconAction
+                                                label={lesson.audioUrl ? "Supprimer l'audio" : "Générer l'audio TTS"}
+                                                tone={lesson.audioUrl ? "success" : "default"}
+                                                onClick={() => (lesson.audioUrl ? handleDeleteTTS(id) : handleGenerateTTS(id))}
+                                                disabled={ttsLoading === id}
+                                            >
+                                                {ttsLoading === id ? (
+                                                    <Loader2 className="h-4 w-4 animate-spin" />
+                                                ) : lesson.audioUrl ? (
+                                                    <Volume2 className="h-4 w-4" />
+                                                ) : (
+                                                    <VolumeX className="h-4 w-4" />
+                                                )}
+                                            </IconAction>
+                                        )}
+                                        <IconAction label="Supprimer la leçon" tone="danger" onClick={() => handleDelete(id)}>
+                                            <Trash2 className="h-4 w-4" />
+                                        </IconAction>
+                                    </div>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                )}
+            </section>
 
             {/* Pagination avancée */}
             {totalPages > 1 && (
@@ -608,11 +575,46 @@ export default function LessonsPage() {
                     totalPages={totalPages}
                     totalItems={totalLessons}
                     itemsPerPage={itemsPerPage}
-                    onPageChange={handlePageChange}
-                    onItemsPerPageChange={handleItemsPerPageChange}
+                    onPageChange={setPage}
+                    onItemsPerPageChange={(n) => { setItemsPerPage(n); setPage(1); }}
                     isLoading={loadingLessons}
                 />
             )}
+
+            {/* Formulaire */}
+            <Dialog open={form !== null} onOpenChange={(open) => { if (!open) closeForm(); }}>
+                <DialogContent overlayClassName="dash-dialog-overlay" className="dash-dialog max-w-[95vw] w-[95vw] h-[95vh] max-h-[95vh] p-0 flex flex-col gap-0 overflow-hidden">
+                    <DialogHeader className="dash-dialog-header shrink-0">
+                        <DialogTitle>
+                            {form?.mode === "edit"
+                                ? "Modifier la leçon"
+                                : form?.section
+                                  ? `Nouvelle leçon · ${form.section.title}`
+                                  : "Nouvelle leçon"}
+                        </DialogTitle>
+                        {/* Lue par les lecteurs d'écran ; sans elle, Radix signale un dialogue sans description */}
+                        <DialogDescription className="sr-only">
+                            Choisis le cours et la section, écris la leçon, puis enregistre.
+                        </DialogDescription>
+                    </DialogHeader>
+                    {form && (
+                        <LessonForm
+                            key={form.mode === "edit" ? String(form.lesson._id) : form.section?._id ?? "new"}
+                            lesson={form.mode === "edit" ? form.lesson : undefined}
+                            lockedSectionId={form.mode === "create" ? form.section?._id : undefined}
+                            lockedSectionLabel={form.mode === "create" ? form.section?.title : undefined}
+                            onDirtyChange={setIsFormDirty}
+                            onSuccess={() => {
+                                const editing = form.mode === "edit";
+                                setIsFormDirty(false);
+                                setForm(null);
+                                setReloadKey((k) => k + 1);
+                                showToast({ title: editing ? "Leçon mise à jour" : "Leçon créée" });
+                            }}
+                        />
+                    )}
+                </DialogContent>
+            </Dialog>
 
             {/* Affichage du Toast */}
             <ToastViewport>

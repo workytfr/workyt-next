@@ -2,11 +2,8 @@
 
 import { hasRole } from "@/lib/userRoles";
 import React, { useState, useEffect, useCallback } from "react";
-import { Button } from "@/components/ui/button";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/Table";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Badge } from "@/components/ui/Badge";
-import { Pencil, Trash2, Plus, Loader2 } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Pencil, Trash2, Plus, ListChecks } from "lucide-react";
 import {
     ToastProvider,
     ToastViewport,
@@ -16,16 +13,18 @@ import {
 } from "@/components/ui/UseToast";
 import { useSession } from "next-auth/react";
 import QuizForm from "./../_components/QuizForm";
-import {
-    Select,
-    SelectTrigger,
-    SelectContent,
-    SelectItem,
-    SelectValue,
-} from "@/components/ui/Select";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/Tooltip";
 import AdvancedPagination from "@/components/ui/AdvancedPagination";
 import CourseHierarchyNav from "../_components/CourseHierarchyNav";
+import SectionCoverage, { useSectionCoverage, type SectionCoverageRow } from "../_components/SectionCoverage";
+import {
+    IconAction,
+    SearchField,
+    MineToggle,
+    FilterPill,
+    ListSkeleton,
+    ListEmpty,
+    CoursePath,
+} from "../_components/ContentListParts";
 
 interface Quiz {
     _id: string;
@@ -47,16 +46,26 @@ interface Quiz {
     createdAt: string;
 }
 
+type FormState =
+    | { mode: "create"; section?: SectionCoverageRow }
+    | { mode: "edit"; quiz: Quiz }
+    | null;
+
+const SORTS = [
+    { value: "createdAt", label: "Plus récents", order: "desc" },
+    { value: "title", label: "A → Z", order: "asc" },
+] as const;
+
 export default function QuizzesPage() {
     const { data: session } = useSession();
     const [quizzes, setQuizzes] = useState<Quiz[]>([]);
-    const [isDialogOpen, setDialogOpen] = useState(false);
-    const [selectedQuiz, setSelectedQuiz] = useState<Quiz | null>(null);
-    const [loading, setLoading] = useState(false);
+    const [form, setForm] = useState<FormState>(null);
+    const [loading, setLoading] = useState(true);
     const [page, setPage] = useState(1);
     const [itemsPerPage, setItemsPerPage] = useState(10);
     const [totalQuizzes, setTotalQuizzes] = useState(0);
     const [totalPages, setTotalPages] = useState(0);
+    const [reloadKey, setReloadKey] = useState(0);
 
     // Hierarchy nav state
     const [selectedCourseId, setSelectedCourseId] = useState("");
@@ -64,16 +73,13 @@ export default function QuizzesPage() {
 
     // Secondary filters
     const [query, setQuery] = useState("");
-    const [sortBy, setSortBy] = useState("createdAt");
-    const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
-    const [myQuizzes, setMyQuizzes] = useState(false);
+    const [sortBy, setSortBy] = useState<(typeof SORTS)[number]["value"]>("createdAt");
+    // « Mes quiz » coché par défaut pour les non-Admins, tant que l'utilisateur n'a pas choisi
+    const [mineChoice, setMyQuizzes] = useState<boolean | null>(null);
+    const myQuizzes = mineChoice ?? (!!session?.user && !hasRole(session.user, "Admin"));
+    const userId = session?.user?.id;
 
-    // Activer "Mes quiz" par défaut pour les non-Admins
-    useEffect(() => {
-        if (session?.user?.role && !hasRole(session.user, "Admin")) {
-            setMyQuizzes(true);
-        }
-    }, [session?.user?.role]);
+    const coverage = useSectionCoverage(selectedCourseId, reloadKey);
 
     // Toast
     const [toastOpen, setToastOpen] = useState(false);
@@ -88,20 +94,23 @@ export default function QuizzesPage() {
     };
 
     const buildApiUrl = useCallback(() => {
+        const sort = SORTS.find((s) => s.value === sortBy) ?? SORTS[0];
         const params = new URLSearchParams({
             page: page.toString(),
             limit: itemsPerPage.toString(),
             search: query,
             courseId: selectedCourseId,
             sectionId: selectedSectionId,
-            sortBy,
-            sortOrder,
+            sortBy: sort.value,
+            sortOrder: sort.order,
+            authorId: myQuizzes && userId ? userId : "",
         });
         return `/api/quizzes?${params.toString()}`;
-    }, [page, itemsPerPage, query, selectedCourseId, selectedSectionId, sortBy, sortOrder]);
+    }, [page, itemsPerPage, query, selectedCourseId, selectedSectionId, sortBy, myQuizzes, userId]);
 
     // Charger les quiz
     useEffect(() => {
+        let cancelled = false;
         async function fetchQuizzes() {
             if (!session?.accessToken) return;
             setLoading(true);
@@ -109,22 +118,38 @@ export default function QuizzesPage() {
                 const res = await fetch(buildApiUrl(), {
                     headers: { Authorization: `Bearer ${session.accessToken}` },
                 });
+                if (cancelled) return;
                 if (res.ok) {
                     const data = await res.json();
-                    setQuizzes(data.quizzes || data);
-                    setTotalQuizzes(data.total || data.length);
-                    setTotalPages(data.totalPages || Math.ceil((data.total || data.length) / itemsPerPage));
+                    setQuizzes(data.quizzes || []);
+                    setTotalQuizzes(data.total || 0);
+                    setTotalPages(data.totalPages || 0);
                 } else {
                     console.error("Erreur lors du chargement des quiz");
+                    showToast({ title: "Erreur de chargement", variant: "destructive" });
                 }
             } catch (error) {
                 console.error("Erreur lors du chargement des quiz:", error);
             } finally {
-                setLoading(false);
+                if (!cancelled) setLoading(false);
             }
         }
         fetchQuizzes();
-    }, [session?.accessToken, buildApiUrl]);
+        return () => {
+            cancelled = true;
+        };
+    }, [session?.accessToken, buildApiUrl, reloadKey]);
+
+    const handleCourseChange = (courseId: string) => {
+        setSelectedCourseId(courseId);
+        setSelectedSectionId("");
+        setPage(1);
+    };
+
+    const handleSectionChange = (sectionId: string) => {
+        setSelectedSectionId(sectionId);
+        setPage(1);
+    };
 
     // Supprimer un quiz
     const handleDelete = async (id: string) => {
@@ -136,6 +161,7 @@ export default function QuizzesPage() {
             });
             if (res.ok) {
                 setQuizzes(prev => prev.filter(quiz => quiz._id !== id));
+                setReloadKey(k => k + 1);
                 showToast({ title: "Quiz supprimé avec succès" });
             } else {
                 const error = await res.json();
@@ -149,9 +175,10 @@ export default function QuizzesPage() {
 
     // Sauvegarder un quiz
     const handleSaveQuiz = async (quizData: any) => {
+        const editing = form?.mode === "edit" ? form.quiz : null;
         try {
-            const method = selectedQuiz ? 'PUT' : 'POST';
-            const url = selectedQuiz ? `/api/quizzes/${selectedQuiz._id}` : '/api/quizzes';
+            const method = editing ? 'PUT' : 'POST';
+            const url = editing ? `/api/quizzes/${editing._id}` : '/api/quizzes';
             const res = await fetch(url, {
                 method,
                 headers: {
@@ -161,16 +188,9 @@ export default function QuizzesPage() {
                 body: JSON.stringify(quizData),
             });
             if (res.ok) {
-                const savedQuiz = await res.json();
-                if (selectedQuiz) {
-                    setQuizzes(prev => prev.map(q => q._id === selectedQuiz._id ? savedQuiz : q));
-                    showToast({ title: "Quiz modifié avec succès" });
-                } else {
-                    setQuizzes(prev => [savedQuiz, ...prev]);
-                    showToast({ title: "Quiz créé avec succès" });
-                }
-                setDialogOpen(false);
-                setSelectedQuiz(null);
+                showToast({ title: editing ? "Quiz modifié avec succès" : "Quiz créé avec succès" });
+                setForm(null);
+                setReloadKey(k => k + 1);
             } else {
                 const error = await res.json();
                 showToast({ title: error.error || "Erreur lors de la sauvegarde", variant: "destructive" });
@@ -181,205 +201,154 @@ export default function QuizzesPage() {
         }
     };
 
+    const filtersActive = query !== "" || selectedSectionId !== "";
+    const summary = coverage.data?.summary;
+
     return (
         <ToastProvider>
-            <div className="space-y-6">
+            <div className="space-y-6 pb-12">
                 {/* En-tête */}
-                <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+                <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                     <div>
-                        <h1 className="text-3xl font-bold">Gestion des Quiz</h1>
-                        <p className="text-gray-600">Gérez les quiz et leurs questions</p>
+                        <h1 className="dash-main-title">Quiz</h1>
+                        <p className="dash-main-subtitle">
+                            {summary
+                                ? `${summary.quizzes} quiz ${selectedCourseId ? "dans ce cours" : "sur Workyt"} · ${summary.emptyQuizzes} section${summary.emptyQuizzes > 1 ? "s" : ""} sans quiz`
+                                : "Les questions qui font réviser les élèves, section par section."}
+                        </p>
                     </div>
-
-                    <div className="flex gap-2">
-                        <Dialog open={isDialogOpen} onOpenChange={setDialogOpen}>
-                            <DialogTrigger asChild>
-                                <Button onClick={() => setSelectedQuiz(null)}>
-                                    <Plus className="mr-2 h-4 w-4" />
-                                    Ajouter un quiz
-                                </Button>
-                            </DialogTrigger>
-                            <DialogContent className="max-w-4xl w-full max-h-[90vh] overflow-y-auto">
-                                <DialogHeader>
-                                    <DialogTitle>
-                                        {selectedQuiz ? "Modifier le quiz" : "Ajouter un nouveau quiz"}
-                                    </DialogTitle>
-                                </DialogHeader>
-                                <QuizForm
-                                    onSave={handleSaveQuiz}
-                                    onCancel={() => {
-                                        setDialogOpen(false);
-                                        setSelectedQuiz(null);
-                                    }}
-                                    initialData={selectedQuiz}
-                                />
-                            </DialogContent>
-                        </Dialog>
-                    </div>
+                    <button
+                        type="button"
+                        onClick={() => setForm({ mode: "create" })}
+                        className="dash-button dash-button-primary self-start active:scale-[0.97] lg:self-auto"
+                    >
+                        <Plus className="h-4 w-4" /> Ajouter un quiz
+                    </button>
                 </div>
 
-                {/* Navigation hiérarchique */}
                 <CourseHierarchyNav
                     selectedCourseId={selectedCourseId}
                     selectedSectionId={selectedSectionId}
-                    onCourseChange={(courseId) => { setSelectedCourseId(courseId); setPage(1); }}
-                    onSectionChange={(sectionId) => { setSelectedSectionId(sectionId); setPage(1); }}
+                    onCourseChange={handleCourseChange}
+                    onSectionChange={handleSectionChange}
+                    showSectionFilter={false}
                 />
 
-                {/* Filtres secondaires */}
-                <div className="bg-white rounded-lg shadow p-4">
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-1">
-                                Rechercher
-                            </label>
-                            <input
-                                type="text"
-                                placeholder="Rechercher un quiz..."
-                                value={query}
-                                onChange={(e) => { setQuery(e.target.value); setPage(1); }}
-                                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500"
+                {selectedCourseId && (
+                    <SectionCoverage
+                        kind="quizzes"
+                        data={coverage.data}
+                        loading={coverage.loading}
+                        selectedSectionId={selectedSectionId}
+                        onSelectSection={handleSectionChange}
+                        onAdd={(section) => setForm({ mode: "create", section })}
+                    />
+                )}
+
+                {/* Liste */}
+                <section className="overflow-hidden rounded-3xl border border-[var(--dash-border)] bg-white">
+                    <div className="flex flex-col gap-2 border-b border-[var(--dash-border-light)] p-3 lg:flex-row lg:items-center">
+                        <SearchField
+                            value={query}
+                            onChange={(v) => { setQuery(v); setPage(1); }}
+                            placeholder="Rechercher un quiz…"
+                        />
+                        <div className="flex flex-wrap items-center gap-2">
+                            {SORTS.map((s) => (
+                                <FilterPill
+                                    key={s.value}
+                                    active={sortBy === s.value}
+                                    onClick={() => { setSortBy(s.value); setPage(1); }}
+                                >
+                                    <span className="px-1.5">{s.label}</span>
+                                </FilterPill>
+                            ))}
+                            <MineToggle
+                                checked={myQuizzes}
+                                onChange={(v) => { setMyQuizzes(v); setPage(1); }}
+                                label="Mes quiz"
                             />
-                        </div>
-                        <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-1">
-                                Trier par
-                            </label>
-                            <Select
-                                value={sortBy}
-                                onValueChange={(value) => { setSortBy(value); setPage(1); }}
-                            >
-                                <SelectTrigger>
-                                    <SelectValue />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="title">Titre</SelectItem>
-                                    <SelectItem value="createdAt">Date de création</SelectItem>
-                                    <SelectItem value="questions">Nombre de questions</SelectItem>
-                                </SelectContent>
-                            </Select>
-                        </div>
-                        <div className="flex items-end">
-                            <div className="flex items-center space-x-2">
-                                <input
-                                    type="checkbox"
-                                    id="myQuizzes"
-                                    checked={myQuizzes}
-                                    onChange={(e) => { setMyQuizzes(e.target.checked); setPage(1); }}
-                                    className="rounded"
-                                />
-                                <label htmlFor="myQuizzes" className="text-sm font-medium text-gray-700">
-                                    Mes quiz uniquement
-                                </label>
-                            </div>
+                            <span className="px-2 text-sm tabular-nums text-[var(--dash-text-tertiary)]">
+                                {loading ? "…" : `${totalQuizzes} résultat${totalQuizzes > 1 ? "s" : ""}`}
+                            </span>
                         </div>
                     </div>
-                </div>
 
-                {/* Tableau des quiz */}
-                <div className="bg-white rounded-lg shadow">
-                    <Table>
-                        <TableHeader>
-                            <TableRow>
-                                <TableHead>Quiz</TableHead>
-                                <TableHead>Section</TableHead>
-                                <TableHead>Questions</TableHead>
-                                <TableHead>Points</TableHead>
-                                <TableHead>Actions</TableHead>
-                            </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                            {loading ? (
-                                <TableRow>
-                                    <TableCell colSpan={5} className="text-center py-8">
-                                        <div className="flex items-center justify-center">
-                                            <Loader2 className="w-6 h-6 animate-spin mr-2" />
-                                            Chargement...
+                    {loading ? (
+                        <ListSkeleton />
+                    ) : quizzes.length === 0 ? (
+                        <ListEmpty
+                            icon={<ListChecks className="h-7 w-7" />}
+                            title="Aucun quiz ici"
+                            text={
+                                filtersActive || myQuizzes
+                                    ? "Aucun quiz ne correspond à ces filtres. Élargis la recherche ou décoche « Mes quiz »."
+                                    : "Pas encore de quiz. Crée le premier pour faire réviser les élèves."
+                            }
+                            action={
+                                <button
+                                    type="button"
+                                    onClick={() => setForm({ mode: "create" })}
+                                    className="dash-button dash-button-secondary dash-button-sm active:scale-[0.97]"
+                                >
+                                    <Plus className="h-4 w-4" /> Ajouter un quiz
+                                </button>
+                            }
+                        />
+                    ) : (
+                        <ul className="divide-y divide-[var(--dash-border-light)]">
+                            {quizzes.map((quiz) => {
+                                const count = quiz.questions?.length ?? 0;
+                                const points = quiz.questions?.reduce((sum, q) => sum + (q.point || 0), 0) ?? 0;
+                                return (
+                                    <li
+                                        key={quiz._id}
+                                        className="flex items-center gap-3 px-4 py-3 transition-colors duration-150 hover:bg-[var(--dash-paper)] sm:gap-4"
+                                    >
+                                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--dash-accent-light)] text-[var(--dash-accent)]">
+                                            <ListChecks className="h-5 w-5" />
+                                        </span>
+                                        <div className="min-w-0 flex-1">
+                                            <button
+                                                type="button"
+                                                onClick={() => setForm({ mode: "edit", quiz })}
+                                                className="block max-w-full truncate text-left text-[0.9375rem] font-semibold text-[var(--dash-text)] hover:text-[var(--dash-accent-hover)]"
+                                            >
+                                                {quiz.title}
+                                            </button>
+                                            <CoursePath course={quiz.sectionId?.courseId?.title} section={quiz.sectionId?.title} />
                                         </div>
-                                    </TableCell>
-                                </TableRow>
-                            ) : quizzes.length === 0 ? (
-                                <TableRow>
-                                    <TableCell colSpan={5} className="text-center py-8 text-gray-500">
-                                        Aucun quiz trouvé
-                                    </TableCell>
-                                </TableRow>
-                            ) : (
-                                quizzes.map((quiz) => (
-                                    <TableRow key={quiz._id}>
-                                        <TableCell>
-                                            <div className="space-y-1">
-                                                <div className="font-medium text-gray-900">
-                                                    {quiz.title}
-                                                </div>
-                                                <div className="text-sm text-gray-500">
-                                                    {quiz.description}
-                                                </div>
-                                            </div>
-                                        </TableCell>
-                                        <TableCell>
-                                            <div className="space-y-1">
-                                                <div className="font-medium text-gray-900">
-                                                    {quiz.sectionId?.title || 'Section inconnue'}
-                                                </div>
-                                                <div className="text-sm text-gray-500">
-                                                    {quiz.sectionId?.courseId?.title || 'Cours inconnu'}
-                                                </div>
-                                            </div>
-                                        </TableCell>
-                                        <TableCell>
-                                            <Badge variant="secondary">
-                                                {quiz.questions.length} question{quiz.questions.length !== 1 ? 's' : ''}
-                                            </Badge>
-                                        </TableCell>
-                                        <TableCell>
-                                            <Badge variant="outline">
-                                                {quiz.questions.reduce((sum, q) => sum + q.point, 0)} points
-                                            </Badge>
-                                        </TableCell>
-                                        <TableCell>
-                                            <div className="flex gap-1">
-                                                <Tooltip>
-                                                    <TooltipTrigger asChild>
-                                                        <Button
-                                                            variant="ghost"
-                                                            size="sm"
-                                                            onClick={() => {
-                                                                setSelectedQuiz(quiz);
-                                                                setDialogOpen(true);
-                                                            }}
-                                                            disabled={loading}
-                                                        >
-                                                            <Pencil className="w-4 h-4" />
-                                                        </Button>
-                                                    </TooltipTrigger>
-                                                    <TooltipContent>
-                                                        <p>Modifier le quiz</p>
-                                                    </TooltipContent>
-                                                </Tooltip>
-                                                <Tooltip>
-                                                    <TooltipTrigger asChild>
-                                                        <Button
-                                                            variant="ghost"
-                                                            size="sm"
-                                                            onClick={() => handleDelete(quiz._id)}
-                                                            disabled={loading}
-                                                        >
-                                                            <Trash2 className="w-4 h-4" />
-                                                        </Button>
-                                                    </TooltipTrigger>
-                                                    <TooltipContent>
-                                                        <p>Supprimer le quiz</p>
-                                                    </TooltipContent>
-                                                </Tooltip>
-                                            </div>
-                                        </TableCell>
-                                    </TableRow>
-                                ))
-                            )}
-                        </TableBody>
-                    </Table>
-                </div>
+                                        <div className="hidden items-center gap-1.5 md:flex">
+                                            <span
+                                                className={`rounded-full px-2.5 py-1 text-xs font-semibold tabular-nums ${
+                                                    count === 0
+                                                        ? "bg-[var(--dash-danger-light)] text-[var(--dash-danger)]"
+                                                        : "bg-[var(--dash-bg-secondary)] text-[var(--dash-text)]"
+                                                }`}
+                                            >
+                                                {count} question{count > 1 ? "s" : ""}
+                                            </span>
+                                            <span className="rounded-full border border-[var(--dash-border)] px-2.5 py-1 text-xs font-semibold tabular-nums text-[var(--dash-text-secondary)]">
+                                                {points} pts
+                                            </span>
+                                        </div>
+                                        <div className="hidden w-24 text-right text-xs tabular-nums text-[var(--dash-text-tertiary)] lg:block">
+                                            {quiz.createdAt ? new Date(quiz.createdAt).toLocaleDateString("fr-FR") : ""}
+                                        </div>
+                                        <div className="flex shrink-0 items-center">
+                                            <IconAction label="Modifier le quiz" onClick={() => setForm({ mode: "edit", quiz })}>
+                                                <Pencil className="h-4 w-4" />
+                                            </IconAction>
+                                            <IconAction label="Supprimer le quiz" tone="danger" onClick={() => handleDelete(quiz._id)}>
+                                                <Trash2 className="h-4 w-4" />
+                                            </IconAction>
+                                        </div>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    )}
+                </section>
 
                 {/* Pagination */}
                 {totalPages > 1 && (
@@ -390,16 +359,42 @@ export default function QuizzesPage() {
                         itemsPerPage={itemsPerPage}
                         onItemsPerPageChange={(n) => { setItemsPerPage(n); setPage(1); }}
                         totalItems={totalQuizzes}
+                        isLoading={loading}
                     />
                 )}
+
+                {/* Formulaire */}
+                <Dialog open={form !== null} onOpenChange={(open) => { if (!open) setForm(null); }}>
+                    <DialogContent overlayClassName="dash-dialog-overlay" className="dash-dialog max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                        <DialogHeader className="dash-dialog-header">
+                            <DialogTitle>
+                                {form?.mode === "edit"
+                                    ? "Modifier le quiz"
+                                    : form?.section
+                                      ? `Nouveau quiz · ${form.section.title}`
+                                      : "Nouveau quiz"}
+                            </DialogTitle>
+                            <DialogDescription className="sr-only">Titre, section et questions du quiz.</DialogDescription>
+                        </DialogHeader>
+                        {form && (
+                            <QuizForm
+                                key={form.mode === "edit" ? form.quiz._id : form.section?._id ?? "new"}
+                                sectionId={form.mode === "create" ? form.section?._id : undefined}
+                                onSave={handleSaveQuiz}
+                                onCancel={() => setForm(null)}
+                                initialData={form.mode === "edit" ? form.quiz : null}
+                            />
+                        )}
+                    </DialogContent>
+                </Dialog>
             </div>
             <ToastViewport>
-                <Toast open={toastOpen} onOpenChange={setToastOpen}>
-                    <ToastTitle className={toastVariant === "destructive" ? "text-red-600" : ""}>
-                        {toastMessage}
-                    </ToastTitle>
-                    <ToastClose />
-                </Toast>
+                {toastOpen && (
+                    <Toast open={toastOpen} onOpenChange={setToastOpen} variant={toastVariant}>
+                        <ToastTitle>{toastMessage}</ToastTitle>
+                        <ToastClose />
+                    </Toast>
+                )}
             </ToastViewport>
         </ToastProvider>
     );

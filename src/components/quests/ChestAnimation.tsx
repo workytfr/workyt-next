@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import Image from "next/image";
 import * as Dialog from "@radix-ui/react-dialog";
+import { getCosmeticLabel } from "@/components/chests/ChestCard";
 
 interface ChestAnimationProps {
   chestType: "common" | "rare" | "epic" | "legendary";
@@ -48,6 +49,12 @@ const particleColors: Record<string, string[]> = {
   legendary: ["bg-yellow-400", "bg-amber-300", "bg-orange-400"],
 };
 
+/** Valeur entre 0 et 1, toujours la même pour un couple (i, k) */
+const jitter = (i: number, k: number) => {
+  const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453;
+  return x - Math.floor(x);
+};
+
 export default function ChestAnimation({
   chestType,
   reward,
@@ -72,44 +79,34 @@ export default function ChestAnimation({
     if (reward.rewardType === "mushrooms")
       return `${reward.amount} champignon${(reward.amount || 0) > 1 ? "s" : ""}`;
     if (reward.rewardType === "cosmetic") {
-      const cosmeticLabels: Record<string, Record<string, string>> = {
-        profile_border: {
-          silver: "Bordure Argent",
-          gold: "Bordure Or",
-          eclair_green: "Bordure Eclair Vert",
-          fumee: "Bordure Fumee",
-          poison_orange: "Bordure Poison Orange",
-          halloween_pumpkins_apng: "Bordure Citrouilles",
-        },
-        profile_image: {
-          "FoxyPink.webp": "Image Foxy Rose",
-          "FoxyFrenchies.webp": "Image Foxy Frenchies",
-          "FoxyHallo.webp": "Image Foxy Halloween",
-          "FoxyTerreur.webp": "Image Foxy Terreur",
-          "FoxyMecha.webp": "Image Foxy Mecha",
-          "FoxyWaMe.webp": "Image Foxy WaMe",
-          "FoxyWaterMelon.webp": "Image Foxy Pasteque",
-          "FoxySably.webp": "Image Foxy Sably",
-          "FoxyLmdpc.webp": "Image Foxy Lmdpc (Partenaire)",
-          "FoxyStagey.webp": "Image Foxy Stagey (Partenaire)",
-        },
-        username_color: {
-          rainbow: "Couleur Arc-en-ciel",
-          legendary: "Couleur Legendaire",
-          neon: "Couleur Neon",
-          galaxy: "Couleur Galaxie",
-        },
-      };
-      return (
-        cosmeticLabels[reward.cosmeticType || ""]?.[reward.cosmeticId || ""] ||
-        "Cosmetique"
-      );
+      return getCosmeticLabel(reward.cosmeticType, reward.cosmeticId) || "Cosmetique";
     }
     return "Recompense";
   };
 
   const colors = particleColors[chestType];
   const isOpen = phase === "open" || phase === "reward";
+
+  // Positions fixes (pseudo-hasard déterministe) : avant, Math.random() dans le rendu
+  // redistribuait particules et étoiles à chaque changement de phase.
+  const particles = useMemo(
+    () =>
+      Array.from({ length: 20 }, (_, i) => {
+        const angle = (i * Math.PI * 2) / 20;
+        const dist = 60 + jitter(i, 2) * 80;
+        return { tx: Math.cos(angle) * dist, ty: Math.sin(angle) * dist - 40, size: 4 + jitter(i, 3) * 6 };
+      }),
+    []
+  );
+  const stars = useMemo(
+    () =>
+      Array.from({ length: 8 }, (_, i) => {
+        const angle = (i * Math.PI * 2) / 8;
+        const dist = 90 + jitter(i, 4) * 40;
+        return { x: Math.cos(angle) * dist, y: Math.sin(angle) * dist, size: 12 + jitter(i, 5) * 8 };
+      }),
+    []
+  );
 
   return (
     <Dialog.Root open onOpenChange={(open) => { if (!open) handleClose(); }}>
@@ -132,7 +129,8 @@ export default function ChestAnimation({
             </div>
           )}
 
-          <Dialog.Content className="absolute inset-0 flex items-center justify-center bg-transparent border-none outline-none">
+          <Dialog.Content aria-describedby={undefined} className="absolute inset-0 flex items-center justify-center bg-transparent border-none outline-none">
+            <Dialog.Title className="sr-only">Ouverture du coffre</Dialog.Title>
             <div className="flex flex-col items-center justify-center relative">
               {/* Coffre */}
               <div
@@ -171,10 +169,7 @@ export default function ChestAnimation({
                 {/* Particules qui s'envolent */}
                 {isOpen && (
                   <div className="absolute inset-0 pointer-events-none">
-                    {[...Array(20)].map((_, i) => {
-                      const angle = (i * Math.PI * 2) / 20;
-                      const dist = 60 + Math.random() * 80;
-                      const size = 4 + Math.random() * 6;
+                    {particles.map(({ tx, ty, size }, i) => {
                       const color = colors[i % colors.length];
                       return (
                         <div
@@ -186,8 +181,8 @@ export default function ChestAnimation({
                             left: "50%",
                             top: "50%",
                             opacity: 0,
-                            ["--tx" as string]: `${Math.cos(angle) * dist}px`,
-                            ["--ty" as string]: `${Math.sin(angle) * dist - 40}px`,
+                            ["--tx" as string]: `${tx}px`,
+                            ["--ty" as string]: `${ty}px`,
                             animationDelay: `${i * 0.03}s`,
                           }}
                         />
@@ -199,17 +194,15 @@ export default function ChestAnimation({
                 {/* Etoiles flottantes */}
                 {isOpen && (
                   <div className="absolute inset-0 pointer-events-none">
-                    {[...Array(8)].map((_, i) => {
-                      const angle = (i * Math.PI * 2) / 8;
-                      const dist = 90 + Math.random() * 40;
+                    {stars.map(({ x, y, size }, i) => {
                       return (
                         <div
                           key={`star-${i}`}
                           className="absolute text-yellow-300 animate-[chest-star_1.5s_ease-out_forwards]"
                           style={{
-                            left: `calc(50% + ${Math.cos(angle) * dist}px)`,
-                            top: `calc(50% + ${Math.sin(angle) * dist}px)`,
-                            fontSize: 12 + Math.random() * 8,
+                            left: `calc(50% + ${x}px)`,
+                            top: `calc(50% + ${y}px)`,
+                            fontSize: size,
                             animationDelay: `${0.2 + i * 0.08}s`,
                             opacity: 0,
                           }}
@@ -225,9 +218,9 @@ export default function ChestAnimation({
               {/* Recompense */}
               {phase === "reward" && (
                 <div className="mt-6 text-center animate-[chest-reward_0.6s_cubic-bezier(0.34,1.56,0.64,1)_forwards] opacity-0">
-                  <div className="bg-white/95 backdrop-blur-md rounded-2xl px-8 py-6 shadow-2xl border border-yellow-200">
+                  <div className="bg-white rounded-2xl px-8 py-6 shadow-2xl">
                     <p className="text-sm font-medium text-gray-500 uppercase tracking-wide mb-2">
-                      Vous avez obtenu
+                      Tu as obtenu
                     </p>
                     <div className="flex items-center justify-center gap-3 text-2xl font-bold text-gray-900">
                       {reward.rewardType === "points" && (
@@ -276,7 +269,8 @@ export default function ChestAnimation({
                   </div>
                   <button
                     onClick={handleClose}
-                    className="mt-5 px-8 py-2.5 bg-white/90 hover:bg-white text-gray-800 rounded-xl font-semibold transition-all shadow-lg hover:shadow-xl border border-gray-200"
+                    autoFocus
+                    className="mt-5 px-8 py-2.5 rounded-full bg-orange-500 font-semibold text-white shadow-lg transition-[background-color,transform] duration-150 hover:bg-orange-600 active:scale-[0.97]"
                   >
                     Continuer
                   </button>

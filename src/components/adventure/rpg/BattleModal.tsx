@@ -3,7 +3,8 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useSession } from 'next-auth/react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Check, X, Loader2, Lock, Swords } from 'lucide-react';
+import { X, Loader2, Lock, Swords, Sword, Zap, Heart } from 'lucide-react';
+import { ChronometreIcon, MedailleIcon, ValideIcon } from '@/components/ui/WkIcons';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import MonsterSprite from './MonsterSprite';
@@ -281,10 +282,10 @@ export default function BattleModal({ onSolved }: BattleModalProps) {
 
   if (!session) {
     return (
-      <div className="rounded-xl border border-white/20 bg-white/50 p-4 flex items-center gap-3">
+      <div className="rounded-2xl border border-gray-200 bg-white p-4 flex items-center gap-3">
         <Lock className="h-5 w-5 text-gray-400 shrink-0" />
         <p className="text-sm text-gray-600">
-          Connectez-vous pour combattre le monstre du jour et débloquer votre récompense.
+          Connecte-toi pour combattre le monstre du jour et débloquer ta récompense.
         </p>
       </div>
     );
@@ -292,7 +293,7 @@ export default function BattleModal({ onSolved }: BattleModalProps) {
 
   if (loading) {
     return (
-      <div className="rounded-xl border border-white/20 bg-white/50 p-6 flex justify-center">
+      <div className="rounded-2xl border border-gray-200 bg-white p-6 flex justify-center">
         <Loader2 className="h-5 w-5 animate-spin text-gray-400" />
       </div>
     );
@@ -302,16 +303,21 @@ export default function BattleModal({ onSolved }: BattleModalProps) {
   if (!quiz?.available) return null;
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border-2 border-red-200 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-5 space-y-4 text-white">
+    <div className={cn(
+      'relative overflow-hidden rounded-2xl border bg-white p-4 sm:p-5 space-y-4 text-gray-900',
+      quiz.solved ? 'border-emerald-200' : monster?.isBoss ? 'border-red-300' : 'border-gray-200'
+    )}>
       {/* En-tête arène */}
       <div className="flex items-center gap-2">
-        <Swords className="h-5 w-5 text-red-400" />
-        <h3 className="font-bold text-red-100">
-          Combat du jour {monster?.isBoss && <span className="ml-1 text-xs font-extrabold text-red-400 tracking-widest">— BOSS DU DONJON</span>}
+        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-50 text-red-500">
+          <Swords className="h-4 w-4" />
+        </span>
+        <h3 className="font-bold text-gray-900">
+          Combat du jour {monster?.isBoss && <span className="ml-1 rounded-full bg-red-50 px-2 py-0.5 text-[11px] font-bold tracking-wide text-red-600">Boss du donjon</span>}
         </h3>
         {quiz.solved && (
-          <span className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-green-200 bg-green-500/20 px-2 py-1 rounded-full">
-            <Check className="h-3 w-3" /> Victoire
+          <span className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-1 rounded-full">
+            <ValideIcon className="h-3 w-3" /> Victoire
           </span>
         )}
       </div>
@@ -329,7 +335,7 @@ export default function BattleModal({ onSolved }: BattleModalProps) {
               <motion.span
                 initial={{ opacity: 1, y: 0 }}
                 animate={{ opacity: 0, y: -30 }}
-                className="absolute -top-2 left-1/2 -translate-x-1/2 text-yellow-400 font-extrabold text-lg"
+                className="absolute -top-2 left-1/2 -translate-x-1/2 text-amber-500 font-extrabold text-lg"
               >
                 💥
               </motion.span>
@@ -338,16 +344,16 @@ export default function BattleModal({ onSolved }: BattleModalProps) {
 
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <p className="text-sm font-bold text-red-200">{monster.name}</p>
+              <p className="text-sm font-bold text-gray-900">{monster.name}</p>
               {/* Stats visibles du monstre (comme dans un vrai RPG) */}
-              <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-orange-300 bg-orange-500/15 border border-orange-400/30 px-1.5 py-0.5 rounded">
-                ⚔️ ATK {monster.attack}
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-orange-700 bg-orange-50 ring-1 ring-inset ring-orange-200 px-1.5 py-0.5 rounded-md tabular-nums">
+                <Sword className="h-3 w-3" /> ATK {monster.attack}
               </span>
-              <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-rose-300 bg-rose-500/15 border border-rose-400/30 px-1.5 py-0.5 rounded">
-                💥 -{Math.max(1, monster.attack - heroDefense)} PV/erreur
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-red-700 bg-red-50 ring-1 ring-inset ring-red-200 px-1.5 py-0.5 rounded-md tabular-nums">
+                <Zap className="h-3 w-3" /> -{Math.max(1, monster.attack - heroDefense)} PV/erreur
               </span>
               {monster.powerLabel && (
-                <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-lime-300 bg-lime-500/15 border border-lime-400/30 px-1.5 py-0.5 rounded">
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-lime-800 bg-lime-50 ring-1 ring-inset ring-lime-200 px-1.5 py-0.5 rounded-md">
                   {monster.powerLabel}
                 </span>
               )}
@@ -361,13 +367,13 @@ export default function BattleModal({ onSolved }: BattleModalProps) {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
                   className={cn(
-                    'relative mt-1 rounded-xl px-3 py-2 text-sm italic',
+                    'relative mt-1.5 rounded-xl rounded-tl-sm px-3 py-2 text-sm italic',
                     dialogue.from === 'monster'
-                      ? 'bg-red-500/15 text-red-100 border border-red-400/30'
-                      : 'bg-indigo-500/15 text-indigo-100 border border-indigo-400/30'
+                      ? 'bg-red-50 text-red-900'
+                      : 'bg-gray-100 text-gray-700'
                   )}
                 >
-                  {dialogue.from === 'narrator' && '📢 '}{dialogue.text}
+                  {dialogue.text}
                 </motion.div>
               )}
             </AnimatePresence>
@@ -380,11 +386,11 @@ export default function BattleModal({ onSolved }: BattleModalProps) {
                   exit={{ opacity: 0 }}
                   className="mt-1"
                 >
-                  <p className="text-red-400 font-extrabold text-lg">
-                    -{heroHit.damage} ❤️
+                  <p className="inline-flex items-center gap-1 text-red-600 font-extrabold text-lg tabular-nums">
+                    -{heroHit.damage} <Heart className="h-4 w-4 fill-current" />
                   </p>
                   {heroHit.critical && (
-                    <p className="text-orange-400 font-extrabold text-xs">💥 COUP CRITIQUE DU MONSTRE !</p>
+                    <p className="inline-flex items-center gap-1 text-orange-600 font-extrabold text-xs"><Zap className="h-3.5 w-3.5" /> COUP CRITIQUE DU MONSTRE !</p>
                   )}
                 </motion.div>
               )}
@@ -394,9 +400,9 @@ export default function BattleModal({ onSolved }: BattleModalProps) {
               <motion.p
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mt-1 font-extrabold text-yellow-300"
+                className="mt-1 inline-flex items-center gap-1 font-extrabold text-amber-600"
               >
-                {victory.critical && '⚡ COUP CRITIQUE ! '}+{victory.xp} XP
+                {victory.critical && <><Zap className="h-4 w-4" /> COUP CRITIQUE !</>} +{victory.xp} XP
               </motion.p>
             )}
           </div>
@@ -411,34 +417,35 @@ export default function BattleModal({ onSolved }: BattleModalProps) {
           {engaged && (
           <div className="space-y-1">
             <div className="flex items-center justify-between text-xs font-bold">
-              <span className="text-slate-300">⏱️ Temps pour répondre</span>
-              <span className={timeLeft <= 10 ? 'text-red-400 animate-pulse' : 'text-slate-300'}>
+              <span className="inline-flex items-center gap-1.5 text-gray-600"><ChronometreIcon className="h-3.5 w-3.5" /> Temps pour répondre</span>
+              <span className={cn('tabular-nums', timeLeft <= 10 ? 'text-red-600' : 'text-gray-600')}>
                 {timeLeft}s
               </span>
             </div>
-            <div className="h-2 rounded-full bg-white/10 overflow-hidden">
+            <div className="h-2 rounded-full bg-gray-100 overflow-hidden">
+              {/* Décompte = mouvement constant : linéaire, et seulement la largeur */}
               <div
                 className={cn(
-                  'h-full rounded-full transition-all duration-1000',
-                  timeLeft <= 10 ? 'bg-gradient-to-r from-red-500 to-orange-500' : 'bg-gradient-to-r from-sky-400 to-indigo-400'
+                  'h-full rounded-full transition-[width,background-color] duration-1000 ease-linear',
+                  timeLeft <= 10 ? 'bg-red-500' : 'bg-orange-400'
                 )}
                 style={{ width: `${(timeLeft / TURN_SECONDS) * 100}%` }}
               />
             </div>
             {timeLeft <= 10 && (
-              <p className="text-[11px] text-red-300 font-semibold">Le monstre s&apos;apprête à attaquer…</p>
+              <p className="text-[11px] text-red-600 font-semibold">Le monstre s&apos;apprête à attaquer…</p>
             )}
           </div>
           )}
 
           {!engaged ? (
-            <div className="rounded-xl border border-amber-400/40 bg-amber-500/10 p-4 text-center">
-              <p className="text-sm font-semibold text-amber-100">
+            <div className="rounded-xl bg-orange-50/60 p-4 text-center">
+              <p className="text-sm font-semibold text-gray-900">
                 {quiz.started
                   ? `${monster?.name || 'Le monstre'} t'attend toujours…`
                   : `Prêt à affronter ${monster?.name || 'le monstre'} ?`}
               </p>
-              <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-amber-200/80">
+              <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-gray-600">
                 {quiz.started ? (
                   <>
                     Tu as déjà découvert la question aujourd&apos;hui : le chrono a
@@ -457,20 +464,20 @@ export default function BattleModal({ onSolved }: BattleModalProps) {
               <Button
                 onClick={startBattle}
                 disabled={starting}
-                className="mt-3 bg-amber-500 font-bold text-slate-900 hover:bg-amber-400"
+                className="mt-3 gap-2 rounded-full bg-orange-500 font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-orange-600 active:scale-[0.97]"
               >
                 {starting ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
                 ) : quiz.started ? (
-                  <>⚔️ Reprendre le combat</>
+                  <><Swords className="h-4 w-4" /> Reprendre le combat</>
                 ) : (
-                  <>⚔️ Commencer le combat</>
+                  <><Swords className="h-4 w-4" /> Commencer le combat</>
                 )}
               </Button>
             </div>
           ) : (
           <>
-          <p className="text-sm font-semibold text-slate-100">{quiz.question}</p>
+          <p className="text-sm font-semibold text-gray-900">{quiz.question}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {quiz.answers?.map((answer, i) => {
               const isWrong = wrongAnswers.includes(i);
@@ -481,8 +488,8 @@ export default function BattleModal({ onSolved }: BattleModalProps) {
                   disabled={submitting || isWrong}
                   onClick={() => submit(i)}
                   className={cn(
-                    'justify-start h-auto py-2.5 text-left whitespace-normal bg-white/5 border-white/20 text-white hover:bg-red-500/20 hover:border-red-400/50 hover:text-white',
-                    isWrong && 'border-red-500/50 bg-red-500/10 text-red-300 opacity-60'
+                    'justify-start h-auto py-2.5 text-left whitespace-normal bg-white border-gray-200 text-gray-900 transition-[background-color,border-color,transform] duration-150 hover:bg-orange-50 hover:border-orange-300 hover:text-gray-900 active:scale-[0.98]',
+                    isWrong && 'border-red-200 bg-red-50 text-red-700 opacity-70'
                   )}
                 >
                   {submitting && selected === i ? (
@@ -490,14 +497,14 @@ export default function BattleModal({ onSolved }: BattleModalProps) {
                   ) : isWrong ? (
                     <X className="h-4 w-4 mr-2 shrink-0" />
                   ) : (
-                    <span className="mr-2">⚔️</span>
+                    <Sword className="h-4 w-4 mr-2 shrink-0 text-orange-500" />
                   )}
                   {answer}
                 </Button>
               );
             })}
           </div>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-gray-500">
             {wrongAnswers.length > 0
               ? 'Le monstre a riposté ! Attaque à nouveau avec une autre réponse.'
               : 'Bonne réponse = attaque réussie · Bonne réponse du 1er coup = CRITIQUE (XP ×1.5)'}
@@ -507,10 +514,10 @@ export default function BattleModal({ onSolved }: BattleModalProps) {
         </>
       ) : (
         <div className="text-sm space-y-1">
-          <p className="text-green-300 font-bold">
-            🏆 Victoire ! Ta récompense du jour est débloquée sur le plateau.
+          <p className="flex items-center gap-1.5 text-emerald-700 font-bold">
+            <MedailleIcon className="h-4 w-4 shrink-0" /> Victoire ! Ta récompense du jour est débloquée sur le plateau.
           </p>
-          {quiz.explanation && <p className="text-slate-300 text-xs">{quiz.explanation}</p>}
+          {quiz.explanation && <p className="text-gray-600 text-xs">{quiz.explanation}</p>}
         </div>
       )}
 

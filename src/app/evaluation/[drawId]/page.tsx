@@ -24,7 +24,11 @@ import {
     ImageIcon,
     ChevronLeft,
     ChevronRight,
+    Eye,
+    EyeOff,
+    Save,
 } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 export default function EvaluationPage() {
     const { data: session } = useSession();
@@ -71,6 +75,11 @@ export default function EvaluationPage() {
 
     const deadlineRef = useRef<number>(0);
 
+    // Récapitulatif avant envoi, sujet affiché dans la page, dernière sauvegarde du brouillon
+    const [reviewOpen, setReviewOpen] = useState(false);
+    const [showSubject, setShowSubject] = useState(false);
+    const draftKey = `eval-draft-${drawId}`;
+
     // Fetch draw data
     useEffect(() => {
         if (!session?.accessToken || !drawId) return;
@@ -86,12 +95,25 @@ export default function EvaluationPage() {
                     setDraw(data.draw);
                     setEvaluation(data.evaluation);
                     deadlineRef.current = new Date(data.draw.mustSubmitBefore).getTime();
+                    // Temps restant affiché tout de suite (sinon « 00:00 » en rouge pendant la première seconde)
+                    setTimeLeft(Math.max(0, deadlineRef.current - Date.now()));
 
                     if (data.draw.status === 'submitted' || data.draw.status === 'timeout') {
                         setSubmitted(true);
                     }
                     if (data.draw.isExpired) {
                         setIsExpired(true);
+                    }
+                    // Brouillon sauvegardé sur cet appareil (page rechargée, onglet fermé par erreur…)
+                    try {
+                        const draft = JSON.parse(localStorage.getItem(`eval-draft-${drawId}`) || "null");
+                        if (draft) {
+                            if (draft.answers) setAnswers(draft.answers);
+                            if (Array.isArray(draft.files)) setUploadedFiles(draft.files);
+                            if (draft.mode === "online" || draft.mode === "photo") setAnswerMode(draft.mode);
+                        }
+                    } catch {
+                        /* stockage indisponible : on continue sans brouillon */
                     }
                 }
             })
@@ -126,6 +148,18 @@ export default function EvaluationPage() {
         window.addEventListener("beforeunload", handler);
         return () => window.removeEventListener("beforeunload", handler);
     }, [submitted, isExpired]);
+
+    // Sauvegarde automatique du brouillon à chaque changement (réponses, photos, mode)
+    useEffect(() => {
+        if (loading || submitted) return;
+        const hasContent = Object.values(answers).some((v) => v?.trim()) || uploadedFiles.length > 0;
+        if (!hasContent) return;
+        try {
+            localStorage.setItem(draftKey, JSON.stringify({ answers, files: uploadedFiles, mode: answerMode }));
+        } catch {
+            /* stockage plein ou bloqué */
+        }
+    }, [answers, uploadedFiles, answerMode, loading, submitted, draftKey]);
 
     // Upload de fichiers vers R2
     const handleFileUpload = useCallback(async (files: FileList | File[]) => {
@@ -211,13 +245,9 @@ export default function EvaluationPage() {
         }
     };
 
+    const token = session?.accessToken;
     const handleSubmit = useCallback(async () => {
-        if (!session?.accessToken || !drawId || submitting) return;
-
-        const confirmed = window.confirm(
-            "Êtes-vous sûr de vouloir soumettre ? Cette action est irréversible."
-        );
-        if (!confirmed) return;
+        if (!token || !drawId || submitting) return;
 
         setSubmitting(true);
         setError(null);
@@ -237,7 +267,7 @@ export default function EvaluationPage() {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
-                    Authorization: `Bearer ${session.accessToken}`,
+                    Authorization: `Bearer ${token}`,
                 },
                 body: JSON.stringify(body),
             });
@@ -249,7 +279,13 @@ export default function EvaluationPage() {
                 return;
             }
 
+            setReviewOpen(false);
             setSubmitted(true);
+            try {
+                localStorage.removeItem(draftKey);
+            } catch {
+                /* rien */
+            }
             setTimeout(() => {
                 router.push(`/evaluation/result/${data.submission._id}`);
             }, 2000);
@@ -257,7 +293,7 @@ export default function EvaluationPage() {
             setError("Erreur réseau.");
             setSubmitting(false);
         }
-    }, [session?.accessToken, drawId, answers, uploadedFiles, evaluation, submitting, router]);
+    }, [token, drawId, answers, uploadedFiles, submitting, router, draftKey]);
 
     if (loading) {
         return (
@@ -332,6 +368,27 @@ export default function EvaluationPage() {
     const compositionEndMs = deadlineRef.current - depositMin * 60_000;
     const inDeposit = depositMin > 0 && Date.now() >= compositionEndMs && timeLeft > 0;
 
+    // Progression : questions (ou exercices en ligne) déjà répondus
+    const answerable = evaluation.type === "form"
+        ? (evaluation.questions?.length ?? 0)
+        : hasOnlineOption && answerMode === "online" ? pdfExercises.length : 0;
+    const answeredIdx = Array.from({ length: answerable }, (_, i) => i).filter((i) => answers[i]?.trim());
+    const missingIdx = Array.from({ length: answerable }, (_, i) => i).filter((i) => !answers[i]?.trim());
+    const photoMode = evaluation.type === "pdf" && (!hasOnlineOption || answerMode === "photo");
+    // Même règle que le serveur : une copie PDF a besoin d'au moins une photo ou d'une réponse en ligne
+    const blocker =
+        evaluation.type === "pdf" && uploadedFiles.length === 0 && answeredIdx.length === 0
+            ? photoMode
+                ? "Ajoute au moins une photo de ta copie."
+                : "Réponds à au moins un exercice."
+            : evaluation.type === "form" && answeredIdx.length === 0
+              ? "Réponds à au moins une question."
+              : null;
+    const goTo = (i: number) => {
+        setReviewOpen(false);
+        document.getElementById(`q-${i}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+
     return (
         <div>
             {/* Timer bar */}
@@ -351,6 +408,23 @@ export default function EvaluationPage() {
                         <p className="text-xs text-gray-500">
                             Composition &middot; {evaluation.duration} min
                             {depositMin > 0 && <> · +{depositMin} min de dépôt</>}
+                        </p>
+                    )}
+                </div>
+                <div className="ml-auto mr-4 hidden text-right text-xs text-gray-500 sm:block">
+                    {answerable > 0 && (
+                        <p className="font-semibold text-gray-700">
+                            {answeredIdx.length}/{answerable} réponse{answerable > 1 ? "s" : ""}
+                        </p>
+                    )}
+                    {photoMode && (
+                        <p className="font-semibold text-gray-700">
+                            {uploadedFiles.length} photo{uploadedFiles.length > 1 ? "s" : ""}
+                        </p>
+                    )}
+                    {(answeredIdx.length > 0 || uploadedFiles.length > 0) && (
+                        <p className="inline-flex items-center gap-1 text-gray-400">
+                            <Save className="h-3 w-3" /> Brouillon gardé sur cet appareil
                         </p>
                     )}
                 </div>
@@ -385,7 +459,7 @@ export default function EvaluationPage() {
                     {evaluation.questions
                         .sort((a: any, b: any) => (a.order || 0) - (b.order || 0))
                         .map((q: any, idx: number) => (
-                        <div key={idx} className="bg-white rounded-xl border border-gray-200 p-5">
+                        <div key={idx} id={`q-${idx}`} className="scroll-mt-24 bg-white rounded-xl border border-gray-200 p-5">
                             <div className="flex items-start gap-3 mb-3">
                                 <span className="w-7 h-7 bg-orange-100 text-orange-600 rounded-lg flex items-center justify-center text-sm font-bold shrink-0">
                                     {idx + 1}
@@ -471,15 +545,35 @@ export default function EvaluationPage() {
                     </div>
 
                     {evaluation.pdfUrl && (
-                        <a
-                            href={evalFileUrl(evaluation.pdfUrl)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="mt-3 inline-flex items-center gap-2 px-4 py-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-colors text-sm font-medium"
-                        >
-                            <ExternalLink className="w-4 h-4" />
-                            Ouvrir le sujet PDF
-                        </a>
+                        <>
+                            <div className="mt-3 flex flex-wrap gap-2">
+                                {/* Lire le sujet sans quitter la page (ordinateur) */}
+                                <button
+                                    type="button"
+                                    onClick={() => setShowSubject(!showSubject)}
+                                    className="hidden items-center gap-2 rounded-xl bg-[#1a1512] px-4 py-2 text-sm font-medium text-white transition-transform active:scale-[0.97] sm:inline-flex"
+                                >
+                                    {showSubject ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                                    {showSubject ? "Masquer le sujet" : "Afficher le sujet ici"}
+                                </button>
+                                <a
+                                    href={evalFileUrl(evaluation.pdfUrl)}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-2 rounded-xl border border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:border-orange-300"
+                                >
+                                    <ExternalLink className="h-4 w-4" />
+                                    Ouvrir dans un onglet / imprimer
+                                </a>
+                            </div>
+                            {showSubject && (
+                                <iframe
+                                    src={evalFileUrl(evaluation.pdfUrl)}
+                                    title="Sujet de l'évaluation"
+                                    className="mt-4 hidden h-[75vh] w-full rounded-xl border border-gray-200 sm:block"
+                                />
+                            )}
+                        </>
                     )}
                 </div>
             )}
@@ -517,7 +611,7 @@ export default function EvaluationPage() {
                         const diff = ex.difficulty || "Moyen 1";
                         const cfg = difficultyConfig[diff] || difficultyConfig["Moyen 1"];
                         return (
-                            <div key={idx} className="overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-sm">
+                            <div key={idx} id={`q-${idx}`} className="scroll-mt-24 overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-sm">
                                 {/* Header dégradé par difficulté */}
                                 <div
                                     className={`px-6 py-4 flex items-center justify-between bg-gradient-to-r ${cfg.gradient}`}
@@ -693,26 +787,76 @@ export default function EvaluationPage() {
             </div>
             )}
 
-            {/* Submit */}
-            <div className="mt-6 flex items-center justify-end gap-3">
+            {/* Envoi : on passe d'abord par un récapitulatif */}
+            <div className="mt-6 flex flex-wrap items-center justify-end gap-3">
+                {blocker && <p className="text-sm text-amber-700">{blocker}</p>}
                 <button
-                    onClick={handleSubmit}
+                    onClick={() => setReviewOpen(true)}
                     disabled={submitting || uploading}
-                    className="flex items-center gap-2 px-6 py-3 bg-orange-500 hover:bg-orange-600 disabled:opacity-50 disabled:cursor-not-allowed text-white font-medium rounded-xl transition-colors"
+                    className="flex items-center gap-2 px-6 py-3 bg-orange-500 hover:bg-orange-600 disabled:opacity-50 disabled:cursor-not-allowed text-white font-medium rounded-xl transition-[background-color,transform] active:scale-[0.97]"
                 >
-                    {submitting ? (
-                        <>
-                            <Loader2 className="w-4 h-4 animate-spin" />
-                            Envoi...
-                        </>
-                    ) : (
-                        <>
-                            <Send className="w-4 h-4" />
-                            Soumettre
-                        </>
-                    )}
+                    <Send className="w-4 h-4" />
+                    Rendre ma copie
                 </button>
             </div>
+
+            <Dialog open={reviewOpen} onOpenChange={setReviewOpen}>
+                <DialogContent className="max-w-md rounded-3xl">
+                    <DialogHeader>
+                        <DialogTitle>Rendre ta copie ?</DialogTitle>
+                        <DialogDescription>
+                            Une fois envoyée, tu ne pourras plus la modifier. Il te reste{" "}
+                            <strong>{String(minutes).padStart(2, "0")}:{String(seconds).padStart(2, "0")}</strong>.
+                        </DialogDescription>
+                    </DialogHeader>
+
+                    <ul className="space-y-2 text-sm">
+                        {answerable > 0 && (
+                            <li className={`rounded-xl p-3 ${missingIdx.length === 0 ? "bg-emerald-50 text-emerald-800" : "bg-amber-50 text-amber-800"}`}>
+                                <p className="font-semibold">
+                                    {answeredIdx.length}/{answerable} {evaluation.type === "form" ? "question" : "exercice"}{answerable > 1 ? "s" : ""} répondu{evaluation.type === "form" ? "e" : ""}{answeredIdx.length > 1 ? "s" : ""}
+                                </p>
+                                {missingIdx.length > 0 && (
+                                    <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                                        <span className="text-xs">Sans réponse :</span>
+                                        {missingIdx.map((i) => (
+                                            <button key={i} type="button" onClick={() => goTo(i)} className="rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-amber-800 ring-1 ring-amber-200 hover:ring-amber-400">
+                                                n° {i + 1}
+                                            </button>
+                                        ))}
+                                    </div>
+                                )}
+                            </li>
+                        )}
+                        {(photoMode || uploadedFiles.length > 0) && (
+                            <li className={`rounded-xl p-3 ${uploadedFiles.length > 0 ? "bg-emerald-50 text-emerald-800" : "bg-amber-50 text-amber-800"}`}>
+                                <p className="font-semibold">
+                                    {uploadedFiles.length === 0 ? "Aucune photo jointe" : `${uploadedFiles.length} photo${uploadedFiles.length > 1 ? "s" : ""} jointe${uploadedFiles.length > 1 ? "s" : ""}`}
+                                </p>
+                                {uploadedFiles.length > 0 && <p className="mt-0.5 text-xs">Vérifie que chaque page est lisible et dans l&apos;ordre.</p>}
+                            </li>
+                        )}
+                    </ul>
+
+                    {blocker && <p className="text-sm font-medium text-red-600">{blocker}</p>}
+                    {error && <p className="text-sm text-red-600">{error}</p>}
+
+                    <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+                        <button type="button" onClick={() => setReviewOpen(false)} className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50">
+                            Continuer à répondre
+                        </button>
+                        <button
+                            type="button"
+                            onClick={handleSubmit}
+                            disabled={submitting || !!blocker}
+                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 py-2.5 text-sm font-semibold text-white transition-[background-color,transform] hover:bg-orange-600 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                            {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                            {submitting ? "Envoi…" : "Envoyer ma copie"}
+                        </button>
+                    </div>
+                </DialogContent>
+            </Dialog>
         </div>
     );
 }

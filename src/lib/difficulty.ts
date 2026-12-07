@@ -24,6 +24,10 @@ export const difficultyConfig: Record<string, { color: string; bg: string; gradi
     "Élite": { color: "#8b5cf6", bg: "#f5f3ff", gradient: "from-violet-500 to-purple-500" },
 };
 
-/** Chemin du badge SVG associé à un niveau de difficulté. */
+/**
+ * Chemin du badge SVG associé à un niveau de difficulté.
+ * Encodé (élite → %C3%A9lite) : React envoie les images en préchargement dans
+ * l'en-tête HTTP « Link », où un « é » brut arrive déformé et donne un 404.
+ */
 export const difficultyBadge = (difficulty: string) =>
-    `/badge/${difficulty.toLowerCase().replace(/\s+/g, "_")}.svg`;
+    encodeURI(`/badge/${difficulty.toLowerCase().replace(/\s+/g, "_")}.svg`);

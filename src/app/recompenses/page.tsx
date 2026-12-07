@@ -1,16 +1,9 @@
 "use client"
 
-import { useState, useEffect, useCallback } from 'react';
-import { useRouter } from 'next/navigation';
+import { useState, useEffect, useCallback, useMemo, type ReactNode } from 'react';
 import { useSession } from 'next-auth/react';
-import { Trophy, Clock, Calendar, Award, Medal, Target, Filter, Search, ArrowRight, CalendarDays, Gift, Info } from 'lucide-react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
-import { Badge } from '@/components/ui/Badge';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/Label';
+import { Trophy, Clock, Calendar, Award, Medal, Target, Search, ArrowRight, Gift, CalendarRange, X } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/Select';
 import AdventureBoard from '@/components/adventure/AdventureBoard';
 import BattleModal from '@/components/adventure/rpg/BattleModal';
 import GuildQuests from '@/components/adventure/rpg/GuildQuests';
@@ -32,167 +25,128 @@ interface Reward {
     createdAt: string;
 }
 
+type StatusFilter = 'active' | 'upcoming' | 'ended';
+
+const STATUS_TABS: { value: StatusFilter; label: string }[] = [
+    { value: 'active', label: 'En cours' },
+    { value: 'upcoming', label: 'À venir' },
+    { value: 'ended', label: 'Terminés' },
+];
+
+const EMPTY_COPY: Record<StatusFilter, { title: string; text: string }> = {
+    active: { title: 'Aucun concours en cours', text: 'Le prochain arrive bientôt. Jette un œil à ceux qui sont à venir.' },
+    upcoming: { title: 'Rien de prévu pour l’instant', text: 'Les prochains concours seront annoncés ici et sur le Discord.' },
+    ended: { title: 'Aucun concours terminé', text: 'Les six derniers concours terminés apparaîtront ici.' },
+};
+
+const formatShort = (date: string) =>
+    new Date(date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+
+function getMethod(method: string) {
+    switch (method) {
+        case 'highestPoints': return { icon: Target, label: 'Plus de points' };
+        case 'mostRevisions': return { icon: Award, label: 'Plus de révisions' };
+        case 'mostRevisionsInCategory': return { icon: Medal, label: 'Révisions par catégorie' };
+        default: return { icon: Trophy, label: method };
+    }
+}
+
+function getStatus(reward: Reward) {
+    const now = Date.now();
+    if (new Date(reward.startDate).getTime() > now) {
+        return { label: 'À venir', className: 'bg-amber-50 text-amber-800 ring-amber-200', dot: 'bg-amber-500' };
+    }
+    if (new Date(reward.endDate).getTime() < now) {
+        return { label: 'Terminé', className: 'bg-gray-100 text-gray-600 ring-gray-200', dot: 'bg-gray-400' };
+    }
+    return { label: 'En cours', className: 'bg-emerald-50 text-emerald-800 ring-emerald-200', dot: 'bg-emerald-500' };
+}
+
+function getRemaining(reward: Reward) {
+    const now = Date.now();
+    const start = new Date(reward.startDate).getTime();
+    const end = new Date(reward.endDate).getTime();
+    if (end <= now) return null;
+    const target = start > now ? start : end;
+    const diff = target - now;
+    const days = Math.floor(diff / 864e5);
+    const hours = Math.floor((diff / 36e5) % 24);
+    const span = days > 0 ? `${days} j ${hours} h` : `${hours} h`;
+    return start > now ? `Commence dans ${span}` : `Encore ${span}`;
+}
+
 export default function RewardsListPage() {
-    const router = useRouter();
     const { data: session, status: sessionStatus } = useSession();
     const [rewards, setRewards] = useState<Reward[]>([]);
-    const [filteredRewards, setFilteredRewards] = useState<Reward[]>([]);
-    const [loading, setLoading] = useState(true);
+    // Le squelette ne s'affiche qu'au premier chargement : ensuite la grille
+    // reste en place (atténuée) pendant que les filtres rechargent.
+    const [initialLoading, setInitialLoading] = useState(true);
+    const [refreshing, setRefreshing] = useState(false);
     const [searchTerm, setSearchTerm] = useState('');
     const [startDate, setStartDate] = useState('');
     const [endDate, setEndDate] = useState('');
-    const [statusFilter, setStatusFilter] = useState<'active' | 'upcoming' | 'ended'>('active');
-    const [animate, setAnimate] = useState(false);
+    const [showDates, setShowDates] = useState(false);
+    const [statusFilter, setStatusFilter] = useState<StatusFilter>('active');
     // Incrémenté à la résolution du quiz du jour pour remonter le calendrier
     const [calendarKey, setCalendarKey] = useState(0);
 
     const fetchRewards = useCallback(async () => {
         try {
-            setLoading(true);
-            // Construire les paramètres de requête
+            setRefreshing(true);
             const params = new URLSearchParams();
-            if (statusFilter) {
-                params.append('status', statusFilter);
-            }
-            if (startDate) {
-                params.append('startDate', startDate);
-            }
-            if (endDate) {
-                params.append('endDate', endDate);
-            }
+            if (statusFilter) params.append('status', statusFilter);
+            if (startDate) params.append('startDate', startDate);
+            if (endDate) params.append('endDate', endDate);
 
-            const url = `/api/recompenses${params.toString() ? `?${params.toString()}` : ''}`;
-            const response = await fetch(url);
+            const response = await fetch(`/api/recompenses?${params.toString()}`);
             if (response.ok) {
-                const data = await response.json();
-                setRewards(data);
+                setRewards(await response.json());
             }
         } catch (error) {
             console.error('Erreur lors du chargement des récompenses:', error);
         } finally {
-            setLoading(false);
-            setTimeout(() => setAnimate(true), 100);
+            setRefreshing(false);
+            setInitialLoading(false);
         }
     }, [statusFilter, startDate, endDate]);
-
-    const applyFilters = useCallback(() => {
-        if (rewards.length === 0) {
-            setFilteredRewards([]);
-            return;
-        }
-
-        // Le filtrage par statut et dates est fait côté serveur
-        // On ne fait que le filtrage par recherche textuelle côté client
-        let filtered = [...rewards];
-
-        // Filtre par recherche textuelle uniquement
-        if (searchTerm) {
-            filtered = filtered.filter(reward =>
-                reward.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                reward.description?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                reward.prize.toLowerCase().includes(searchTerm.toLowerCase())
-            );
-        }
-
-        setFilteredRewards(filtered);
-    }, [rewards, searchTerm]);
 
     useEffect(() => {
         fetchRewards();
     }, [fetchRewards]);
 
-    useEffect(() => {
-        applyFilters();
-    }, [applyFilters]);
+    // Statut et dates sont filtrés côté serveur ; seule la recherche texte l'est ici
+    const filteredRewards = useMemo(() => {
+        const q = searchTerm.trim().toLowerCase();
+        if (!q) return rewards;
+        return rewards.filter((r) =>
+            r.title.toLowerCase().includes(q) ||
+            r.description?.toLowerCase().includes(q) ||
+            r.prize.toLowerCase().includes(q)
+        );
+    }, [rewards, searchTerm]);
 
-    const getMethodIcon = (method: string) => {
-        switch (method) {
-            case 'highestPoints': return <Target className="w-4 h-4" />;
-            case 'mostRevisions': return <Award className="w-4 h-4" />;
-            case 'mostRevisionsInCategory': return <Medal className="w-4 h-4" />;
-            default: return <Trophy className="w-4 h-4" />;
-        }
-    };
-
-    const getMethodLabel = (method: string) => {
-        switch (method) {
-            case 'highestPoints': return 'Plus de points';
-            case 'mostRevisions': return 'Plus de révisions';
-            case 'mostRevisionsInCategory': return 'Révisions par catégorie';
-            default: return method;
-        }
-    };
-
-    const getStatusBadge = (reward: Reward) => {
-        const now = new Date();
-        const start = new Date(reward.startDate);
-        const end = new Date(reward.endDate);
-
-        if (start > now) {
-            return <Badge variant="outline" className="bg-white/80 backdrop-blur-xl text-blue-700 border-blue-300 shadow-md">À venir</Badge>;
-        } else if (end < now) {
-            return <Badge variant="outline" className="bg-white/80 backdrop-blur-xl text-gray-700 border-gray-300 shadow-md">Terminé</Badge>;
-        } else {
-            return <Badge variant="outline" className="bg-white/80 backdrop-blur-xl text-green-700 border-green-300 shadow-md animate-pulse">En cours</Badge>;
-        }
-    };
-
-    const getRemainingTime = (endDate: string) => {
-        const now = new Date();
-        const end = new Date(endDate);
-        const diff = end.getTime() - now.getTime();
-
-        if (diff <= 0) return 'Terminé';
-
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-
-        if (days > 0) return `${days}j ${hours}h`;
-        return `${hours}h restantes`;
-    };
+    const hasExtraFilters = Boolean(searchTerm || startDate || endDate);
 
     const clearFilters = () => {
         setSearchTerm('');
         setStartDate('');
         setEndDate('');
-        setStatusFilter('active');
     };
 
-    if (loading) {
+    if (initialLoading) {
         return (
             <div className="min-h-screen bg-white">
                 <div className="max-w-[1400px] mx-auto px-6 py-12 space-y-8">
-                    {/* En-tête */}
                     <div className="max-w-2xl space-y-3">
-                        <Skeleton className="h-7 w-52 rounded-full" />
-                        <Skeleton className="h-9 w-96 rounded-lg" />
+                        <Skeleton className="h-7 w-40 rounded-full" />
+                        <Skeleton className="h-9 w-80 rounded-lg" />
                         <Skeleton className="h-4 w-full max-w-xl rounded" />
                     </div>
-
-                    {/* Cartes événements */}
+                    <Skeleton className="h-11 w-full max-w-xl rounded-full" />
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {[...Array(3)].map((_, i) => (
-                            <Skeleton key={i} className="h-72 w-full rounded-2xl" />
+                            <Skeleton key={i} className="h-80 w-full rounded-2xl" />
                         ))}
-                    </div>
-
-                    {/* Section Plateau de l'Aventure */}
-                    <div className="rounded-3xl border border-white/30 bg-white/60 backdrop-blur-xl p-6 space-y-4 shadow-xl">
-                        <Skeleton className="h-8 w-72 rounded-lg" />
-                        {/* Règles du jeu */}
-                        <Skeleton className="h-14 w-full rounded-2xl" />
-                        {/* Panneau héros */}
-                        <Skeleton className="h-28 w-full rounded-2xl" />
-                        {/* Arène de combat */}
-                        <Skeleton className="h-40 w-full rounded-2xl bg-slate-300/70" />
-                        {/* Chemin RPG */}
-                        <Skeleton className="h-96 w-full rounded-2xl" />
-                        {/* Cartes de collection */}
-                        <div className="flex gap-3">
-                            {[...Array(5)].map((_, i) => (
-                                <Skeleton key={i} className="h-20 w-16 rounded-xl" />
-                            ))}
-                        </div>
                     </div>
                 </div>
             </div>
@@ -202,8 +156,8 @@ export default function RewardsListPage() {
     return (
         <div className="min-h-screen bg-white">
             {/* En-tête, au format des pages /cours, /fiches et /forum */}
-            <header className="border-b border-gray-100 bg-gradient-to-b from-orange-50/30 to-white">
-                <div className="max-w-[1400px] mx-auto px-6 pt-12 pb-10 sm:pt-16 sm:pb-14">
+            <header className="border-b border-gray-100 bg-gradient-to-b from-orange-50/40 to-white">
+                <div className="max-w-[1400px] mx-auto px-6 pt-12 pb-10 sm:pt-16 sm:pb-12">
                     <div className="max-w-2xl">
                         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-orange-50 text-orange-600 text-xs font-medium mb-4">
                             <Trophy className="w-3.5 h-3.5" />
@@ -212,386 +166,334 @@ export default function RewardsListPage() {
                         <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight mb-3">
                             Jeu &amp; récompenses
                         </h1>
-                        <p className="text-gray-500 text-base sm:text-lg leading-relaxed mb-4">
+                        <p className="text-gray-500 text-base sm:text-lg leading-relaxed">
                             Ton héros progresse à chaque quiz résolu, chaque quête accomplie et
                             chaque case réclamée sur le plateau. Rejoins ton clan, défie tes amis,
                             et tente ta chance aux concours de l&apos;association.
                         </p>
-                        <p className="text-sm text-gray-500">
-                            Aller à :{' '}
-                            <Link href="/clan" className="text-orange-500 hover:underline">Guerre des Clans</Link>,{' '}
-                            <Link href="/amis" className="text-orange-500 hover:underline">Mes amis</Link>,{' '}
-                            <a href="#concours" className="text-orange-500 hover:underline">Concours en cours</a>.
-                        </p>
+                        <nav aria-label="Raccourcis" className="mt-5 flex flex-wrap gap-2">
+                            {session && (
+                                <a href="#calendar-section" className="inline-flex items-center gap-1.5 rounded-full bg-gray-900 px-3.5 py-1.5 text-sm font-medium text-white transition-colors hover:bg-gray-800">
+                                    <Gift className="w-3.5 h-3.5" />
+                                    Récompense du jour
+                                </a>
+                            )}
+                            <a href="#concours" className="inline-flex items-center rounded-full border border-gray-200 bg-white px-3.5 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:border-orange-300 hover:text-orange-600">
+                                Concours
+                            </a>
+                            <Link href="/clan" className="inline-flex items-center rounded-full border border-gray-200 bg-white px-3.5 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:border-orange-300 hover:text-orange-600">
+                                Guerre des Clans
+                            </Link>
+                            <Link href="/amis" className="inline-flex items-center rounded-full border border-gray-200 bg-white px-3.5 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:border-orange-300 hover:text-orange-600">
+                                Mes amis
+                            </Link>
+                        </nav>
                     </div>
                 </div>
             </header>
 
-            <div className="max-w-[1400px] mx-auto px-6 py-10 space-y-10">
-
+            <div className="max-w-[1400px] mx-auto px-6 py-10 space-y-12">
                 {/* ---- Concours de l'association ---- */}
-                <div id="concours" className="scroll-mt-8">
-                    <h2 className="text-xl font-bold text-gray-900 mb-1">Concours &amp; événements</h2>
-                    <p className="text-sm text-gray-500 mb-4">
-                        Les concours organisés par l&apos;association, avec de vrais lots à gagner.
-                    </p>
-                </div>
-
-                {/* Filters */}
-                <Card
-                    className={`bg-white/60 backdrop-blur-xl shadow-xl border border-white/30 transition-all duration-700 hover:bg-white/70 hover:shadow-2xl ${
-                        animate ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-                    }`}
-                    style={{ transitionDelay: '100ms' }}
-                >
-                    <CardHeader>
-                        <div className="flex items-center gap-2">
-                            <Filter className="w-5 h-5 text-blue-600" />
-                            <CardTitle className="text-lg">Filtres</CardTitle>
-                        </div>
-                    </CardHeader>
-                    <CardContent className="space-y-4">
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                            {/* Search */}
-                            <div className="space-y-2">
-                                <Label htmlFor="search">Rechercher</Label>
-                                <div className="relative">
-                                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
-                                    <Input
-                                        id="search"
-                                        placeholder="Titre, description..."
-                                        value={searchTerm}
-                                        onChange={(e) => setSearchTerm(e.target.value)}
-                                        className="pl-10"
-                                    />
-                                </div>
-                            </div>
-
-                            {/* Status Filter */}
-                            <div className="space-y-2">
-                                <Label>Statut</Label>
-                                <Select 
-                                    value={statusFilter} 
-                                    onValueChange={(value: 'active' | 'upcoming' | 'ended') => {
-                                        setStatusFilter(value);
-                                    }}
-                                >
-                                    <SelectTrigger>
-                                        <SelectValue placeholder="Sélectionner un statut" />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                        <SelectItem value="active">En cours</SelectItem>
-                                        <SelectItem value="upcoming">À venir</SelectItem>
-                                        <SelectItem value="ended">Terminés (6 derniers)</SelectItem>
-                                    </SelectContent>
-                                </Select>
-                            </div>
-
-                            {/* Start Date Filter */}
-                            <div className="space-y-2">
-                                <Label htmlFor="startDate">Date de début</Label>
-                                <Input
-                                    id="startDate"
-                                    type="date"
-                                    value={startDate}
-                                    onChange={(e) => setStartDate(e.target.value)}
-                                />
-                            </div>
-
-                            {/* End Date Filter */}
-                            <div className="space-y-2">
-                                <Label htmlFor="endDate">Date de fin</Label>
-                                <Input
-                                    id="endDate"
-                                    type="date"
-                                    value={endDate}
-                                    onChange={(e) => setEndDate(e.target.value)}
-                                />
-                            </div>
-                        </div>
-
-                        <div className="flex items-center justify-between pt-2">
-                            <p className="text-sm text-gray-600">
-                                {filteredRewards.length} récompense{filteredRewards.length !== 1 ? 's' : ''} trouvée{filteredRewards.length !== 1 ? 's' : ''}
-                            </p>
-                            <Button variant="outline" size="sm" onClick={clearFilters}>
-                                Effacer les filtres
-                            </Button>
-                        </div>
-                    </CardContent>
-                </Card>
-
-                {/* Rewards Grid */}
-                {filteredRewards.length === 0 ? (
-                    <div
-                        className={`text-center py-16 bg-white/50 backdrop-blur-xl rounded-3xl border border-white/30 shadow-xl transition-all duration-700 ${
-                            animate ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-                        }`}
-                        style={{ transitionDelay: '300ms' }}
-                    >
-                        <Trophy className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-                        <h3 className="text-xl font-semibold text-gray-700 mb-2">Aucune récompense trouvée</h3>
-                        <p className="text-gray-500 mb-4">Essayez de modifier vos critères de recherche</p>
-                        <Button onClick={clearFilters} variant="outline" className="bg-white/70 backdrop-blur-sm border-white/40 hover:bg-white/90">
-                            Voir toutes les récompenses
-                        </Button>
+                <section id="concours" className="scroll-mt-24 space-y-6" aria-labelledby="concours-title">
+                    <div>
+                        <h2 id="concours-title" className="text-xl font-bold text-gray-900 mb-1">Concours &amp; événements</h2>
+                        <p className="text-sm text-gray-500">
+                            Les concours organisés par l&apos;association, avec de vrais lots à gagner.
+                        </p>
                     </div>
-                ) : (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {filteredRewards.map((reward, index) => (
-                            <Card
-                                key={reward._id}
-                                className={`group cursor-pointer bg-white/60 backdrop-blur-xl border border-white/30 shadow-lg hover:shadow-2xl hover:bg-white/80 hover:scale-[1.02] transition-all duration-500 overflow-hidden ${
-                                    animate ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+
+                    {/* Barre de filtres compacte : statut en onglets, recherche, dates repliées */}
+                    <div className="space-y-3">
+                        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                            <div role="group" aria-label="Statut des concours" className="inline-flex shrink-0 rounded-full bg-gray-100 p-1">
+                                {STATUS_TABS.map((tab) => {
+                                    const selected = statusFilter === tab.value;
+                                    return (
+                                        <button
+                                            key={tab.value}
+
+                                            aria-pressed={selected}
+                                            onClick={() => setStatusFilter(tab.value)}
+                                            className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
+                                                selected ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-800'
+                                            }`}
+                                        >
+                                            {tab.label}
+                                        </button>
+                                    );
+                                })}
+                            </div>
+
+                            <div className="flex flex-1 gap-2 sm:max-w-md">
+                            <div className="relative flex-1">
+                                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+                                <input
+                                    type="search"
+                                    aria-label="Rechercher un concours"
+                                    placeholder="Concours, lot…"
+                                    value={searchTerm}
+                                    onChange={(e) => setSearchTerm(e.target.value)}
+                                    className="h-10 w-full rounded-full border border-gray-200 bg-white pl-10 pr-4 text-sm text-gray-900 placeholder:text-gray-400 focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-100"
+                                />
+                            </div>
+
+                            <button
+                                type="button"
+                                onClick={() => setShowDates((v) => !v)}
+                                aria-expanded={showDates}
+                                className={`inline-flex h-10 shrink-0 items-center gap-2 rounded-full border px-3 text-sm sm:px-4 font-medium transition-colors ${
+                                    showDates || startDate || endDate
+                                        ? 'border-orange-300 bg-orange-50 text-orange-700'
+                                        : 'border-gray-200 bg-white text-gray-600 hover:border-gray-300'
                                 }`}
-                                style={{ transitionDelay: `${200 + index * 50}ms` }}
-                                onClick={() => router.push(`/recompenses/${reward._id}`)}
                             >
-                                <div className="relative">
-                                    {reward.imageUrl ? (
-                                        <div className="h-48 overflow-hidden relative">
-                                            {/* <img> et non next/image : l'URL est saisie librement
-                                                en admin, un hôte non whitelisté ferait planter la page */}
-                                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                                            <img
-                                                src={reward.imageUrl}
-                                                alt={reward.title}
-                                                loading="lazy"
-                                                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-                                            />
-                                            <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-                                        </div>
-                                    ) : (
-                                        <div className="h-48 bg-gradient-to-br from-blue-100 to-purple-100 flex items-center justify-center">
-                                            <Trophy className="w-16 h-16 text-blue-400" />
-                                        </div>
-                                    )}
+                                <CalendarRange className="h-4 w-4" />
+                                <span className="sr-only sm:not-sr-only">Période</span>
+                            </button>
+                            </div>
 
-                                    <div className="absolute top-4 left-4 right-4 flex justify-between">
-                                        {getStatusBadge(reward)}
-                                        <div className="flex items-center gap-1 bg-white/80 backdrop-blur-xl px-3 py-1.5 rounded-full shadow-lg border border-white/40">
-                                            {getMethodIcon(reward.method)}
-                                            <span className="text-xs font-medium text-gray-700">
-                                                {getMethodLabel(reward.method)}
-                                            </span>
-                                        </div>
-                                    </div>
-                                </div>
+                            <p className="text-sm text-gray-500 sm:ml-auto" aria-live="polite">
+                                {filteredRewards.length} concours
+                            </p>
+                        </div>
 
-                                <CardHeader className="space-y-3">
-                                    <div className="space-y-2">
-                                        <CardTitle className="text-lg group-hover:text-orange-600 transition-colors duration-300">
-                                            {reward.title}
-                                        </CardTitle>
-                                        {reward.description && (
-                                            <CardDescription className="line-clamp-2">
-                                                {reward.description}
-                                            </CardDescription>
-                                        )}
-                                    </div>
-
-                                    <div className="space-y-3">
-                                        <div className="flex items-center gap-2 text-sm">
-                                            <Trophy className="w-4 h-4 text-yellow-500" />
-                                            <span className="font-medium text-gray-900">{reward.prize}</span>
-                                        </div>
-
-                                        <div className="flex items-center justify-between text-sm text-gray-600">
-                                            <div className="flex items-center gap-1">
-                                                <Calendar className="w-4 h-4" />
-                                                <span>
-                                                    {new Date(reward.startDate).toLocaleDateString('fr-FR', {
-                                                        day: 'numeric',
-                                                        month: 'short'
-                                                    })} - {new Date(reward.endDate).toLocaleDateString('fr-FR', {
-                                                    day: 'numeric',
-                                                    month: 'short'
-                                                })}
-                                                </span>
-                                            </div>
-                                            <div className="flex items-center gap-1">
-                                                <Clock className="w-4 h-4" />
-                                                <span className="font-medium">
-                                                    {getRemainingTime(reward.endDate)}
-                                                </span>
-                                            </div>
-                                        </div>
-
-                                        {reward.category && (
-                                            <Badge variant="secondary" className="w-fit bg-white/60 backdrop-blur-sm border border-white/30 shadow-sm">
-                                                {reward.category}
-                                            </Badge>
-                                        )}
-                                    </div>
-                                </CardHeader>
-
-                                <CardContent className="pt-0">
-                                    <Button className="w-full bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white shadow-lg hover:shadow-xl transition-all duration-300" size="sm">
-                                        Voir le classement
-                                        <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform duration-300" />
-                                    </Button>
-                                </CardContent>
-                            </Card>
-                        ))}
+                        {showDates && (
+                            <div className="flex flex-wrap items-end gap-3 rounded-2xl border border-gray-100 bg-gray-50/70 p-4">
+                                <label className="space-y-1 text-xs font-medium text-gray-600">
+                                    <span>Du</span>
+                                    <input
+                                        type="date"
+                                        value={startDate}
+                                        onChange={(e) => setStartDate(e.target.value)}
+                                        className="block h-9 rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-900 focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-100"
+                                    />
+                                </label>
+                                <label className="space-y-1 text-xs font-medium text-gray-600">
+                                    <span>Au</span>
+                                    <input
+                                        type="date"
+                                        value={endDate}
+                                        onChange={(e) => setEndDate(e.target.value)}
+                                        className="block h-9 rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-900 focus:border-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-100"
+                                    />
+                                </label>
+                                {hasExtraFilters && (
+                                    <button
+                                        type="button"
+                                        onClick={clearFilters}
+                                        className="inline-flex h-9 items-center gap-1 rounded-lg px-3 text-sm font-medium text-gray-600 hover:bg-white hover:text-gray-900"
+                                    >
+                                        <X className="h-3.5 w-3.5" />
+                                        Effacer
+                                    </button>
+                                )}
+                            </div>
+                        )}
                     </div>
-                )}
 
-                {/* Calendrier - Affiché en bas uniquement pour les utilisateurs connectés */}
+                    {/* Grille des concours */}
+                    <div className={`transition-opacity duration-200 ${refreshing ? 'opacity-60' : 'opacity-100'}`} aria-busy={refreshing}>
+                        {filteredRewards.length === 0 ? (
+                            <div className="flex flex-col items-center rounded-3xl border border-dashed border-gray-200 bg-orange-50/30 px-6 py-14 text-center">
+                                <Image src="/foxy/cherche.svg" alt="" width={120} height={120} className="mb-4 h-28 w-auto" />
+                                <h3 className="text-lg font-semibold text-gray-900 mb-1">
+                                    {searchTerm ? 'Aucun concours ne correspond' : EMPTY_COPY[statusFilter].title}
+                                </h3>
+                                <p className="max-w-sm text-sm text-gray-500 mb-5">
+                                    {searchTerm ? 'Essaie un autre mot-clé ou efface ta recherche.' : EMPTY_COPY[statusFilter].text}
+                                </p>
+                                {hasExtraFilters ? (
+                                    <button onClick={clearFilters} className="rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:border-gray-300">
+                                        Effacer les filtres
+                                    </button>
+                                ) : statusFilter === 'active' ? (
+                                    <button onClick={() => setStatusFilter('upcoming')} className="rounded-full bg-orange-500 px-4 py-2 text-sm font-medium text-white hover:bg-orange-600">
+                                        Voir les concours à venir
+                                    </button>
+                                ) : null}
+                            </div>
+                        ) : (
+                            <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                                {filteredRewards.map((reward) => (
+                                    <li key={reward._id}>
+                                        <RewardCard reward={reward} />
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+                    </div>
+                </section>
+
+                {/* Plateau de l'Aventure : uniquement pour les utilisateurs connectés */}
                 {sessionStatus !== 'loading' && session && (
-                    <div
-                        id="calendar-section"
-                        className={`transition-all duration-700 ${
-                            animate ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-                        }`}
-                        style={{ transitionDelay: '400ms' }}
-                    >
-                        <Card className="border border-gray-200 shadow-sm">
-                            <CardHeader>
-                                <div className="flex items-center gap-2">
-                                    <Calendar className="w-5 h-5 text-orange-500" />
-                                    <CardTitle className="text-xl">Plateau de l&apos;Aventure</CardTitle>
-                                </div>
-                                <CardDescription>
-                                    Réclamez votre récompense quotidienne le jour même ! Résolvez le quiz du jour pour lancer le dé et faire avancer votre pion sur le plateau.
-                                </CardDescription>
-                            </CardHeader>
-                            <CardContent className="space-y-6">
-                                {/* Informations */}
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
-                                        <Gift className="h-5 w-5 mt-0.5 text-blue-600 flex-shrink-0" />
-                                        <div>
-                                            <p className="font-semibold text-sm">Récompense quotidienne</p>
-                                            <p className="text-xs text-gray-600">
-                                                Réclamez une récompense uniquement le jour même. Si vous manquez un jour, la récompense est perdue.
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
-                                        <div className="mt-0.5 flex-shrink-0">
-                                            <Image 
-                                                src="/badge/coin.svg" 
-                                                alt="Points" 
-                                                width={20} 
-                                                height={20} 
-                                                className="object-contain"
-                                            />
-                                        </div>
-                                        <div>
-                                            <p className="font-semibold text-sm">Points</p>
-                                            <p className="text-xs text-gray-600">
-                                                Gagnez entre 5 et 20 points par jour pendant les fêtes. Les jours normaux, vous gagnez 5 points.
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
-                                        <div className="mt-0.5 flex-shrink-0">
-                                            <Image 
-                                                src="/badge/braise.svg" 
-                                                alt="Diamants" 
-                                                width={20} 
-                                                height={20} 
-                                                className="object-contain"
-                                            />
-                                        </div>
-                                        <div>
-                                            <p className="font-semibold text-sm">Diamants</p>
-                                            <p className="text-xs text-gray-600">
-                                                Les diamants sont rares ! Vous avez 1 chance sur 18 de gagner un diamant pendant les fêtes.
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <div className="flex items-start gap-3 p-3 bg-white/50 rounded-lg">
-                                        <Calendar className="h-5 w-5 mt-0.5 text-green-500 flex-shrink-0" />
-                                        <div>
-                                            <p className="font-semibold text-sm">Jours spéciaux</p>
-                                            <p className="text-xs text-gray-600">
-                                                Les jours marqués d&apos;une étoile ⭐ sont des jours spéciaux avec des récompenses améliorées.
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
+                    <section id="calendar-section" className="scroll-mt-24 space-y-6" aria-labelledby="plateau-title">
+                        <div>
+                            <h2 id="plateau-title" className="text-xl font-bold text-gray-900 mb-1">Ton aventure du jour</h2>
+                            <p className="text-sm text-gray-500">
+                                Résous le quiz du jour pour lancer le dé et faire avancer ton pion. La récompense se réclame le jour même.
+                            </p>
+                        </div>
 
-                                {/* Guerre des Clans : rappel discret, repliable */}
-                                <NoSSR>
-                                    <ClanWarStrip />
-                                </NoSSR>
+                        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                            <RuleItem icon={<Gift className="h-5 w-5 text-orange-500" />} title="Chaque jour compte">
+                                Un jour manqué, c&apos;est une récompense perdue.
+                            </RuleItem>
+                            <RuleItem icon={<Image src="/badge/coin.svg" alt="" width={20} height={20} />} title="Points">
+                                5 points par jour, jusqu&apos;à 20 pendant les fêtes.
+                            </RuleItem>
+                            <RuleItem icon={<Image src="/badge/braise.svg" alt="" width={20} height={20} />} title="Diamants">
+                                Rares : 1 chance sur 18 pendant les fêtes.
+                            </RuleItem>
+                            <RuleItem icon={<Calendar className="h-5 w-5 text-orange-500" />} title="Jours spéciaux">
+                                Les jours marqués d&apos;une étoile ⭐ rapportent plus.
+                            </RuleItem>
+                        </ul>
 
-                                {/* Arène de combat : le quiz du jour présenté comme un duel RPG */}
-                                <NoSSR>
-                                    <BattleModal onSolved={() => setCalendarKey((k) => k + 1)} />
-                                </NoSSR>
+                        {/* Guerre des Clans : rappel discret, repliable */}
+                        <NoSSR>
+                            <ClanWarStrip />
+                        </NoSSR>
 
-                                {/* Plateau de l'Aventure — remonté après résolution du quiz pour rafraîchir le claim */}
-                                <NoSSR>
-                                    <AdventureBoard key={calendarKey} />
-                                </NoSSR>
+                        {/* Arène de combat : le quiz du jour présenté comme un duel RPG */}
+                        <NoSSR>
+                            <BattleModal onSolved={() => setCalendarKey((k) => k + 1)} />
+                        </NoSSR>
 
-                                {/* Missions de Guilde : les quêtes donnent aussi de l'XP au héros */}
-                                <NoSSR>
-                                    <GuildQuests />
-                                </NoSSR>
-                            </CardContent>
-                        </Card>
-                    </div>
+                        {/* Plateau — remonté après résolution du quiz pour rafraîchir le claim */}
+                        <NoSSR>
+                            <AdventureBoard key={calendarKey} />
+                        </NoSSR>
+
+                        {/* Missions de Guilde : les quêtes donnent aussi de l'XP au héros */}
+                        <NoSSR>
+                            <GuildQuests />
+                        </NoSSR>
+                    </section>
                 )}
             </div>
 
-            {/* Bulle flottante pour indiquer le calendrier en bas */}
-            {sessionStatus !== 'loading' && session && (
-                <CalendarFloatingBubble />
-            )}
+            {sessionStatus !== 'loading' && session && <CalendarFloatingBubble />}
         </div>
     );
 }
 
-// Composant bulle flottante pour indiquer le calendrier
+function RuleItem({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
+    return (
+        <li className="flex items-start gap-3 rounded-2xl border border-gray-100 bg-orange-50/40 p-4">
+            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white shadow-sm">{icon}</span>
+            <div>
+                <p className="text-sm font-semibold text-gray-900">{title}</p>
+                <p className="text-xs leading-relaxed text-gray-600">{children}</p>
+            </div>
+        </li>
+    );
+}
+
+function RewardCard({ reward }: { reward: Reward }) {
+    const status = getStatus(reward);
+    const method = getMethod(reward.method);
+    const MethodIcon = method.icon;
+    const remaining = getRemaining(reward);
+
+    return (
+        <Link
+            href={`/recompenses/${reward._id}`}
+            className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition-[border-color,box-shadow] duration-200 hover:border-orange-300 hover:shadow-lg hover:shadow-orange-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2"
+        >
+            <div className="relative aspect-[16/8] overflow-hidden bg-orange-50">
+                {reward.imageUrl ? (
+                    // <img> et non next/image : l'URL est saisie librement en admin,
+                    // un hôte non whitelisté ferait planter la page
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={reward.imageUrl} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                ) : (
+                    <div className="flex h-full items-center justify-center bg-gradient-to-br from-orange-100 to-amber-50">
+                        <Trophy className="h-14 w-14 text-orange-400" />
+                    </div>
+                )}
+                <span className={`absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset ${status.className}`}>
+                    <span className={`h-1.5 w-1.5 rounded-full ${status.dot}`} />
+                    {status.label}
+                </span>
+            </div>
+
+            <div className="flex flex-1 flex-col p-5">
+                <div className="mb-2 flex items-center gap-2 text-xs font-medium text-gray-500">
+                    <MethodIcon className="h-3.5 w-3.5" />
+                    <span>{method.label}</span>
+                    {reward.category && (
+                        <>
+                            <span aria-hidden>·</span>
+                            <span>{reward.category}</span>
+                        </>
+                    )}
+                </div>
+
+                <h3 className="text-lg font-bold leading-snug text-gray-900">{reward.title}</h3>
+                {reward.description && (
+                    <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-gray-500">{reward.description}</p>
+                )}
+
+                <div className="mt-4 flex items-center gap-3 rounded-xl bg-orange-50 px-3.5 py-3">
+                    <Trophy className="h-5 w-5 shrink-0 text-orange-500" />
+                    <div className="min-w-0">
+                        <p className="text-[11px] font-semibold uppercase tracking-wide text-orange-700/70">À gagner</p>
+                        <p className="truncate text-sm font-semibold text-gray-900">{reward.prize}</p>
+                    </div>
+                </div>
+
+                <div className="mt-auto flex items-center justify-between gap-3 pt-4 text-sm">
+                    <span className="inline-flex items-center gap-1.5 text-gray-500">
+                        <Calendar className="h-4 w-4" />
+                        {formatShort(reward.startDate)} – {formatShort(reward.endDate)}
+                    </span>
+                    {remaining && (
+                        <span className="inline-flex items-center gap-1.5 font-medium text-gray-700 tabular-nums">
+                            <Clock className="h-4 w-4 text-gray-400" />
+                            {remaining}
+                        </span>
+                    )}
+                </div>
+
+                <span className="mt-4 inline-flex items-center gap-1 border-t border-gray-100 pt-4 text-sm font-semibold text-orange-600">
+                    Voir le classement
+                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </span>
+            </div>
+        </Link>
+    );
+}
+
+// Pastille flottante qui renvoie vers le plateau tant qu'il est hors écran
 function CalendarFloatingBubble() {
     const { data: session } = useSession();
     const [isVisible, setIsVisible] = useState(false);
-    const [isScrolling, setIsScrolling] = useState(false);
     const [todayReward, setTodayReward] = useState<{ type: 'points' | 'gems'; amount: number } | null>(null);
-    const [loading, setLoading] = useState(false);
 
-    // Charger la récompense du jour actuel
     useEffect(() => {
         if (!session) return;
 
         const loadTodayReward = async () => {
             try {
-                setLoading(true);
                 const today = new Date();
                 const year = today.getFullYear();
                 const month = String(today.getMonth() + 1).padStart(2, '0');
                 const day = String(today.getDate()).padStart(2, '0');
                 const todayStr = `${year}-${month}-${day}`;
-
-                const startStr = `${year}-${month}-01`;
                 const lastDay = new Date(year, today.getMonth() + 1, 0).getDate();
-                const endStr = `${year}-${month}-${String(lastDay).padStart(2, '0')}`;
 
-                const response = await fetch(`/api/calendar/data?startDate=${startStr}&endDate=${endStr}`);
+                const response = await fetch(`/api/calendar/data?startDate=${year}-${month}-01&endDate=${year}-${month}-${String(lastDay).padStart(2, '0')}`);
                 if (response.ok) {
                     const data = await response.json();
                     const todayData = data.days.find((d: any) => {
                         const dateObj = new Date(d.date);
-                        const dYear = dateObj.getFullYear();
-                        const dMonth = String(dateObj.getMonth() + 1).padStart(2, '0');
-                        const dDay = String(dateObj.getDate()).padStart(2, '0');
-                        return `${dYear}-${dMonth}-${dDay}` === todayStr;
+                        const key = `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, '0')}-${String(dateObj.getDate()).padStart(2, '0')}`;
+                        return key === todayStr;
                     });
-                    
-                    if (todayData) {
-                        setTodayReward(todayData.reward);
-                    } else {
-                        // Récompense par défaut
-                        setTodayReward({ type: 'points', amount: 5 });
-                    }
+                    setTodayReward(todayData ? todayData.reward : { type: 'points', amount: 5 });
                 }
             } catch (error) {
                 console.error('Erreur lors du chargement de la récompense du jour:', error);
-            } finally {
-                setLoading(false);
             }
         };
 
@@ -599,92 +501,40 @@ function CalendarFloatingBubble() {
     }, [session]);
 
     useEffect(() => {
-        const checkCalendarVisibility = () => {
-            const calendarSection = document.getElementById('calendar-section');
-            if (!calendarSection) {
-                setIsVisible(false);
-                return;
-            }
-
-            const rect = calendarSection.getBoundingClientRect();
-            const windowHeight = window.innerHeight;
-            
-            // Si le calendrier n'est pas visible dans la fenêtre (en bas)
-            if (rect.top > windowHeight) {
-                setIsVisible(true);
-            } else {
-                setIsVisible(false);
-            }
+        const check = () => {
+            const section = document.getElementById('calendar-section');
+            setIsVisible(Boolean(section && section.getBoundingClientRect().top > window.innerHeight));
         };
-
-        const handleScroll = () => {
-            setIsScrolling(true);
-            checkCalendarVisibility();
-            
-            // Réinitialiser l'état de défilement après un délai
-            setTimeout(() => setIsScrolling(false), 150);
-        };
-
-        // Vérifier au chargement
-        checkCalendarVisibility();
-
-        // Écouter le scroll
-        window.addEventListener('scroll', handleScroll);
-        window.addEventListener('resize', checkCalendarVisibility);
-
+        check();
+        window.addEventListener('scroll', check, { passive: true });
+        window.addEventListener('resize', check);
         return () => {
-            window.removeEventListener('scroll', handleScroll);
-            window.removeEventListener('resize', checkCalendarVisibility);
+            window.removeEventListener('scroll', check);
+            window.removeEventListener('resize', check);
         };
     }, []);
-
-    const scrollToCalendar = () => {
-        const calendarSection = document.getElementById('calendar-section');
-        if (calendarSection) {
-            calendarSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-    };
 
     if (!isVisible) return null;
 
     return (
-        <button
-            onClick={scrollToCalendar}
-            className={`fixed bottom-24 right-6 z-50 w-16 h-16 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 shadow-2xl flex flex-col items-center justify-center text-white transition-all duration-300 hover:scale-110 ${
-                isScrolling ? 'animate-bounce' : ''
-            }`}
-            aria-label="Aller au calendrier"
+        <a
+            href="#calendar-section"
+            className="fixed bottom-24 right-6 z-50 inline-flex items-center gap-2 rounded-full bg-gray-900 py-2.5 pl-3.5 pr-4 text-sm font-semibold text-white shadow-xl transition-transform duration-150 active:scale-[0.97]"
+            aria-label="Aller au plateau : récompense du jour"
         >
-            <Calendar className="w-5 h-5 mb-0.5" />
-            {loading ? (
-                <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-            ) : todayReward ? (
-                <div className="flex items-center gap-1 text-xs font-bold">
-                    {todayReward.type === 'gems' ? (
-                        <>
-                            <Image 
-                                src="/badge/braise.svg" 
-                                alt="Diamants" 
-                                width={12} 
-                                height={12} 
-                                className="object-contain"
-                            />
-                            <span>{todayReward.amount}</span>
-                        </>
-                    ) : (
-                        <>
-                            <Image 
-                                src="/badge/coin.svg" 
-                                alt="Points" 
-                                width={12} 
-                                height={12} 
-                                className="object-contain"
-                            />
-                            <span>{todayReward.amount}</span>
-                        </>
-                    )}
-                </div>
-            ) : null}
-        </button>
+            <Gift className="h-4 w-4 text-orange-400" />
+            Récompense du jour
+            {todayReward && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2 py-0.5 text-xs tabular-nums">
+                    <Image
+                        src={todayReward.type === 'gems' ? '/badge/braise.svg' : '/badge/coin.svg'}
+                        alt={todayReward.type === 'gems' ? 'diamants' : 'points'}
+                        width={12}
+                        height={12}
+                    />
+                    {todayReward.amount}
+                </span>
+            )}
+        </a>
     );
 }

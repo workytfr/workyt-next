@@ -2,8 +2,8 @@
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { useSession } from 'next-auth/react';
-import { Loader2, Map } from 'lucide-react';
-import { FlammeIcon } from "@/components/ui/WkIcons";
+import { Loader2 } from 'lucide-react';
+import { FlammeIcon, GamingIcon } from "@/components/ui/WkIcons";
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { getBoardTheme } from './boardThemes';
@@ -177,7 +177,7 @@ export default function AdventureBoard() {
         const msg: string = error.error || 'Erreur lors de la réclamation';
         if (msg.toLowerCase().includes('quiz')) {
           setQuizLocked(true);
-          toast.error('ðŸ”’ Résous le quiz du jour pour débloquer cette case !');
+          toast.error('🔒 Résous le quiz du jour pour débloquer cette case !');
         } else {
           toast.error(msg);
         }
@@ -210,52 +210,57 @@ export default function AdventureBoard() {
   }
 
   return (
-    <div className={cn('relative overflow-hidden rounded-2xl border border-white/40 p-3 sm:p-6 bg-gradient-to-br', theme.boardBg)}>
-      {/* Décor vivant façon Pokémon : météo, végétation SVG, Foxy qui court */}
-      <SeasonalScene theme={theme} />
-
+    // Cadre Workyt (papier blanc) ; l'ambiance de saison vit dans la scène,
+    // le badge d'édition et les cartes — jamais dans le cadre.
+    <div className="relative rounded-2xl border border-gray-200 bg-white p-3 sm:p-6">
       {/* Header */}
-      <div className="relative flex flex-wrap items-center justify-between gap-3 mb-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
         <div className="flex items-center gap-3">
-          <div className={cn('w-10 h-10 rounded-xl bg-gradient-to-br flex items-center justify-center text-white shadow-md', theme.claimButton)}>
-            <Map className="h-5 w-5" />
+          <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center text-orange-500">
+            <GamingIcon className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="text-lg sm:text-xl font-extrabold text-gray-900">
+            <h3 className="text-lg sm:text-xl font-bold text-gray-900">
               Plateau de l&apos;Aventure
-            </h2>
-            <p className="text-xs text-gray-500">
-              {monthNames[currentMonth.month]} {currentMonth.year} — {theme.emoji} {theme.name}
-            </p>
+            </h3>
+            <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-gray-500">
+              <span>{monthNames[currentMonth.month]} {currentMonth.year}</span>
+              <span className={cn('inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-semibold', theme.accentBg, theme.accent)}>
+                {theme.emoji} {theme.name}
+              </span>
+            </div>
           </div>
         </div>
 
         {/* Indicateur de streak */}
-        <div className={cn('flex items-center gap-2 px-3 py-1.5 rounded-full shadow-sm', streak.current > 0 ? 'bg-gradient-to-r from-orange-500 to-red-500 text-white' : 'bg-white/70 text-gray-500')}>
+        <div className={cn('flex items-center gap-2 px-3 py-1.5 rounded-full', streak.current > 0 ? 'bg-orange-500 text-white' : 'bg-gray-100 text-gray-500')}>
           <FlammeIcon className={cn('w-4 h-4', streak.current > 0 && 'adventure-flame')} />
-          <span className="text-sm font-bold">{streak.current} jour{streak.current > 1 ? 's' : ''}</span>
+          <span className="text-sm font-bold tabular-nums">{streak.current} jour{streak.current > 1 ? 's' : ''}</span>
           {streak.milestoneName && streak.current > 0 && (
-            <span className="hidden sm:inline text-[10px] font-medium opacity-90">Â· {streak.milestoneName}</span>
+            <span className="hidden sm:inline text-[11px] font-medium opacity-90">· {streak.milestoneName}</span>
           )}
         </div>
       </div>
 
       {/* Panneau du héros RPG */}
       {hero && (
-        <div className="relative">
+        <div className="space-y-4 mb-5">
           <GameRules />
-          <div className="mt-4">
-            <HeroPanel
+          <HeroPanel
             hero={hero}
             mushrooms={mushrooms}
+            avatarUrl={mascotImage}
             onHealed={(hp, mushroomsLeft) => {
               setHero(h => h ? { ...h, hp, fainted: false } : h);
               setMushrooms(mushroomsLeft);
             }}
           />
-          </div>
         </div>
       )}
+
+      {/* Scène de saison : fond, météo, végétation SVG et animaux restent propres au thème */}
+      <div className={cn('relative overflow-hidden rounded-2xl bg-gradient-to-br p-2 sm:p-4', theme.boardBg)}>
+      <SeasonalScene theme={theme} />
 
       {/* Plateau desktop : chemin RPG horizontal */}
       <div className="relative hidden sm:block">
@@ -295,9 +300,10 @@ export default function AdventureBoard() {
           vertical
         />
       </div>
+      </div>
 
       {/* Légende */}
-      <div className="relative mt-4 flex flex-wrap gap-3 text-[11px] text-gray-500">
+      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs text-gray-500">
         <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-amber-400" /> Aujourd&apos;hui</span>
         <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-emerald-400" /> Réclamé</span>
         <span className="flex items-center gap-1"><FlammeIcon className="w-3 h-3 text-orange-500" /> Traînée de flamme</span>
@@ -312,9 +318,7 @@ export default function AdventureBoard() {
       </div>
 
       {/* Collection du mois */}
-      <div className="relative">
-        <CardCollection collection={collection} theme={theme} />
-      </div>
+      <CardCollection collection={collection} theme={theme} />
 
       {/* Cérémonie de récompense */}
       <RewardCeremony result={ceremony} theme={theme} onClose={() => setCeremony(null)} />

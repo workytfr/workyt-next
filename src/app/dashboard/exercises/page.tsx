@@ -1,12 +1,9 @@
 "use client";
 
 import { hasRole } from "@/lib/userRoles";
-import React, { useState, useEffect, useCallback, Fragment } from "react";
-import { Button } from "@/components/ui/button";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/Table";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/Select";
-import { Pencil, Trash2, Plus, Eye, Loader2, FileText } from "lucide-react";
+import React, { useState, useEffect, useCallback } from "react";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Pencil, Trash2, Plus, Eye, FileText } from "lucide-react";
 import {
     ToastProvider,
     ToastViewport,
@@ -19,6 +16,18 @@ import ExerciseForm from "./../_components/ExerciceForm";
 import ExerciseDetail from "./../_components/ExerciseDetail";
 import AdvancedPagination from "@/components/ui/AdvancedPagination";
 import CourseHierarchyNav from "../_components/CourseHierarchyNav";
+import SectionCoverage, { useSectionCoverage, type SectionCoverageRow } from "../_components/SectionCoverage";
+import DifficultyBadge, { DifficultyIcon } from "../_components/DifficultyBadge";
+import {
+    IconAction,
+    SearchField,
+    MineToggle,
+    FilterPill,
+    ListSkeleton,
+    ListEmpty,
+    CoursePath,
+} from "../_components/ContentListParts";
+import { DIFFICULTY_LEVELS } from "@/lib/difficulty";
 
 interface IExercise {
     _id: string;
@@ -44,17 +53,24 @@ interface IExercise {
     image?: string;
 }
 
+/** Formulaire ouvert : nouvel exercice (éventuellement dans une section donnée) ou modification. */
+type FormState =
+    | { mode: "create"; section?: SectionCoverageRow }
+    | { mode: "edit"; exercise: IExercise }
+    | null;
+
 export default function ExercisePage() {
     const { data: session } = useSession();
     const [exercises, setExercises] = useState<IExercise[]>([]);
-    const [selectedExercise, setSelectedExercise] = useState<IExercise | null>(null);
-    const [isDialogOpen, setDialogOpen] = useState(false);
+    const [form, setForm] = useState<FormState>(null);
     const [viewExercise, setViewExercise] = useState<IExercise | null>(null);
-    const [loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState(true);
     const [page, setPage] = useState(1);
     const [itemsPerPage, setItemsPerPage] = useState(10);
     const [totalExercises, setTotalExercises] = useState(0);
     const [totalPages, setTotalPages] = useState(0);
+    // Incrémenté après un ajout/suppression : recharge la liste et la couverture
+    const [reloadKey, setReloadKey] = useState(0);
 
     const isAdmin = hasRole(session?.user, "Admin");
 
@@ -65,14 +81,12 @@ export default function ExercisePage() {
     // Secondary filters
     const [query, setQuery] = useState("");
     const [difficulty, setDifficulty] = useState("all");
-    const [myExercises, setMyExercises] = useState(!isAdmin);
+    // « Mes exercices » coché par défaut pour les non-Admins, tant que l'utilisateur n'a pas choisi
+    const [mineChoice, setMyExercises] = useState<boolean | null>(null);
+    const myExercises = mineChoice ?? (!!session?.user && !isAdmin);
+    const userId = session?.user?.id;
 
-    // Update myExercises default when session loads
-    useEffect(() => {
-        if (session?.user?.role && !hasRole(session.user, "Admin")) {
-            setMyExercises(true);
-        }
-    }, [session?.user?.role]);
+    const coverage = useSectionCoverage(selectedCourseId, reloadKey);
 
     // Toast
     const [toastOpen, setToastOpen] = useState(false);
@@ -94,13 +108,14 @@ export default function ExercisePage() {
             courseId: selectedCourseId,
             sectionId: selectedSectionId,
             difficulty: difficulty === "all" ? "" : difficulty,
-            authorId: myExercises && session?.user?.id ? session.user.id : "",
+            authorId: myExercises && userId ? userId : "",
         });
         return `/api/exercises?${params.toString()}`;
-    }, [page, itemsPerPage, query, selectedCourseId, selectedSectionId, difficulty, myExercises, session?.user?.id]);
+    }, [page, itemsPerPage, query, selectedCourseId, selectedSectionId, difficulty, myExercises, userId]);
 
     // Charger les exercices
     useEffect(() => {
+        let cancelled = false;
         async function fetchExercises() {
             if (!session?.accessToken) return;
             setLoading(true);
@@ -108,6 +123,7 @@ export default function ExercisePage() {
                 const res = await fetch(buildApiUrl(), {
                     headers: { Authorization: `Bearer ${session.accessToken}` },
                 });
+                if (cancelled) return;
                 if (res.ok) {
                     const data = await res.json();
                     setExercises(data.exercises || []);
@@ -119,16 +135,20 @@ export default function ExercisePage() {
                 }
             } catch (error) {
                 console.error("Erreur réseau :", error);
-                showToast({ title: "Erreur réseau", variant: "destructive" });
+                if (!cancelled) showToast({ title: "Erreur réseau", variant: "destructive" });
             } finally {
-                setLoading(false);
+                if (!cancelled) setLoading(false);
             }
         }
         fetchExercises();
-    }, [buildApiUrl, session?.accessToken]);
+        return () => {
+            cancelled = true;
+        };
+    }, [buildApiUrl, session?.accessToken, reloadKey]);
 
     const handleCourseChange = (courseId: string) => {
         setSelectedCourseId(courseId);
+        setSelectedSectionId("");
         setPage(1);
     };
 
@@ -146,6 +166,7 @@ export default function ExercisePage() {
             });
             if (res.ok) {
                 setExercises(prev => prev.filter(ex => ex._id !== id));
+                setReloadKey(k => k + 1);
                 showToast({ title: "Exercice supprimé avec succès" });
             } else {
                 console.error("Erreur lors de la suppression :", await res.text());
@@ -157,212 +178,168 @@ export default function ExercisePage() {
         }
     };
 
+    // Compteurs par difficulté : ceux du cours choisi, sinon de toute la plateforme
+    const levelCounts = coverage.data?.summary.difficulties ?? {};
+    const scopeLabel = selectedCourseId ? "dans ce cours" : "sur Workyt";
+    const filtersActive = query !== "" || difficulty !== "all" || selectedSectionId !== "";
+
     return (
         <ToastProvider>
-            <div className="space-y-6">
+            <div className="space-y-6 pb-12">
                 {/* En-tête */}
-                <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+                <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                     <div>
-                        <h1 className="text-3xl font-bold">Gestion des Exercices</h1>
-                        <p className="text-gray-600">Gérez les exercices et leurs contenus</p>
+                        <h1 className="dash-main-title">Exercices</h1>
+                        <p className="dash-main-subtitle">
+                            Classés du plus doux au plus corsé, de Facile 1 à Élite.
+                        </p>
                     </div>
-
-                    <Dialog open={isDialogOpen} onOpenChange={(open) => {
-                        setDialogOpen(open);
-                        if (!open) setSelectedExercise(null);
-                    }}>
-                        <DialogTrigger asChild>
-                            <Button>
-                                <Plus className="mr-2 h-4 w-4" /> Ajouter un exercice
-                            </Button>
-                        </DialogTrigger>
-                        <DialogContent className="max-w-4xl w-full max-h-[80vh] overflow-y-auto">
-                            <DialogHeader>
-                                <DialogTitle>
-                                    {selectedExercise ? "Modifier l'exercice" : "Ajouter un nouvel exercice"}
-                                </DialogTitle>
-                            <DialogDescription className="sr-only">Renseigne le cours, l'énoncé et la correction de l'exercice.</DialogDescription>
-                            </DialogHeader>
-                            <ExerciseForm
-                                exercise={selectedExercise}
-                                onSuccess={(newExercise: IExercise) => {
-                                    setExercises(prev =>
-                                        selectedExercise
-                                            ? prev.map(e => (e._id === newExercise._id ? newExercise : e))
-                                            : [...prev, newExercise]
-                                    );
-                                    setDialogOpen(false);
-                                    setSelectedExercise(null);
-                                    showToast({ title: selectedExercise ? "Exercice mis à jour" : "Exercice créé" });
-                                }}
-                            />
-                        </DialogContent>
-                    </Dialog>
+                    <button
+                        type="button"
+                        onClick={() => setForm({ mode: "create" })}
+                        className="dash-button dash-button-primary self-start active:scale-[0.97] lg:self-auto"
+                    >
+                        <Plus className="h-4 w-4" /> Ajouter un exercice
+                    </button>
                 </div>
 
-                {/* Navigation hiérarchique */}
+                {/* Navigation hiérarchique : les sections sont gérées par SectionCoverage */}
                 <CourseHierarchyNav
                     selectedCourseId={selectedCourseId}
                     selectedSectionId={selectedSectionId}
                     onCourseChange={handleCourseChange}
                     onSectionChange={handleSectionChange}
+                    showSectionFilter={false}
                 />
 
-                {/* Filtres secondaires */}
-                <div className="bg-white rounded-lg shadow p-4">
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-1">
-                                Rechercher
-                            </label>
-                            <input
-                                type="text"
-                                placeholder="Rechercher un exercice..."
-                                value={query}
-                                onChange={(e) => { setQuery(e.target.value); setPage(1); }}
-                                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                            />
-                        </div>
+                {selectedCourseId && (
+                    <SectionCoverage
+                        kind="exercises"
+                        data={coverage.data}
+                        loading={coverage.loading}
+                        selectedSectionId={selectedSectionId}
+                        onSelectSection={handleSectionChange}
+                        onAdd={(section) => setForm({ mode: "create", section })}
+                    />
+                )}
 
-                        <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-1">
-                                Difficulté
-                            </label>
-                            <Select
-                                value={difficulty}
-                                onValueChange={(value) => { setDifficulty(value); setPage(1); }}
-                            >
-                                <SelectTrigger>
-                                    <SelectValue placeholder="Toutes" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="all">Toutes</SelectItem>
-                                    <SelectItem value="Facile 1">Facile 1</SelectItem>
-                                    <SelectItem value="Facile 2">Facile 2</SelectItem>
-                                    <SelectItem value="Moyen 1">Moyen 1</SelectItem>
-                                    <SelectItem value="Moyen 2">Moyen 2</SelectItem>
-                                    <SelectItem value="Difficile 1">Difficile 1</SelectItem>
-                                    <SelectItem value="Difficile 2">Difficile 2</SelectItem>
-                                    <SelectItem value="Élite">Élite</SelectItem>
-                                </SelectContent>
-                            </Select>
-                        </div>
-
-                        <div className="flex items-end">
-                            <div className="flex items-center space-x-2">
-                                <input
-                                    type="checkbox"
-                                    id="myExercises"
-                                    checked={myExercises}
-                                    onChange={(e) => { setMyExercises(e.target.checked); setPage(1); }}
-                                    className="rounded"
-                                />
-                                <label htmlFor="myExercises" className="text-sm font-medium text-gray-700">
-                                    Mes exercices uniquement
-                                </label>
-                            </div>
+                {/* Difficultés : icônes Workyt + nombre d'exercices par niveau */}
+                <section aria-label="Filtrer par difficulté" className="rounded-3xl border border-[var(--dash-border)] bg-white p-4">
+                    <div className="mb-3 flex items-baseline justify-between gap-3">
+                        <h2 className="font-[family-name:var(--dash-font-display)] text-lg">Difficulté</h2>
+                        <span className="text-xs text-[var(--dash-text-tertiary)]">
+                            Nombre d&apos;exercices {scopeLabel}
+                        </span>
+                    </div>
+                    <div className="-mx-4 overflow-x-auto px-4 pb-1">
+                        <div className="flex w-max gap-2">
+                            <FilterPill active={difficulty === "all"} onClick={() => { setDifficulty("all"); setPage(1); }}>
+                                <span className="pl-1.5">Toutes</span>
+                                <span className="tabular-nums opacity-60">{coverage.data?.summary.exercises ?? "–"}</span>
+                            </FilterPill>
+                            {DIFFICULTY_LEVELS.map((level) => {
+                                const n = levelCounts[level] || 0;
+                                return (
+                                    <FilterPill
+                                        key={level}
+                                        active={difficulty === level}
+                                        onClick={() => { setDifficulty(difficulty === level ? "all" : level); setPage(1); }}
+                                        title={`${n} exercice${n > 1 ? "s" : ""} ${level} ${scopeLabel}`}
+                                    >
+                                        <DifficultyIcon level={level} size={24} />
+                                        {level}
+                                        <span className={`tabular-nums ${n === 0 ? "opacity-35" : "opacity-60"}`}>
+                                            {coverage.data ? n : "–"}
+                                        </span>
+                                    </FilterPill>
+                                );
+                            })}
                         </div>
                     </div>
-                </div>
+                </section>
 
-                {/* Tableau des exercices */}
-                <div className="bg-white rounded-lg shadow">
-                    <Table>
-                        <TableHeader>
-                            <TableRow>
-                                <TableHead>Titre</TableHead>
-                                <TableHead>Cours / Section</TableHead>
-                                <TableHead>Difficulté</TableHead>
-                                <TableHead>Auteur</TableHead>
-                                <TableHead>Actions</TableHead>
-                            </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                            {loading ? (
-                                <TableRow>
-                                    <TableCell colSpan={5} className="text-center py-8">
-                                        <Loader2 className="animate-spin w-6 h-6 mx-auto" />
-                                        <p className="mt-2 text-gray-500">Chargement des exercices...</p>
-                                    </TableCell>
-                                </TableRow>
-                            ) : exercises.length > 0 ? (
-                                exercises.map((exercise) => (
-                                    <TableRow key={exercise._id}>
-                                        <TableCell>
-                                            <div className="font-medium text-gray-900">{exercise.title}</div>
-                                        </TableCell>
-                                        <TableCell>
-                                            <div className="space-y-1">
-                                                <div className="text-sm text-gray-900">
-                                                    {typeof exercise.sectionId === "object"
-                                                        ? exercise.sectionId?.courseId?.title || "Cours inconnu"
-                                                        : "Cours inconnu"}
-                                                </div>
-                                                <div className="text-sm text-gray-500">
-                                                    {typeof exercise.sectionId === "object"
-                                                        ? exercise.sectionId?.title || "Section inconnue"
-                                                        : "Section inconnue"}
-                                                </div>
-                                            </div>
-                                        </TableCell>
-                                        <TableCell>
-                                            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                                                exercise.difficulty.startsWith("Facile") ? "bg-green-100 text-green-800" :
-                                                exercise.difficulty.startsWith("Moyen") ? "bg-yellow-100 text-yellow-800" :
-                                                exercise.difficulty.startsWith("Difficile") ? "bg-red-100 text-red-800" :
-                                                "bg-purple-100 text-purple-800"
-                                            }`}>
-                                                {exercise.difficulty}
-                                            </span>
-                                        </TableCell>
-                                        <TableCell>
-                                            <div className="text-sm text-gray-700">
-                                                {exercise.author && typeof exercise.author === "object"
-                                                    ? exercise.author.name
-                                                    : "Inconnu"}
-                                            </div>
-                                        </TableCell>
-                                        <TableCell>
-                                            <div className="flex gap-1">
-                                                <Button variant="ghost" size="sm" onClick={() => setViewExercise(exercise)}>
-                                                    <Eye className="w-4 h-4" />
-                                                </Button>
-                                                <Button
-                                                    variant="ghost"
-                                                    size="sm"
-                                                    onClick={() => {
-                                                        setSelectedExercise(exercise);
-                                                        setDialogOpen(true);
-                                                    }}
-                                                >
-                                                    <Pencil className="w-4 h-4" />
-                                                </Button>
-                                                <Button
-                                                    variant="ghost"
-                                                    size="sm"
-                                                    className="text-red-500 hover:text-red-700"
-                                                    onClick={() => handleDelete(exercise._id)}
-                                                >
-                                                    <Trash2 className="w-4 h-4" />
-                                                </Button>
-                                            </div>
-                                        </TableCell>
-                                    </TableRow>
-                                ))
-                            ) : (
-                                <TableRow>
-                                    <TableCell colSpan={5} className="text-center py-8">
-                                        <div className="text-gray-500">
-                                            <FileText className="w-12 h-12 mx-auto mb-2 text-gray-300" />
-                                            <p>Aucun exercice trouvé</p>
-                                            <p className="text-sm">Essayez de modifier vos critères de recherche</p>
+                {/* Liste */}
+                <section className="overflow-hidden rounded-3xl border border-[var(--dash-border)] bg-white">
+                    <div className="flex flex-col gap-2 border-b border-[var(--dash-border-light)] p-3 sm:flex-row sm:items-center">
+                        <SearchField
+                            value={query}
+                            onChange={(v) => { setQuery(v); setPage(1); }}
+                            placeholder="Rechercher un exercice…"
+                        />
+                        <MineToggle
+                            checked={myExercises}
+                            onChange={(v) => { setMyExercises(v); setPage(1); }}
+                            label="Mes exercices"
+                        />
+                        <span className="px-2 text-sm tabular-nums text-[var(--dash-text-tertiary)] sm:ml-1">
+                            {loading ? "…" : `${totalExercises} résultat${totalExercises > 1 ? "s" : ""}`}
+                        </span>
+                    </div>
+
+                    {loading ? (
+                        <ListSkeleton />
+                    ) : exercises.length === 0 ? (
+                        <ListEmpty
+                            icon={<FileText className="h-7 w-7" />}
+                            title="Aucun exercice ici"
+                            text={
+                                filtersActive || myExercises
+                                    ? "Aucun exercice ne correspond à ces filtres. Élargis la recherche ou décoche « Mes exercices »."
+                                    : "Ce cours n'a pas encore d'exercice. Lance-toi avec le premier."
+                            }
+                            action={
+                                <button
+                                    type="button"
+                                    onClick={() => setForm({ mode: "create" })}
+                                    className="dash-button dash-button-secondary dash-button-sm active:scale-[0.97]"
+                                >
+                                    <Plus className="h-4 w-4" /> Ajouter un exercice
+                                </button>
+                            }
+                        />
+                    ) : (
+                        <ul className="divide-y divide-[var(--dash-border-light)]">
+                            {exercises.map((exercise) => {
+                                const section = typeof exercise.sectionId === "object" ? exercise.sectionId : null;
+                                return (
+                                    <li
+                                        key={exercise._id}
+                                        className="flex items-center gap-3 px-4 py-3 transition-colors duration-150 hover:bg-[var(--dash-paper)] sm:gap-4"
+                                    >
+                                        <DifficultyIcon level={exercise.difficulty} size={40} />
+                                        <div className="min-w-0 flex-1">
+                                            <button
+                                                type="button"
+                                                onClick={() => setViewExercise(exercise)}
+                                                className="block max-w-full truncate text-left text-[0.9375rem] font-semibold text-[var(--dash-text)] hover:text-[var(--dash-accent-hover)]"
+                                            >
+                                                {exercise.title}
+                                            </button>
+                                            <CoursePath course={section?.courseId?.title} section={section?.title} />
                                         </div>
-                                    </TableCell>
-                                </TableRow>
-                            )}
-                        </TableBody>
-                    </Table>
-                </div>
+                                        <div className="hidden md:block">
+                                            <DifficultyBadge level={exercise.difficulty} />
+                                        </div>
+                                        <div className="hidden w-36 truncate text-sm text-[var(--dash-text-secondary)] lg:block">
+                                            {exercise.author && typeof exercise.author === "object" ? exercise.author.name : "Inconnu"}
+                                        </div>
+                                        <div className="flex shrink-0 items-center">
+                                            <IconAction label="Voir l'exercice" onClick={() => setViewExercise(exercise)}>
+                                                <Eye className="h-4 w-4" />
+                                            </IconAction>
+                                            <IconAction label="Modifier l'exercice" onClick={() => setForm({ mode: "edit", exercise })}>
+                                                <Pencil className="h-4 w-4" />
+                                            </IconAction>
+                                            <IconAction label="Supprimer l'exercice" tone="danger" onClick={() => handleDelete(exercise._id)}>
+                                                <Trash2 className="h-4 w-4" />
+                                            </IconAction>
+                                        </div>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    )}
+                </section>
 
                 {/* Pagination */}
                 {totalPages > 1 && (
@@ -377,12 +354,43 @@ export default function ExercisePage() {
                     />
                 )}
 
+                {/* Formulaire (ajout / modification) */}
+                <Dialog open={form !== null} onOpenChange={(open) => { if (!open) setForm(null); }}>
+                    <DialogContent overlayClassName="dash-dialog-overlay" className="dash-dialog max-w-4xl w-full max-h-[85vh] overflow-y-auto">
+                        <DialogHeader className="dash-dialog-header">
+                            <DialogTitle>
+                                {form?.mode === "edit"
+                                    ? "Modifier l'exercice"
+                                    : form?.section
+                                      ? `Nouvel exercice · ${form.section.title}`
+                                      : "Nouvel exercice"}
+                            </DialogTitle>
+                            <DialogDescription className="sr-only">Renseigne le cours, l&apos;énoncé et la correction de l&apos;exercice.</DialogDescription>
+                        </DialogHeader>
+                        {form && (
+                            <ExerciseForm
+                                key={form.mode === "edit" ? form.exercise._id : form.section?._id ?? "new"}
+                                exercise={form.mode === "edit" ? form.exercise : null}
+                                lockedSectionId={form.mode === "create" ? form.section?._id : undefined}
+                                lockedSectionLabel={form.mode === "create" ? form.section?.title : undefined}
+                                onSuccess={() => {
+                                    const editing = form.mode === "edit";
+                                    setForm(null);
+                                    setReloadKey(k => k + 1);
+                                    showToast({ title: editing ? "Exercice mis à jour" : "Exercice créé" });
+                                }}
+                            />
+                        )}
+                    </DialogContent>
+                </Dialog>
+
                 {/* Détail exercice */}
                 {viewExercise && (
                     <Dialog open onOpenChange={() => setViewExercise(null)}>
-                        <DialogContent className="max-w-4xl w-full h-screen overflow-y-auto">
-                            <DialogHeader>
-                                <DialogTitle>D&eacute;tails de l&apos;exercice</DialogTitle>
+                        <DialogContent overlayClassName="dash-dialog-overlay" className="dash-dialog max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                            <DialogHeader className="dash-dialog-header">
+                                <DialogTitle>{viewExercise.title}</DialogTitle>
+                                <DialogDescription className="sr-only">Énoncé et correction de l&apos;exercice.</DialogDescription>
                             </DialogHeader>
                             <ExerciseDetail exercise={{
                                 ...viewExercise,

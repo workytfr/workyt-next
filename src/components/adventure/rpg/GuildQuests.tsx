@@ -2,9 +2,11 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { useSession } from 'next-auth/react';
-import { Scroll, Loader2, Check, Gift, Sparkles } from 'lucide-react';
-import { toast } from 'sonner';
+import { Loader2, Gift } from 'lucide-react';
+import { CalendrierIcon, HorlogeIcon, MedailleIcon, ObjectifIcon, ProgressionIcon, ValideIcon } from '@/components/ui/WkIcons';
 import { cn } from '@/lib/utils';
+import EventMissionCard, { type EventMission } from '@/components/quests/EventMissionCard';
+import { useQuestClaim } from '@/components/quests/useQuestClaim';
 
 interface Quest {
   id: string;
@@ -19,9 +21,9 @@ interface Quest {
 }
 
 const TYPE_CONFIG = {
-  daily: { label: 'Jour', xp: 15, emoji: '☀️' },
-  weekly: { label: 'Semaine', xp: 40, emoji: '📅' },
-  monthly: { label: 'Mois', xp: 80, emoji: '🌙' }
+  daily: { label: 'Jour', xp: 15, Icon: HorlogeIcon },
+  weekly: { label: 'Semaine', xp: 40, Icon: CalendrierIcon },
+  monthly: { label: 'Mois', xp: 80, Icon: MedailleIcon }
 } as const;
 
 /**
@@ -31,8 +33,8 @@ const TYPE_CONFIG = {
 export default function GuildQuests() {
   const { data: session } = useSession();
   const [quests, setQuests] = useState<Quest[]>([]);
+  const [events, setEvents] = useState<EventMission[]>([]);
   const [loading, setLoading] = useState(true);
-  const [claiming, setClaiming] = useState<string | null>(null);
 
   const fetchQuests = useCallback(async () => {
     if (!session) return;
@@ -41,6 +43,7 @@ export default function GuildQuests() {
       if (res.ok) {
         const data = await res.json();
         setQuests(data.quests || []);
+        setEvents(data.events || []);
       }
     } catch {
       // silencieux : la section est un bonus d'affichage
@@ -54,67 +57,55 @@ export default function GuildQuests() {
     else setLoading(false);
   }, [session, fetchQuests]);
 
-  const claim = async (questId: string) => {
-    if (claiming) return;
-    setClaiming(questId);
-    try {
-      const res = await fetch(`/api/quests/${questId}/claim`, { method: 'POST' });
-      const data = await res.json();
-      if (!res.ok) {
-        toast.error(data.error || 'Erreur lors de la réclamation');
-        return;
-      }
-      const parts = (data.rewards || []).map((r: any) => {
-        if (r.type === 'points') return `${r.amount} points`;
-        if (r.type === 'gems') return `${r.amount} diamants`;
-        if (r.type === 'mushrooms') return `${r.amount} champignons`;
-        if (r.type === 'chest') return `un coffre ${r.chestType || 'commun'}`;
-        return null;
-      }).filter(Boolean);
-      toast.success(`🏆 Mission accomplie ! +${parts.join(', ') || 'récompenses'} · +XP héros`);
-      await fetchQuests();
-    } catch {
-      toast.error('Erreur lors de la réclamation');
-    } finally {
-      setClaiming(null);
-    }
-  };
+  // Même réclamation que le panneau des quêtes : un coffre s'ouvre pour de vrai
+  const { claim, claiming, overlay } = useQuestClaim(fetchQuests);
 
-  if (!session || loading || quests.length === 0) return null;
+  if (!session || loading || (quests.length === 0 && events.length === 0)) return null;
 
   const active = quests.filter(q => q.status !== 'claimed');
 
   return (
-    <div className="mt-6 rounded-2xl border-2 border-amber-200 bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 p-4">
-      <div className="flex items-center gap-2 mb-3">
-        <Scroll className="w-5 h-5 text-amber-700" />
-        <h3 className="font-extrabold text-amber-900">Missions de Guilde</h3>
-        <span className="ml-auto inline-flex items-center gap-1 text-[11px] font-bold text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded-full">
-          <Sparkles className="w-3 h-3" /> XP héros en bonus
+    <div className="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5">
+      {overlay}
+      <div className="flex flex-wrap items-center gap-2 mb-4">
+        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-50 text-orange-500">
+          <ObjectifIcon className="w-4 h-4" />
+        </span>
+        <h3 className="font-bold text-gray-900">Missions de Guilde</h3>
+        <span className="ml-auto inline-flex items-center gap-1 text-[11px] font-semibold text-orange-700 bg-orange-50 px-2 py-0.5 rounded-full">
+          <ProgressionIcon className="w-3 h-3" /> XP héros en bonus
         </span>
       </div>
 
-      <div className="space-y-2">
+      {events.length > 0 && (
+        <div className="mb-3 space-y-3">
+          {events.map((e) => (
+            <EventMissionCard key={e.id} mission={e} onChanged={fetchQuests} onClaim={claim} claiming={claiming === e.id} />
+          ))}
+        </div>
+      )}
+
+      <ul className="space-y-2">
         {active.map((quest) => {
           const cfg = TYPE_CONFIG[quest.type] || TYPE_CONFIG.daily;
           const pct = Math.min((quest.progress / quest.target) * 100, 100);
           const done = quest.status === 'completed';
 
           return (
-            <div
+            <li
               key={quest.id}
               className={cn(
-                'rounded-xl border p-3 bg-white/70 transition-all',
-                done ? 'border-green-300 shadow-[0_0_10px_rgba(34,197,94,0.25)]' : 'border-amber-100'
+                'rounded-xl border p-3 transition-colors duration-200',
+                done ? 'border-emerald-200 bg-emerald-50/50' : 'border-gray-100 bg-orange-50/30'
               )}
             >
-              <div className="flex items-center gap-2">
-                <span className="text-base shrink-0">{cfg.emoji}</span>
+              <div className="flex items-center gap-3">
+                <cfg.Icon className="h-4 w-4 shrink-0 text-orange-500" aria-hidden />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <p className="text-sm font-bold text-gray-900 truncate">{quest.name}</p>
-                    <span className="shrink-0 text-[10px] font-bold text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded">
-                      +{cfg.xp} XP
+                    <p className="text-sm font-semibold text-gray-900 truncate">{quest.name}</p>
+                    <span className="shrink-0 text-[10px] font-semibold text-gray-600 bg-white ring-1 ring-inset ring-gray-200 px-1.5 py-0.5 rounded">
+                      {cfg.label} · +{cfg.xp} XP
                     </span>
                   </div>
                   <p className="text-xs text-gray-500 truncate">{quest.description}</p>
@@ -123,33 +114,33 @@ export default function GuildQuests() {
                   <button
                     onClick={() => claim(quest.id)}
                     disabled={claiming === quest.id}
-                    className="shrink-0 px-3 py-1.5 rounded-lg bg-gradient-to-r from-green-500 to-emerald-500 text-white text-xs font-bold shadow hover:brightness-110 active:scale-95 transition-all disabled:opacity-60"
+                    className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-orange-500 text-white text-xs font-semibold transition-[background-color,transform] duration-150 hover:bg-orange-600 active:scale-[0.97] disabled:opacity-60"
                   >
-                    {claiming === quest.id ? <Loader2 className="w-4 h-4 animate-spin" /> : <span className="flex items-center gap-1"><Gift className="w-3.5 h-3.5" /> Réclamer</span>}
+                    {claiming === quest.id ? <Loader2 className="w-4 h-4 animate-spin" /> : <><Gift className="w-3.5 h-3.5" /> Réclamer</>}
                   </button>
                 ) : (
-                  <span className="shrink-0 text-xs font-bold text-gray-500">
+                  <span className="shrink-0 text-xs font-semibold text-gray-500 tabular-nums">
                     {quest.progress}/{quest.target}
                   </span>
                 )}
               </div>
               {/* Barre de progression */}
-              <div className="mt-2 h-1.5 rounded-full bg-gray-200 overflow-hidden">
+              <div className="mt-2.5 h-1.5 rounded-full bg-gray-200/70 overflow-hidden" role="progressbar" aria-valuenow={quest.progress} aria-valuemin={0} aria-valuemax={quest.target} aria-label={quest.name}>
                 <div
-                  className={cn('h-full rounded-full transition-all duration-500', done ? 'bg-gradient-to-r from-green-400 to-emerald-500' : 'bg-gradient-to-r from-amber-400 to-orange-500')}
+                  className={cn('h-full rounded-full transition-[width] duration-500 ease-out', done ? 'bg-emerald-500' : 'bg-orange-400')}
                   style={{ width: `${pct}%` }}
                 />
               </div>
-            </div>
+            </li>
           );
         })}
+      </ul>
 
-        {active.length === 0 && (
-          <p className="text-sm text-amber-800 text-center py-3 flex items-center justify-center gap-2">
-            <Check className="w-4 h-4 text-green-600" /> Toutes les missions sont accomplies. La guilde est fière de toi ! 🎉
-          </p>
-        )}
-      </div>
+      {active.length === 0 && quests.length > 0 && (
+        <p className="text-sm text-gray-600 text-center py-3 flex items-center justify-center gap-2">
+          <ValideIcon className="w-4 h-4 text-emerald-600" /> Toutes les missions sont accomplies. La guilde est fière de toi !
+        </p>
+      )}
     </div>
   );
 }

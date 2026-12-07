@@ -1,0 +1,437 @@
+/*
+ * Styles de pseudo (boutique) — chargés une seule fois pour tout le site.
+ * Classe posée par lib/usernameStyle.ts sur l'élément qui ne contient QUE le pseudo.
+ *
+ * Principes :
+ *  - police du site : la couleur, le mouvement et un petit « signe » propre à chaque style
+ *    (feuille, braise, couronne, éclat…) font la différence ;
+ *  - couleurs assez foncées pour rester lisibles sur le papier clair ;
+ *  - décors dessinés en CSS (clip-path), pas d'emoji qui changent selon le téléphone ;
+ *  - on n'anime que background-position, opacity et transform ;
+ *  - rien ne bouge avec prefers-reduced-motion.
+ */
+
+.wk-name { font-weight: 700; }
+
+/* Styles qui portent un décor : il se place par rapport au pseudo, sans le déborder sur les icônes */
+.wk-name-neon,
+.wk-name-automne,
+.wk-name-typewriter,
+.wk-name-galaxy,
+.wk-name-fire,
+.wk-name-ice,
+.wk-name-lightning,
+.wk-name-cosmic,
+.wk-name-glitch,
+.wk-name-stardust,
+.wk-name-diamond,
+.wk-name-legendary,
+.wk-name-nitro {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+.wk-name-automne,
+.wk-name-ice,
+.wk-name-lightning,
+.wk-name-stardust,
+.wk-name-diamond {
+  margin-right: 0.4em;
+}
+
+/* Texte en dégradé : base commune */
+.wk-name-gradient,
+.wk-name-rainbow,
+.wk-name-automne,
+.wk-name-galaxy,
+.wk-name-fire,
+.wk-name-ice,
+.wk-name-lightning,
+.wk-name-cosmic,
+.wk-name-stardust,
+.wk-name-diamond,
+.wk-name-legendary,
+.wk-name-nitro {
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Décors : base commune */
+.wk-name::before,
+.wk-name::after {
+  pointer-events: none;
+  -webkit-text-fill-color: initial;
+}
+
+/* ═════════ Mouvements partagés ═════════ */
+@keyframes wk-name-drift {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+@keyframes wk-name-shine {
+  0% { background-position: 100% 50%; }
+  35%, 100% { background-position: 0% 50%; }
+}
+@keyframes wk-name-twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(90deg); }
+}
+
+/* Étoile à 4 branches, réutilisée par plusieurs styles */
+.wk-name-diamond::after,
+.wk-name-diamond::before,
+.wk-name-stardust::after,
+.wk-name-stardust::before {
+  content: "";
+  position: absolute;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+}
+
+/* ═════════ Fixes ═════════ */
+.wk-name-gradient {
+  background-image: linear-gradient(90deg, var(--wk-name-from, #3b82f6), #8b5cf6);
+}
+
+/* ═════════ Arc-en-ciel : le spectre glisse lentement ═════════ */
+.wk-name-rainbow {
+  background-image: linear-gradient(90deg, #e11d48, #ea580c, #ca8a04, #16a34a, #0891b2, #4f46e5, #c026d3, #e11d48);
+  background-size: 300% 100%;
+  animation: wk-name-drift 8s linear infinite alternate;
+}
+
+/* ═════════ Néon : tube lumineux qui grésille de temps en temps ═════════ */
+@keyframes wk-name-flicker {
+  0%, 89%, 92%, 95%, 100% { opacity: 1; }
+  90%, 93.5% { opacity: 0.35; }
+}
+.wk-name-neon {
+  color: #0e7490;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 1px #67e8f9, 0 0 6px rgba(34, 211, 238, 0.55);
+}
+.wk-name-neon::after {
+  /* le halo est un calque à part : seul lui grésille, le texte reste net */
+  content: "";
+  position: absolute;
+  inset: -0.15em -0.3em;
+  z-index: -1;
+  border-radius: 0.5em;
+  background: radial-gradient(closest-side, rgba(34, 211, 238, 0.28), transparent);
+  animation: wk-name-flicker 6s linear infinite;
+}
+
+/* ═════════ Automne : dégradé chaud + une feuille qui tombe ═════════ */
+@keyframes wk-name-leaf {
+  0% { opacity: 0; transform: translate(0, -0.3em) rotate(-20deg); }
+  15% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-0.7em, 1em) rotate(160deg); }
+}
+.wk-name-automne {
+  background-image: linear-gradient(90deg, #9a3412, #dc2626, #d97706, #b45309, #9a3412);
+  background-size: 300% 100%;
+  animation: wk-name-drift 9s ease-in-out infinite alternate;
+}
+.wk-name-automne::after {
+  content: "";
+  position: absolute;
+  top: -0.2em;
+  right: -0.45em;
+  width: 0.36em;
+  height: 0.36em;
+  border-radius: 0 100% 0 100%;
+  background: linear-gradient(135deg, #f59e0b, #c2410c);
+  animation: wk-name-leaf 4.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* ═════════ Machine à écrire : se tape une fois, curseur qui clignote ═════════ */
+@keyframes wk-name-type {
+  from { clip-path: inset(-0.2em 100% -0.2em 0); }
+  to { clip-path: inset(-0.2em -0.5em -0.2em 0); }
+}
+@keyframes wk-name-caret {
+  50% { opacity: 0; }
+}
+.wk-name-typewriter {
+  color: #166534;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: -0.02em;
+  padding-right: 0.15em;
+  animation: wk-name-type 0.9s steps(12, end) both;
+}
+.wk-name-typewriter::after {
+  content: "";
+  position: absolute;
+  right: -0.1em;
+  top: 0.15em;
+  bottom: 0.15em;
+  width: 0.08em;
+  min-width: 2px;
+  background: #22c55e;
+  opacity: 0;
+  animation: wk-name-caret 0.9s steps(1) 0.9s 4;
+}
+
+/* ═════════ Galaxie : nébuleuse violette + poussière d'étoiles autour ═════════ */
+@keyframes wk-name-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+.wk-name-galaxy {
+  background-image: linear-gradient(90deg, #312e81, #7c3aed, #c026d3, #4338ca, #312e81);
+  background-size: 300% 100%;
+  animation: wk-name-drift 10s ease-in-out infinite alternate;
+}
+.wk-name-galaxy::before,
+.wk-name-galaxy::after {
+  content: "";
+  position: absolute;
+  inset: -0.35em -0.45em;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 8% 30%, #a78bfa 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 92% 20%, #c084fc 0 1.5px, transparent 2px),
+    radial-gradient(circle at 80% 88%, #818cf8 0 1px, transparent 1.6px);
+  animation: wk-name-pulse 3.2s ease-in-out infinite;
+}
+.wk-name-galaxy::after {
+  background:
+    radial-gradient(circle at 25% 95%, #c084fc 0 1px, transparent 1.6px),
+    radial-gradient(circle at 55% 0%, #a78bfa 0 1.3px, transparent 1.9px),
+    radial-gradient(circle at 98% 60%, #e879f9 0 1px, transparent 1.6px);
+  animation-delay: 1.6s;
+}
+
+/* ═════════ Feu : flammes qui montent + deux braises ═════════ */
+@keyframes wk-name-rise {
+  from { background-position: 50% 0%; }
+  to { background-position: 50% 100%; }
+}
+@keyframes wk-name-ember {
+  0% { opacity: 0; transform: translateY(0.1em) scale(1); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-0.95em) scale(0.4); }
+}
+.wk-name-fire {
+  background-image: linear-gradient(0deg, #b91c1c, #ea580c 35%, #f59e0b 60%, #ea580c 80%, #b91c1c);
+  background-size: 100% 300%;
+  animation: wk-name-rise 2.6s linear infinite;
+}
+.wk-name-fire::before,
+.wk-name-fire::after {
+  content: "";
+  position: absolute;
+  top: 0.05em;
+  width: 0.2em;
+  height: 0.2em;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fde68a, #f97316 70%);
+  box-shadow: 0 0 0.3em rgba(249, 115, 22, 0.7);
+  animation: wk-name-ember 2.2s ease-out infinite;
+}
+.wk-name-fire::before { left: 28%; }
+.wk-name-fire::after { left: 72%; animation-delay: 1.1s; }
+
+/* ═════════ Glace : reflet givré + un flocon qui tourne ═════════ */
+@keyframes wk-name-spin {
+  to { transform: rotate(360deg); }
+}
+.wk-name-ice {
+  background-image: linear-gradient(100deg, #075985 0 40%, #7dd3fc 47%, #e0f2fe 50%, #7dd3fc 53%, #075985 60% 100%);
+  background-size: 250% 100%;
+  animation: wk-name-shine 4.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.wk-name-ice::after {
+  /* éclat de givre : l'étoile taillée, en bleu glacier, qui tourne lentement */
+  content: "";
+  position: absolute;
+  top: -0.32em;
+  right: -0.5em;
+  width: 0.5em;
+  height: 0.5em;
+  background: linear-gradient(135deg, #e0f2fe, #38bdf8);
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+  animation: wk-name-spin 9s linear infinite;
+}
+
+/* ═════════ Éclair : reflet rapide + un éclair qui claque ═════════ */
+@keyframes wk-name-bolt {
+  0%, 16%, 100% { opacity: 0; transform: scale(0.7) rotate(8deg); }
+  3% { opacity: 1; transform: scale(1.05) rotate(8deg); }
+  6% { opacity: 0.3; }
+  9% { opacity: 1; transform: scale(1) rotate(8deg); }
+}
+.wk-name-lightning {
+  background-image: linear-gradient(100deg, #a16207 0 42%, #fde047 50%, #a16207 58% 100%);
+  background-size: 250% 100%;
+  animation: wk-name-shine 3s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.wk-name-lightning::after {
+  content: "";
+  position: absolute;
+  top: -0.38em;
+  right: -0.5em;
+  width: 0.42em;
+  height: 0.66em;
+  background: linear-gradient(#fde047, #f59e0b);
+  clip-path: polygon(60% 0, 8% 56%, 44% 56%, 28% 100%, 92% 40%, 56% 40%, 78% 0);
+  animation: wk-name-bolt 3s linear infinite;
+}
+
+/* ═════════ Cosmique : un anneau de planète qui oscille autour ═════════ */
+@keyframes wk-name-orbit {
+  from { transform: rotate(-10deg) scaleY(0.42); }
+  to { transform: rotate(-2deg) scaleY(0.5); }
+}
+.wk-name-cosmic {
+  background-image: linear-gradient(90deg, #6d28d9, #db2777, #2563eb, #6d28d9);
+  background-size: 300% 100%;
+  animation: wk-name-drift 7s ease-in-out infinite alternate;
+}
+.wk-name-cosmic::before {
+  content: "";
+  position: absolute;
+  left: -0.4em;
+  right: -0.4em;
+  top: 50%;
+  height: 2.2em;
+  margin-top: -1.1em;
+  z-index: -1;
+  border-radius: 50%;
+  border: 0.06em solid rgba(139, 92, 246, 0.45);
+  border-top-color: transparent;
+  animation: wk-name-orbit 5s ease-in-out infinite alternate;
+}
+
+/* ═════════ Glitch : séparation RVB brève toutes les 5 s ═════════ */
+@keyframes wk-name-glitch {
+  0%, 88%, 100% { opacity: 0; transform: none; }
+  89% { opacity: 0.85; transform: translate(-0.08em, 0); clip-path: inset(15% 0 55% 0); }
+  91% { opacity: 0.85; transform: translate(0.08em, 0.03em); clip-path: inset(55% 0 10% 0); }
+  93% { opacity: 0.85; transform: translate(-0.04em, -0.03em); clip-path: inset(35% 0 35% 0); }
+  94% { opacity: 0; }
+}
+.wk-name-glitch { color: #be185d; }
+.wk-name-glitch::before,
+.wk-name-glitch::after {
+  content: attr(data-text);
+  content: attr(data-text) / "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: wk-name-glitch 5s steps(1) infinite;
+}
+.wk-name-glitch::before { color: #0891b2; }
+.wk-name-glitch::after { color: #e11d48; animation-delay: 0.08s; }
+
+/* ═════════ Poussière d'étoiles : deux étoiles qui scintillent en alternance ═════════ */
+.wk-name-stardust {
+  background-image: linear-gradient(90deg, #7e22ce, #db2777, #6d28d9, #7e22ce);
+  background-size: 300% 100%;
+  animation: wk-name-drift 8s ease-in-out infinite alternate;
+}
+.wk-name-stardust::after {
+  top: -0.32em;
+  right: -0.48em;
+  width: 0.5em;
+  height: 0.5em;
+  background: #d946ef;
+  animation: wk-name-twinkle 2.8s ease-in-out infinite;
+}
+.wk-name-stardust::before {
+  bottom: -0.1em;
+  left: -0.28em;
+  width: 0.3em;
+  height: 0.3em;
+  background: #a855f7;
+  animation: wk-name-twinkle 2.8s ease-in-out 1.4s infinite;
+}
+
+/* ═════════ Diamant : reflet blanc + éclat taillé ═════════ */
+.wk-name-diamond {
+  background-image: linear-gradient(100deg, #0e7490 0 38%, #67e8f9 46%, #ffffff 50%, #67e8f9 54%, #0e7490 62% 100%);
+  background-size: 250% 100%;
+  animation: wk-name-shine 4.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.wk-name-diamond::after {
+  top: -0.34em;
+  right: -0.5em;
+  width: 0.52em;
+  height: 0.52em;
+  background: linear-gradient(135deg, #cffafe, #22d3ee);
+  /* l'éclat suit le reflet : il brille quand la bande arrive au bout du pseudo */
+  animation: wk-name-twinkle 4.5s ease-in-out 1.2s infinite;
+}
+.wk-name-diamond::before {
+  bottom: 0;
+  left: -0.3em;
+  width: 0.3em;
+  height: 0.3em;
+  background: #67e8f9;
+  animation: wk-name-twinkle 4.5s ease-in-out 3.2s infinite;
+}
+
+/* ═════════ Légendaire : or qui brille + petite couronne posée de travers ═════════ */
+@keyframes wk-name-bob {
+  0%, 100% { transform: translateY(0) rotate(-16deg); }
+  50% { transform: translateY(-0.06em) rotate(-12deg); }
+}
+.wk-name-legendary {
+  background-image: linear-gradient(100deg, #b45309 0%, #d97706 38%, #fef3c7 50%, #d97706 62%, #b45309 100%);
+  background-size: 250% 100%;
+  animation: wk-name-shine 4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.wk-name-legendary::before {
+  content: "";
+  position: absolute;
+  top: -0.36em;
+  left: -0.18em;
+  width: 0.6em;
+  height: 0.38em;
+  background: linear-gradient(#fde68a, #d97706);
+  clip-path: polygon(0 100%, 0 22%, 26% 58%, 50% 0, 74% 58%, 100% 22%, 100% 100%);
+  animation: wk-name-bob 3s ease-in-out infinite;
+}
+
+/* ═════════ Nitro : reflet + traînée de boost sous le pseudo ═════════ */
+@keyframes wk-name-boost {
+  0% { opacity: 1; transform: scaleX(0); }
+  55% { opacity: 1; transform: scaleX(1); }
+  80%, 100% { opacity: 0; transform: scaleX(1); }
+}
+.wk-name-nitro {
+  background-image: linear-gradient(100deg, #4752c4 0 40%, #c7d2fe 50%, #4752c4 60% 100%);
+  background-size: 250% 100%;
+  animation: wk-name-shine 3.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.wk-name-nitro::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.04em;
+  height: 0.1em;
+  border-radius: 1em;
+  background: linear-gradient(90deg, transparent, #818cf8 40%, #5865f2);
+  transform-origin: left center;
+  animation: wk-name-boost 3.5s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+
+/* ═════════ Accessibilité ═════════ */
+@media (prefers-reduced-motion: reduce) {
+  .wk-name,
+  .wk-name::before,
+  .wk-name::after {
+    animation: none !important;
+  }
+  .wk-name-typewriter { clip-path: none; }
+  /* décors figés à l'état visible (sauf ceux qui n'ont de sens qu'en mouvement) */
+  .wk-name-lightning::after,
+  .wk-name-fire::before,
+  .wk-name-fire::after,
+  .wk-name-glitch::before,
+  .wk-name-glitch::after,
+  .wk-name-typewriter::after { opacity: 0; }
+}

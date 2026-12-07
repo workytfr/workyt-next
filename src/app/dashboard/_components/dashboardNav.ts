@@ -22,6 +22,7 @@ import {
   HeartHandshake,
   KeyRound,
   Target,
+  Sparkles,
   type LucideIcon,
 } from "lucide-react";
 
@@ -118,6 +119,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { name: "Programmes", href: "/dashboard/curriculum", icon: GraduationCap, roles: ADMIN },
       { name: "Partenaires", href: "/dashboard/partners", icon: Store, roles: ADMIN },
       { name: "Lives", href: "/dashboard/lives", icon: Radio, roles: ADMIN },
+      { name: "Missions ponctuelles", href: "/dashboard/missions", icon: Sparkles, roles: ["Admin", "Modérateur"] },
     ],
   },
 ];

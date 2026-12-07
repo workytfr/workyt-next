@@ -30,9 +30,13 @@ export async function GET(req: NextRequest) {
         if (status) filter.status = status;
         if (courseId) filter.courseId = courseId;
 
-        const [submissions, total] = await Promise.all([
+        // Copies en attente : la plus ancienne d'abord (premier arrivé, premier corrigé)
+        const oldestFirst = searchParams.get('sort') === 'oldest';
+        const countBase: Record<string, any> = courseId ? { courseId } : {};
+
+        const [submissions, total, pendingCount, gradedCount] = await Promise.all([
             EvaluationSubmission.find(filter)
-                .sort({ submittedAt: -1 })
+                .sort({ submittedAt: oldestFirst ? 1 : -1 })
                 .skip(skip)
                 .limit(limit)
                 .populate('userId', 'username image')
@@ -40,10 +44,13 @@ export async function GET(req: NextRequest) {
                 .populate('evaluationId', 'title type duration')
                 .lean(),
             EvaluationSubmission.countDocuments(filter),
+            EvaluationSubmission.countDocuments({ ...countBase, status: 'pending_review' }),
+            EvaluationSubmission.countDocuments({ ...countBase, status: 'graded' }),
         ]);
 
         return NextResponse.json({
             submissions,
+            counts: { pending: pendingCount, graded: gradedCount },
             pagination: {
                 page,
                 limit,

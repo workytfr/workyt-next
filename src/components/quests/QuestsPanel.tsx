@@ -3,613 +3,373 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { useSession } from "next-auth/react";
 import * as Dialog from "@radix-ui/react-dialog";
+import { Gift, Loader2, Package, X } from "lucide-react";
 import {
-  CheckIcon,
-  Cross2Icon,
-} from "@radix-ui/react-icons";
-import {
-    Gift,
-    MessageSquare,
-    CheckCircle2,
-    Brain,
-    Trophy,
-    BookOpen,
-    FileText,
-    Heart,
-    Bookmark,
-    Calendar,
-    Star,
-    Loader2,
-    Package,
-} from "lucide-react";
-import { FlammeIcon } from "@/components/ui/WkIcons";
-import Image from "next/image";
-import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
-import ChestAnimation from "./ChestAnimation";
+    CalendrierIcon,
+    CoursIcon,
+    FavoriIcon,
+    FicheIcon,
+    FlammeIcon,
+    ForumIcon,
+    HorlogeIcon,
+    MedailleIcon,
+    ObjectifIcon,
+    QuizIcon,
+    ValideIcon,
+} from "@/components/ui/WkIcons";
+import { cn } from "@/lib/utils";
+import Foxy from "@/components/foxy/Foxy";
 import ChestCard from "@/components/chests/ChestCard";
+import EventMissionCard, { RewardChips, type EventMission, type QuestReward } from "./EventMissionCard";
+import { useQuestClaim } from "./useQuestClaim";
 
 interface Quest {
-  id: string;
-  slug: string;
-  name: string;
-  description: string;
-  type: "daily" | "weekly" | "monthly";
-  progress: number;
-  target: number;
-  status: "in_progress" | "completed" | "claimed";
-  rewards: {
-    type: "chest" | "points" | "gems" | "mushrooms";
-    amount?: number;
-    chestType?: "common" | "rare" | "epic" | "legendary";
-  }[];
-  periodStart: string;
-  periodEnd: string;
+    id: string;
+    slug: string;
+    name: string;
+    description: string;
+    type: "daily" | "weekly" | "monthly";
+    progress: number;
+    target: number;
+    status: "in_progress" | "completed" | "claimed";
+    rewards: QuestReward[];
+    periodStart: string;
+    periodEnd: string;
 }
 
 type TabType = "quests" | "chests";
 
-const typeLabels: Record<string, string> = {
-  daily: "Quotidienne",
-  weekly: "Hebdomadaire",
-  monthly: "Mensuelle",
-};
+const SECTIONS = [
+    { type: "daily", label: "Aujourd'hui", Icon: HorlogeIcon },
+    { type: "weekly", label: "Cette semaine", Icon: CalendrierIcon },
+    { type: "monthly", label: "Ce mois-ci", Icon: MedailleIcon },
+] as const;
 
-const typeConfig: Record<string, { bg: string; text: string; border: string; icon: string; label: string }> = {
-  daily: {
-    bg: "bg-blue-50",
-    text: "text-blue-700",
-    border: "border-blue-200",
-    icon: "text-blue-600",
-    label: "Quotidiennes",
-  },
-  weekly: {
-    bg: "bg-purple-50",
-    text: "text-purple-700",
-    border: "border-purple-200",
-    icon: "text-purple-600",
-    label: "Hebdomadaires",
-  },
-  monthly: {
-    bg: "bg-amber-50",
-    text: "text-amber-700",
-    border: "border-amber-200",
-    icon: "text-amber-600",
-    label: "Mensuelles",
-  },
-};
-
-const chestTypeColors: Record<string, string> = {
-  common: "bg-gray-500",
-  rare: "bg-blue-500",
-  epic: "bg-purple-500",
-  legendary: "bg-yellow-500",
-};
-
-function getQuestIcon(slug: string) {
-  if (slug.includes("forum_answer") || slug.includes("forum_validated"))
-    return <MessageSquare className="w-5 h-5" />;
-  if (slug.includes("quiz_score"))
-    return <Trophy className="w-5 h-5" />;
-  if (slug.includes("quiz"))
-    return <Brain className="w-5 h-5" />;
-  if (slug.includes("course"))
-    return <BookOpen className="w-5 h-5" />;
-  if (slug.includes("fiche_create"))
-    return <FileText className="w-5 h-5" />;
-  if (slug.includes("fiche_like"))
-    return <Heart className="w-5 h-5" />;
-  if (slug.includes("fiche_bookmark") || slug.includes("bookmark"))
-    return <Bookmark className="w-5 h-5" />;
-  if (slug.includes("streak") || slug.includes("login"))
-    return <FlammeIcon className="w-5 h-5" />;
-  return <Star className="w-5 h-5" />;
-}
-
-function getProgressPercentage(progress: number, target: number) {
-  return Math.min((progress / target) * 100, 100);
+function QuestIcon({ slug, className }: { slug: string; className?: string }) {
+    if (slug.includes("forum")) return <ForumIcon className={className} />;
+    if (slug.includes("quiz")) return <QuizIcon className={className} />;
+    if (slug.includes("course")) return <CoursIcon className={className} />;
+    if (slug.includes("bookmark")) return <FavoriIcon className={className} />;
+    if (slug.includes("fiche")) return <FicheIcon className={className} />;
+    if (slug.includes("streak") || slug.includes("login")) return <FlammeIcon className={className} />;
+    return <ObjectifIcon className={className} />;
 }
 
 export default function QuestsPanel({ externalOpen, onOpenChange }: { externalOpen?: boolean; onOpenChange?: (open: boolean) => void } = {}) {
-  const { data: session } = useSession();
-  const [internalOpen, setInternalOpen] = useState(false);
-  const isControlled = externalOpen !== undefined;
-  const isOpen = isControlled ? externalOpen : internalOpen;
-  const setIsOpen = isControlled ? (onOpenChange ?? (() => {})) : setInternalOpen;
-  const [quests, setQuests] = useState<Quest[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [claiming, setClaiming] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<TabType>("quests");
-  const [chests, setChests] = useState<any[]>([]);
-  const [openingChest, setOpeningChest] = useState<{
-    chestType: "common" | "rare" | "epic" | "legendary";
-    reward: any;
-  } | null>(null);
+    const { data: session } = useSession();
+    const [internalOpen, setInternalOpen] = useState(false);
+    const isControlled = externalOpen !== undefined;
+    const isOpen = isControlled ? externalOpen : internalOpen;
+    const setIsOpen = isControlled ? (onOpenChange ?? (() => {})) : setInternalOpen;
+    const [quests, setQuests] = useState<Quest[]>([]);
+    const [events, setEvents] = useState<EventMission[]>([]);
+    const [activeTab, setActiveTab] = useState<TabType>("quests");
+    const [chests, setChests] = useState<any[] | null>(null);
 
-  const fetchChests = useCallback(async () => {
-    if (!session) return;
-    try {
-      const response = await fetch("/api/chests");
-      if (response.ok) {
-        const data = await response.json();
-        setChests(data.chests || []);
-      }
-    } catch (error) {
-      console.error("Erreur lors de la recuperation des coffres:", error);
-    }
-  }, [session]);
-
-  const fetchQuests = useCallback(async () => {
-    if (!session) return;
-    setLoading(true);
-    try {
-      const response = await fetch("/api/quests");
-      if (response.ok) {
-        const data = await response.json();
-        setQuests(data.quests || []);
-
-        if ((data.quests || []).length === 0 && data.needsSeed) {
-          const initResponse = await fetch("/api/quests/init", {
-            method: "POST",
-          });
-          if (initResponse.ok) {
-            const initData = await initResponse.json();
-            setQuests(initData.quests || []);
-          }
+    const fetchChests = useCallback(async () => {
+        if (!session) return;
+        try {
+            const response = await fetch("/api/chests");
+            setChests(response.ok ? (await response.json()).chests || [] : []);
+        } catch {
+            setChests([]);
         }
-      }
-    } catch (error) {
-      console.error("Erreur lors de la recuperation des quetes:", error);
-    } finally {
-      setLoading(false);
-    }
-  }, [session]);
+    }, [session]);
 
-  useEffect(() => {
-    if (isOpen && session) {
-      fetchQuests();
-      fetchChests();
-    }
-  }, [isOpen, session, fetchQuests, fetchChests]);
+    const fetchQuests = useCallback(async () => {
+        if (!session) return;
+        try {
+            const response = await fetch("/api/quests");
+            if (!response.ok) return;
+            const data = await response.json();
+            setQuests(data.quests || []);
+            setEvents(data.events || []);
 
-  const claimQuest = async (questId: string) => {
-    if (!session || claiming) return;
-    setClaiming(questId);
-    try {
-      const response = await fetch(`/api/quests/${questId}/claim`, {
-        method: "POST",
-      });
-      if (response.ok) {
-        const data = await response.json();
-        const chestReward = data.rewards?.find((r: any) => r.type === "chest");
-
-        if (chestReward && chestReward.reward) {
-          setOpeningChest({
-            chestType: chestReward.chestType || "common",
-            reward: chestReward.reward,
-          });
-        } else {
-          await fetchQuests();
-          toast.success("Recompenses reclamees !");
+            if ((data.quests || []).length === 0 && data.needsSeed) {
+                const initResponse = await fetch("/api/quests/init", { method: "POST" });
+                if (initResponse.ok) setQuests((await initResponse.json()).quests || []);
+            }
+        } catch (error) {
+            console.error("Erreur lors de la récupération des quêtes:", error);
         }
-      } else {
-        const error = await response.json();
-        toast.error(error.error || "Erreur lors de la reclamation");
-      }
-    } catch (error) {
-      console.error("Erreur lors de la reclamation:", error);
-      toast.error("Erreur lors de la reclamation des recompenses");
-    } finally {
-      setClaiming(null);
-    }
-  };
+    }, [session]);
 
-  const handleChestAnimationClose = async () => {
-    setOpeningChest(null);
-    await fetchQuests();
-  };
+    // Chargement à chaque ouverture. Le squelette ne s'affiche qu'à la première :
+    // ensuite on garde la liste précédente pendant la mise à jour.
+    const [loadedOnce, setLoadedOnce] = useState(false);
+    useEffect(() => {
+        if (!isOpen || !session) return;
+        let cancelled = false;
+        fetchQuests().finally(() => {
+            if (!cancelled) setLoadedOnce(true);
+        });
+        fetchChests();
+        return () => {
+            cancelled = true;
+        };
+    }, [isOpen, session, fetchQuests, fetchChests]);
+    const loading = !loadedOnce;
 
-  const groupedQuests = useMemo(
-    () => ({
-      daily: quests.filter((q) => q.type === "daily"),
-      weekly: quests.filter((q) => q.type === "weekly"),
-      monthly: quests.filter((q) => q.type === "monthly"),
-    }),
-    [quests]
-  );
+    const { claim, claiming, overlay } = useQuestClaim(fetchQuests);
 
-  const stats = useMemo(() => {
-    const completed = quests.filter((q) => q.status === "completed").length;
-    const claimed = quests.filter((q) => q.status === "claimed").length;
-    const total = quests.length;
-    return { completed, claimed, total, done: completed + claimed };
-  }, [quests]);
+    const grouped = useMemo(
+        () => ({
+            daily: quests.filter((q) => q.type === "daily"),
+            weekly: quests.filter((q) => q.type === "weekly"),
+            monthly: quests.filter((q) => q.type === "monthly"),
+        }),
+        [quests],
+    );
 
-  return (
-    <>
-      {openingChest && (
-        <ChestAnimation
-          chestType={openingChest.chestType}
-          reward={openingChest.reward}
-          onClose={handleChestAnimationClose}
-        />
-      )}
+    const stats = useMemo(() => {
+        const toClaim = [...quests, ...events].filter((q) => q.status === "completed").length;
+        const done = quests.filter((q) => q.status !== "in_progress").length;
+        return { toClaim, done, total: quests.length };
+    }, [quests, events]);
 
-      {!isControlled && (
-        <button
-          onClick={() => setIsOpen(true)}
-          className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors w-full text-left"
-          aria-label="Ouvrir le panneau des quetes"
-        >
-          <Gift className="w-4 h-4 mr-2" />
-          Quetes
-          {stats.completed > 0 && (
-            <span className="ml-auto bg-green-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
-              {stats.completed}
-            </span>
-          )}
-        </button>
-      )}
+    return (
+        <>
+            {overlay}
 
-      <Dialog.Root open={isOpen} onOpenChange={setIsOpen} modal={true}>
-        <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 bg-black/50 z-[300] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0" />
-          <Dialog.Content
-            className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-xl shadow-2xl z-[301] w-full max-w-2xl max-h-[85vh] overflow-hidden flex flex-col data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%]"
-            aria-describedby={undefined}
-          >
-            <Dialog.Description className="sr-only">
-              Panneau affichant vos quetes et recompenses
-            </Dialog.Description>
-
-            {/* Header */}
-            <div className="border-b border-gray-200 bg-gradient-to-r from-blue-50 via-purple-50 to-amber-50">
-              <div className="flex items-center justify-between px-6 pt-5 pb-3">
-                <Dialog.Title className="text-xl font-bold text-gray-900">
-                  Mes Quetes
-                </Dialog.Title>
-                <Dialog.Close asChild>
-                  <button
-                    className="text-gray-400 hover:text-gray-600 rounded-lg p-1 hover:bg-gray-100 transition-colors"
-                    aria-label="Fermer"
-                  >
-                    <Cross2Icon className="w-5 h-5" />
-                  </button>
-                </Dialog.Close>
-              </div>
-
-              {/* Onglets */}
-              <div className="flex px-6 gap-1" role="tablist" aria-label="Sections des quetes">
+            {!isControlled && (
                 <button
-                  role="tab"
-                  aria-selected={activeTab === "quests"}
-                  onClick={() => setActiveTab("quests")}
-                  className={`px-4 py-2 text-sm font-medium rounded-t-lg transition-colors ${
-                    activeTab === "quests"
-                      ? "bg-white text-gray-900 border border-b-0 border-gray-200"
-                      : "text-gray-500 hover:text-gray-700 hover:bg-white/50"
-                  }`}
+                    onClick={() => setIsOpen(true)}
+                    className="flex w-full items-center px-4 py-2 text-left text-sm text-gray-700 transition-colors hover:bg-gray-50"
+                    aria-label="Ouvrir le panneau des quêtes"
                 >
-                  <Gift className="w-4 h-4 inline-block mr-1.5 -mt-0.5" />
-                  Quetes
-                  {stats.done > 0 && (
-                    <span className="ml-1.5 text-xs bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded-full">
-                      {stats.done}/{stats.total}
-                    </span>
-                  )}
+                    <Gift className="mr-2 h-4 w-4" />
+                    Quêtes
+                    {stats.toClaim > 0 && (
+                        <span className="ml-auto flex h-5 w-5 items-center justify-center rounded-full bg-orange-500 text-xs font-bold text-white">
+                            {stats.toClaim}
+                        </span>
+                    )}
                 </button>
-                <button
-                  role="tab"
-                  aria-selected={activeTab === "chests"}
-                  onClick={() => setActiveTab("chests")}
-                  className={`px-4 py-2 text-sm font-medium rounded-t-lg transition-colors ${
-                    activeTab === "chests"
-                      ? "bg-white text-gray-900 border border-b-0 border-gray-200"
-                      : "text-gray-500 hover:text-gray-700 hover:bg-white/50"
-                  }`}
-                >
-                  <Package className="w-4 h-4 inline-block mr-1.5 -mt-0.5" />
-                  Coffres
-                </button>
-              </div>
-            </div>
+            )}
 
-            {/* Contenu */}
-            <div className="overflow-y-auto flex-1 p-6" role="tabpanel">
-              {activeTab === "chests" ? (
-                <ChestsInfo chests={chests} />
-              ) : loading ? (
-                <QuestsLoading />
-              ) : quests.length === 0 ? (
-                <QuestsEmpty
-                  onInit={async () => {
-                    setLoading(true);
-                    try {
-                      const response = await fetch("/api/quests/init", {
-                        method: "POST",
-                      });
-                      if (response.ok) {
-                        const data = await response.json();
-                        setQuests(data.quests || []);
-                      } else {
-                        const error = await response.json();
-                        toast.error(error.error || "Erreur lors de l'initialisation");
-                      }
-                    } catch {
-                      toast.error("Erreur lors de l'initialisation des quetes");
-                    } finally {
-                      setLoading(false);
-                    }
-                  }}
-                />
-              ) : (
-                <div className="space-y-6">
-                  {(["daily", "weekly", "monthly"] as const).map((type) => {
-                    const typeQuests = groupedQuests[type];
-                    if (typeQuests.length === 0) return null;
-                    const config = typeConfig[type];
-                    return (
-                      <section key={type} aria-label={`Quetes ${config.label}`}>
-                        <div className={`flex items-center gap-2 mb-3 px-3 py-2 rounded-lg ${config.bg}`}>
-                          {type === "daily" && <Calendar className={`w-4 h-4 ${config.icon}`} />}
-                          {type === "weekly" && <FlammeIcon className={`w-4 h-4 ${config.icon}`} />}
-                          {type === "monthly" && <Trophy className={`w-4 h-4 ${config.icon}`} />}
-                          <h3 className={`text-sm font-semibold ${config.text}`}>
-                            {config.label}
-                          </h3>
-                          <span className={`text-xs ${config.text} opacity-70`}>
-                            {typeQuests.filter((q) => q.status === "claimed").length}/{typeQuests.length}
-                          </span>
+            <Dialog.Root open={isOpen} onOpenChange={setIsOpen} modal={true}>
+                <Dialog.Portal>
+                    <Dialog.Overlay className="fixed inset-0 z-[300] bg-black/40 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0" />
+                    <Dialog.Content
+                        className="fixed left-1/2 top-1/2 z-[301] flex max-h-[85vh] w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl bg-white shadow-2xl data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95"
+                        aria-describedby={undefined}
+                    >
+                        {/* En-tête */}
+                        <div className="border-b border-gray-100 px-5 pb-4 pt-5">
+                            <div className="flex items-center justify-between gap-3">
+                                <div className="flex items-center gap-3">
+                                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-50 text-orange-500">
+                                        <ObjectifIcon className="h-5 w-5" />
+                                    </span>
+                                    <div>
+                                        <Dialog.Title className="text-lg font-bold text-gray-900">Mes quêtes</Dialog.Title>
+                                        <p className="text-xs text-gray-500 tabular-nums">
+                                            {stats.total > 0 ? `${stats.done}/${stats.total} terminées` : "Des récompenses pour chaque pas"}
+                                            {stats.toClaim > 0 && <span className="font-semibold text-orange-600"> · {stats.toClaim} à réclamer</span>}
+                                        </p>
+                                    </div>
+                                </div>
+                                <Dialog.Close asChild>
+                                    <button
+                                        className="rounded-full p-1.5 text-gray-400 transition-[background-color,color,transform] duration-150 hover:bg-gray-100 hover:text-gray-600 active:scale-[0.95]"
+                                        aria-label="Fermer"
+                                    >
+                                        <X className="h-5 w-5" />
+                                    </button>
+                                </Dialog.Close>
+                            </div>
+
+                            <div className="mt-4 inline-flex rounded-full bg-gray-100 p-1" role="tablist" aria-label="Sections des quêtes">
+                                {([
+                                    { id: "quests", label: "Quêtes", Icon: ObjectifIcon },
+                                    { id: "chests", label: "Coffres", Icon: Package },
+                                ] as const).map(({ id, label, Icon }) => (
+                                    <button
+                                        key={id}
+                                        role="tab"
+                                        aria-selected={activeTab === id}
+                                        onClick={() => setActiveTab(id)}
+                                        className={cn(
+                                            "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition-[background-color,color] duration-150",
+                                            activeTab === id ? "bg-gray-900 text-white" : "text-gray-600 hover:text-gray-900",
+                                        )}
+                                    >
+                                        <Icon className="h-4 w-4" />
+                                        {label}
+                                    </button>
+                                ))}
+                            </div>
                         </div>
-                        <div className="space-y-3">
-                          {typeQuests.map((quest) => (
-                            <QuestCard
-                              key={quest.id}
-                              quest={quest}
-                              onClaim={claimQuest}
-                              claiming={claiming === quest.id}
-                            />
-                          ))}
+
+                        {/* Contenu */}
+                        <div className="flex-1 overflow-y-auto px-5 py-5" role="tabpanel">
+                            {activeTab === "chests" ? (
+                                <ChestsInfo chests={chests} />
+                            ) : loading ? (
+                                <QuestsLoading />
+                            ) : quests.length === 0 && events.length === 0 ? (
+                                <div className="py-10 text-center">
+                                    <Foxy pose="pause" size={120} className="mx-auto mb-3" />
+                                    <p className="font-semibold text-gray-900">Pas de quête pour le moment</p>
+                                    <p className="mt-1 text-sm text-gray-500">Reviens demain, de nouvelles quêtes arrivent chaque jour.</p>
+                                </div>
+                            ) : (
+                                <div className="space-y-6">
+                                    {events.length > 0 && (
+                                        <section aria-label="Missions ponctuelles" className="space-y-3">
+                                            {events.map((e) => (
+                                                <EventMissionCard
+                                                    key={e.id}
+                                                    mission={e}
+                                                    onChanged={fetchQuests}
+                                                    onClaim={claim}
+                                                    claiming={claiming === e.id}
+                                                />
+                                            ))}
+                                        </section>
+                                    )}
+
+                                    {SECTIONS.map(({ type, label, Icon }) => {
+                                        const list = grouped[type];
+                                        if (list.length === 0) return null;
+                                        return (
+                                            <section key={type} aria-label={`Quêtes : ${label}`}>
+                                                <h3 className="mb-2.5 flex items-center gap-2 text-sm font-semibold text-gray-900">
+                                                    <Icon className="h-4 w-4 text-orange-500" />
+                                                    {label}
+                                                    <span className="text-xs font-normal text-gray-400 tabular-nums">
+                                                        {list.filter((q) => q.status === "claimed").length}/{list.length}
+                                                    </span>
+                                                </h3>
+                                                <ul className="space-y-2">
+                                                    {list.map((quest) => (
+                                                        <QuestCard key={quest.id} quest={quest} onClaim={claim} claiming={claiming === quest.id} />
+                                                    ))}
+                                                </ul>
+                                            </section>
+                                        );
+                                    })}
+                                </div>
+                            )}
                         </div>
-                      </section>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-          </Dialog.Content>
-        </Dialog.Portal>
-      </Dialog.Root>
-    </>
-  );
+                    </Dialog.Content>
+                </Dialog.Portal>
+            </Dialog.Root>
+        </>
+    );
 }
 
 function QuestsLoading() {
-  return (
-    <div className="space-y-4">
-      {[...Array(3)].map((_, i) => (
-        <div key={i} className="animate-pulse rounded-xl border border-gray-100 p-4">
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-10 bg-gray-200 rounded-lg" />
-            <div className="flex-1">
-              <div className="h-4 bg-gray-200 rounded w-1/3 mb-2" />
-              <div className="h-3 bg-gray-100 rounded w-2/3" />
-            </div>
-          </div>
-          <div className="h-2 bg-gray-100 rounded-full" />
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function QuestsEmpty({ onInit }: { onInit: () => void }) {
-  return (
-    <div className="text-center py-12">
-      <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-        <Gift className="w-8 h-8 text-gray-400" />
-      </div>
-      <p className="text-gray-600 font-medium mb-1">Aucune quete disponible</p>
-      <p className="text-sm text-gray-400 mb-6">
-        Les quetes doivent etre initialisees.
-      </p>
-      <Button onClick={onInit} className="bg-blue-600 hover:bg-blue-700 text-white">
-        Initialiser les quetes
-      </Button>
-    </div>
-  );
-}
-
-function QuestCard({
-  quest,
-  onClaim,
-  claiming,
-}: {
-  quest: Quest;
-  onClaim: (id: string) => void;
-  claiming: boolean;
-}) {
-  const progress = getProgressPercentage(quest.progress, quest.target);
-  const isCompleted = quest.status === "completed";
-  const isClaimed = quest.status === "claimed";
-
-  return (
-    <div
-      className={`rounded-xl border p-4 transition-all ${
-        isClaimed
-          ? "border-gray-100 bg-gray-50/50 opacity-60"
-          : isCompleted
-          ? "border-green-200 bg-green-50/30 shadow-sm ring-1 ring-green-100"
-          : "border-gray-200 bg-white hover:shadow-sm"
-      }`}
-    >
-      <div className="flex items-start gap-3">
-        {/* Icone */}
-        <div
-          className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${
-            isClaimed
-              ? "bg-gray-100 text-gray-400"
-              : isCompleted
-              ? "bg-green-100 text-green-600"
-              : `${typeConfig[quest.type].bg} ${typeConfig[quest.type].text}`
-          }`}
-        >
-          {isClaimed ? (
-            <CheckCircle2 className="w-5 h-5" />
-          ) : (
-            getQuestIcon(quest.slug)
-          )}
-        </div>
-
-        {/* Contenu */}
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 mb-0.5">
-            <h4 className={`font-semibold text-sm ${isClaimed ? "text-gray-400" : "text-gray-900"}`}>
-              {quest.name}
-            </h4>
-            {isClaimed && (
-              <CheckIcon className="w-4 h-4 text-green-500 shrink-0" />
-            )}
-          </div>
-          <p className={`text-xs mb-2.5 ${isClaimed ? "text-gray-400" : "text-gray-500"}`}>
-            {quest.description}
-          </p>
-
-          {/* Barre de progression */}
-          <div className="mb-2.5">
-            <div className="flex items-center justify-between text-xs mb-1">
-              <span className={isClaimed ? "text-gray-400" : "text-gray-600"}>
-                {quest.progress}/{quest.target}
-              </span>
-              <span className={isClaimed ? "text-gray-300" : "text-gray-400"}>
-                {Math.round(progress)}%
-              </span>
-            </div>
-            <div
-              className="w-full bg-gray-100 rounded-full h-1.5 overflow-hidden"
-              role="progressbar"
-              aria-valuenow={quest.progress}
-              aria-valuemin={0}
-              aria-valuemax={quest.target}
-              aria-label={`Progression: ${quest.progress} sur ${quest.target}`}
-            >
-              <div
-                className={`h-full rounded-full transition-all duration-500 ${
-                  isClaimed
-                    ? "bg-gray-300"
-                    : isCompleted
-                    ? "bg-green-500"
-                    : "bg-blue-500"
-                }`}
-                style={{ width: `${progress}%` }}
-              />
-            </div>
-          </div>
-
-          {/* Recompenses */}
-          <div className="flex items-center flex-wrap gap-2">
-            {quest.rewards.map((reward, index) => (
-              <div
-                key={index}
-                className={`flex items-center gap-1 text-xs px-2 py-1 rounded-full ${
-                  isClaimed ? "bg-gray-100 text-gray-400" : "bg-gray-100 text-gray-600"
-                }`}
-              >
-                {reward.type === "points" && (
-                  <>
-                    <Image
-                      src="/badge/coin.svg"
-                      alt=""
-                      width={14}
-                      height={14}
-                      className="object-contain"
-                    />
-                    <span>{reward.amount} pts</span>
-                  </>
-                )}
-                {reward.type === "gems" && (
-                  <>
-                    <Image
-                      src="/badge/braise.svg"
-                      alt=""
-                      width={14}
-                      height={14}
-                      className="object-contain"
-                    />
-                    <span>{reward.amount}</span>
-                  </>
-                )}
-                {reward.type === "mushrooms" && (
-                  <>
-                    <Image
-                      src="/badge/champignon.svg"
-                      alt=""
-                      width={14}
-                      height={14}
-                      className="object-contain"
-                    />
-                    <span>{reward.amount}</span>
-                  </>
-                )}
-                {reward.type === "chest" && (
-                  <>
-                    <Image
-                      src={`/coffre/${reward.chestType || "common"}_f.png`}
-                      alt=""
-                      width={16}
-                      height={16}
-                      className="object-contain"
-                    />
-                    <span className="capitalize">{reward.chestType}</span>
-                  </>
-                )}
-              </div>
-            ))}
-          </div>
-
-          {/* Bouton reclamer */}
-          {isCompleted && !isClaimed && (
-            <Button
-              onClick={() => onClaim(quest.id)}
-              disabled={claiming}
-              size="sm"
-              className="w-full mt-3 bg-green-600 hover:bg-green-700 text-white text-xs h-8"
-            >
-              {claiming ? (
-                <>
-                  <Loader2 className="w-3 h-3 mr-1.5 animate-spin" />
-                  Reclamation...
-                </>
-              ) : (
-                "Reclamer les recompenses"
-              )}
-            </Button>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ChestsInfo({ chests }: { chests: any[] }) {
-  if (chests.length === 0) {
     return (
-      <div className="text-center py-12">
-        <Loader2 className="w-6 h-6 text-gray-400 animate-spin mx-auto mb-3" />
-        <p className="text-gray-500 text-sm">Chargement des coffres...</p>
-      </div>
+        <div className="space-y-3" aria-busy="true" aria-label="Chargement des quêtes">
+            {[0, 1, 2].map((i) => (
+                <div key={i} className="animate-pulse rounded-xl border border-gray-100 p-4">
+                    <div className="mb-3 flex items-center gap-3">
+                        <div className="h-9 w-9 rounded-xl bg-gray-100" />
+                        <div className="flex-1 space-y-2">
+                            <div className="h-3.5 w-1/3 rounded bg-gray-100" />
+                            <div className="h-3 w-2/3 rounded bg-gray-50" />
+                        </div>
+                    </div>
+                    <div className="h-1.5 rounded-full bg-gray-100" />
+                </div>
+            ))}
+        </div>
     );
-  }
+}
 
-  return (
-    <div className="space-y-4">
-      <p className="text-sm text-gray-500">
-        Les coffres sont obtenus en completant des quetes. Voici les recompenses possibles :
-      </p>
+function QuestCard({ quest, onClaim, claiming }: { quest: Quest; onClaim: (id: string) => void; claiming: boolean }) {
+    const pct = Math.min((quest.progress / quest.target) * 100, 100);
+    const completed = quest.status === "completed";
+    const claimed = quest.status === "claimed";
 
-      {chests.map((chest: any) => (
-        <ChestCard key={chest._id} chest={chest} />
-      ))}
-    </div>
-  );
+    return (
+        <li
+            className={cn(
+                "rounded-xl border p-3.5",
+                claimed ? "border-gray-100 bg-gray-50/60" : completed ? "border-emerald-200 bg-emerald-50/40" : "border-gray-200 bg-white",
+            )}
+        >
+            <div className="flex items-start gap-3">
+                <span
+                    className={cn(
+                        "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl",
+                        claimed ? "bg-gray-100 text-gray-400" : completed ? "bg-emerald-100 text-emerald-600" : "bg-orange-50 text-orange-500",
+                    )}
+                >
+                    {claimed ? <ValideIcon className="h-5 w-5" /> : <QuestIcon slug={quest.slug} className="h-5 w-5" />}
+                </span>
+
+                <div className="min-w-0 flex-1">
+                    <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                            <h4 className={cn("text-sm font-semibold", claimed ? "text-gray-400 line-through decoration-gray-300" : "text-gray-900")}>
+                                {quest.name}
+                            </h4>
+                            <p className={cn("text-xs", claimed ? "text-gray-400" : "text-gray-500")}>{quest.description}</p>
+                        </div>
+                        {!completed && !claimed && (
+                            <span className="shrink-0 text-xs font-semibold text-gray-500 tabular-nums">
+                                {quest.progress}/{quest.target}
+                            </span>
+                        )}
+                    </div>
+
+                    {!claimed && (
+                        <div
+                            className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-gray-100"
+                            role="progressbar"
+                            aria-valuenow={quest.progress}
+                            aria-valuemin={0}
+                            aria-valuemax={quest.target}
+                            aria-label={`Progression : ${quest.progress} sur ${quest.target}`}
+                        >
+                            <div
+                                className={cn("h-full rounded-full transition-[width] duration-500 ease-out", completed ? "bg-emerald-500" : "bg-orange-400")}
+                                style={{ width: `${pct}%` }}
+                            />
+                        </div>
+                    )}
+
+                    <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+                        <RewardChips rewards={quest.rewards} muted={claimed} />
+                        {completed && (
+                            <button
+                                type="button"
+                                onClick={() => onClaim(quest.id)}
+                                disabled={claiming}
+                                className="inline-flex items-center gap-1.5 rounded-full bg-orange-500 px-3.5 py-1.5 text-xs font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-orange-600 active:scale-[0.97] disabled:opacity-60"
+                            >
+                                {claiming ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Gift className="h-3.5 w-3.5" />}
+                                Réclamer
+                            </button>
+                        )}
+                    </div>
+                </div>
+            </div>
+        </li>
+    );
+}
+
+function ChestsInfo({ chests }: { chests: any[] | null }) {
+    if (chests === null) {
+        return (
+            <div className="py-12 text-center">
+                <Loader2 className="mx-auto mb-3 h-6 w-6 animate-spin text-gray-400" />
+                <p className="text-sm text-gray-500">Chargement des coffres…</p>
+            </div>
+        );
+    }
+    // Avant : liste vide = spinner infini
+    if (chests.length === 0) {
+        return <p className="py-12 text-center text-sm text-gray-500">Aucun coffre n&apos;est disponible pour le moment.</p>;
+    }
+    return (
+        <div className="space-y-4">
+            <p className="text-sm text-gray-500">Les coffres se gagnent en finissant des quêtes. Voici ce qu&apos;ils peuvent contenir :</p>
+            {chests.map((chest: any) => (
+                <ChestCard key={chest._id} chest={chest} />
+            ))}
+        </div>
+    );
 }

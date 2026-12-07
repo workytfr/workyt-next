@@ -85,8 +85,8 @@ export async function POST(req: NextRequest) {
 
     if (action === 'equip') {
       if (cosmeticType === 'profile_image') {
-        updateData['profileImage.filename'] = cosmeticId;
-        updateData['profileImage.isActive'] = true;
+        // Images Foxy retirées : remplacées par les tenues d'avatar
+        return NextResponse.json({ error: "Les images Foxy sont devenues des tenues d'avatar" }, { status: 410 });
       } else if (cosmeticType === 'profile_border') {
         updateData['profileBorder.filename'] = borderFilename(cosmeticId);
         updateData['profileBorder.isActive'] = true;

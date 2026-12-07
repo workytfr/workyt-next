@@ -3,7 +3,12 @@ import mongoose, { Schema, Document, Types } from 'mongoose';
 /**
  * Types de quêtes
  */
-export type QuestType = 'daily' | 'weekly' | 'monthly';
+/**
+ * `event` : mission ponctuelle (Noël, concours photo…). Sa période est celle de
+ * l'événement (startDate → endDate) au lieu du jour, de la semaine ou du mois.
+ */
+export type QuestType = 'daily' | 'weekly' | 'monthly' | 'event';
+export type RecurringQuestType = Exclude<QuestType, 'event'>;
 
 /**
  * Types d'actions pour les conditions de quête
@@ -18,12 +23,13 @@ export type QuestActionType =
   | 'fiche_like_received'    // Recevoir un like sur une fiche
   | 'fiche_bookmark'         // Mettre une fiche en favoris
   | 'mentorship_resource_done' // Terminer une ressource donnée par son bénévole
-  | 'mentorship_goal_reached'; // Atteindre un objectif de son plan de suivi
+  | 'mentorship_goal_reached' // Atteindre un objectif de son plan de suivi
+  | 'photo_proof';           // Envoyer une photo, validée par l'équipe (missions ponctuelles)
 
 /**
  * Types de récompenses
  */
-export type RewardType = 'chest' | 'points' | 'gems' | 'mushrooms';
+export type RewardType = 'chest' | 'points' | 'gems' | 'mushrooms' | 'badge';
 
 /**
  * Interface représentant une quête
@@ -45,7 +51,16 @@ export interface IQuest extends Document {
     type: RewardType;
     amount?: number; // Pour points et gems
     chestType?: 'common' | 'rare' | 'epic' | 'legendary'; // Pour les coffres
+    badgeSlug?: string; // Pour les badges collector (slug de src/data/badges.ts)
   }[];
+  /** Consigne affichée au-dessus du formulaire de preuve (missions `photo_proof`) */
+  proofPrompt?: string;
+  /** Tirage au sort parmi les participants validés (missions ponctuelles) */
+  raffle?: {
+    prize: string;
+    winner?: Types.ObjectId;
+    drawnAt?: Date;
+  };
   isActive: boolean; // Si la quête est active
   /** `mentored` : proposée seulement aux élèves qui ont un suivi en cours (voir QuestService) */
   audience?: 'all' | 'mentored';
@@ -74,7 +89,7 @@ const QuestSchema = new Schema<IQuest>({
   },
   type: {
     type: String,
-    enum: ['daily', 'weekly', 'monthly'],
+    enum: ['daily', 'weekly', 'monthly', 'event'],
     required: true
   },
   condition: {
@@ -90,7 +105,8 @@ const QuestSchema = new Schema<IQuest>({
         'fiche_like_received',
         'fiche_bookmark',
         'mentorship_resource_done',
-        'mentorship_goal_reached'
+        'mentorship_goal_reached',
+        'photo_proof'
       ],
       required: true
     },
@@ -107,7 +123,7 @@ const QuestSchema = new Schema<IQuest>({
   rewards: [{
     type: {
       type: String,
-      enum: ['chest', 'points', 'gems', 'mushrooms'],
+      enum: ['chest', 'points', 'gems', 'mushrooms', 'badge'],
       required: true
     },
     amount: {
@@ -117,8 +133,15 @@ const QuestSchema = new Schema<IQuest>({
     chestType: {
       type: String,
       enum: ['common', 'rare', 'epic', 'legendary']
-    }
+    },
+    badgeSlug: String
   }],
+  proofPrompt: { type: String, trim: true, maxlength: 600 },
+  raffle: {
+    prize: { type: String, trim: true, maxlength: 200 },
+    winner: { type: Schema.Types.ObjectId, ref: 'User' },
+    drawnAt: Date
+  },
   audience: {
     type: String,
     enum: ["all", "mentored"],

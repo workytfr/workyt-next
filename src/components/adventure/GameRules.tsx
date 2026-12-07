@@ -1,19 +1,18 @@
 "use client";
 
 import React, { useState } from 'react';
+import { Sword, Heart, Moon, Crown } from 'lucide-react';
 import {
-    Scroll,
-    Target,
-    Play,
-    Sword,
-    Heart,
-    Timer,
-    Layers,
-    Moon,
-    Users,
-    Crown,
-} from 'lucide-react';
-import { FlammeIcon } from "@/components/ui/WkIcons";
+    ChronometreIcon,
+    ConseilsMethodesIcon,
+    FlammeIcon,
+    GamingIcon,
+    GroupeIcon,
+    MedailleIcon,
+    ObjectifIcon,
+} from "@/components/ui/WkIcons";
+import { Champignon, Diamant } from './GameItems';
+import PointsIcon from '@/components/ui/PointsIcon';
 
 /**
  * Règles complètes de « Workyt Quest ».
@@ -25,22 +24,22 @@ import { FlammeIcon } from "@/components/ui/WkIcons";
 
 type Tab = 'but' | 'jouer' | 'parametres' | 'clans';
 
-const TABS: { id: Tab; label: string; icon: typeof Scroll }[] = [
-  { id: 'but', label: 'Le but', icon: Target },
-  { id: 'jouer', label: 'Comment jouer', icon: Play },
+const TABS: { id: Tab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+  { id: 'but', label: 'Le but', icon: ObjectifIcon },
+  { id: 'jouer', label: 'Comment jouer', icon: GamingIcon },
   { id: 'parametres', label: 'Les paramètres', icon: Sword },
-  { id: 'clans', label: 'Amis & clans', icon: Users }
+  { id: 'clans', label: 'Amis & clans', icon: GroupeIcon }
 ];
 
 export default function GameRules() {
   const [tab, setTab] = useState<Tab>('but');
 
   return (
-    <details className="group overflow-hidden rounded-2xl border-2 border-indigo-200 bg-gradient-to-br from-indigo-50 to-purple-50">
-      <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 font-extrabold text-indigo-900 transition-colors hover:bg-indigo-100/50">
-        <Scroll className="h-5 w-5 text-indigo-600" />
+    <details className="group overflow-hidden rounded-2xl border border-gray-200 bg-white">
+      <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 font-semibold text-gray-900 transition-colors hover:bg-gray-50">
+        <ConseilsMethodesIcon className="h-5 w-5 text-orange-500" />
         Comment jouer ? Le guide complet
-        <span className="ml-auto text-indigo-400 transition-transform group-open:rotate-180">▾</span>
+        <span className="ml-auto text-gray-400 transition-transform duration-200 group-open:rotate-180">▾</span>
       </summary>
 
       <div className="px-4 pb-4 pt-1">
@@ -54,7 +53,7 @@ export default function GameRules() {
                 key={t.id}
                 onClick={(e) => { e.preventDefault(); setTab(t.id); }}
                 className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition-colors ${
-                  active ? 'bg-indigo-600 text-white' : 'bg-white/70 text-indigo-700 hover:bg-white'
+                  active ? 'bg-gray-900 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200 hover:text-gray-900'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -96,18 +95,18 @@ function ButPanel() {
         toujours un élève brillant mais absent.
       </p>
 
-      <Rule icon={<Layers className="h-4 w-4 text-purple-500" />} title="Ce que tu collectionnes">
+      <Rule icon={<MedailleIcon className="h-4 w-4 text-purple-500" />} title="Ce que tu collectionnes">
         Des <strong>cartes hebdomadaires</strong> (une par semaine complète du mois),
         de l&apos;<strong>équipement</strong> (arme, armure, amulette), des <strong>badges</strong>,
         et des <strong>cosmétiques</strong> pour ton profil.
       </Rule>
 
       <Rule icon={<Crown className="h-4 w-4 text-amber-500" />} title="Les trois monnaies">
-        <strong>Points</strong> — la monnaie principale, dépensable dans les concours.
+        <strong className="inline-flex items-center gap-1"><PointsIcon size={14} /> Points</strong> — la monnaie principale, dépensable dans les concours.
         <br />
-        <strong>💎 Diamants</strong> — rares, pour les cosmétiques.
+        <strong className="inline-flex items-center gap-1"><Diamant /> Diamants</strong> — rares, pour les cosmétiques.
         <br />
-        <strong>🍄 Champignons</strong> — la ressource vitale : ils <em>réaniment</em>
+        <strong className="inline-flex items-center gap-1"><Champignon /> Champignons</strong> — la ressource vitale : ils <em>réaniment</em>
         {' '}ton héros et activent un boost, en même temps.
       </Rule>
 
@@ -165,7 +164,7 @@ function JouerPanel() {
           </li>
         </ul>
         <p className="mt-2 text-[13px] leading-relaxed">
-          Bois une potion 🍄 pour repartir <strong>immédiatement</strong> (elle active en
+          Bois une potion <Champignon /> pour repartir <strong>immédiatement</strong> (elle active en
           plus un boost). Sans champignon, ton héros se réveille le lendemain — mais la
           case d&apos;aujourd&apos;hui, elle, ne revient pas.
         </p>
@@ -176,7 +175,7 @@ function JouerPanel() {
         </p>
       </Box>
 
-      <Rule icon={<Timer className="h-4 w-4 text-cyan-600" />} title="Le chrono ne fait AUCUN dégât">
+      <Rule icon={<ChronometreIcon className="h-4 w-4 text-cyan-600" />} title="Le chrono ne fait AUCUN dégât">
         Il décide seulement de <strong>combien</strong> tu gagnes. Prendre le temps de
         relire ton cours te fera gagner un peu moins d&apos;XP — jamais un seul point de
         vie. Réfléchir n&apos;est pas puni.
@@ -206,15 +205,15 @@ function ParametresPanel() {
         icon={<Crown className="h-4 w-4 text-amber-500" />}
         rows={[
           ['Chaque niveau', '+10 points · PV restaurés'],
-          ['Tous les 3 niveaux', '🍄 ×1'],
-          ['Tous les 5 niveaux', '💎 ×2'],
+          ['Tous les 3 niveaux', <span key="c" className="inline-flex items-center gap-1"><Champignon /> ×1</span>],
+          ['Tous les 5 niveaux', <span key="d" className="inline-flex items-center gap-1"><Diamant /> ×2</span>],
           ['Tous les 10 niveaux', 'équipement']
         ]}
       />
 
       <Table
         title="Le chrono (anti-triche)"
-        icon={<Timer className="h-4 w-4 text-cyan-600" />}
+        icon={<ChronometreIcon className="h-4 w-4 text-cyan-600" />}
         rows={[
           ['Très rapide', 'XP ×1,5'],
           ['Dans les temps', 'XP ×1'],
@@ -273,7 +272,7 @@ function ParametresPanel() {
 function ClansPanel() {
   return (
     <div className="space-y-3">
-      <Rule icon={<Users className="h-4 w-4 text-fuchsia-500" />} title="Les amis">
+      <Rule icon={<GroupeIcon className="h-4 w-4 text-fuchsia-500" />} title="Les amis">
         Ajoute tes camarades depuis leur profil ou la page <strong>Mes amis</strong>.
         Tu vois leur niveau, s&apos;ils sont en ligne, et tu peux les <strong>défier au
         quiz</strong>.
@@ -335,7 +334,7 @@ function Rule({ icon, title, children }: { icon: React.ReactNode; title: string;
 function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (
     <li className="flex gap-3 rounded-xl bg-white/70 p-3">
-      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-xs font-bold text-white">
+      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-orange-500 text-xs font-bold text-white">
         {n}
       </span>
       <span>
@@ -346,7 +345,7 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
   );
 }
 
-function Table({ title, icon, rows }: { title: string; icon: React.ReactNode; rows: [string, string][] }) {
+function Table({ title, icon, rows }: { title: string; icon: React.ReactNode; rows: [string, React.ReactNode][] }) {
   return (
     <div className="overflow-hidden rounded-xl bg-white/70">
       <p className="flex items-center gap-2 border-b border-gray-200/70 px-3 py-2 font-bold text-gray-800">

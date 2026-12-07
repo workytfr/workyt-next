@@ -17,7 +17,7 @@ import type { ChestRewardType } from '@/models/Chest';
 export interface ChestRewardOdds {
   type: ChestRewardType;
   amount?: number;
-  cosmeticType?: 'profile_image' | 'profile_border' | 'username_color';
+  cosmeticType?: 'profile_image' | 'profile_border' | 'username_color' | 'avatar_accessory';
   cosmeticId?: string;
   weight: number;
   /** Pourcentage entier, arrondi */

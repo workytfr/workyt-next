@@ -65,6 +65,9 @@ export const ALL_PERMISSIONS = {
     // Curriculum
     'curriculum.manage': 'Gérer le curriculum scolaire',
 
+    // Missions ponctuelles (événements, preuves photo, tirages)
+    'quest.manage': 'Gérer les missions ponctuelles et valider les photos',
+
     // Profil
     'profile.custom_photo': 'Utiliser sa propre photo de profil',
 
@@ -89,6 +92,7 @@ export const PERMISSION_GROUPS: Record<string, Permission[]> = {
     'Rôles': ['role.manage'],
     'Administration': ['admin.panel', 'admin.stats', 'admin.newsletter', 'admin.partners'],
     'Profil': ['profile.custom_photo'],
+    'Missions': ['quest.manage'],
     'Autre': ['curriculum.manage', 'tts.generate'],
 };
 
