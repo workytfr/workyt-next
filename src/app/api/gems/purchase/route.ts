@@ -45,8 +45,6 @@ export async function POST(req: NextRequest) {
     let price = 0;
     if (itemType === 'usernameColor') {
       price = GEM_CONFIG.PRICES.usernameColor[itemValue as keyof typeof GEM_CONFIG.PRICES.usernameColor] || 0;
-    } else if (itemType === 'profileImage' && itemValue) {
-      price = GEM_CONFIG.PRICES.profileImage[itemValue as keyof typeof GEM_CONFIG.PRICES.profileImage] || 0;
     } else if (itemType === 'profileBorder' && itemValue) {
       price = GEM_CONFIG.PRICES.profileBorder[itemValue as keyof typeof GEM_CONFIG.PRICES.profileBorder] || 0;
     } else if (itemType === 'avatarAccessory') {
@@ -62,7 +60,6 @@ export async function POST(req: NextRequest) {
     // Déterminer le cosmeticType pour l'inventaire
     const cosmeticTypeMap: Record<string, string> = {
       usernameColor: 'username_color',
-      profileImage: 'profile_image',
       profileBorder: 'profile_border',
       avatarAccessory: 'avatar_accessory',
     };
@@ -113,9 +110,6 @@ export async function POST(req: NextRequest) {
       if (itemValue === 'custom' && itemId) {
         updateData['usernameColor.value'] = itemId; // Code couleur personnalisé
       }
-    } else if (itemType === 'profileImage') {
-      updateData['profileImage.filename'] = itemValue;
-      updateData['profileImage.isActive'] = true;
     } else if (itemType === 'profileBorder') {
       // Fichier image, ou « anim:<id> » pour un contour dessiné (lib/profileFrames)
       updateData['profileBorder.filename'] = borderFilename(itemValue);

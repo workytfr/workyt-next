@@ -698,6 +698,16 @@ const badges: Partial<IBadge>[] = [
     condition: { type: 'event', value: 1 },
     rarity: 'légendaire',
   },
+  {
+    // Badge collector, donné par la mission ponctuelle de Noël / Nouvel An (récompense « badge »)
+    slug: 'noel_2026',
+    name: 'Noël 2026',
+    description: 'A partagé sa façon de travailler avec Workyt pendant les fêtes 2026.',
+    icon: '/badge/noel_2026.webp',
+    category: 'special',
+    condition: { type: 'event', value: 1 },
+    rarity: 'légendaire',
+  },
 ];
 
 export default badges;

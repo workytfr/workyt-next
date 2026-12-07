@@ -5,52 +5,46 @@ export const GEM_CONFIG = {
   // Taux de conversion points → gemmes
   CONVERSION_RATE: 100, // 100 points = 1 gemme
   
-  // Prix des personnalisations en gemmes
+  /**
+   * Prix des personnalisations en gemmes : SOURCE UNIQUE (serveur et boutique).
+   * Même grille pour toute la boutique (accessoires d'avatar : lib/avatarLook) :
+   *   commun 2-5 · rare 8-15 · épique 20-35 · légendaire 40-50 · partenaire 5.
+   * Repère : 100 points = 1 gemme, un élève actif gagne environ 1 gemme par jour.
+   * Une image Foxy remplace tout l'avatar : elle vaut plus qu'un accessoire.
+   */
   PRICES: {
     usernameColor: {
       // Couleurs basiques
       solid: 3,
       gradient: 5,
-      
-      // Couleurs spéciales  
+      custom: 8,
+
+      // Couleurs spéciales
       rainbow: 10,
-      neon: 15,
-      automne: 20,
+      neon: 12,
+      automne: 15,
       galaxy: 25,
       fire: 30,
       ice: 30,
       lightning: 35,
-      cosmic: 40,
+      cosmic: 35,
       diamond: 45,
       legendary: 50,
-      
+
       // Styles typographiques
+      typewriter: 20,
       glitch: 35,
-      stardust: 40,
-      nitro: 55,
-      typewriter: 25,
-      
-      // Couleurs personnalisées
-      custom: 8
+      stardust: 35,
+      nitro: 50
     },
-    profileImage: {
-      'FoxyMecha.webp': 2,
-      'FoxyTerreur.webp': 10,
-      'FoxyHallo.webp': 10,
-      'FoxyFrenchies.webp': 50,
-      'FoxyPink.webp': 10,
-      'FoxyWaMe.webp': 2,
-      'FoxyWaterMelon.webp': 2,
-      'FoxySably.webp': 30,
-      'FoxyYumego.webp': 2,
-    },
+    // Les images Foxy sont devenues des tenues d'avatar (lib/avatarLook, lib/foxySkins)
     profileBorder: {
-      gold: 3,
-      silver: 2,
-      eclair_green: 15,
-      fumee: 10,
-      poison_orange: 20,
-      halloween_pumpkins_apng: 3,
+      silver: 3,
+      gold: 5,
+      halloween_pumpkins_apng: 8,
+      fumee: 12,
+      eclair_green: 20,
+      poison_orange: 25,
       // Contours animés : le prix vit dans lib/profileFrames, une seule source
       ...Object.fromEntries(ANIMATED_FRAMES.map((f) => [f.id, f.price]))
     } as Record<string, number>
@@ -66,19 +60,6 @@ export const GEM_CONFIG = {
   // Types de personnalisations disponibles
   CUSTOMIZATION_TYPES: {
     usernameColor: ['solid', 'gradient', 'rainbow', 'neon', 'automne', 'galaxy', 'fire', 'ice', 'lightning', 'cosmic', 'diamond', 'legendary', 'glitch', 'stardust', 'nitro', 'typewriter', 'custom'],
-    profileImage: [
-      'FoxyMecha.webp',
-      'FoxyTerreur.webp', 
-      'FoxyHallo.webp',
-      'FoxyFrenchies.webp',
-      'FoxyPink.webp',
-      'FoxyWaMe.webp',
-      'FoxyWaterMelon.webp',
-      'FoxySably.webp',
-      'FoxyLmdpc.webp',
-      'FoxyStagey.webp',
-      'FoxyYumego.webp',
-    ],
     profileBorder: [
       'gold', 'silver', 'eclair_green', 'fumee', 'poison_orange', 'bronze', 'rainbow', 'halloween_pumpkins_apng',
       ...ANIMATED_FRAMES.map((f) => f.id)
@@ -139,10 +120,6 @@ export const gemUtils = {
     
     if (itemType === 'profileBorder' && itemValue) {
       return GEM_CONFIG.PRICES.profileBorder[itemValue as keyof typeof GEM_CONFIG.PRICES.profileBorder] || 0;
-    }
-    
-    if (itemType === 'profileImage' && itemValue) {
-      return GEM_CONFIG.PRICES.profileImage[itemValue as keyof typeof GEM_CONFIG.PRICES.profileImage] || 0;
     }
     
     return 0;

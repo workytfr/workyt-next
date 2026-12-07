@@ -2,18 +2,16 @@
 
 import { useState, useEffect, useRef } from 'react';
 import EditingPresenceBanner from "@/components/ui/EditingPresenceBanner";
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/Label';
 import { Textarea } from '@/components/ui/Textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/Select';
-import { Badge } from '@/components/ui/Badge';
 import {
     Plus, Trash2, Save, X, Calculator, Loader2, ChevronDown, ChevronUp,
     HelpCircle, Image, Lightbulb, GripVertical, ArrowRight, ArrowUp, ArrowDown,
     Code2, SlidersHorizontal, ListOrdered, Link2, CheckCircle2, Type, ToggleLeft,
-    Copy, Clock, Target, MapPin, SquareDashedMousePointer, LineChart
+    Copy, Clock, Target, MapPin, SquareDashedMousePointer, LineChart, Search
 } from 'lucide-react';
 import 'katex/dist/katex.min.css';
 import { InlineMath, BlockMath } from '@/components/ui/KatexMath';
@@ -64,6 +62,26 @@ const QUESTION_TYPES: { value: QuestionType; label: string; icon: React.ReactNod
     { value: 'Graphique', label: 'Graphique', icon: <LineChart className="w-4 h-4" />, description: 'Placer des points sur un repère cartésien', color: 'bg-cyan-50 text-cyan-700 border-cyan-200' },
 ];
 
+// Les formats les plus utilisés : proposés en premier quand on ajoute une question
+const COMMON_TYPES: QuestionType[] = ['QCM', 'Vrai/Faux', 'Réponse courte', 'Texte à trous'];
+
+/** Ce qui manque encore à une question (null si elle est prête). Ne bloque pas l'enregistrement. */
+function questionIssue(q: Question): string | null {
+    if (!q.question.trim()) return 'Énoncé à écrire';
+    if (q.questionType === 'QCM') {
+        if (q.answers.some(a => !a.trim())) return 'Option vide';
+        if (q.answerSelectionType === 'multiple' && (!Array.isArray(q.correctAnswer) || q.correctAnswer.length === 0)) {
+            return 'Aucune bonne réponse cochée';
+        }
+    }
+    if (q.questionType === 'Réponse courte') {
+        const alts = Array.isArray(q.correctAnswer) ? q.correctAnswer : [q.correctAnswer];
+        if (!alts.some((a: any) => String(a ?? '').trim())) return 'Réponse attendue manquante';
+    }
+    if (q.questionType === 'Classement' && q.answers.some(a => !a.trim())) return 'Élément vide';
+    return null;
+}
+
 function getTypeInfo(type: QuestionType) {
     return QUESTION_TYPES.find(t => t.value === type) || QUESTION_TYPES[0];
 }
@@ -107,6 +125,11 @@ export default function QuizForm({ sectionId: propSectionId, onSave, onCancel, i
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [expandedQuestions, setExpandedQuestions] = useState<Set<number>>(new Set());
     const [showLatexHelp, setShowLatexHelp] = useState(false);
+    // Choix du format d'une nouvelle question
+    const [typePickerOpen, setTypePickerOpen] = useState(false);
+    const [showAllTypes, setShowAllTypes] = useState(false);
+    // Champs facultatifs ouverts à la main (image, explication) par question
+    const [openExtras, setOpenExtras] = useState<Set<string>>(new Set());
 
     // Coin de depart du rectangle en cours de trace (question "Zone sur image").
     // Une ref plutot qu'un state : la valeur ne doit pas declencher de rendu,
@@ -164,38 +187,31 @@ export default function QuizForm({ sectionId: propSectionId, onSave, onCancel, i
         fetchCourses();
     }, [needsCourseSelection]);
 
-    // Auto-expand new questions
-    useEffect(() => {
-        if (questions.length > 0 && !expandedQuestions.has(questions.length - 1)) {
-            setExpandedQuestions(prev => new Set([...prev, questions.length - 1]));
-        }
-    }, [questions.length]);
-
     const filteredCourses = searchQuery.trim()
         ? courses.filter(c => c.title.toLowerCase().includes(searchQuery.toLowerCase()))
         : courses;
 
     const selectedCourse = courses.find(c => c._id === selectedCourseId);
 
+    // Une seule question ouverte à la fois : on se concentre sur celle qu'on écrit
     const toggleQuestion = (index: number) => {
-        setExpandedQuestions(prev => {
-            const next = new Set(prev);
-            if (next.has(index)) next.delete(index);
-            else next.add(index);
-            return next;
-        });
+        setExpandedQuestions(prev => (prev.has(index) ? new Set() : new Set([index])));
     };
 
-    const addQuestion = () => {
+    const addQuestion = (type: QuestionType) => {
         const newQuestion: Question = {
             question: '',
-            questionType: 'QCM',
+            questionType: type,
             answerSelectionType: 'single',
             answers: ['', ''],
             correctAnswer: 0,
-            point: 1
+            point: 1,
+            ...getDefaultsForType(type),
         };
         setQuestions([...questions, newQuestion]);
+        setExpandedQuestions(new Set([questions.length]));
+        setTypePickerOpen(false);
+        setShowAllTypes(false);
     };
 
     const duplicateQuestion = (index: number) => {
@@ -204,10 +220,11 @@ export default function QuizForm({ sectionId: propSectionId, onSave, onCancel, i
         const newQuestions = [...questions];
         newQuestions.splice(index + 1, 0, copy);
         setQuestions(newQuestions);
-        setExpandedQuestions(prev => new Set([...prev, index + 1]));
+        setExpandedQuestions(new Set([index + 1]));
     };
 
     const removeQuestion = (index: number) => {
+        if (questions[index].question.trim() && !confirm('Supprimer cette question ?')) return;
         setQuestions(questions.filter((_, i) => i !== index));
         setExpandedQuestions(prev => {
             const next = new Set<number>();
@@ -226,6 +243,10 @@ export default function QuizForm({ sectionId: propSectionId, onSave, onCancel, i
     };
 
     const changeQuestionType = (index: number, newType: QuestionType) => {
+        const current = questions[index];
+        if (current.questionType === newType) return;
+        const hasAnswers = current.answers.some(a => String(a).trim()) || (typeof current.correctAnswer === 'string' && current.correctAnswer.trim());
+        if (hasAnswers && !confirm('Changer de format efface les réponses déjà saisies pour cette question. Continuer ?')) return;
         const updatedQuestions = [...questions];
         const defaults = getDefaultsForType(newType);
         updatedQuestions[index] = {
@@ -269,14 +290,7 @@ export default function QuizForm({ sectionId: propSectionId, onSave, onCancel, i
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (!title || questions.length === 0) {
-            alert('Veuillez remplir le titre et ajouter au moins une question');
-            return;
-        }
-        if (!selectedSectionId) {
-            alert('Veuillez sélectionner un cours et une section');
-            return;
-        }
+        if (missing.length > 0) return;
         setIsSubmitting(true);
         try {
             onSave({
@@ -306,6 +320,23 @@ export default function QuizForm({ sectionId: propSectionId, onSave, onCancel, i
     };
 
     const totalPoints = questions.reduce((sum, q) => sum + (q.point || 0), 0);
+
+    // Ce qui empêche d'enregistrer, dit en clair à côté du bouton
+    const missing: string[] = [];
+    if (!title.trim()) missing.push('un titre');
+    if (!selectedSectionId) missing.push('une section');
+    if (questions.length === 0) missing.push('au moins une question');
+    const incomplete = questions.filter(q => questionIssue(q)).length;
+
+    // Options avancées : ouvertes d'office si le quiz en utilise déjà
+    const usesAdvanced = !!description || competencies.length > 0 || timeBonusEnabled || timePenaltyEnabled;
+    const toggleExtra = (key: string) =>
+        setOpenExtras(prev => {
+            const next = new Set(prev);
+            if (next.has(key)) next.delete(key);
+            else next.add(key);
+            return next;
+        });
 
     // ===== QUESTION TYPE-SPECIFIC FORMS =====
 
@@ -1126,114 +1157,93 @@ export default function QuizForm({ sectionId: propSectionId, onSave, onCancel, i
     const renderQuestionForm = (question: Question, index: number) => {
         const isExpanded = expandedQuestions.has(index);
         const typeInfo = getTypeInfo(question.questionType);
-        const hasQuestion = !!question.question.trim();
+        const issue = questionIssue(question);
+        const picKey = `pic-${index}`;
+        const expKey = `exp-${index}`;
+        const showPic = !!question.questionPic || openExtras.has(picKey);
+        const showExp = !!question.explanation || openExtras.has(expKey);
 
         return (
-            <div key={index} className={`rounded-xl border-2 transition-all ${isExpanded ? 'border-gray-300 shadow-sm' : 'border-gray-200'}`}>
-                {/* Collapsed header */}
+            <div
+                key={index}
+                className={`overflow-hidden rounded-2xl border bg-white transition-[border-color,box-shadow] duration-150 ${
+                    isExpanded ? 'border-[#1a1512] shadow-[0_0_0_1px_#1a1512]' : 'border-[#e6e0d6] hover:border-[#d6cec2]'
+                }`}
+            >
+                {/* En-tête : numéro, format, énoncé résumé, état */}
                 <button
                     type="button"
                     onClick={() => toggleQuestion(index)}
-                    className="w-full flex items-center gap-3 p-3 sm:p-4 text-left hover:bg-gray-50/50 transition-colors rounded-t-xl"
+                    aria-expanded={isExpanded}
+                    className="flex w-full items-center gap-3 p-3 text-left sm:p-4"
                 >
-                    <span className="w-7 h-7 rounded-lg bg-gray-100 flex items-center justify-center text-xs font-bold text-gray-500 flex-shrink-0">
+                    <span
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl font-[family-name:var(--font-funnel-display)] text-sm tabular-nums ${
+                            isExpanded ? 'bg-[#1a1512] text-[#fdfaf4]' : 'bg-[#f5efe3] text-[#6b625c]'
+                        }`}
+                    >
                         {index + 1}
                     </span>
-                    <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2 flex-wrap">
-                            <Badge variant="outline" className={`text-[10px] px-1.5 py-0 border ${typeInfo.color}`}>
-                                {typeInfo.icon}
-                                <span className="ml-1">{typeInfo.label}</span>
-                            </Badge>
-                            <span className="text-sm text-gray-700 truncate">
-                                {hasQuestion ? question.question.slice(0, 60) + (question.question.length > 60 ? '...' : '') : 'Nouvelle question'}
-                            </span>
-                        </div>
-                    </div>
-                    <Badge variant="outline" className="text-[10px] px-1.5 flex-shrink-0">
-                        {question.point} pt{question.point > 1 ? 's' : ''}
-                    </Badge>
-                    {isExpanded ? <ChevronUp className="w-4 h-4 text-gray-400" /> : <ChevronDown className="w-4 h-4 text-gray-400" />}
+                    <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-semibold text-[#1a1512]">
+                            {question.question.trim() || <span className="font-normal text-[#97938e]">Nouvelle question</span>}
+                        </span>
+                        <span className="mt-0.5 flex items-center gap-1.5 text-xs text-[#97938e]">
+                            {typeInfo.icon}
+                            {typeInfo.label}
+                            <span aria-hidden>·</span>
+                            {question.point} pt{question.point > 1 ? 's' : ''}
+                        </span>
+                    </span>
+                    {issue ? (
+                        <span className="hidden shrink-0 rounded-full bg-[#fff4e0] px-2.5 py-1 text-xs font-semibold text-[#9a5d00] sm:inline">
+                            {issue}
+                        </span>
+                    ) : (
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#3f8a1f]" aria-label="Question complète" />
+                    )}
+                    {isExpanded ? <ChevronUp className="h-4 w-4 shrink-0 text-[#97938e]" /> : <ChevronDown className="h-4 w-4 shrink-0 text-[#97938e]" />}
                 </button>
 
-                {/* Expanded content */}
                 {isExpanded && (
-                    <div className="border-t border-gray-200 p-4 space-y-4">
-                        {/* Type selector + points */}
-                        <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-3">
-                            <div>
-                                <Label className="text-xs text-gray-500 mb-1.5 block">Type de question</Label>
-                                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-1.5">
-                                    {QUESTION_TYPES.map((type) => (
-                                        <button
-                                            key={type.value}
-                                            type="button"
-                                            onClick={() => changeQuestionType(index, type.value)}
-                                            className={`flex items-center gap-1.5 px-2.5 py-2 rounded-lg border text-xs transition-all text-left ${
-                                                question.questionType === type.value
-                                                    ? `${type.color} border-current font-medium shadow-sm`
-                                                    : 'border-gray-200 text-gray-500 hover:border-gray-300 hover:bg-gray-50'
-                                            }`}
-                                        >
-                                            {type.icon}
-                                            <span className="truncate">{type.label}</span>
-                                        </button>
-                                    ))}
-                                </div>
-                                {question.questionType && (
-                                    <p className="text-[11px] text-gray-400 mt-1.5 ml-0.5">
-                                        {getTypeInfo(question.questionType).description}
-                                    </p>
-                                )}
-                            </div>
-                            <div className="sm:w-24">
-                                <Label className="text-xs text-gray-500 mb-1.5 block">Points</Label>
-                                <Input
-                                    type="number"
-                                    min="0.25"
-                                    step="0.25"
-                                    value={question.point}
-                                    onChange={(e) => updateQuestion(index, 'point', parseFloat(e.target.value) || 0)}
-                                    className="h-9 text-sm text-center"
-                                />
-                            </div>
-                        </div>
-
-                        {/* Question text */}
+                    <div className="space-y-5 border-t border-[#f0e9dc] p-4">
+                        {/* 1. Énoncé */}
                         <div>
-                            <Label className="text-xs text-gray-500 mb-1.5 block">Énoncé de la question</Label>
+                            <Label className="mb-1.5 block text-sm font-semibold text-[#1a1512]">Question posée à l&apos;élève</Label>
                             <Textarea
+                                autoFocus={!question.question}
                                 value={question.question}
                                 onChange={(e) => updateQuestion(index, 'question', e.target.value)}
-                                placeholder="Tapez votre question... (Utilisez $...$ pour du LaTeX)"
-                                className="min-h-[80px] text-sm"
+                                placeholder="Ex : Quelle est la dérivée de x² ?"
+                                className="min-h-[72px] rounded-xl text-sm"
                             />
-                            {question.question && question.question.includes('$') && (
-                                <div className="mt-1.5 p-2 bg-gray-50 rounded-lg text-sm">
+                            {question.question.includes('$') && (
+                                <div className="mt-1.5 rounded-xl bg-[#fdfaf4] p-2 text-sm">
                                     {renderLatexPreview(question.question)}
                                 </div>
                             )}
                         </div>
 
-                        {/* Image URL */}
+                        {/* 2. Réponses (selon le format) */}
                         <div>
-                            <Label className="text-xs text-gray-500 mb-1.5 flex items-center gap-1">
-                                <Image className="w-3 h-3" />
-                                Image (URL, optionnel)
-                            </Label>
-                            <Input
-                                value={question.questionPic || ''}
-                                onChange={(e) => updateQuestion(index, 'questionPic', e.target.value)}
-                                placeholder="https://exemple.com/image.png"
-                                className="h-8 text-sm text-gray-500"
-                            />
-                            {question.questionPic && (
-                                <img src={question.questionPic} alt="Aperçu" className="mt-2 max-h-32 rounded-lg border" onError={(e) => (e.currentTarget.style.display = 'none')} />
-                            )}
-                        </div>
-
-                        {/* Type-specific fields */}
-                        <div className="pt-1">
+                            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                                <p className="text-sm font-semibold text-[#1a1512]">Réponse</p>
+                                <label className="flex items-center gap-2 text-xs text-[#6b625c]">
+                                    Format
+                                    <Select value={question.questionType} onValueChange={(v) => changeQuestionType(index, v as QuestionType)}>
+                                        <SelectTrigger className="h-8 w-auto gap-2 rounded-full border-[#e6e0d6] bg-[#fdfaf4] px-3 text-xs font-semibold text-[#1a1512]">
+                                            <SelectValue />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            {QUESTION_TYPES.map((t) => (
+                                                <SelectItem key={t.value} value={t.value}>
+                                                    <span className="flex items-center gap-2">{t.icon}{t.label}</span>
+                                                </SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
+                                </label>
+                            </div>
                             {question.questionType === 'QCM' && renderQCMFields(question, index)}
                             {question.questionType === 'Vrai/Faux' && renderVraiFauxFields(question, index)}
                             {question.questionType === 'Réponse courte' && renderReponseCourteFields(question, index)}
@@ -1247,40 +1257,71 @@ export default function QuizForm({ sectionId: propSectionId, onSave, onCancel, i
                             {question.questionType === 'Graphique' && renderGraphFields(question, index)}
                         </div>
 
-                        {/* Explanation */}
-                        <div>
-                            <Label className="text-xs text-gray-500 mb-1.5 flex items-center gap-1">
-                                <Lightbulb className="w-3 h-3" />
-                                Explication (affichée après soumission, optionnel)
-                            </Label>
-                            <Textarea
-                                value={question.explanation || ''}
-                                onChange={(e) => updateQuestion(index, 'explanation', e.target.value)}
-                                placeholder="Pourquoi cette réponse est correcte ? L'explication aide l'élève à comprendre..."
-                                className="min-h-[60px] text-sm"
-                            />
-                        </div>
-
-                        {/* Actions */}
-                        <div className="flex items-center justify-between pt-2 border-t border-gray-100">
-                            <div className="flex items-center gap-2">
-                                <Button
-                                    type="button" variant="ghost" size="sm"
-                                    onClick={() => duplicateQuestion(index)}
-                                    className="h-7 text-xs text-gray-500"
-                                >
-                                    <Copy className="h-3 w-3 mr-1" />
-                                    Dupliquer
-                                </Button>
+                        {/* 3. Facultatif : image et explication, repliées tant qu'on n'en veut pas */}
+                        {showPic && (
+                            <div>
+                                <Label className="mb-1.5 flex items-center gap-1 text-xs font-medium text-[#6b625c]">
+                                    {/* `Image` est l'icône lucide, pas un <img> */}
+                                    {/* eslint-disable-next-line jsx-a11y/alt-text */}
+                                    <Image className="h-3 w-3" />
+                                    Image (adresse web)
+                                </Label>
+                                <Input
+                                    value={question.questionPic || ''}
+                                    onChange={(e) => updateQuestion(index, 'questionPic', e.target.value)}
+                                    placeholder="https://exemple.com/image.png"
+                                    className="h-9 rounded-xl text-sm"
+                                />
+                                {question.questionPic && (
+                                    // eslint-disable-next-line @next/next/no-img-element
+                                    <img src={question.questionPic} alt="Aperçu" className="mt-2 max-h-32 rounded-xl border border-[#e6e0d6]" onError={(e) => (e.currentTarget.style.display = 'none')} />
+                                )}
                             </div>
-                            <Button
-                                type="button" variant="ghost" size="sm"
-                                onClick={() => removeQuestion(index)}
-                                className="h-7 text-xs text-red-500 hover:text-red-700 hover:bg-red-50"
-                            >
-                                <Trash2 className="h-3 w-3 mr-1" />
-                                Supprimer
-                            </Button>
+                        )}
+                        {showExp && (
+                            <div>
+                                <Label className="mb-1.5 flex items-center gap-1 text-xs font-medium text-[#6b625c]">
+                                    <Lightbulb className="h-3 w-3" />
+                                    Explication montrée après la réponse
+                                </Label>
+                                <Textarea
+                                    value={question.explanation || ''}
+                                    onChange={(e) => updateQuestion(index, 'explanation', e.target.value)}
+                                    placeholder="Pourquoi c'est la bonne réponse ? Une phrase suffit."
+                                    className="min-h-[60px] rounded-xl text-sm"
+                                />
+                            </div>
+                        )}
+
+                        {/* Pied : extras, points, dupliquer, supprimer */}
+                        <div className="flex flex-wrap items-center gap-2 border-t border-[#f0e9dc] pt-3">
+                            {!showPic && (
+                                <button type="button" onClick={() => toggleExtra(picKey)} className="inline-flex items-center gap-1 rounded-full border border-dashed border-[#d6cec2] px-3 py-1.5 text-xs font-medium text-[#6b625c] transition-[border-color,color,transform] duration-150 hover:border-[#1a1512] hover:text-[#1a1512] active:scale-[0.97]">
+                                    <Plus className="h-3 w-3" /> Image
+                                </button>
+                            )}
+                            {!showExp && (
+                                <button type="button" onClick={() => toggleExtra(expKey)} className="inline-flex items-center gap-1 rounded-full border border-dashed border-[#d6cec2] px-3 py-1.5 text-xs font-medium text-[#6b625c] transition-[border-color,color,transform] duration-150 hover:border-[#1a1512] hover:text-[#1a1512] active:scale-[0.97]">
+                                    <Plus className="h-3 w-3" /> Explication
+                                </button>
+                            )}
+                            <label className="ml-auto flex items-center gap-1.5 text-xs text-[#6b625c]">
+                                Points
+                                <Input
+                                    type="number"
+                                    min="0.25"
+                                    step="0.25"
+                                    value={question.point}
+                                    onChange={(e) => updateQuestion(index, 'point', parseFloat(e.target.value) || 0)}
+                                    className="h-8 w-16 rounded-full text-center text-xs"
+                                />
+                            </label>
+                            <button type="button" onClick={() => duplicateQuestion(index)} title="Dupliquer" aria-label="Dupliquer la question" className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#97938e] transition-[background-color,color,transform] duration-150 hover:bg-[#f5efe3] hover:text-[#1a1512] active:scale-[0.94]">
+                                <Copy className="h-4 w-4" />
+                            </button>
+                            <button type="button" onClick={() => removeQuestion(index)} title="Supprimer" aria-label="Supprimer la question" className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#97938e] transition-[background-color,color,transform] duration-150 hover:bg-[#fdecec] hover:text-[#c2272d] active:scale-[0.94]">
+                                <Trash2 className="h-4 w-4" />
+                            </button>
                         </div>
                     </div>
                 )}
@@ -1288,323 +1329,322 @@ export default function QuizForm({ sectionId: propSectionId, onSave, onCancel, i
         );
     };
 
+    // Bouton de format dans le choix d'une nouvelle question
+    const renderTypeChoice = (type: (typeof QUESTION_TYPES)[number], big: boolean) => (
+        <button
+            key={type.value}
+            type="button"
+            onClick={() => addQuestion(type.value)}
+            className={`flex items-start gap-3 rounded-2xl border border-[#e6e0d6] bg-white text-left transition-[border-color,background-color,transform] duration-150 ease-out hover:border-[#ff6a1a] hover:bg-[#fff4ec] active:scale-[0.98] ${big ? 'p-3.5' : 'p-2.5'}`}
+        >
+            <span className={`flex shrink-0 items-center justify-center rounded-xl bg-[#f5efe3] text-[#1a1512] ${big ? 'h-9 w-9' : 'h-7 w-7'}`}>
+                {type.icon}
+            </span>
+            <span className="min-w-0">
+                <span className="block text-sm font-semibold text-[#1a1512]">{type.label}</span>
+                <span className="block text-xs leading-snug text-[#97938e]">{type.description}</span>
+            </span>
+        </button>
+    );
+
+    // Zone d'ajout : un bouton, puis le choix du format
+    const renderAddQuestion = () =>
+        typePickerOpen ? (
+            <div className="rounded-2xl border border-[#e6e0d6] bg-[#fdfaf4] p-3">
+                <div className="mb-2.5 flex items-center justify-between">
+                    <p className="text-sm font-semibold text-[#1a1512]">Quel format pour cette question ?</p>
+                    <button type="button" onClick={() => { setTypePickerOpen(false); setShowAllTypes(false); }} aria-label="Fermer" className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#97938e] hover:bg-white hover:text-[#1a1512]">
+                        <X className="h-4 w-4" />
+                    </button>
+                </div>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    {QUESTION_TYPES.filter(t => COMMON_TYPES.includes(t.value)).map(t => renderTypeChoice(t, true))}
+                </div>
+                {showAllTypes ? (
+                    <>
+                        <p className="mb-2 mt-4 text-xs font-semibold uppercase tracking-wider text-[#97938e]">Autres formats</p>
+                        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                            {QUESTION_TYPES.filter(t => !COMMON_TYPES.includes(t.value)).map(t => renderTypeChoice(t, false))}
+                        </div>
+                    </>
+                ) : (
+                    <button type="button" onClick={() => setShowAllTypes(true)} className="mt-2.5 text-sm font-medium text-[#c24a0a] hover:underline">
+                        Voir les {QUESTION_TYPES.length - COMMON_TYPES.length} autres formats (classement, image, graphique, code…)
+                    </button>
+                )}
+            </div>
+        ) : (
+            <button
+                type="button"
+                onClick={() => { setTypePickerOpen(true); setExpandedQuestions(new Set()); }}
+                className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#e6e0d6] py-4 text-sm font-semibold text-[#6b625c] transition-[border-color,color,background-color,transform] duration-150 ease-out hover:border-[#ff6a1a] hover:bg-[#fff4ec] hover:text-[#c24a0a] active:scale-[0.99]"
+            >
+                <Plus className="h-4 w-4" />
+                {questions.length === 0 ? 'Ajouter la première question' : 'Ajouter une question'}
+            </button>
+        );
+
     // ===== MAIN RENDER =====
 
+    const stepTitle = (n: number, label: string, hint?: string) => (
+        <div className="mb-3 flex items-baseline gap-2.5">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center self-center rounded-lg bg-[#1a1512] font-[family-name:var(--font-funnel-display)] text-sm text-[#fdfaf4]">{n}</span>
+            <h3 className="font-[family-name:var(--font-funnel-display)] text-lg text-[#1a1512]">{label}</h3>
+            {hint && <span className="text-xs text-[#97938e]">{hint}</span>}
+        </div>
+    );
+
     return (
-        <form onSubmit={handleSubmit} className="space-y-6 max-w-4xl">
-            {/* Phase 2 : présence d'édition (autres personnes sur ce quiz) */}
+        <form onSubmit={handleSubmit} className="space-y-7 pt-2">
+            {/* Présence d'édition (autres personnes sur ce quiz) */}
             {initialData?._id && (
                 <EditingPresenceBanner room={`edit:quiz:${initialData._id}`} label="ce quiz" />
             )}
-            {/* Quiz info card */}
-            <Card className="border-2">
-                <CardHeader className="pb-3">
-                    <CardTitle className="text-lg">Informations du quiz</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
+
+            {/* 1. L'essentiel */}
+            <section>
+                {stepTitle(1, "Le quiz")}
+                <div className="space-y-3">
                     <div>
-                        <Label className="text-sm">Titre du quiz *</Label>
+                        <Label htmlFor="quiz-title" className="mb-1.5 block text-sm font-semibold text-[#1a1512]">Titre</Label>
                         <Input
+                            id="quiz-title"
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
-                            placeholder="Ex : Quiz - Les fonctions dérivées"
+                            placeholder="Ex : Les fonctions dérivées"
+                            className="h-10 rounded-xl"
                             required
                         />
                     </div>
-                    <div>
-                        <Label className="text-sm">Description (optionnel)</Label>
-                        <Textarea
-                            value={description}
-                            onChange={(e) => setDescription(e.target.value)}
-                            placeholder="Décrivez brièvement le contenu de ce quiz..."
-                            className="min-h-[60px]"
-                        />
-                    </div>
 
-                    {needsCourseSelection && (
-                        <>
-                            <div>
-                                <Label className="text-sm">Cours *</Label>
+                    {needsCourseSelection ? (
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                            {/* Filtre de la liste des cours (elle est longue) */}
+                            <div className="relative sm:col-span-2">
+                                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#97938e]" />
                                 <Input
-                                    placeholder="Rechercher un cours..."
+                                    type="search"
+                                    placeholder="Filtrer les cours par titre…"
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
-                                    className="mb-2"
+                                    className="h-9 rounded-full pl-9 text-sm"
                                 />
+                            </div>
+                            <div>
+                                <Label className="mb-1.5 block text-sm font-semibold text-[#1a1512]">Cours</Label>
                                 <Select
                                     value={selectedCourseId}
                                     onValueChange={(value) => { setSelectedCourseId(value); setSelectedSectionId(''); }}
                                     disabled={loadingCourses}
                                 >
-                                    <SelectTrigger>
-                                        <SelectValue placeholder={loadingCourses ? "Chargement..." : "Choisissez un cours"} />
+                                    <SelectTrigger className="h-10 rounded-xl">
+                                        <SelectValue placeholder={loadingCourses ? "Chargement…" : "Choisir un cours"} />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {loadingCourses ? (
-                                            <div className="flex items-center justify-center py-4"><Loader2 className="animate-spin w-5 h-5" /></div>
+                                            <div className="flex items-center justify-center py-4"><Loader2 className="h-5 w-5 animate-spin" /></div>
                                         ) : filteredCourses.length > 0 ? (
                                             filteredCourses.map((course) => (
                                                 <SelectItem key={course._id} value={course._id}>{course.title}</SelectItem>
                                             ))
                                         ) : (
-                                            <div className="px-2 py-4 text-sm text-gray-500 text-center">Aucun cours trouvé</div>
+                                            <div className="px-2 py-4 text-center text-sm text-gray-500">Aucun cours trouvé</div>
                                         )}
                                     </SelectContent>
                                 </Select>
                             </div>
-                            {selectedCourseId && selectedCourse && (
-                                <div>
-                                    <Label className="text-sm">Section *</Label>
-                                    <Select value={selectedSectionId} onValueChange={setSelectedSectionId}>
-                                        <SelectTrigger>
-                                            <SelectValue placeholder="Sélectionner une section" />
-                                        </SelectTrigger>
-                                        <SelectContent>
-                                            {selectedCourse.sections.length > 0 ? (
-                                                selectedCourse.sections.map((section) => (
-                                                    <SelectItem key={section._id} value={section._id}>{section.title}</SelectItem>
-                                                ))
-                                            ) : (
-                                                <div className="px-2 py-4 text-sm text-gray-500 text-center">Aucune section dans ce cours</div>
-                                            )}
-                                        </SelectContent>
-                                    </Select>
-                                </div>
-                            )}
-                        </>
-                    )}
-                </CardContent>
-            </Card>
-
-            {/* Compétences liées */}
-            <Card className="border-2">
-                <CardHeader className="pb-3">
-                    <CardTitle className="text-lg flex items-center gap-2">
-                        <Target className="w-5 h-5 text-orange-500" />
-                        Compétences du programme
-                        <span className="text-xs font-normal text-gray-400">(optionnel)</span>
-                    </CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <p className="text-sm text-gray-500 mb-3">
-                        Liez ce quiz aux compétences du programme officiel. Les élèves valideront automatiquement ces compétences en réussissant le quiz.
-                    </p>
-                    <SkillPicker
-                        selectedSkills={competencies}
-                        onChange={setCompetencies}
-                        placeholder="Rechercher une compétence (ex: équation, fraction, calcul...)"
-                    />
-                </CardContent>
-            </Card>
-
-            {/* Bonus / Malus temps */}
-            <Card className="border-2">
-                <CardHeader className="pb-3">
-                    <CardTitle className="text-lg flex items-center gap-2">
-                        <Clock className="w-5 h-5 text-gray-400" />
-                        Bonus / Malus temps
-                        <span className="text-xs font-normal text-gray-400">(optionnel)</span>
-                    </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                    {/* Bonus */}
-                    <div className={`rounded-xl border-2 p-4 transition-colors ${timeBonusEnabled ? 'border-emerald-200 bg-emerald-50/30' : 'border-gray-200'}`}>
-                        <div className="flex items-center justify-between mb-3">
-                            <div className="flex items-center gap-2">
-                                <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${timeBonusEnabled ? 'bg-emerald-100 text-emerald-600' : 'bg-gray-100 text-gray-400'}`}>
-                                    <ArrowUp className="w-4 h-4" />
-                                </div>
-                                <div>
-                                    <p className="text-sm font-medium text-gray-700">Bonus de rapidité</p>
-                                    <p className="text-xs text-gray-400">Récompense les élèves rapides</p>
-                                </div>
+                            <div>
+                                <Label className="mb-1.5 block text-sm font-semibold text-[#1a1512]">Section</Label>
+                                <Select value={selectedSectionId} onValueChange={setSelectedSectionId} disabled={!selectedCourse}>
+                                    <SelectTrigger className="h-10 rounded-xl">
+                                        <SelectValue placeholder={selectedCourse ? "Choisir une section" : "Choisis d'abord un cours"} />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        {selectedCourse && selectedCourse.sections.length > 0 ? (
+                                            selectedCourse.sections.map((section) => (
+                                                <SelectItem key={section._id} value={section._id}>{section.title}</SelectItem>
+                                            ))
+                                        ) : (
+                                            <div className="px-2 py-4 text-center text-sm text-gray-500">Aucune section dans ce cours</div>
+                                        )}
+                                    </SelectContent>
+                                </Select>
                             </div>
-                            <button
-                                type="button"
-                                onClick={() => setTimeBonusEnabled(!timeBonusEnabled)}
-                                className={`relative w-10 h-5 rounded-full transition-colors ${timeBonusEnabled ? 'bg-emerald-500' : 'bg-gray-300'}`}
-                            >
-                                <span className={`absolute top-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform ${timeBonusEnabled ? 'translate-x-5' : 'translate-x-0.5'}`} />
-                            </button>
                         </div>
-                        {timeBonusEnabled && (
-                            <div className="grid grid-cols-2 gap-3 mt-3 pt-3 border-t border-emerald-200">
-                                <div>
-                                    <Label className="text-xs text-gray-500">Temps cible (minutes)</Label>
-                                    <Input
-                                        type="number" min="1" step="1"
-                                        value={timeBonusTarget}
-                                        onChange={(e) => setTimeBonusTarget(parseInt(e.target.value) || 1)}
-                                        className="h-8 text-sm"
-                                    />
-                                    <p className="text-[10px] text-gray-400 mt-1">Si fini avant ce temps → bonus</p>
-                                </div>
-                                <div>
-                                    <Label className="text-xs text-gray-500">Bonus (%)</Label>
-                                    <Input
-                                        type="number" min="1" max="100" step="1"
-                                        value={timeBonusPercent}
-                                        onChange={(e) => setTimeBonusPercent(parseInt(e.target.value) || 1)}
-                                        className="h-8 text-sm"
-                                    />
-                                    <p className="text-[10px] text-gray-400 mt-1">Ex: 15 = +15% sur le score</p>
-                                </div>
-                            </div>
-                        )}
+                    ) : null}
+                </div>
+            </section>
+
+            {/* 2. Questions */}
+            <section>
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                    {stepTitle(2, "Les questions", questions.length > 0 ? `${questions.length} · ${totalPoints} pt${totalPoints > 1 ? 's' : ''}` : undefined)}
+                    <button type="button" onClick={() => setShowLatexHelp(!showLatexHelp)} className="-mt-3 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium text-[#6b625c] hover:bg-[#f5efe3] hover:text-[#1a1512]">
+                        <Calculator className="h-3.5 w-3.5" />
+                        Écrire des maths
+                    </button>
+                </div>
+                {showLatexHelp && (
+                    <div className="mb-3 space-y-1 rounded-xl border border-[#e6e0d6] bg-[#fdfaf4] p-3 text-xs text-[#6b625c]">
+                        <p>• <code className="rounded bg-white px-1">$x^2 + y^2$</code> → formule dans la phrase</p>
+                        <p>• <code className="rounded bg-white px-1">$$\frac{'{a}'}{'{b}'}$$</code> → formule centrée</p>
+                        <p>• Marche dans les questions et les réponses de QCM.</p>
                     </div>
-
-                    {/* Malus */}
-                    <div className={`rounded-xl border-2 p-4 transition-colors ${timePenaltyEnabled ? 'border-red-200 bg-red-50/30' : 'border-gray-200'}`}>
-                        <div className="flex items-center justify-between mb-3">
-                            <div className="flex items-center gap-2">
-                                <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${timePenaltyEnabled ? 'bg-red-100 text-red-600' : 'bg-gray-100 text-gray-400'}`}>
-                                    <ArrowDown className="w-4 h-4" />
-                                </div>
-                                <div>
-                                    <p className="text-sm font-medium text-gray-700">Malus de lenteur</p>
-                                    <p className="text-xs text-gray-400">Pénalise les dépassements de temps</p>
-                                </div>
-                            </div>
-                            <button
-                                type="button"
-                                onClick={() => setTimePenaltyEnabled(!timePenaltyEnabled)}
-                                className={`relative w-10 h-5 rounded-full transition-colors ${timePenaltyEnabled ? 'bg-red-500' : 'bg-gray-300'}`}
-                            >
-                                <span className={`absolute top-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform ${timePenaltyEnabled ? 'translate-x-5' : 'translate-x-0.5'}`} />
-                            </button>
-                        </div>
-                        {timePenaltyEnabled && (
-                            <div className="grid grid-cols-3 gap-3 mt-3 pt-3 border-t border-red-200">
-                                <div>
-                                    <Label className="text-xs text-gray-500">Temps max (minutes)</Label>
-                                    <Input
-                                        type="number" min="1" step="1"
-                                        value={timePenaltyMax}
-                                        onChange={(e) => setTimePenaltyMax(parseInt(e.target.value) || 1)}
-                                        className="h-8 text-sm"
-                                    />
-                                    <p className="text-[10px] text-gray-400 mt-1">Malus après ce temps</p>
-                                </div>
-                                <div>
-                                    <Label className="text-xs text-gray-500">Malus (%/min)</Label>
-                                    <Input
-                                        type="number" min="1" max="50" step="1"
-                                        value={timePenaltyPerMin}
-                                        onChange={(e) => setTimePenaltyPerMin(parseInt(e.target.value) || 1)}
-                                        className="h-8 text-sm"
-                                    />
-                                    <p className="text-[10px] text-gray-400 mt-1">% retiré par minute</p>
-                                </div>
-                                <div>
-                                    <Label className="text-xs text-gray-500">Malus max (%)</Label>
-                                    <Input
-                                        type="number" min="5" max="100" step="5"
-                                        value={timePenaltyMaxPercent}
-                                        onChange={(e) => setTimePenaltyMaxPercent(parseInt(e.target.value) || 5)}
-                                        className="h-8 text-sm"
-                                    />
-                                    <p className="text-[10px] text-gray-400 mt-1">Plafond de pénalité</p>
-                                </div>
-                            </div>
-                        )}
-                    </div>
-
-                    {/* Preview */}
-                    {(timeBonusEnabled || timePenaltyEnabled) && (
-                        <div className="p-3 bg-gray-50 rounded-lg text-xs text-gray-600 space-y-1">
-                            <p className="font-medium text-gray-700">Exemple sur un score de 8/10 :</p>
-                            {timeBonusEnabled && (
-                                <p className="text-emerald-600">
-                                    Fini en {Math.max(1, timeBonusTarget - 1)} min → 8 × {(1 + timeBonusPercent / 100).toFixed(2)} = <strong>{Math.round(8 * (1 + timeBonusPercent / 100))}</strong> pts (+{timeBonusPercent}%)
-                                </p>
-                            )}
-                            <p className="text-gray-500">Fini dans les temps → <strong>8</strong> pts (pas de modification)</p>
-                            {timePenaltyEnabled && (
-                                <p className="text-red-600">
-                                    Fini en {timePenaltyMax + 2} min (2 min de dépassement) → 8 × {(1 - Math.min(2 * timePenaltyPerMin, timePenaltyMaxPercent) / 100).toFixed(2)} = <strong>{Math.round(8 * (1 - Math.min(2 * timePenaltyPerMin, timePenaltyMaxPercent) / 100))}</strong> pts (-{Math.min(2 * timePenaltyPerMin, timePenaltyMaxPercent)}%)
-                                </p>
-                            )}
-                        </div>
-                    )}
-                </CardContent>
-            </Card>
-
-            {/* Questions card */}
-            <Card className="border-2">
-                <CardHeader className="pb-3">
-                    <div className="flex items-center justify-between">
-                        <div>
-                            <CardTitle className="text-lg">Questions</CardTitle>
-                            {questions.length > 0 && (
-                                <p className="text-xs text-gray-400 mt-1">
-                                    {questions.length} question{questions.length > 1 ? 's' : ''} • {totalPoints} point{totalPoints > 1 ? 's' : ''} au total
-                                </p>
-                            )}
-                        </div>
-                        <div className="flex items-center gap-2">
-                            <Button type="button" variant="outline" size="sm" onClick={() => setShowLatexHelp(!showLatexHelp)} className="text-xs">
-                                <Calculator className="h-3.5 w-3.5 mr-1" />
-                                LaTeX
-                            </Button>
-                            <Button type="button" size="sm" onClick={addQuestion}>
-                                <Plus className="h-3.5 w-3.5 mr-1" />
-                                Question
-                            </Button>
-                        </div>
-                    </div>
-
-                    {showLatexHelp && (
-                        <div className="mt-3 p-3 bg-blue-50 rounded-lg border border-blue-200 text-xs text-blue-700 space-y-1">
-                            <p className="font-medium">Aide LaTeX :</p>
-                            <p>• <code className="bg-blue-100 px-1 rounded">$x^2 + y^2$</code> → formule inline</p>
-                            <p>• <code className="bg-blue-100 px-1 rounded">$$\frac{'{a}'}{'{b}'}$$</code> → formule en bloc</p>
-                            <p>• Fonctionne dans les questions et les réponses QCM</p>
-                        </div>
-                    )}
-                </CardHeader>
-                <CardContent>
-                    {questions.length === 0 ? (
-                        <div className="text-center py-12 border-2 border-dashed border-gray-200 rounded-xl">
-                            <div className="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center mx-auto mb-3">
-                                <Plus className="w-6 h-6 text-gray-400" />
-                            </div>
-                            <p className="text-sm text-gray-500 mb-1">Aucune question</p>
-                            <p className="text-xs text-gray-400 mb-4">Cliquez ci-dessous pour ajouter votre première question</p>
-                            <Button type="button" onClick={addQuestion} size="sm">
-                                <Plus className="h-3.5 w-3.5 mr-1" />
-                                Ajouter une question
-                            </Button>
-                        </div>
-                    ) : (
-                        <div className="space-y-3">
-                            {questions.map((question, index) => renderQuestionForm(question, index))}
-                            <button
-                                type="button"
-                                onClick={addQuestion}
-                                className="w-full py-3 border-2 border-dashed border-gray-200 rounded-xl text-sm text-gray-400 hover:text-gray-600 hover:border-gray-300 transition-colors flex items-center justify-center gap-1.5"
-                            >
-                                <Plus className="w-4 h-4" />
-                                Ajouter une question
-                            </button>
-                        </div>
-                    )}
-                </CardContent>
-            </Card>
-
-            {/* Submit */}
-            <div className="flex items-center gap-3 sticky bottom-0 bg-white/80 backdrop-blur-sm py-4 border-t border-gray-200 -mx-4 px-4 sm:mx-0 sm:px-0 sm:border-0 sm:bg-transparent sm:backdrop-blur-none">
-                <Button type="submit" disabled={isSubmitting || !title || !selectedSectionId || questions.length === 0} className="flex-1 sm:flex-none">
-                    <Save className="h-4 w-4 mr-2" />
-                    {isSubmitting ? 'Sauvegarde...' : 'Sauvegarder le quiz'}
-                </Button>
-                <Button type="button" variant="outline" onClick={onCancel}>
-                    Annuler
-                </Button>
-                {questions.length > 0 && (
-                    <span className="text-xs text-gray-400 hidden sm:block ml-auto">
-                        {questions.length} question{questions.length > 1 ? 's' : ''} • {totalPoints} pt{totalPoints > 1 ? 's' : ''}
-                    </span>
                 )}
+                <div className="space-y-2">
+                    {questions.map((question, index) => renderQuestionForm(question, index))}
+                    {renderAddQuestion()}
+                </div>
+            </section>
+
+            {/* 3. Options avancées, repliées par défaut */}
+            <details open={usesAdvanced} className="group rounded-2xl border border-[#e6e0d6] bg-white">
+                <summary className="flex cursor-pointer list-none items-center gap-2.5 p-4 [&::-webkit-details-marker]:hidden">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#f5efe3] font-[family-name:var(--font-funnel-display)] text-sm text-[#6b625c]">3</span>
+                    <span className="font-[family-name:var(--font-funnel-display)] text-lg text-[#1a1512]">Options</span>
+                    <span className="text-xs text-[#97938e]">facultatif · description, compétences, temps</span>
+                    <ChevronDown className="ml-auto h-4 w-4 text-[#97938e] transition-transform duration-200 group-open:rotate-180" />
+                </summary>
+                <div className="space-y-6 border-t border-[#f0e9dc] p-4">
+                    <div>
+                        <Label className="mb-1.5 block text-sm font-semibold text-[#1a1512]">Description</Label>
+                        <Textarea
+                            value={description}
+                            onChange={(e) => setDescription(e.target.value)}
+                            placeholder="Ce que ce quiz fait réviser, en une phrase."
+                            className="min-h-[60px] rounded-xl"
+                        />
+                    </div>
+
+                    <div>
+                        <p className="mb-1 flex items-center gap-2 text-sm font-semibold text-[#1a1512]">
+                            <Target className="h-4 w-4 text-[#ff6a1a]" />
+                            Compétences du programme
+                        </p>
+                        <p className="mb-2 text-xs text-[#6b625c]">
+                            Les élèves qui réussissent le quiz valident ces compétences.
+                        </p>
+                        <SkillPicker
+                            selectedSkills={competencies}
+                            onChange={setCompetencies}
+                            placeholder="Rechercher une compétence (ex : équation, fraction…)"
+                        />
+                    </div>
+
+                    <div>
+                        <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-[#1a1512]">
+                            <Clock className="h-4 w-4 text-[#97938e]" />
+                            Bonus / malus de temps
+                        </p>
+                        <div className="space-y-3">
+                            {/* Bonus */}
+                            <div className={`rounded-xl border p-3 transition-colors ${timeBonusEnabled ? 'border-emerald-200 bg-emerald-50/40' : 'border-[#e6e0d6]'}`}>
+                                <label className="flex cursor-pointer items-center justify-between gap-3">
+                                    <span className="flex items-center gap-2">
+                                        <ArrowUp className={`h-4 w-4 ${timeBonusEnabled ? 'text-emerald-600' : 'text-[#97938e]'}`} />
+                                        <span>
+                                            <span className="block text-sm font-medium text-[#1a1512]">Bonus de rapidité</span>
+                                            <span className="block text-xs text-[#97938e]">Récompense les élèves rapides</span>
+                                        </span>
+                                    </span>
+                                    <input type="checkbox" role="switch" checked={timeBonusEnabled} onChange={(e) => setTimeBonusEnabled(e.target.checked)} className="h-4 w-4 accent-emerald-600" />
+                                </label>
+                                {timeBonusEnabled && (
+                                    <div className="mt-3 grid grid-cols-2 gap-3 border-t border-emerald-200 pt-3">
+                                        <div>
+                                            <Label className="text-xs text-gray-500">Temps cible (minutes)</Label>
+                                            <Input type="number" min="1" step="1" value={timeBonusTarget} onChange={(e) => setTimeBonusTarget(parseInt(e.target.value) || 1)} className="h-8 text-sm" />
+                                            <p className="mt-1 text-[10px] text-gray-400">Fini avant ce temps → bonus</p>
+                                        </div>
+                                        <div>
+                                            <Label className="text-xs text-gray-500">Bonus (%)</Label>
+                                            <Input type="number" min="1" max="100" step="1" value={timeBonusPercent} onChange={(e) => setTimeBonusPercent(parseInt(e.target.value) || 1)} className="h-8 text-sm" />
+                                            <p className="mt-1 text-[10px] text-gray-400">15 = +15 % sur le score</p>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+
+                            {/* Malus */}
+                            <div className={`rounded-xl border p-3 transition-colors ${timePenaltyEnabled ? 'border-red-200 bg-red-50/40' : 'border-[#e6e0d6]'}`}>
+                                <label className="flex cursor-pointer items-center justify-between gap-3">
+                                    <span className="flex items-center gap-2">
+                                        <ArrowDown className={`h-4 w-4 ${timePenaltyEnabled ? 'text-red-600' : 'text-[#97938e]'}`} />
+                                        <span>
+                                            <span className="block text-sm font-medium text-[#1a1512]">Malus de lenteur</span>
+                                            <span className="block text-xs text-[#97938e]">Pénalise les dépassements de temps</span>
+                                        </span>
+                                    </span>
+                                    <input type="checkbox" role="switch" checked={timePenaltyEnabled} onChange={(e) => setTimePenaltyEnabled(e.target.checked)} className="h-4 w-4 accent-red-600" />
+                                </label>
+                                {timePenaltyEnabled && (
+                                    <div className="mt-3 grid grid-cols-3 gap-3 border-t border-red-200 pt-3">
+                                        <div>
+                                            <Label className="text-xs text-gray-500">Temps max (min)</Label>
+                                            <Input type="number" min="1" step="1" value={timePenaltyMax} onChange={(e) => setTimePenaltyMax(parseInt(e.target.value) || 1)} className="h-8 text-sm" />
+                                            <p className="mt-1 text-[10px] text-gray-400">Malus après ce temps</p>
+                                        </div>
+                                        <div>
+                                            <Label className="text-xs text-gray-500">Malus (%/min)</Label>
+                                            <Input type="number" min="1" max="50" step="1" value={timePenaltyPerMin} onChange={(e) => setTimePenaltyPerMin(parseInt(e.target.value) || 1)} className="h-8 text-sm" />
+                                            <p className="mt-1 text-[10px] text-gray-400">Retiré par minute</p>
+                                        </div>
+                                        <div>
+                                            <Label className="text-xs text-gray-500">Malus max (%)</Label>
+                                            <Input type="number" min="5" max="100" step="5" value={timePenaltyMaxPercent} onChange={(e) => setTimePenaltyMaxPercent(parseInt(e.target.value) || 5)} className="h-8 text-sm" />
+                                            <p className="mt-1 text-[10px] text-gray-400">Plafond</p>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+
+                            {(timeBonusEnabled || timePenaltyEnabled) && (
+                                <div className="space-y-1 rounded-xl bg-[#fdfaf4] p-3 text-xs text-[#6b625c]">
+                                    <p className="font-medium text-[#1a1512]">Exemple sur un score de 8/10 :</p>
+                                    {timeBonusEnabled && (
+                                        <p className="text-emerald-700">
+                                            Fini en {Math.max(1, timeBonusTarget - 1)} min → <strong>{Math.round(8 * (1 + timeBonusPercent / 100))}</strong> pts (+{timeBonusPercent} %)
+                                        </p>
+                                    )}
+                                    <p>Fini dans les temps → <strong>8</strong> pts</p>
+                                    {timePenaltyEnabled && (
+                                        <p className="text-red-700">
+                                            Fini en {timePenaltyMax + 2} min → <strong>{Math.round(8 * (1 - Math.min(2 * timePenaltyPerMin, timePenaltyMaxPercent) / 100))}</strong> pts (−{Math.min(2 * timePenaltyPerMin, timePenaltyMaxPercent)} %)
+                                        </p>
+                                    )}
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            {/* Barre d'enregistrement : dit ce qui manque au lieu de griser sans raison */}
+            <div className="sticky bottom-0 -mx-4 flex flex-wrap items-center gap-3 border-t border-[#e6e0d6] bg-white/90 px-4 py-3 backdrop-blur-sm sm:-mx-6 sm:px-6">
+                <p className="min-w-0 flex-1 text-sm">
+                    {missing.length > 0 ? (
+                        <span className="text-[#9a5d00]">Il manque {missing.join(', ')}.</span>
+                    ) : incomplete > 0 ? (
+                        <span className="text-[#9a5d00]">
+                            {incomplete} question{incomplete > 1 ? 's' : ''} à compléter — tu peux quand même enregistrer.
+                        </span>
+                    ) : (
+                        <span className="text-[#2c7a1c]">
+                            Prêt : {questions.length} question{questions.length > 1 ? 's' : ''}, {totalPoints} pt{totalPoints > 1 ? 's' : ''}.
+                        </span>
+                    )}
+                </p>
+                <button type="button" onClick={onCancel} className="dash-button dash-button-secondary active:scale-[0.97]">
+                    Annuler
+                </button>
+                <button
+                    type="submit"
+                    disabled={isSubmitting || missing.length > 0}
+                    className="dash-button dash-button-primary active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                    <Save className="h-4 w-4" />
+                    {isSubmitting ? 'Enregistrement…' : initialData?._id ? 'Enregistrer' : 'Créer le quiz'}
+                </button>
             </div>
         </form>
     );

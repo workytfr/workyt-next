@@ -4,6 +4,8 @@ import React from "react";
 import Image from "next/image";
 import { Gift } from "lucide-react";
 import type { ChestWithOdds } from "@/lib/chestOdds";
+import { getAccessory } from "@/lib/avatarLook";
+import { upgradeCosmetic } from "@/lib/foxySkins";
 
 /**
  * Carte d'un coffre : visuel, nom, et TABLE DE BUTIN avec les probabilités.
@@ -36,18 +38,6 @@ const COSMETIC_LABELS: Record<string, Record<string, string>> = {
     poison_orange: "Bordure Poison Orange",
     halloween_pumpkins_apng: "Bordure Citrouilles",
   },
-  profile_image: {
-    "FoxyPink.webp": "Image Foxy Rose",
-    "FoxyFrenchies.webp": "Image Foxy Frenchies",
-    "FoxyHallo.webp": "Image Foxy Halloween",
-    "FoxyTerreur.webp": "Image Foxy Terreur",
-    "FoxyMecha.webp": "Image Foxy Mecha",
-    "FoxyWaMe.webp": "Image Foxy WaMe",
-    "FoxyWaterMelon.webp": "Image Foxy Pasteque",
-    "FoxySably.webp": "Image Foxy Sably",
-    "FoxyLmdpc.webp": "Image Foxy Lmdpc (Partenaire)",
-    "FoxyStagey.webp": "Image Foxy Stagey (Partenaire)",
-  },
   username_color: {
     rainbow: "Couleur Arc-en-ciel",
     legendary: "Couleur Legendaire",
@@ -60,9 +50,15 @@ export function getChestTypeLabel(type: string): string {
   return CHEST_TYPE_LABELS[type] ?? type;
 }
 
-export function getCosmeticLabel(cosmeticType?: string, cosmeticId?: string): string {
-  if (!cosmeticType || !cosmeticId) return "";
-  return COSMETIC_LABELS[cosmeticType]?.[cosmeticId] || `${cosmeticType} ${cosmeticId}`;
+export function getCosmeticLabel(rawType?: string, rawId?: string): string {
+  if (!rawType || !rawId) return "";
+  // Anciennes récompenses « image Foxy » : affichées comme la tenue équivalente
+  const { cosmeticType, cosmeticId } = upgradeCosmetic(rawType, rawId);
+  if (cosmeticType === "avatar_accessory") {
+    const accessory = getAccessory(cosmeticId ?? "");
+    if (accessory) return accessory.slot === "skin" ? `Tenue ${accessory.label}` : accessory.label;
+  }
+  return COSMETIC_LABELS[cosmeticType]?.[cosmeticId ?? ""] || `${cosmeticType} ${cosmeticId}`;
 }
 
 /** Une ligne de butin : icône, libellé, probabilité. */

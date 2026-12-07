@@ -84,6 +84,8 @@ export default function ResultPage() {
     const [loading, setLoading] = useState(true);
     const [data, setData] = useState<any>(null);
     const [error, setError] = useState<string | null>(null);
+    // Intitulés lisibles des compétences (au lieu des codes « C4-MATH-… »)
+    const [compNames, setCompNames] = useState<Record<string, string>>({});
 
     useEffect(() => {
         if (!session?.accessToken || !submissionId) return;
@@ -99,6 +101,22 @@ export default function ResultPage() {
             .catch(() => setError("Erreur de chargement."))
             .finally(() => setLoading(false));
     }, [session?.accessToken, submissionId]);
+
+    useEffect(() => {
+        const g = data?.grade;
+        const skills: string[] = [...(g?.validatedCompetencies || []), ...(g?.invalidatedCompetencies || [])];
+        if (!skills.length) return;
+        fetch(`/api/competencies/by-skills?skills=${encodeURIComponent(skills.join(","))}`)
+            .then((r) => (r.ok ? r.json() : null))
+            .then((d) => {
+                const map: Record<string, string> = {};
+                (d?.competencies || []).forEach((c: any) => {
+                    if (c?.skillId && c?.description) map[c.skillId] = c.description;
+                });
+                setCompNames(map);
+            })
+            .catch(() => {});
+    }, [data]);
 
     if (loading) {
         return (
@@ -128,11 +146,11 @@ export default function ResultPage() {
     return (
         <div className="max-w-2xl mx-auto">
             <Link
-                href="/"
+                href={course?._id ? `/cours/${course._id}` : "/"}
                 className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-gray-700 mb-6"
             >
                 <ArrowLeft className="w-4 h-4" />
-                Retour à l'accueil
+                {course?._id ? "Retour au cours" : "Retour à l'accueil"}
             </Link>
 
             {/* Header */}
@@ -197,7 +215,7 @@ export default function ResultPage() {
                         </p>
                     </div>
                     <p className="text-xs text-blue-600 mt-1">
-                        Un correcteur évaluera bientôt votre travail.
+                        Un correcteur bénévole va noter ta copie. Tu verras ici ta note, ses remarques et les compétences validées.
                     </p>
                 </div>
             )}
@@ -254,15 +272,15 @@ export default function ResultPage() {
                         {grade.validatedCompetencies.map((c: string) => (
                             <div key={c} className="flex items-center gap-2 px-3 py-2 bg-emerald-50 border border-emerald-200 rounded-lg">
                                 <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                                <span className="text-sm text-gray-700 font-mono">{c}</span>
-                                <span className="text-xs text-emerald-600 ml-auto font-medium">Acquise</span>
+                                <span className={`text-sm text-gray-700 ${compNames[c] ? "" : "font-mono"}`}>{compNames[c] || c}</span>
+                                <span className="text-xs text-emerald-600 ml-auto shrink-0 font-medium">Acquise</span>
                             </div>
                         ))}
                         {grade.invalidatedCompetencies.map((c: string) => (
                             <div key={c} className="flex items-center gap-2 px-3 py-2 bg-red-50 border border-red-200 rounded-lg">
                                 <XCircle className="w-4 h-4 text-red-400" />
-                                <span className="text-sm text-gray-700 font-mono">{c}</span>
-                                <span className="text-xs text-red-500 ml-auto font-medium">Non acquise</span>
+                                <span className={`text-sm text-gray-700 ${compNames[c] ? "" : "font-mono"}`}>{compNames[c] || c}</span>
+                                <span className="text-xs text-red-500 ml-auto shrink-0 font-medium">Non acquise</span>
                             </div>
                         ))}
                     </div>

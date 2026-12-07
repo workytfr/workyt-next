@@ -5,7 +5,7 @@ import Chest from '../models/Chest';
 import ChestReward from '../models/ChestReward';
 import User from '../models/User';
 import PointTransaction from '../models/PointTransaction';
-import { IQuest, QuestActionType } from '../models/Quest';
+import { IQuest, QuestActionType, RecurringQuestType } from '../models/Quest';
 import { IQuestProgress } from '../models/QuestProgress';
 import '../models/Answer';
 import QuizCompletion from '../models/QuizCompletion';
@@ -15,6 +15,7 @@ import '../models/Section';
 import '../models/Quiz';
 import '../models/Mentorship';
 import OwnedCosmetic from '../models/OwnedCosmetic';
+import { upgradeCosmetic } from './foxySkins';
 import { MushroomService } from './mushroomService';
 import { StreakService } from './streakService';
 import { addPointsWithBoost } from './pointsService';
@@ -24,7 +25,7 @@ export class QuestService {
   /**
    * Obtient les dates de début et fin pour une période donnée
    */
-  static getPeriodDates(type: 'daily' | 'weekly' | 'monthly'): { start: Date; end: Date } {
+  static getPeriodDates(type: RecurringQuestType): { start: Date; end: Date } {
     const now = new Date();
     const start = new Date(now);
     const end = new Date(now);
@@ -52,6 +53,19 @@ export class QuestService {
     }
 
     return { start, end };
+  }
+
+  /**
+   * Période d'une quête : celle de l'événement pour une mission ponctuelle,
+   * sinon le jour, la semaine ou le mois en cours.
+   * Renvoie null pour un événement mal configuré (dates absentes).
+   */
+  static periodFor(quest: Pick<IQuest, 'type' | 'startDate' | 'endDate'>): { start: Date; end: Date } | null {
+    if (quest.type === 'event') {
+      if (!quest.startDate || !quest.endDate) return null;
+      return { start: new Date(quest.startDate), end: new Date(quest.endDate) };
+    }
+    return this.getPeriodDates(quest.type);
   }
 
   /**
@@ -87,7 +101,7 @@ export class QuestService {
   /**
    * Initialise les quêtes pour un utilisateur pour une période donnée
    */
-  static async initializeQuestsForUser(userId: string, type: 'daily' | 'weekly' | 'monthly'): Promise<IQuestProgress[]> {
+  static async initializeQuestsForUser(userId: string, type: RecurringQuestType): Promise<IQuestProgress[]> {
     const { start, end } = this.getPeriodDates(type);
 
     // Récupérer toutes les quêtes actives du type demandé
@@ -220,7 +234,9 @@ export class QuestService {
     });
 
     for (const quest of quests) {
-      const { start, end } = this.getPeriodDates(quest.type);
+      const period = this.periodFor(quest);
+      if (!period) continue; // événement sans dates : ignoré
+      const { start, end } = period;
 
       // Vérifier les conditions spécifiques
       if (actionType === 'quiz_score' && quest.condition.metadata?.minScore) {
@@ -235,13 +251,13 @@ export class QuestService {
         }
       }
 
-      // Récupérer ou créer la progression
-      let progress = await QuestProgress.findOne({
-        user: userId,
-        quest: quest._id,
-        periodStart: start,
-        periodEnd: end
-      });
+      // Récupérer ou créer la progression (un événement n'a qu'une période :
+      // on ne filtre pas sur ses dates, que l'équipe peut corriger en cours de route)
+      let progress = await QuestProgress.findOne(
+        quest.type === 'event'
+          ? { user: userId, quest: quest._id }
+          : { user: userId, quest: quest._id, periodStart: start, periodEnd: end }
+      );
 
       if (!progress) {
         progress = new QuestProgress({
@@ -280,7 +296,8 @@ export class QuestService {
           // RPG « Workyt Quest » : les quêtes donnent de l'XP au héros
           try {
             const { recordQuestCompleted } = await import('./heroService');
-            await recordQuestCompleted(userId, quest.type);
+            // Une mission ponctuelle rapporte autant qu'une mensuelle
+            await recordQuestCompleted(userId, quest.type === 'event' ? 'monthly' : quest.type);
           } catch (err) {
             console.error('Erreur recordQuestCompleted:', err);
           }
@@ -299,9 +316,11 @@ export class QuestService {
    */
   static async getUserQuests(
     userId: string,
-    type?: 'daily' | 'weekly' | 'monthly'
+    type?: RecurringQuestType
   ): Promise<any[]> {
-    const types: ('daily' | 'weekly' | 'monthly')[] = type ? [type] : ['daily', 'weekly', 'monthly'];
+    // Les missions ponctuelles sont servies à part (EventQuestService.getUserEvents) :
+    // l'app mobile ne connaît que ces trois types.
+    const types: RecurringQuestType[] = type ? [type] : ['daily', 'weekly', 'monthly'];
 
     // Les trois types sont indépendants (périodes disjointes) : en série on
     // payait trois fois la latence réseau complète.
@@ -320,6 +339,7 @@ export class QuestService {
         const orphans: any[] = [];
         const rows = progresses.reduce((acc: any[], progress: any) => {
           const quest = progress.quest as IQuest;
+          if (quest?.type === 'event') return acc; // période d'événement qui tombe pile sur un jour
           if (!quest) {
             orphans.push(progress._id); // quête supprimée : nettoyage groupé
             return acc;
@@ -364,14 +384,17 @@ export class QuestService {
       throw new Error('Quête non trouvée');
     }
 
-    const { start, end } = this.getPeriodDates(quest.type);
+    const period = this.periodFor(quest);
+    if (!period) {
+      throw new Error('Mission mal configurée');
+    }
+    const { start, end } = period;
 
-    const progress = await QuestProgress.findOne({
-      user: userId,
-      quest: questId,
-      periodStart: start,
-      periodEnd: end
-    });
+    const progress = await QuestProgress.findOne(
+      quest.type === 'event'
+        ? { user: userId, quest: questId }
+        : { user: userId, quest: questId, periodStart: start, periodEnd: end }
+    );
 
     if (!progress) {
       throw new Error('Progression non trouvée');
@@ -408,6 +431,10 @@ export class QuestService {
         // Ajouter des champignons
         await MushroomService.addMushrooms(userId, reward.amount || 0, 'quest');
         rewards.push({ type: 'mushrooms', amount: reward.amount });
+      } else if (reward.type === 'badge' && reward.badgeSlug) {
+        // Badge collector : ajouté une seule fois, même si deux missions le donnent
+        await User.updateOne({ _id: userId }, { $addToSet: { badges: reward.badgeSlug } });
+        rewards.push({ type: 'badge', badgeSlug: reward.badgeSlug });
       } else if (reward.type === 'chest') {
         // Ouvrir un coffre et générer une récompense aléatoire
         const chest = await Chest.findOne({
@@ -466,6 +493,12 @@ export class QuestService {
 
     if (!selectedReward) {
       selectedReward = adjustedRewards[0];
+    }
+
+    // Coffre encore configuré avec une image Foxy : on donne la tenue équivalente
+    if (selectedReward.type === 'cosmetic') {
+      const plain = typeof selectedReward.toObject === 'function' ? selectedReward.toObject() : selectedReward;
+      selectedReward = { ...plain, ...upgradeCosmetic(selectedReward.cosmeticType, selectedReward.cosmeticId) };
     }
 
     // Créer l'enregistrement de récompense

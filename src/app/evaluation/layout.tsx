@@ -4,8 +4,8 @@ export default function EvaluationLayout({
     children: React.ReactNode;
 }) {
     return (
-        <div className="min-h-screen bg-gray-50">
-            <header className="bg-white border-b border-gray-200 px-4 py-3">
+        <div className="min-h-screen bg-[#fdfaf4]">
+            <header className="bg-white border-b border-[#e6e0d6] px-4 py-3">
                 <div className="max-w-4xl mx-auto flex items-center gap-3">
                     <div className="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center">
                         <svg className="w-4 h-4 text-orange-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

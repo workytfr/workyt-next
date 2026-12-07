@@ -1,11 +1,8 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
-import { Button } from "@/components/ui/button";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/Table";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Badge } from "@/components/ui/Badge";
-import { Pencil, Trash2, Plus, Loader2, Check } from "lucide-react";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Pencil, Trash2, Plus, Loader2, Check, CalendarDays, CircleCheck, Lock } from "lucide-react";
 import {
     ToastProvider,
     ToastViewport,
@@ -13,7 +10,7 @@ import {
     ToastTitle,
     ToastClose,
 } from "@/components/ui/UseToast";
-import { useSession } from "next-auth/react";
+import { IconAction, ListSkeleton, ListEmpty } from "../_components/ContentListParts";
 
 interface DailyQuiz {
     _id: string;
@@ -33,24 +30,48 @@ const EMPTY_FORM = {
     explanation: "",
 };
 
-/** Formate une date ISO en YYYY-MM-DD local, pour les inputs date. */
-function toDateInput(iso: string): string {
-    const d = new Date(iso);
+const LETTERS = ["A", "B", "C", "D"];
+const ANSWER_MAX = 80;
+const QUESTION_MAX = 500;
+/** Nombre de jours affichés dans le calendrier, à partir d'aujourd'hui. */
+const HORIZON = 28;
+
+/** Formate une date en YYYY-MM-DD local, pour les inputs date et les comparaisons. */
+function toDateInput(value: string | Date): string {
+    const d = new Date(value);
     const month = String(d.getMonth() + 1).padStart(2, "0");
     const day = String(d.getDate()).padStart(2, "0");
     return `${d.getFullYear()}-${month}-${day}`;
 }
 
+function addDays(d: Date, n: number): Date {
+    const r = new Date(d);
+    r.setDate(r.getDate() + n);
+    return r;
+}
+
+function startOfToday(): Date {
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    return d;
+}
+
 function isPublished(iso: string): boolean {
     const quizDay = new Date(iso);
     quizDay.setHours(0, 0, 0, 0);
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    return quizDay <= today;
+    return quizDay <= startOfToday();
+}
+
+/** « lundi 14 décembre » (ou « aujourd'hui », « demain »). */
+function humanDay(key: string): string {
+    const today = toDateInput(startOfToday());
+    if (key === today) return "aujourd'hui";
+    if (key === toDateInput(addDays(startOfToday(), 1))) return "demain";
+    const [y, m, d] = key.split("-").map(Number);
+    return new Date(y, m - 1, d).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
 }
 
 export default function DailyQuizPage() {
-    const { data: session } = useSession();
     const [quizzes, setQuizzes] = useState<DailyQuiz[]>([]);
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
@@ -61,10 +82,12 @@ export default function DailyQuizPage() {
 
     const showToast = (title: string, error = false) => setToast({ title, error });
 
+    // Pas de remise à « chargement » : après un enregistrement, la liste se met à jour sans clignoter
     const fetchQuizzes = useCallback(async () => {
-        setLoading(true);
         try {
-            const res = await fetch("/api/daily-quiz");
+            // Une semaine d'historique en plus des quiz à venir
+            const from = toDateInput(addDays(startOfToday(), -7));
+            const res = await fetch(`/api/daily-quiz?from=${from}`);
             const data = await res.json();
             if (!res.ok) throw new Error(data.error || "Erreur de chargement");
             setQuizzes(data.quizzes || []);
@@ -79,9 +102,27 @@ export default function DailyQuizPage() {
         fetchQuizzes();
     }, [fetchQuizzes]);
 
-    const openCreate = () => {
+    // Quiz indexés par jour (YYYY-MM-DD)
+    const byDay = useMemo(() => new Map(quizzes.map((q) => [toDateInput(q.date), q])), [quizzes]);
+
+    // Les HORIZON prochains jours, avec leur quiz éventuel
+    const days = useMemo(() => {
+        const today = startOfToday();
+        return Array.from({ length: HORIZON }, (_, i) => {
+            const date = addDays(today, i);
+            const key = toDateInput(date);
+            return { key, date, quiz: byDay.get(key) };
+        });
+    }, [byDay]);
+
+    const freeDays = days.filter((d) => !d.quiz);
+    const nextFree = freeDays[0]?.key;
+    const upcoming = quizzes.filter((q) => !isPublished(q.date) || toDateInput(q.date) === toDateInput(startOfToday()));
+    const past = quizzes.filter((q) => isPublished(q.date) && toDateInput(q.date) !== toDateInput(startOfToday())).reverse();
+
+    const openCreate = (date?: string) => {
         setEditing(null);
-        setForm(EMPTY_FORM);
+        setForm({ ...EMPTY_FORM, answers: ["", "", "", ""], date: date ?? nextFree ?? "" });
         setDialogOpen(true);
     };
 
@@ -115,7 +156,7 @@ export default function DailyQuizPage() {
             const data = await res.json();
             if (!res.ok) throw new Error(data.error || "Erreur d'enregistrement");
 
-            showToast(editing ? "Quiz modifié" : "Quiz programmé");
+            showToast(editing ? "Quiz modifié" : `Quiz programmé pour ${humanDay(form.date)}`);
             setDialogOpen(false);
             fetchQuizzes();
         } catch (err: any) {
@@ -126,7 +167,7 @@ export default function DailyQuizPage() {
     };
 
     const handleDelete = async (quiz: DailyQuiz) => {
-        if (!confirm(`Supprimer le quiz du ${toDateInput(quiz.date)} ?`)) return;
+        if (!confirm(`Supprimer le quiz de ${humanDay(toDateInput(quiz.date))} ?`)) return;
         try {
             const res = await fetch(`/api/daily-quiz/${quiz._id}`, { method: "DELETE" });
             const data = await res.json();
@@ -144,215 +185,432 @@ export default function DailyQuizPage() {
         setForm({ ...form, answers });
     };
 
-    const formValid =
-        form.date &&
-        form.question.trim() &&
-        form.answers.every((a) => a.trim()) &&
-        new Set(form.answers.map((a) => a.trim())).size === 4;
+    // ----- Vérifications du formulaire, dites en clair -----
+    const todayKey = toDateInput(startOfToday());
+    const takenBy = form.date ? byDay.get(form.date) : undefined;
+    const dateTaken = !!takenBy && takenBy._id !== editing?._id;
+    const datePast = !!form.date && form.date < todayKey;
+    const trimmed = form.answers.map((a) => a.trim().toLowerCase());
+    const duplicateIdx = new Set(
+        trimmed.flatMap((a, i) => (a && trimmed.indexOf(a) !== i ? [i, trimmed.indexOf(a)] : []))
+    );
+
+    const problems: string[] = [];
+    if (!form.date) problems.push("choisis une date");
+    else if (dateTaken) problems.push("ce jour a déjà son quiz");
+    else if (datePast) problems.push("la date est passée");
+    if (!form.question.trim()) problems.push("écris la question");
+    const emptyCount = form.answers.filter((a) => !a.trim()).length;
+    if (emptyCount > 0) problems.push(`${emptyCount} proposition${emptyCount > 1 ? "s" : ""} à remplir`);
+    if (duplicateIdx.size > 0) problems.push("deux propositions sont identiques");
+    const formValid = problems.length === 0;
+
+    // Jours libres proposés en raccourci dans le formulaire
+    const quickDays = freeDays.slice(0, 5).map((d) => d.key);
 
     return (
         <ToastProvider>
-            <div className="p-6 space-y-6">
-                <div className="flex items-center justify-between">
+            <div className="space-y-6 pb-12">
+                {/* En-tête */}
+                <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                     <div>
-                        <h1 className="text-2xl font-bold">Quiz du jour</h1>
-                        <p className="text-sm text-muted-foreground mt-1">
-                            Une question par jour, publiée sur Discord par le bot et jouée sur le site
-                            pour débloquer la récompense quotidienne.
+                        <h1 className="dash-main-title">Quiz du jour</h1>
+                        <p className="dash-main-subtitle max-w-2xl">
+                            Une question par jour, publiée sur Discord par le bot et jouée sur le site pour
+                            débloquer la récompense quotidienne.
                         </p>
                     </div>
-                    <Button onClick={openCreate}>
-                        <Plus className="w-4 h-4 mr-2" />
-                        Programmer un quiz
-                    </Button>
+                    <button
+                        type="button"
+                        onClick={() => openCreate()}
+                        className="dash-button dash-button-primary self-start active:scale-[0.97] lg:self-auto"
+                    >
+                        <Plus className="h-4 w-4" /> Programmer un quiz
+                    </button>
                 </div>
 
-                {loading ? (
-                    <div className="flex justify-center py-12">
-                        <Loader2 className="w-6 h-6 animate-spin" />
+                {/* Calendrier des 4 prochaines semaines */}
+                <section className="rounded-3xl border border-[var(--dash-border)] bg-white p-4 sm:p-5">
+                    <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                        <h2 className="font-[family-name:var(--dash-font-display)] text-lg">Les 4 prochaines semaines</h2>
+                        {!loading &&
+                            (freeDays.length === 0 ? (
+                                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eaf7e4] px-2.5 py-1 text-xs font-semibold text-[#2c7a1c]">
+                                    <CircleCheck className="h-3.5 w-3.5" /> Tous les jours sont couverts
+                                </span>
+                            ) : (
+                                <span className="inline-flex items-center rounded-full bg-[var(--dash-accent-light)] px-2.5 py-1 text-xs font-semibold text-[var(--dash-accent-hover)]">
+                                    <span className="tabular-nums">{freeDays.length}</span>&nbsp;jour{freeDays.length > 1 ? "s" : ""} sans quiz
+                                </span>
+                            ))}
+                        {!loading && nextFree && (
+                            <button
+                                type="button"
+                                onClick={() => openCreate(nextFree)}
+                                className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-[var(--dash-border)] px-3 py-1.5 text-sm font-medium transition-[border-color,transform] duration-150 ease-out hover:border-[var(--dash-accent)] active:scale-[0.97]"
+                            >
+                                Remplir le prochain jour libre : <strong className="font-semibold">{humanDay(nextFree)}</strong>
+                            </button>
+                        )}
                     </div>
-                ) : quizzes.length === 0 ? (
-                    <div className="text-center py-12 text-muted-foreground">
-                        Aucun quiz programmé. Pensez à en déposer à l&apos;avance : sans quiz publié,
-                        la récompense du jour reste accessible sans condition.
-                    </div>
-                ) : (
-                    <Table>
-                        <TableHeader>
-                            <TableRow>
-                                <TableHead>Date</TableHead>
-                                <TableHead>Question</TableHead>
-                                <TableHead>Bonne réponse</TableHead>
-                                <TableHead>Auteur</TableHead>
-                                <TableHead>Statut</TableHead>
-                                <TableHead className="text-right">Actions</TableHead>
-                            </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                            {quizzes.map((quiz) => {
-                                const published = isPublished(quiz.date);
+
+                    {loading ? (
+                        <div className="grid grid-cols-7 gap-1.5">
+                            {Array.from({ length: HORIZON }, (_, i) => (
+                                <div key={i} className="wk-skel h-16 rounded-xl" />
+                            ))}
+                        </div>
+                    ) : (
+                        <div className="grid grid-cols-7 gap-1.5">
+                            {days.map(({ key, date, quiz }, i) => {
+                                const isToday = i === 0;
+                                const locked = !!quiz && isPublished(quiz.date);
+                                const label = quiz
+                                    ? `${humanDay(key)} : ${quiz.question}${locked ? " (publié)" : ""}`
+                                    : `${humanDay(key)} : aucun quiz, cliquer pour en programmer un`;
                                 return (
-                                    <TableRow key={quiz._id}>
-                                        <TableCell className="font-mono text-sm">
-                                            {toDateInput(quiz.date)}
-                                        </TableCell>
-                                        <TableCell className="max-w-md truncate">
-                                            {quiz.question}
-                                        </TableCell>
-                                        <TableCell className="text-sm">
-                                            {quiz.answers[quiz.correctAnswer]}
-                                        </TableCell>
-                                        <TableCell className="text-sm text-muted-foreground">
-                                            {quiz.author?.username || "—"}
-                                        </TableCell>
-                                        <TableCell>
-                                            {published ? (
-                                                <Badge variant="secondary">Publié</Badge>
+                                    <button
+                                        key={key}
+                                        type="button"
+                                        title={label}
+                                        aria-label={label}
+                                        disabled={locked}
+                                        onClick={() => (quiz ? openEdit(quiz) : openCreate(key))}
+                                        className={`group relative flex h-16 flex-col items-start justify-between rounded-xl border p-2 text-left transition-[border-color,background-color,transform] duration-150 ease-out enabled:active:scale-[0.96] sm:h-[72px] ${
+                                            quiz
+                                                ? locked
+                                                    ? "border-[var(--dash-ink)] bg-[var(--dash-ink)] text-[var(--dash-on-ink)]"
+                                                    : "border-[#cfe6c4] bg-[#eaf7e4] text-[#1a1512] hover:border-[#3f8a1f]"
+                                                : "border-dashed border-[#f3c4a6] bg-[#fffaf6] text-[#1a1512] hover:border-[var(--dash-accent)] hover:bg-[var(--dash-accent-light)]"
+                                        }`}
+                                    >
+                                        <span className="flex w-full items-baseline justify-between gap-1">
+                                            <span className={`text-[10px] font-semibold uppercase tracking-wide ${quiz && locked ? "opacity-60" : "text-[var(--dash-text-tertiary)]"}`}>
+                                                {isToday ? "Auj." : date.toLocaleDateString("fr-FR", { weekday: "short" }).replace(".", "")}
+                                            </span>
+                                            <span className="font-[family-name:var(--dash-font-display)] text-base tabular-nums leading-none">
+                                                {date.getDate()}
+                                            </span>
+                                        </span>
+                                        {quiz ? (
+                                            locked ? (
+                                                <Lock className="h-3.5 w-3.5 opacity-60" />
                                             ) : (
-                                                <Badge>Programmé</Badge>
-                                            )}
-                                        </TableCell>
-                                        <TableCell className="text-right space-x-2">
-                                            <Button
-                                                variant="ghost"
-                                                size="sm"
-                                                disabled={published}
-                                                title={
-                                                    published
-                                                        ? "Un quiz déjà publié ne peut plus être modifié"
-                                                        : "Modifier"
-                                                }
-                                                onClick={() => openEdit(quiz)}
-                                            >
-                                                <Pencil className="w-4 h-4" />
-                                            </Button>
-                                            <Button
-                                                variant="ghost"
-                                                size="sm"
-                                                disabled={published}
-                                                title={
-                                                    published
-                                                        ? "Un quiz déjà publié ne peut plus être supprimé"
-                                                        : "Supprimer"
-                                                }
-                                                onClick={() => handleDelete(quiz)}
-                                            >
-                                                <Trash2 className="w-4 h-4" />
-                                            </Button>
-                                        </TableCell>
-                                    </TableRow>
+                                                <Check className="h-3.5 w-3.5 text-[#2c7a1c]" />
+                                            )
+                                        ) : (
+                                            <Plus className="h-3.5 w-3.5 text-[var(--dash-accent)] opacity-60 transition-opacity group-hover:opacity-100" />
+                                        )}
+                                    </button>
                                 );
                             })}
-                        </TableBody>
-                    </Table>
+                        </div>
+                    )}
+                    <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--dash-text-tertiary)]">
+                        <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm border border-dashed border-[#f3c4a6] bg-[#fffaf6]" /> Libre</span>
+                        <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-[#eaf7e4] ring-1 ring-[#cfe6c4]" /> Programmé (modifiable)</span>
+                        <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-[var(--dash-ink)]" /> Publié</span>
+                        <span>Sans quiz publié, la récompense du jour reste accessible sans condition.</span>
+                    </p>
+                </section>
+
+                {/* Liste à venir */}
+                <section className="overflow-hidden rounded-3xl border border-[var(--dash-border)] bg-white">
+                    <h2 className="border-b border-[var(--dash-border-light)] px-4 py-3 font-[family-name:var(--dash-font-display)] text-lg">
+                        À venir
+                    </h2>
+                    {loading ? (
+                        <ListSkeleton rows={3} />
+                    ) : upcoming.length === 0 ? (
+                        <ListEmpty
+                            icon={<CalendarDays className="h-7 w-7" />}
+                            title="Aucun quiz programmé"
+                            text="Dépose-les à l'avance : un quiz par jour, et la récompense quotidienne garde tout son sens."
+                            action={
+                                <button type="button" onClick={() => openCreate()} className="dash-button dash-button-secondary dash-button-sm active:scale-[0.97]">
+                                    <Plus className="h-4 w-4" /> Programmer un quiz
+                                </button>
+                            }
+                        />
+                    ) : (
+                        <ul className="divide-y divide-[var(--dash-border-light)]">
+                            {upcoming.map((quiz) => (
+                                <QuizRow key={quiz._id} quiz={quiz} onEdit={openEdit} onDelete={handleDelete} />
+                            ))}
+                        </ul>
+                    )}
+                </section>
+
+                {/* Historique récent */}
+                {!loading && past.length > 0 && (
+                    <details className="group overflow-hidden rounded-3xl border border-[var(--dash-border)] bg-white">
+                        <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 [&::-webkit-details-marker]:hidden">
+                            <span className="font-[family-name:var(--dash-font-display)] text-lg">Publiés cette semaine</span>
+                            <span className="text-sm text-[var(--dash-text-tertiary)]">{past.length}</span>
+                        </summary>
+                        <ul className="divide-y divide-[var(--dash-border-light)] border-t border-[var(--dash-border-light)]">
+                            {past.map((quiz) => (
+                                <QuizRow key={quiz._id} quiz={quiz} onEdit={openEdit} onDelete={handleDelete} />
+                            ))}
+                        </ul>
+                    </details>
                 )}
 
+                {/* Formulaire */}
                 <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-                    <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
-                        <DialogHeader>
-                            <DialogTitle>
-                                {editing ? "Modifier le quiz" : "Programmer un quiz"}
-                            </DialogTitle>
+                    <DialogContent overlayClassName="dash-dialog-overlay" className="dash-dialog max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+                        <DialogHeader className="dash-dialog-header">
+                            <DialogTitle>{editing ? "Modifier le quiz du jour" : "Programmer un quiz du jour"}</DialogTitle>
+                            <DialogDescription className="sr-only">
+                                Une date, une question et quatre propositions dont une bonne réponse.
+                            </DialogDescription>
                         </DialogHeader>
 
-                        <div className="space-y-4 pt-2">
+                        <div className="space-y-6 pt-2">
+                            {/* Date */}
                             <div>
-                                <label className="text-sm font-medium">Date de publication</label>
-                                <input
-                                    type="date"
-                                    className="w-full mt-1 px-3 py-2 border rounded-md bg-background"
-                                    value={form.date}
-                                    onChange={(e) => setForm({ ...form, date: e.target.value })}
-                                />
+                                <label htmlFor="dq-date" className="mb-1.5 block text-sm font-semibold">Jour de publication</label>
+                                <div className="flex flex-wrap items-center gap-2">
+                                    <input
+                                        id="dq-date"
+                                        type="date"
+                                        min={editing ? undefined : todayKey}
+                                        className="h-10 rounded-xl border border-[var(--dash-border)] bg-white px-3 text-sm outline-none focus:border-[var(--dash-accent)] focus:shadow-[0_0_0_3px_rgba(255,106,26,0.12)]"
+                                        value={form.date}
+                                        onChange={(e) => setForm({ ...form, date: e.target.value })}
+                                    />
+                                    {!editing &&
+                                        quickDays.map((key) => (
+                                            <button
+                                                key={key}
+                                                type="button"
+                                                onClick={() => setForm({ ...form, date: key })}
+                                                aria-pressed={form.date === key}
+                                                className={`rounded-full border px-3 py-1.5 text-xs font-semibold capitalize transition-[background-color,color,border-color,transform] duration-150 ease-out active:scale-[0.97] ${
+                                                    form.date === key
+                                                        ? "border-[var(--dash-ink)] bg-[var(--dash-ink)] text-[var(--dash-on-ink)]"
+                                                        : "border-[var(--dash-border)] bg-white hover:border-[var(--dash-border-hover)]"
+                                                }`}
+                                            >
+                                                {humanDay(key)}
+                                            </button>
+                                        ))}
+                                </div>
+                                {!editing && quickDays.length > 0 && (
+                                    <p className="mt-1.5 text-xs text-[var(--dash-text-tertiary)]">Raccourcis : les prochains jours encore libres.</p>
+                                )}
+                                {dateTaken && (
+                                    <p className="mt-1.5 text-xs font-medium text-[var(--dash-danger)]">
+                                        {humanDay(form.date)} a déjà son quiz : « {takenBy!.question} ».
+                                    </p>
+                                )}
+                                {datePast && !dateTaken && (
+                                    <p className="mt-1.5 text-xs font-medium text-[var(--dash-danger)]">Cette date est déjà passée.</p>
+                                )}
                             </div>
 
+                            {/* Question */}
                             <div>
-                                <label className="text-sm font-medium">Question</label>
+                                <div className="mb-1.5 flex items-baseline justify-between">
+                                    <label htmlFor="dq-question" className="text-sm font-semibold">Question</label>
+                                    <span className={`text-xs tabular-nums ${form.question.length > QUESTION_MAX - 50 ? "text-[var(--dash-warning)]" : "text-[var(--dash-text-tertiary)]"}`}>
+                                        {form.question.length}/{QUESTION_MAX}
+                                    </span>
+                                </div>
                                 <textarea
-                                    className="w-full mt-1 px-3 py-2 border rounded-md bg-background"
+                                    id="dq-question"
+                                    className="w-full rounded-xl border border-[var(--dash-border)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--dash-accent)] focus:shadow-[0_0_0_3px_rgba(255,106,26,0.12)]"
                                     rows={2}
-                                    maxLength={500}
+                                    maxLength={QUESTION_MAX}
                                     placeholder="Quelle est la capitale de l'Australie ?"
                                     value={form.question}
                                     onChange={(e) => setForm({ ...form, question: e.target.value })}
                                 />
-                                <p className="text-xs text-muted-foreground mt-1">
-                                    {form.question.length}/500
-                                </p>
                             </div>
 
-                            <div>
-                                <label className="text-sm font-medium">
-                                    Propositions — cliquez sur la coche pour désigner la bonne réponse
-                                </label>
-                                <div className="space-y-2 mt-1">
-                                    {form.answers.map((answer, i) => (
-                                        <div key={i} className="flex items-center gap-2">
-                                            <Button
-                                                type="button"
-                                                variant={form.correctAnswer === i ? "default" : "outline"}
-                                                size="sm"
-                                                className="shrink-0"
-                                                onClick={() => setForm({ ...form, correctAnswer: i })}
-                                                title="Désigner comme bonne réponse"
+                            {/* Propositions */}
+                            <fieldset>
+                                <legend className="mb-1 text-sm font-semibold">Les 4 propositions</legend>
+                                <p className="mb-2 text-xs text-[var(--dash-text-tertiary)]">
+                                    Clique sur la lettre de la bonne réponse. {ANSWER_MAX} caractères maximum : c&apos;est la limite d&apos;un bouton Discord.
+                                </p>
+                                <div className="space-y-2">
+                                    {form.answers.map((answer, i) => {
+                                        const correct = form.correctAnswer === i;
+                                        const dup = duplicateIdx.has(i);
+                                        return (
+                                            <div
+                                                key={i}
+                                                className={`flex items-center gap-2 rounded-xl border p-1.5 pr-3 transition-[border-color,background-color] duration-150 ${
+                                                    correct
+                                                        ? "border-[#3f8a1f] bg-[#eaf7e4]"
+                                                        : dup
+                                                          ? "border-[var(--dash-danger)] bg-[var(--dash-danger-light)]"
+                                                          : "border-[var(--dash-border)] bg-white focus-within:border-[var(--dash-accent)]"
+                                                }`}
                                             >
-                                                <Check className="w-4 h-4" />
-                                            </Button>
-                                            <input
-                                                className="flex-1 px-3 py-2 border rounded-md bg-background"
-                                                maxLength={80}
-                                                placeholder={`Proposition ${i + 1}`}
-                                                value={answer}
-                                                onChange={(e) => updateAnswer(i, e.target.value)}
-                                            />
-                                        </div>
-                                    ))}
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setForm({ ...form, correctAnswer: i })}
+                                                    aria-pressed={correct}
+                                                    aria-label={`Proposition ${LETTERS[i]} : bonne réponse`}
+                                                    title="Désigner comme bonne réponse"
+                                                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-bold transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.94] ${
+                                                        correct
+                                                            ? "bg-[#3f8a1f] text-white"
+                                                            : "bg-[var(--dash-bg-secondary)] text-[var(--dash-text-secondary)] hover:bg-[#dcefd3] hover:text-[#2c7a1c]"
+                                                    }`}
+                                                >
+                                                    {correct ? <Check className="h-4 w-4" /> : LETTERS[i]}
+                                                </button>
+                                                <input
+                                                    className="min-w-0 flex-1 bg-transparent py-1.5 text-sm outline-none placeholder:text-[var(--dash-text-muted)]"
+                                                    maxLength={ANSWER_MAX}
+                                                    placeholder={correct ? "La bonne réponse" : `Proposition ${LETTERS[i]}`}
+                                                    value={answer}
+                                                    onChange={(e) => updateAnswer(i, e.target.value)}
+                                                    aria-label={`Proposition ${LETTERS[i]}`}
+                                                />
+                                                {answer.length > ANSWER_MAX - 20 && (
+                                                    <span className="text-xs tabular-nums text-[var(--dash-warning)]">{ANSWER_MAX - answer.length}</span>
+                                                )}
+                                                {correct && <span className="hidden text-xs font-semibold text-[#2c7a1c] sm:inline">Bonne réponse</span>}
+                                            </div>
+                                        );
+                                    })}
                                 </div>
-                                <p className="text-xs text-muted-foreground mt-1">
-                                    80 caractères maximum par proposition : c&apos;est la limite d&apos;un
-                                    bouton Discord.
-                                </p>
-                            </div>
+                            </fieldset>
 
+                            {/* Explication */}
                             <div>
-                                <label className="text-sm font-medium">
-                                    Explication (optionnelle)
+                                <label htmlFor="dq-explanation" className="mb-1.5 block text-sm font-semibold">
+                                    Explication <span className="font-normal text-[var(--dash-text-tertiary)]">facultatif</span>
                                 </label>
                                 <textarea
-                                    className="w-full mt-1 px-3 py-2 border rounded-md bg-background"
+                                    id="dq-explanation"
+                                    className="w-full rounded-xl border border-[var(--dash-border)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--dash-accent)] focus:shadow-[0_0_0_3px_rgba(255,106,26,0.12)]"
                                     rows={2}
                                     maxLength={1000}
-                                    placeholder="Affichée sur le site une fois la bonne réponse trouvée."
+                                    placeholder="Montrée sur le site une fois la bonne réponse trouvée."
                                     value={form.explanation}
-                                    onChange={(e) =>
-                                        setForm({ ...form, explanation: e.target.value })
-                                    }
+                                    onChange={(e) => setForm({ ...form, explanation: e.target.value })}
                                 />
                             </div>
 
-                            <div className="flex justify-end gap-2 pt-2">
-                                <Button variant="outline" onClick={() => setDialogOpen(false)}>
+                            {/* Aperçu de ce que verront les élèves */}
+                            {form.question.trim() && (
+                                <div className="rounded-2xl bg-[var(--dash-ink)] p-4 text-[var(--dash-on-ink)]">
+                                    <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--dash-on-ink-tertiary)]">
+                                        Aperçu · {form.date ? humanDay(form.date) : "date à choisir"}
+                                    </p>
+                                    <p className="mb-3 text-sm font-semibold">{form.question}</p>
+                                    <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                                        {form.answers.map((a, i) => (
+                                            <span key={i} className="truncate rounded-lg bg-white/10 px-3 py-2 text-xs">
+                                                {a.trim() || <span className="opacity-40">Proposition {LETTERS[i]}</span>}
+                                            </span>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* Actions + ce qui manque */}
+                            <div className="flex flex-wrap items-center gap-3 border-t border-[var(--dash-border-light)] pt-4">
+                                <p className="min-w-0 flex-1 text-sm">
+                                    {formValid ? (
+                                        <span className="text-[#2c7a1c]">Prêt à être programmé.</span>
+                                    ) : (
+                                        <span className="text-[var(--dash-warning)]">Encore : {problems.join(", ")}.</span>
+                                    )}
+                                </p>
+                                <button type="button" onClick={() => setDialogOpen(false)} className="dash-button dash-button-secondary active:scale-[0.97]">
                                     Annuler
-                                </Button>
-                                <Button onClick={handleSubmit} disabled={!formValid || saving}>
-                                    {saving && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={handleSubmit}
+                                    disabled={!formValid || saving}
+                                    className="dash-button dash-button-primary active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
+                                >
+                                    {saving && <Loader2 className="h-4 w-4 animate-spin" />}
                                     {editing ? "Enregistrer" : "Programmer"}
-                                </Button>
+                                </button>
                             </div>
                         </div>
                     </DialogContent>
                 </Dialog>
 
                 {toast && (
-                    <Toast open onOpenChange={() => setToast(null)}>
-                        <ToastTitle className={toast.error ? "text-red-600" : undefined}>
-                            {toast.title}
-                        </ToastTitle>
+                    <Toast open onOpenChange={() => setToast(null)} variant={toast.error ? "destructive" : "default"}>
+                        <ToastTitle>{toast.title}</ToastTitle>
                         <ToastClose />
                     </Toast>
                 )}
                 <ToastViewport />
             </div>
         </ToastProvider>
+    );
+}
+
+/** Ligne d'un quiz : date, question, bonne réponse, auteur, actions. */
+function QuizRow({
+    quiz,
+    onEdit,
+    onDelete,
+}: {
+    quiz: DailyQuiz;
+    onEdit: (q: DailyQuiz) => void;
+    onDelete: (q: DailyQuiz) => void;
+}) {
+    const published = isPublished(quiz.date);
+    const d = new Date(quiz.date);
+    return (
+        <li className="flex items-center gap-3 px-4 py-3 transition-colors duration-150 hover:bg-[var(--dash-paper)] sm:gap-4">
+            <span
+                className={`flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-xl leading-none ${
+                    published ? "bg-[var(--dash-ink)] text-[var(--dash-on-ink)]" : "bg-[var(--dash-bg-secondary)] text-[var(--dash-text)]"
+                }`}
+            >
+                <span className="font-[family-name:var(--dash-font-display)] text-lg tabular-nums">{d.getDate()}</span>
+                <span className="mt-0.5 text-[10px] uppercase opacity-60">
+                    {d.toLocaleDateString("fr-FR", { month: "short" }).replace(".", "")}
+                </span>
+            </span>
+            <div className="min-w-0 flex-1">
+                <p className="truncate text-[0.9375rem] font-semibold">{quiz.question}</p>
+                <p className="mt-0.5 truncate text-xs text-[var(--dash-text-tertiary)]">
+                    <span className="capitalize">{humanDay(toDateInput(quiz.date))}</span>
+                    <span className="mx-1.5">·</span>
+                    Réponse : <span className="font-medium text-[#2c7a1c]">{quiz.answers[quiz.correctAnswer]}</span>
+                </p>
+            </div>
+            <span className="hidden w-28 truncate text-sm text-[var(--dash-text-secondary)] lg:block">
+                {quiz.author?.username || "—"}
+            </span>
+            <span
+                className={`hidden rounded-full px-2.5 py-1 text-xs font-semibold sm:inline ${
+                    published ? "bg-[var(--dash-bg-secondary)] text-[var(--dash-text-secondary)]" : "bg-[#eaf7e4] text-[#2c7a1c]"
+                }`}
+            >
+                {published ? "Publié" : "Programmé"}
+            </span>
+            <div className="flex shrink-0 items-center">
+                <IconAction
+                    label={published ? "Un quiz publié ne peut plus être modifié" : "Modifier"}
+                    disabled={published}
+                    onClick={() => onEdit(quiz)}
+                >
+                    <Pencil className="h-4 w-4" />
+                </IconAction>
+                <IconAction
+                    label={published ? "Un quiz publié ne peut plus être supprimé" : "Supprimer"}
+                    tone="danger"
+                    disabled={published}
+                    onClick={() => onDelete(quiz)}
+                >
+                    <Trash2 className="h-4 w-4" />
+                </IconAction>
+            </div>
+        </li>
     );
 }

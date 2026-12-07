@@ -3,6 +3,7 @@ import { currentUserEmail } from '@/lib/bearerUser';
 import User from '@/models/User';
 import connectDB from '@/lib/mongodb';
 import { QuestService } from '@/lib/questService';
+import { EventQuestService } from '@/lib/eventQuestService';
 
 /**
  * GET /api/quests - Récupérer les quêtes de l'utilisateur
@@ -47,9 +48,17 @@ export async function GET(req: NextRequest) {
       );
     }
 
-    const quests = await QuestService.getUserQuests(user._id.toString(), type || undefined);
+    const userId = user._id.toString();
+    // `events` à part : l'app mobile ne lit que `quests` et ses trois types
+    const [quests, events] = await Promise.all([
+      QuestService.getUserQuests(userId, type || undefined),
+      type ? Promise.resolve([]) : EventQuestService.getUserEvents(userId).catch((err) => {
+        console.error('Erreur missions ponctuelles:', err);
+        return [];
+      }),
+    ]);
 
-    return NextResponse.json({ quests }, { status: 200 });
+    return NextResponse.json({ quests, events }, { status: 200 });
   } catch (error) {
     console.error('Erreur lors de la récupération des quêtes:', error);
     return NextResponse.json(

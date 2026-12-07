@@ -5,6 +5,8 @@
  */
 export {
     ActualitesIcon,
+    AttentionIcon,
+    CalendrierIcon,
     BlogIcon,
     ChampignonIcon,
     ChronometreIcon,
@@ -18,6 +20,9 @@ export {
     FavoriIcon,
     FicheIcon,
     FlammeIcon,
+    GamingIcon,
+    GroupeIcon,
+    HorlogeIcon,
     ForumIcon,
     MedailleIcon,
     ObjectifIcon,
@@ -25,6 +30,7 @@ export {
     ProgressionIcon,
     QuizIcon,
     TableauIcon,
+    ValideIcon,
     type IconProps as WkIconProps,
     type WorkytIcon as WkIconComponent,
 } from "workyt-icons/react";

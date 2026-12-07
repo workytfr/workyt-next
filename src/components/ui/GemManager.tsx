@@ -3,18 +3,62 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/Label';
-import { Alert, AlertDescription } from '@/components/ui/Alert';
 import { Slider } from '@/components/ui/slider';
-import { Sparkles, Palette, Crown, Coins, Award, Star, X } from 'lucide-react';
-import { useSession } from 'next-auth/react';
+import { Palette, Crown, Coins, Award, Star, X, LogIn } from 'lucide-react';
+import { useSession, signIn } from 'next-auth/react';
+import { toast } from 'sonner';
+import { ShopButton, RarityChip, Gem, type ShopButtonProps, type ShopRarity } from '@/components/ui/ShopParts';
 import ProfileAvatar from '@/components/ui/profile';
 import CustomPhotoCard from '@/components/ui/CustomPhotoCard';
 import AvatarAccessoryShop from '@/components/ui/AvatarAccessoryShop';
 import { getAccessory, type AvatarLook } from '@/lib/avatarLook';
 import AnimatedFrame from '@/components/ui/frames/AnimatedFrame';
 import { ANIMATED_FRAMES, borderIdFromFilename } from '@/lib/profileFrames';
+import { GEM_CONFIG } from '@/lib/gemConfig';
+import { usernameStyle } from '@/lib/usernameStyle';
+
+/** Prix : une seule source, la même que le serveur (lib/gemConfig). */
+const P = GEM_CONFIG.PRICES;
+
+type NameStyle = { type: string; label: string; price: number; rarity: ShopRarity; animated?: boolean };
+
+/** Styles de pseudo, du moins cher au plus cher. */
+const USERNAME_STYLES: NameStyle[] = [
+  { type: 'solid', label: 'Simple', price: P.usernameColor.solid, rarity: 'common' },
+  { type: 'gradient', label: 'Dégradé', price: P.usernameColor.gradient, rarity: 'common' },
+  { type: 'custom', label: 'Ta couleur', price: P.usernameColor.custom, rarity: 'rare' },
+  { type: 'rainbow', label: 'Arc-en-ciel', price: P.usernameColor.rainbow, rarity: 'rare', animated: true },
+  { type: 'neon', label: 'Néon', price: P.usernameColor.neon, rarity: 'rare', animated: true },
+  { type: 'automne', label: 'Automne', price: P.usernameColor.automne, rarity: 'rare', animated: true },
+  { type: 'typewriter', label: 'Machine à écrire', price: P.usernameColor.typewriter, rarity: 'epic', animated: true },
+  { type: 'galaxy', label: 'Galaxie', price: P.usernameColor.galaxy, rarity: 'epic', animated: true },
+  { type: 'fire', label: 'Feu', price: P.usernameColor.fire, rarity: 'epic', animated: true },
+  { type: 'ice', label: 'Glace', price: P.usernameColor.ice, rarity: 'epic', animated: true },
+  { type: 'lightning', label: 'Éclair', price: P.usernameColor.lightning, rarity: 'epic', animated: true },
+  { type: 'cosmic', label: 'Cosmique', price: P.usernameColor.cosmic, rarity: 'epic', animated: true },
+  { type: 'glitch', label: 'Glitch', price: P.usernameColor.glitch, rarity: 'epic', animated: true },
+  { type: 'stardust', label: 'Poussière d\'étoiles', price: P.usernameColor.stardust, rarity: 'epic', animated: true },
+  { type: 'diamond', label: 'Diamant', price: P.usernameColor.diamond, rarity: 'legendary', animated: true },
+  { type: 'legendary', label: 'Légendaire', price: P.usernameColor.legendary, rarity: 'legendary', animated: true },
+  { type: 'nitro', label: 'Nitro', price: P.usernameColor.nitro, rarity: 'legendary', animated: true },
+];
+
+/** Aperçu boutique : même rendu que sur le site (lib/usernameStyle + app/username-effects.css). */
+const PREVIEW_VALUE: Record<string, string> = { solid: '#3B82F6', gradient: '#3B82F6' };
+function namePreview(type: string, customColor: string, name: string) {
+  const value = type === 'custom' ? customColor : PREVIEW_VALUE[type];
+  return usernameStyle({ type, value, isActive: true }, name);
+}
+
+/** Contours en image (les contours dessinés sont dans lib/profileFrames). */
+const SIMPLE_BORDERS: { id: string; label: string; price: number; rarity: ShopRarity; file?: string; iconColor?: string }[] = [
+  { id: 'silver', label: 'Argenté', price: P.profileBorder.silver, rarity: 'common', iconColor: 'text-gray-400' },
+  { id: 'gold', label: 'Doré', price: P.profileBorder.gold, rarity: 'common', iconColor: 'text-yellow-500' },
+  { id: 'halloween_pumpkins_apng', label: 'Citrouilles', price: P.profileBorder.halloween_pumpkins_apng, rarity: 'rare', file: 'halloween_pumpkins_apng.png' },
+  { id: 'fumee', label: 'Fumée', price: P.profileBorder.fumee, rarity: 'rare', file: 'fumee.png' },
+  { id: 'eclair_green', label: 'Éclair vert', price: P.profileBorder.eclair_green, rarity: 'epic', file: 'eclair_green.apng' },
+  { id: 'poison_orange', label: 'Poison orange', price: P.profileBorder.poison_orange, rarity: 'epic', file: 'poison_orange.png' },
+];
 
 interface GemData {
   balance: number;
@@ -60,7 +104,7 @@ interface OwnedItem {
 }
 
 const GemManager: React.FC = () => {
-  const { data: session } = useSession();
+  const { data: session, status } = useSession();
   const [gemData, setGemData] = useState<GemData | null>(null);
   const [customization, setCustomization] = useState<CustomizationData | null>(null);
   const [userData, setUserData] = useState<UserData | null>(null);
@@ -69,8 +113,6 @@ const GemManager: React.FC = () => {
   const [purchasing, setPurchasing] = useState(false);
   const [pointsToConvert, setPointsToConvert] = useState(100);
   const [customColor, setCustomColor] = useState('#FF6B6B');
-  const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState<string | null>(null);
   const [showHistory, setShowHistory] = useState(false);
   const [transactions, setTransactions] = useState<any[]>([]);
   const [historyLoading, setHistoryLoading] = useState(false);
@@ -130,14 +172,14 @@ const GemManager: React.FC = () => {
       });
       const data = await res.json();
       if (data.success) {
-        setSuccess(isCurrentlyEquipped ? 'Cosmétique déséquipé' : 'Cosmétique équipé !');
+        toast.success(isCurrentlyEquipped ? 'Retiré de ton profil' : 'Équipé sur ton profil');
         await loadInventory();
         await loadGemData();
       } else {
-        setError(data.error);
+        toast.error(data.error);
       }
     } catch (e) {
-      setError('Erreur lors de l\'équipement');
+      toast.error('Erreur lors de l\'équipement');
     } finally {
       setPurchasing(false);
     }
@@ -170,9 +212,7 @@ const GemManager: React.FC = () => {
   const handleSelectBadge = async (badgeSlug: string | null) => {
     if (selectingBadge) return;
     setSelectingBadge(true);
-    setError(null);
-    setSuccess(null);
-    try {
+        try {
       const res = await fetch('/api/badges/select', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
@@ -182,15 +222,15 @@ const GemManager: React.FC = () => {
       if (res.ok) {
         setSelectedBadge(badgeSlug);
         setBadgeFeatureUnlocked(true);
-        setSuccess(badgeSlug ? `Badge "${earnedBadges.find(b => b.slug === badgeSlug)?.name}" affiche sur votre profil` : 'Badge retire du profil');
+        toast.success(badgeSlug ? `Badge "${earnedBadges.find(b => b.slug === badgeSlug)?.name}" affiché sur ton profil` : 'Badge retiré du profil');
         if (data.newBalance !== undefined && gemData) {
           setGemData({ ...gemData, balance: data.newBalance });
         }
       } else {
-        setError(data.error);
+        toast.error(data.error);
       }
     } catch (e) {
-      setError('Erreur lors du changement de badge');
+      toast.error('Erreur lors du changement de badge');
     } finally {
       setSelectingBadge(false);
     }
@@ -218,7 +258,7 @@ const GemManager: React.FC = () => {
       }
     } catch (error) {
       console.error('Erreur lors du chargement:', error);
-      setError('Erreur lors du chargement des données');
+      toast.error('Erreur lors du chargement des données');
     } finally {
       setLoading(false);
     }
@@ -226,14 +266,13 @@ const GemManager: React.FC = () => {
 
   const convertPointsToGems = async () => {
     if (pointsToConvert < 100) {
-      setError('Minimum 100 points requis');
+      toast.error('Minimum 100 points requis');
       return;
     }
 
     try {
       setConverting(true);
-      setError(null);
-      
+            
       const response = await fetch('/api/gems/convert', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -243,15 +282,15 @@ const GemManager: React.FC = () => {
       const data = await response.json();
       
       if (data.success) {
-        setSuccess(`Conversion réussie ! ${pointsToConvert} points convertis en ${data.data.gemsEarned} gemmes`);
+        toast.success(`+${data.data.gemsEarned} gemme${data.data.gemsEarned > 1 ? 's' : ''} (${pointsToConvert} points convertis)`);
         setPointsToConvert(100);
         loadGemData(); // Recharger les données
       } else {
-        setError(data.message || 'Erreur lors de la conversion');
+        toast.error(data.message || 'Erreur lors de la conversion');
       }
     } catch (error) {
       console.error('Erreur lors de la conversion:', error);
-      setError('Erreur lors de la conversion');
+      toast.error('Erreur lors de la conversion');
     } finally {
       setConverting(false);
     }
@@ -275,8 +314,7 @@ const GemManager: React.FC = () => {
 
     try {
       setPurchasing(true);
-      setError(null);
-
+      
       let purchaseData = { itemType, itemValue };
       if (itemType === 'usernameColor' && itemValue === 'custom') {
         purchaseData = { itemType, itemValue: customColor };
@@ -291,18 +329,18 @@ const GemManager: React.FC = () => {
       const data = await response.json();
 
       if (data.success) {
-        const itemLabel = itemType === 'avatarAccessory' ? getAccessory(itemValue)?.label : itemValue;
-        setSuccess(`Achat réussi ! ${itemLabel} est maintenant actif`);
+        const itemLabel = itemType === 'avatarAccessory' ? getAccessory(itemValue)?.label : null;
+        toast.success(itemLabel ? `${itemLabel} : acheté et équipé` : 'Acheté et équipé sur ton profil');
         loadGemData();
         loadInventory();
       } else if (data.alreadyOwned) {
-        setError('Vous possédez déjà cet article.');
+        toast.error('Vous possédez déjà cet article.');
       } else {
-        setError(data.message || data.error || 'Erreur lors de l\'achat');
+        toast.error(data.message || data.error || 'Erreur lors de l\'achat');
       }
     } catch (error) {
       console.error('Erreur lors de l\'achat:', error);
-      setError('Erreur lors de l\'achat');
+      toast.error('Erreur lors de l\'achat');
     } finally {
       setPurchasing(false);
     }
@@ -343,19 +381,14 @@ const GemManager: React.FC = () => {
     const owned = cosmeticType ? isOwned(cosmeticType, itemValue) : false;
     const equippedNow = cosmeticType ? isEquipped(cosmeticType, itemValue) : false;
 
-    if (equippedNow) {
-      return { label: 'Équipé ✓', className: 'bg-[var(--wk-accent-4)] !text-[var(--wk-ink)] hover:brightness-95', disabled: false, showGemIcon: false, price: 0 };
-    }
-    if (owned) {
-      return { label: 'Équiper', className: 'bg-[var(--wk-ink)] hover:bg-black', disabled: false, showGemIcon: false, price: 0 };
-    }
-    return {
-      label: `Acheter (${price}`,
-      className: '',
-      disabled: purchasing || (gemData?.balance || 0) < price,
-      showGemIcon: true,
+    const balance = gemData?.balance || 0;
+    const props: ShopButtonProps = {
+      state: equippedNow ? 'equipped' : owned ? 'owned' : balance < price ? 'short' : 'buy',
       price,
+      missing: Math.max(0, price - balance),
+      busy: purchasing,
     };
+    return props;
   };
 
   const formatTransactionType = (type: string) => {
@@ -382,438 +415,209 @@ const GemManager: React.FC = () => {
     return statuses[status as keyof typeof statuses] || { label: status, color: 'bg-[var(--wk-paper-2)] text-[rgba(26,21,18,0.62)]' };
   };
 
-  if (loading) {
+  if (status === 'loading' || (session?.user && loading)) {
     return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-10 w-10 border-2 border-[rgba(26,21,18,0.12)] border-t-[var(--wk-accent)] mx-auto mb-4"></div>
-          <p className="text-[rgba(26,21,18,0.62)]">Chargement…</p>
-        </div>
+      <div className="flex min-h-[400px] items-center justify-center" role="status" aria-label="Chargement">
+        <div className="h-9 w-9 animate-spin rounded-full border-2 border-[rgba(26,21,18,0.12)] border-t-[var(--wk-accent)]" />
       </div>
     );
   }
 
   if (!session?.user) {
     return (
-      <div className="text-center py-8">
-        <p className="text-[rgba(26,21,18,0.62)]">Veuillez vous connecter pour accéder au gestionnaire de gemmes.</p>
+      <div className="mx-auto flex max-w-md flex-col items-center rounded-3xl border border-[rgba(26,21,18,0.08)] bg-white p-8 text-center">
+        <Gem size={40} />
+        <h2 className="font-serif-display mt-4 text-2xl leading-tight">Connecte-toi pour ouvrir la boutique</h2>
+        <p className="mt-2 text-sm text-[rgba(26,21,18,0.62)]">
+          Tes gemmes, ton inventaire et tes personnalisations t&apos;attendent.
+        </p>
+        <button type="button" onClick={() => signIn()} className="wk-btn-orange mt-6 !py-3 text-sm">
+          <LogIn className="h-4 w-4" />
+          Se connecter
+        </button>
       </div>
     );
   }
 
+  const balance = gemData?.balance || 0;
+  const points = userData?.points || 0;
+  // Le curseur va de 100 au plus gros multiple de 100 disponible (10 000 max par conversion)
+  const maxConvert = Math.min(Math.floor(points / 100) * 100, 10000);
+  const canConvert = maxConvert >= 100;
+  const gemsFromPoints = Math.floor(pointsToConvert / 100);
+
   return (
     <div className="space-y-8">
-      {/* En-tête avec solde */}
-      <div className="rounded-3xl border border-[rgba(26,21,18,0.08)] bg-white p-5 sm:p-6 md:p-7">
-        <div className="flex items-center gap-2 mb-1">
-          <Image src="/badge/braise.svg" alt="" width={20} height={20} className="object-contain" />
-          <h2 className="font-serif-display text-2xl leading-none" style={{ marginBottom: 0 }}>Solde de gemmes</h2>
-        </div>
-        <p className="text-[rgba(26,21,18,0.62)] mb-6">Votre portefeuille de gemmes</p>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="text-center p-5 rounded-2xl" style={{ background: '#eaf6fb' }}>
-            <div className="text-3xl font-bold" style={{ color: '#2f86b3' }}>{gemData?.balance || 0}</div>
-            <div className="text-xs text-[rgba(26,21,18,0.55)] mt-1">Gemmes disponibles</div>
+      {/* Solde + conversion, à côté de l'aperçu du profil */}
+      <section className="grid gap-4 lg:grid-cols-[1.35fr_1fr]">
+        <div className="rounded-3xl border border-[rgba(26,21,18,0.08)] bg-white p-5 sm:p-6 md:p-7">
+          <p className="font-mono-ui text-[11px] uppercase tracking-[0.18em] text-[rgba(26,21,18,0.5)]">Ton solde</p>
+          <div className="mt-2 flex items-end gap-3">
+            <Gem size={40} />
+            <span className="font-serif-display text-6xl leading-[0.85] tabular-nums">{balance}</span>
+            <span className="pb-1 text-[rgba(26,21,18,0.62)]">gemme{balance > 1 ? 's' : ''}</span>
           </div>
-          <div className="text-center p-5 rounded-2xl" style={{ background: '#ecfdf5' }}>
-            <div className="text-3xl font-bold" style={{ color: '#047857' }}>{gemData?.totalEarned || 0}</div>
-            <div className="text-xs text-[rgba(26,21,18,0.55)] mt-1">Total gagnées</div>
-          </div>
-          <div className="text-center p-5 rounded-2xl" style={{ background: 'rgba(255,106,26,0.1)' }}>
-            <div className="text-3xl font-bold" style={{ color: 'var(--wk-accent)' }}>{gemData?.totalSpent || 0}</div>
-            <div className="text-xs text-[rgba(26,21,18,0.55)] mt-1">Total dépensées</div>
-          </div>
-        </div>
-      </div>
+          <dl className="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-sm text-[rgba(26,21,18,0.62)]">
+            <div className="flex gap-1.5"><dt>Gagnées</dt><dd className="font-semibold tabular-nums text-[var(--wk-ink)]">{gemData?.totalEarned || 0}</dd></div>
+            <div className="flex gap-1.5"><dt>Dépensées</dt><dd className="font-semibold tabular-nums text-[var(--wk-ink)]">{gemData?.totalSpent || 0}</dd></div>
+            <div className="flex gap-1.5"><dt>Points</dt><dd className="font-semibold tabular-nums text-[var(--wk-ink)]">{points.toLocaleString('fr-FR')}</dd></div>
+          </dl>
 
-      {/* Conversion de points */}
-      <div className="rounded-3xl border border-[rgba(26,21,18,0.08)] bg-white p-5 sm:p-6 md:p-7">
-        <div className="flex items-center gap-2 mb-1">
-          <Coins className="h-5 w-5" style={{ color: 'var(--wk-accent)' }} />
-          <h2 className="font-serif-display text-2xl leading-none" style={{ marginBottom: 0 }}>Convertir des points</h2>
-        </div>
-        <p className="text-[rgba(26,21,18,0.62)] mb-6">Ratio : 100 points = 1 gemme</p>
-        <div>
-          <div className="space-y-6">
-            {/* Slider pour la conversion */}
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <Label htmlFor="points-slider">Points à convertir</Label>
-                <div className="text-lg font-semibold text-[#2f86b3]">
-                  {pointsToConvert} points
-                </div>
-              </div>
-              
-              <Slider
-                id="points-slider"
-                value={[pointsToConvert]}
-                onValueChange={(value: number[]) => setPointsToConvert(value[0])}
-                min={100}
-                max={Math.min(userData?.points || 100, 10000)}
-                step={100}
-                className="w-full"
-              />
-              
-              <div className="flex justify-between text-sm text-[rgba(26,21,18,0.55)]">
-                <span>100 points</span>
-                <span>{Math.min(userData?.points || 100, 10000)} points</span>
-              </div>
+          <div className="mt-6 border-t border-[rgba(26,21,18,0.08)] pt-5">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+              <Coins className="h-4 w-4" style={{ color: 'var(--wk-accent)' }} />
+              <h2 className="text-base font-semibold" style={{ marginBottom: 0 }}>Convertir des points</h2>
+              <span className="basis-full text-sm text-[rgba(26,21,18,0.55)] sm:basis-auto">100 points = 1 gemme</span>
             </div>
 
-            {/* Résumé de la conversion */}
-            <div className="rounded-2xl p-5" style={{ background: 'var(--bg-[var(--wk-paper-2)])' }}>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
-                <div className="text-center">
-                  <div className="text-sm text-[rgba(26,21,18,0.62)] mb-1">Points à convertir</div>
-                  <div className="text-2xl font-bold text-[#2f86b3]">{pointsToConvert}</div>
+            {canConvert ? (
+              <>
+                <div className="mt-4 flex items-center gap-3">
+                  <Slider
+                    aria-label="Points à convertir"
+                    value={[Math.min(pointsToConvert, maxConvert)]}
+                    onValueChange={(value: number[]) => setPointsToConvert(value[0])}
+                    min={100}
+                    max={Math.max(maxConvert, 100)}
+                    step={100}
+                    className="flex-1"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setPointsToConvert(maxConvert)}
+                    className="rounded-full border border-[rgba(26,21,18,0.14)] px-3 py-1 text-xs font-semibold transition-[transform,border-color] duration-150 ease-out hover:border-[var(--wk-accent)] active:scale-[0.97]"
+                  >
+                    Tout
+                  </button>
                 </div>
-                <div className="text-center">
-                  <div className="text-sm text-[rgba(26,21,18,0.62)] mb-1">Gemmes obtenues</div>
-                  <div className="text-2xl font-bold text-emerald-700">
-                    {Math.floor(pointsToConvert / 100)}
-                  </div>
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                  <p className="text-sm text-[rgba(26,21,18,0.62)]">
+                    <span className="font-semibold tabular-nums text-[var(--wk-ink)]">{pointsToConvert.toLocaleString('fr-FR')}</span> points
+                    <span className="mx-1.5">→</span>
+                    <span className="inline-flex items-center gap-1 font-semibold tabular-nums text-[var(--wk-ink)]">{gemsFromPoints} <Gem size={14} /></span>
+                  </p>
+                  <Button
+                    onClick={convertPointsToGems}
+                    disabled={converting || pointsToConvert > points}
+                    className="rounded-full px-6 transition-transform duration-150 ease-out active:scale-[0.97]"
+                  >
+                    {converting ? 'Conversion…' : 'Convertir'}
+                  </Button>
                 </div>
-              </div>
-              
-              <div className="mt-3 text-center">
-                <Button 
-                  onClick={convertPointsToGems}
-                  disabled={converting || (userData?.points || 0) < pointsToConvert}
-                  className="w-full md:w-auto px-8"
-                  size="lg"
-                >
-                  {converting ? 'Conversion...' : 'Convertir maintenant'}
-                </Button>
-              </div>
-            </div>
-
-            {/* Informations supplémentaires */}
-            <div className="text-center text-sm text-[rgba(26,21,18,0.62)]">
-              Points disponibles: <span className="font-semibold">{userData?.points || 0}</span>
-              {pointsToConvert > (userData?.points || 0) && (
-                <div className="mt-2 text-red-600 font-medium">
-                  ⚠️ Points insuffisants pour cette conversion
-                </div>
-              )}
-            </div>
+              </>
+            ) : (
+              <p className="mt-3 text-sm text-[rgba(26,21,18,0.62)]">
+                Il te faut au moins 100 points pour une gemme. Encore {100 - points} points : réponds sur le forum ou termine un quiz.
+              </p>
+            )}
           </div>
         </div>
-      </div>
+
+        <div className="flex flex-col rounded-3xl border border-[rgba(26,21,18,0.08)] bg-white p-5 sm:p-6 md:p-7">
+          <p className="font-mono-ui text-[11px] uppercase tracking-[0.18em] text-[rgba(26,21,18,0.5)]">Aperçu de ton profil</p>
+          <div className="mt-4 flex flex-1 flex-col items-center justify-center gap-1 rounded-2xl bg-[var(--wk-paper)] p-6">
+            <ProfileAvatar
+              username={userData?.username || ''}
+              points={points}
+              size="large"
+              userId={userData?.id}
+              customization={customization || undefined}
+            />
+          </div>
+        </div>
+      </section>
 
       {/* Photo de profil du membre (bénévoles) — prioritaire sur tout le reste */}
       <CustomPhotoCard onChange={loadGemData} />
 
-      {/* Personnalisations */}
+      {/* Solde toujours visible pendant qu'on parcourt la boutique */}
+      <div className="pointer-events-none sticky top-24 z-30 -mb-14 flex justify-end pr-3">
+        <span className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-[rgba(26,21,18,0.08)] bg-white/95 px-3.5 py-2 text-sm font-semibold shadow-[0_6px_20px_rgba(26,21,18,0.1)] backdrop-blur">
+          <Gem size={16} />
+          <span className="tabular-nums">{balance}</span>
+          <span className="font-normal text-[rgba(26,21,18,0.55)]">disponible{balance > 1 ? 's' : ''}</span>
+        </span>
+      </div>
+
+      {/* Couleurs de pseudo */}
       <div className="rounded-3xl border border-[rgba(26,21,18,0.08)] bg-white p-5 sm:p-6 md:p-7">
         <div className="flex items-center gap-2 mb-1">
           <Palette className="h-5 w-5" style={{ color: 'var(--wk-accent)' }} />
-          <h2 className="font-serif-display text-2xl leading-none" style={{ marginBottom: 0 }}>Personnalisations</h2>
+          <h2 className="font-serif-display text-2xl leading-none" style={{ marginBottom: 0 }}>Couleur du pseudo</h2>
         </div>
-        <p className="text-[rgba(26,21,18,0.62)] mb-6">Achetez des personnalisations avec vos gemmes</p>
-        <div className="space-y-6">
-          {/* Couleurs de nom d'utilisateur */}
-          <div className="space-y-3">
-            <h3 className="font-semibold">Couleur du nom d&apos;utilisateur</h3>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-4">
-              {[
-                // Couleurs basiques
-                { type: 'solid', label: 'Simple', price: 3, color: '#3B82F6', rarity: 'common' },
-                { type: 'gradient', label: 'Dégradé', price: 5, color: 'linear-gradient(45deg, #3B82F6, #8B5CF6)', rarity: 'common' },
-                
-                // Couleurs spéciales  
-                { type: 'rainbow', label: 'Arc-en-ciel', price: 10, color: '#FF4500', rarity: 'common', animated: true },
-                { type: 'neon', label: 'Néon', price: 15, color: '#00FFFF', rarity: 'common', animated: true },
-                { type: 'automne', label: 'Automne', price: 20, color: '#D2691E', rarity: 'rare', animated: true },
-                { type: 'galaxy', label: 'Galaxie', price: 25, color: '#4B0082', rarity: 'rare', animated: true },
-                { type: 'fire', label: 'Feu', price: 30, color: '#FF4500', rarity: 'epic', animated: true },
-                { type: 'ice', label: 'Glace', price: 30, color: '#0369A1', rarity: 'epic', animated: true },
-                { type: 'lightning', label: 'Éclair', price: 35, color: '#FFD700', rarity: 'epic', animated: true },
-                { type: 'cosmic', label: 'Cosmique', price: 40, color: '#9370DB', rarity: 'epic', animated: true },
-                { type: 'diamond', label: 'Diamant', price: 45, color: '#4A90E2', rarity: 'legendary', animated: true },
-                { type: 'legendary', label: 'Légendaire', price: 50, color: '#FFD700', rarity: 'legendary', animated: true },
-                
-                // Styles typographiques
-                { type: 'typewriter', label: 'Machine à écrire', price: 25, color: '#22C55E', rarity: 'rare', animated: true },
-                { type: 'glitch', label: 'Glitch', price: 35, color: '#FF0080', rarity: 'epic', animated: true },
-                { type: 'stardust', label: 'Poussière d\'étoiles', price: 40, color: '#9932CC', rarity: 'epic', animated: true },
-                { type: 'nitro', label: 'Nitro', price: 55, color: '#5865F2', rarity: 'legendary', animated: true },
-                
-                // Couleur personnalisée
-                { type: 'custom', label: 'Personnalisée', price: 8, color: customColor, rarity: 'common' }
-              ].map((option) => (
-                <div key={option.type} className={`border rounded-lg p-3 text-center relative ${
-                  option.rarity === 'common' ? 'border-[rgba(26,21,18,0.1)]' :
-                  option.rarity === 'rare' ? 'border-blue-300' :
-                  option.rarity === 'epic' ? 'border-purple-400' :
-                  option.rarity === 'legendary' ? 'border-orange-400' :
-                  'border-[rgba(26,21,18,0.14)]'
-                }`}>
-                  {/* Badge de rareté */}
-                  <div className={`absolute -top-2 -right-2 px-2 py-1 text-xs font-bold rounded-full ${
-                    option.rarity === 'common' ? 'bg-[var(--wk-paper-2)] text-[rgba(26,21,18,0.62)]' :
-                    option.rarity === 'rare' ? 'bg-blue-100 text-[#2f86b3]' :
-                    option.rarity === 'epic' ? 'bg-purple-100 text-purple-600' :
-                    option.rarity === 'legendary' ? 'bg-orange-100 text-orange-600' :
-                    'bg-[var(--wk-paper-2)] text-[rgba(26,21,18,0.62)]'
-                  }`}>
-                    {option.rarity === 'common' ? '★' :
-                     option.rarity === 'rare' ? '★★' :
-                     option.rarity === 'epic' ? '★★★' :
-                     option.rarity === 'legendary' ? '★★★★' :
-                     '★'}
+        <p className="text-[rgba(26,21,18,0.62)] mb-6">Ton pseudo tel qu&apos;il apparaîtra partout sur le site.</p>
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+          {USERNAME_STYLES.map((option) => {
+            const bp = getItemButtonProps('usernameColor', option.type, option.price);
+            const fx = namePreview(option.type, customColor, userData?.username || 'MonPseudo');
+            return (
+              <div
+                key={option.type}
+                className={`flex flex-col gap-3 rounded-2xl border p-3 ${
+                  bp.state === 'equipped' ? 'border-[var(--wk-accent)] ring-1 ring-[var(--wk-accent)]' : 'border-[rgba(26,21,18,0.1)]'
+                }`}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold">{option.label}</p>
+                    <p className="text-xs text-[rgba(26,21,18,0.55)]">{option.animated ? 'Animé' : 'Fixe'}</p>
                   </div>
-                  
-                  {/* Aperçu de la couleur */}
-                  <div 
-                    className={`w-12 h-12 mx-auto mb-2 rounded-full ${
-                      option.animated ? 'animate-pulse' : ''
-                    }`}
-                    style={{
-                      background: option.type === 'rainbow' 
-                        ? 'linear-gradient(45deg, #FF4500, #FF8C00, #1E90FF, #32CD32, #FF1493)'
-                        : option.type === 'neon'
-                        ? 'linear-gradient(45deg, #00FF00, #00FFFF, #FF00FF)'
-                        : option.type === 'automne'
-                        ? 'linear-gradient(45deg, #FF6B35, #F7931E, #FFD700, #FF4500, #8B4513)'
-                        : option.type === 'galaxy'
-                        ? 'linear-gradient(45deg, #4C1D95, #7C3AED, #A855F7, #C084FC)'
-                        : option.type === 'fire'
-                        ? 'linear-gradient(45deg, #DC2626, #EF4444, #F87171, #FCA5A5)'
-                        : option.type === 'ice'
-                        ? 'linear-gradient(45deg, #0EA5E9, #38BDF8, #7DD3FC, #BAE6FD)'
-                        : option.type === 'lightning'
-                        ? 'linear-gradient(45deg, #F59E0B, #FBBF24, #FCD34D, #FDE68A)'
-                        : option.type === 'cosmic'
-                        ? 'linear-gradient(45deg, #7C3AED, #A855F7, #C084FC, #DDD6FE)'
-                        : option.type === 'diamond'
-                        ? 'linear-gradient(45deg, #4A90E2, #87CEEB, #1E90FF, #4169E1)'
-                        : option.type === 'legendary'
-                        ? 'linear-gradient(45deg, #F97316, #FB923C, #FDBA74, #FED7AA)'
-                        : option.type === 'glitch'
-                        ? 'linear-gradient(45deg, #FF0080, #00FFFF, #FF0080, #00FFFF)'
-                        : option.type === 'stardust'
-                        ? 'linear-gradient(45deg, #9932CC, #8A2BE2, #DA70D6, #9370DB)'
-                        : option.type === 'nitro'
-                        ? 'linear-gradient(45deg, #5865F2, #7289DA, #99AAB5, #5865F2)'
-                        : option.type === 'typewriter'
-                        ? 'linear-gradient(45deg, #22C55E, #10B981, #059669, #22C55E)'
-                        : option.color
-                    }}
-                  />
-                  
-                  <div className="text-sm font-medium mb-1">{option.label}</div>
-                  <div className="text-xs text-[rgba(26,21,18,0.62)] mb-2 flex items-center justify-center gap-1">{option.price} <Image src="/badge/braise.svg" alt="" width={14} height={14} className="object-contain" /></div>
-                  
-                  {/* Aperçu animé du nom */}
-                  {option.animated && (
-                    <div className="bg-white rounded p-1 mb-2 border text-center">
-                      <div className="text-xs text-[rgba(26,21,18,0.55)] mb-1">Aperçu:</div>
-                      <span 
-                        className="text-sm font-medium"
-                        style={{
-                          animation: `${option.type} 3s ease-in-out infinite`,
-                          ...(option.type === 'rainbow' ? { 
-                                color: '#FF4500',
-                                fontFamily: 'Arial Black, sans-serif',
-                                fontWeight: '900'
-                              } :
-                              option.type === 'neon' ? { color: '#00FFFF', textShadow: '0 0 8px #00FFFF', fontFamily: 'Impact, sans-serif', fontWeight: 'bold' } :
-                              option.type === 'automne' ? { color: '#D2691E', fontFamily: 'Georgia, serif', fontWeight: 'bold' } :
-                              option.type === 'galaxy' ? { background: 'linear-gradient(45deg, #4B0082, #8A2BE2, #9370DB)', backgroundSize: '200% 100%', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', fontFamily: 'Verdana, sans-serif', fontWeight: 'bold' } :
-                              option.type === 'fire' ? { color: '#FF4500', textShadow: '0 0 6px #FF6347', fontFamily: 'Arial Black, sans-serif', fontWeight: '900' } :
-                              option.type === 'ice' ? { color: '#0369A1', fontFamily: 'Trebuchet MS, sans-serif', fontWeight: 'bold' } :
-                              option.type === 'lightning' ? { color: '#FFD700', textShadow: '0 0 6px #FFFF00', fontFamily: 'Comic Sans MS, cursive', fontWeight: 'bold' } :
-                              option.type === 'cosmic' ? { background: 'linear-gradient(90deg, #9370DB, #8A2BE2, #4B0082)', backgroundSize: '200% 100%', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', fontFamily: 'Courier New, monospace', fontWeight: 'bold' } :
-                              option.type === 'diamond' ? { color: '#4A90E2', textShadow: '0 0 6px #87CEEB', fontFamily: 'Times New Roman, serif', fontWeight: 'bold', letterSpacing: '2px' } :
-                              option.type === 'legendary' ? { background: 'linear-gradient(45deg, #FFD700, #FFA500, #FF8C00)', backgroundSize: '200% 100%', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', fontFamily: 'Palatino, serif', fontWeight: 'bold' } :
-                              option.type === 'glitch' ? { color: '#FF0080', fontFamily: 'Courier New, monospace', fontWeight: 'bold' } :
-                              option.type === 'stardust' ? { color: '#9932CC', textShadow: '0 0 6px #DA70D6', fontFamily: 'Georgia, serif', fontWeight: 'bold', fontStyle: 'italic' } :
-                              option.type === 'nitro' ? { background: 'linear-gradient(90deg, #5865F2, #7289DA, #99AAB5)', backgroundSize: '200% 100%', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', fontFamily: 'Arial, sans-serif', fontWeight: 'bold' } :
-                              option.type === 'typewriter' ? { color: '#22C55E', fontFamily: 'Courier New, monospace', fontWeight: 'bold' } :
-                              { color: option.color })
-                        }}
-                      >
-                        {userData?.username || 'MonNom'}
-                      </span>
-                    </div>
-                  )}
-                  
-                  {/* Aperçu pour couleurs non-animées */}
-                  {!option.animated && (
-                    <div className="bg-white rounded p-1 mb-2 border text-center">
-                      <div className="text-xs text-[rgba(26,21,18,0.55)] mb-1">Aperçu:</div>
-                      <span 
-                        className="text-sm font-medium"
-                        style={{
-                          ...(option.type === 'solid' ? { color: option.color } :
-                              option.type === 'gradient' ? { 
-                                background: option.color, 
-                                WebkitBackgroundClip: 'text', 
-                                WebkitTextFillColor: 'transparent',
-                                backgroundClip: 'text'
-                              } :
-                              option.type === 'custom' ? { color: customColor } :
-                              { color: option.color })
-                        }}
-                      >
-                        {userData?.username || 'MonNom'}
-                      </span>
-                    </div>
-                  )}
-
-                  {/* Indicateur d'animation */}
-                  {option.animated && (
-                    <div className="text-xs text-purple-600 mb-2 font-semibold">✨ Animé</div>
-                  )}
-                  
-                  {(() => {
-                    const bp = getItemButtonProps('usernameColor', option.type, option.price);
-                    return (
-                      <Button
-                        size="sm"
-                        onClick={() => purchaseCustomization('usernameColor', option.type)}
-                        disabled={bp.disabled}
-                        className={`w-full ${bp.className || (
-                          option.rarity === 'common' ? 'bg-gray-600 hover:bg-gray-700' :
-                          option.rarity === 'rare' ? 'bg-blue-600 hover:bg-blue-700' :
-                          option.rarity === 'epic' ? 'bg-purple-600 hover:bg-purple-700' :
-                          option.rarity === 'legendary' ? 'bg-orange-600 hover:bg-orange-700' :
-                          'bg-gray-600 hover:bg-gray-700'
-                        )}`}
-                      >
-                        {bp.label}{bp.showGemIcon && <><Image src="/badge/braise.svg" alt="" width={14} height={14} className="inline object-contain mx-0.5" />)</>}
-                      </Button>
-                    );
-                  })()}
+                  <RarityChip rarity={option.rarity} />
                 </div>
-              ))}
-            </div>
-            
-            {/* Sélecteur de couleur personnalisée */}
-            <div className="flex items-center gap-3 mt-4 p-4 bg-[var(--wk-paper)] rounded-lg">
-              <Label htmlFor="customColor" className="font-medium">Couleur personnalisée :</Label>
-              <Input
-                id="customColor"
-                type="color"
-                value={customColor}
-                onChange={(e) => setCustomColor(e.target.value)}
-                className="w-20 h-10"
-              />
-              <span className="text-sm text-[rgba(26,21,18,0.62)] flex items-center gap-1">15 <Image src="/badge/braise.svg" alt="" width={14} height={14} className="object-contain" /></span>
-            </div>
-          </div>
+                <div className="flex h-14 items-center justify-center gap-2 overflow-hidden rounded-xl bg-[var(--wk-paper)] px-2">
+                  {option.type === 'custom' && (
+                    <input
+                      type="color"
+                      aria-label="Choisir ta couleur"
+                      value={customColor}
+                      onChange={(e) => setCustomColor(e.target.value)}
+                      className="h-7 w-7 shrink-0 cursor-pointer rounded-full border-0 bg-transparent p-0"
+                    />
+                  )}
+                  <span {...fx} className={`text-lg ${fx.className}`}>
+                    {userData?.username || 'MonPseudo'}
+                  </span>
+                </div>
+                <ShopButton {...bp} onClick={() => purchaseCustomization('usernameColor', option.type)} />
+              </div>
+            );
+          })}
+        </div>
+      </div>
 
-          {/* Images de profil */}
-          <div className="space-y-3">
-            <h3 className="font-semibold">Images de profil</h3>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-              {[
-                { filename: 'FoxyMecha.webp', label: 'FoxyMecha', desc: 'Personnage robotique', price: 2 },
-                { filename: 'FoxyTerreur.webp', label: 'FoxyTerreur', desc: 'Personnage terrifiant', price: 10 },
-                { filename: 'FoxyHallo.webp', label: 'FoxyHallo', desc: 'Personnage Halloween', price: 10 },
-                { filename: 'FoxyFrenchies.webp', label: 'FoxyFrenchies', desc: 'Personnage français', price: 50 },
-                { filename: 'FoxyPink.webp', label: 'FoxyPink', desc: 'Personnage rose', price: 10 },
-                { filename: 'FoxyWaMe.webp', label: 'FoxyWaMe', desc: 'Personnage WaMe', price: 2 },
-                { filename: 'FoxyWaterMelon.webp', label: 'FoxyWaterMelon', desc: 'Personnage pastèque', price: 2 },
-                { filename: 'FoxySably.webp', label: 'FoxySably', desc: 'Personnage Sably', price: 30 },
-                { filename: 'FoxyLmdpc.webp', label: 'Foxy Lmdpc', desc: 'Lemondedupc.fr', price: 2, partner: true },
-                { filename: 'FoxyStagey.webp', label: 'Foxy Stagey', desc: 'Stagey.fr', price: 2, partner: true },
-                { filename: 'FoxyYumego.webp', label: 'Foxy YumeGo', desc: 'Japonais avec Netflix (extension Chrome)', price: 2, partner: true, link: 'https://yumego.ai/' },
-              ].map((img) => {
-                const bp = getItemButtonProps('profileImage', img.filename, img.price);
-                return (
-                  <div key={img.filename} className={`${img.partner ? 'border-2 border-blue-500' : 'border'} rounded-lg p-3 text-center relative`}>
-                    {img.partner && (
-                      <div className="absolute -top-2 -right-2 bg-blue-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">
-                        Partenaire
-                      </div>
-                    )}
-                    <div className="w-16 h-16 mx-auto mb-2 rounded-full overflow-hidden bg-[var(--wk-paper-2)] flex items-center justify-center">
-                      <Image
-                        src={`/profile/${img.filename}`}
-                        alt={img.label}
-                        width={64}
-                        height={64}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="text-sm font-medium mb-1">{img.label}</div>
-                    {img.link ? (
-                      <a href={img.link} target="_blank" rel="noopener noreferrer" className="text-xs text-[#2f86b3] hover:underline mb-2 block">
-                        {img.desc}
-                      </a>
-                    ) : (
-                      <div className="text-xs text-[rgba(26,21,18,0.62)] mb-2">{img.desc}</div>
-                    )}
-                    {img.partner && <div className="text-xs text-[#2f86b3] font-semibold mb-2">Partenaires</div>}
-                    <Button
-                      size="sm"
-                      onClick={() => purchaseCustomization('profileImage', img.filename)}
-                      disabled={bp.disabled}
-                      className={`w-full ${bp.className}`}
-                    >
-                      {bp.label}{bp.showGemIcon && <><Image src="/badge/braise.svg" alt="" width={14} height={14} className="inline object-contain mx-0.5" />)</>}
-                    </Button>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Contour de profil */}
-          <div className="space-y-3">
-            <h3 className="font-semibold">Contour de profil</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
-              {[
-                { id: 'gold', label: 'Contour doré', price: 3, icon: 'crown', iconColor: 'text-yellow-500' },
-                { id: 'silver', label: 'Contour argenté', price: 2, icon: 'crown', iconColor: 'text-gray-400' },
-                { id: 'eclair_green', label: 'Contour éclair vert', price: 15, file: 'eclair_green.apng', animated: true, rarity: 'epic', borderColor: 'border-green-400', btnColor: 'bg-green-600 hover:bg-green-700' },
-                { id: 'fumee', label: 'Contour fumée', price: 10, file: 'fumee.png', animated: true, rarity: 'rare', borderColor: 'border-gray-400', btnColor: 'bg-gray-700 hover:bg-gray-800' },
-                { id: 'poison_orange', label: 'Contour poison orange', price: 20, file: 'poison_orange.png', animated: true, rarity: 'legendary', borderColor: 'border-orange-400', btnColor: 'bg-orange-600 hover:bg-orange-700' },
-                { id: 'halloween_pumpkins_apng', label: 'Contour Halloween citrouilles', price: 3, file: 'halloween_pumpkins_apng.png', animated: true, rarity: 'common', borderColor: 'border-orange-300', btnColor: 'bg-orange-500 hover:bg-orange-600' },
-              ].map((border) => {
-                const bp = getItemButtonProps('profileBorder', border.id, border.price);
-                const rarityBadge = border.rarity === 'common' ? { stars: '★', bg: 'bg-orange-100 text-orange-600' }
-                  : border.rarity === 'rare' ? { stars: '★★', bg: 'bg-blue-100 text-[#2f86b3]' }
-                  : border.rarity === 'epic' ? { stars: '★★★', bg: 'bg-purple-100 text-purple-600' }
-                  : border.rarity === 'legendary' ? { stars: '★★★★', bg: 'bg-orange-100 text-orange-600' }
-                  : null;
-                return (
-                  <div key={border.id} className={`border ${border.borderColor || ''} rounded-lg p-3 text-center relative`}>
-                    {rarityBadge && (
-                      <div className={`absolute -top-2 -right-2 px-2 py-1 text-xs font-bold rounded-full ${rarityBadge.bg}`}>
-                        {rarityBadge.stars}
-                      </div>
-                    )}
-                    {border.icon === 'crown' ? (
-                      <Crown className={`h-8 w-8 mx-auto ${border.iconColor} mb-2`} />
-                    ) : border.file ? (
-                      <div className="relative">
-                        <Image
-                          src={`/profile/contour/${border.file}`}
-                          alt={border.label}
-                          width={32}
-                          height={32}
-                          className="mx-auto mb-2"
-                          unoptimized
-                        />
-                      </div>
-                    ) : null}
-                    <div className="text-sm text-[rgba(26,21,18,0.62)] mb-1">{border.label}</div>
-                    {border.animated && <div className="text-xs text-purple-600 mb-2 font-semibold">✨ Animé</div>}
-                    <Button
-                      size="sm"
-                      onClick={() => purchaseCustomization('profileBorder', border.id)}
-                      disabled={bp.disabled}
-                      className={`w-full ${bp.className || border.btnColor || ''}`}
-                    >
-                      {bp.label}{bp.showGemIcon && <><Image src="/badge/braise.svg" alt="" width={14} height={14} className="inline object-contain mx-0.5" />)</>}
-                    </Button>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+      {/* Contours simples */}
+      <div className="rounded-3xl border border-[rgba(26,21,18,0.08)] bg-white p-5 sm:p-6 md:p-7">
+        <div className="flex items-center gap-2 mb-1">
+          <Crown className="h-5 w-5" style={{ color: 'var(--wk-accent)' }} />
+          <h2 className="font-serif-display text-2xl leading-none" style={{ marginBottom: 0 }}>Contours de profil</h2>
+        </div>
+        <p className="text-[rgba(26,21,18,0.62)] mb-6">Un cadre autour de ton avatar.</p>
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+          {SIMPLE_BORDERS.map((border) => {
+            const bp = getItemButtonProps('profileBorder', border.id, border.price);
+            return (
+              <div
+                key={border.id}
+                className={`flex flex-col gap-3 rounded-2xl border p-3 text-center ${
+                  bp.state === 'equipped' ? 'border-[var(--wk-accent)] ring-1 ring-[var(--wk-accent)]' : 'border-[rgba(26,21,18,0.1)]'
+                }`}
+              >
+                <div className="flex justify-end"><RarityChip rarity={border.rarity} /></div>
+                <div className="flex h-12 items-center justify-center">
+                  {border.file ? (
+                    <Image src={`/profile/contour/${border.file}`} alt="" width={44} height={44} unoptimized />
+                  ) : (
+                    <Crown className={`h-9 w-9 ${border.iconColor}`} />
+                  )}
+                </div>
+                <div>
+                  <p className="text-sm font-semibold leading-tight">{border.label}</p>
+                  <p className="text-xs text-[rgba(26,21,18,0.55)]">{border.file ? 'Animé' : 'Fixe'}</p>
+                </div>
+                <ShopButton {...bp} onClick={() => purchaseCustomization('profileBorder', border.id)} />
+              </div>
+            );
+          })}
         </div>
       </div>
 
@@ -829,16 +633,17 @@ const GemManager: React.FC = () => {
         <div className="mt-5 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
           {ANIMATED_FRAMES.map((frame, i) => {
             const bp = getItemButtonProps('profileBorder', frame.id, frame.price);
-            const stars = { common: '★', rare: '★★', epic: '★★★', legendary: '★★★★' }[frame.rarity];
             return (
               <div
                 key={frame.id}
-                className="group relative flex flex-col items-center rounded-2xl border border-[rgba(26,21,18,0.08)] bg-[var(--wk-paper)] p-4 pt-8 text-center transition hover:-translate-y-0.5 hover:border-[var(--wk-accent)]"
+                className={`relative flex flex-col items-center rounded-2xl border bg-[var(--wk-paper)] p-4 pt-8 text-center ${
+                  bp.state === 'equipped' ? 'border-[var(--wk-accent)] ring-1 ring-[var(--wk-accent)]' : 'border-[rgba(26,21,18,0.08)]'
+                }`}
               >
-                <span className="absolute right-3 top-3 rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-[#c24a0a]">{stars}</span>
+                <span className="absolute right-3 top-3"><RarityChip rarity={frame.rarity as ShopRarity} /></span>
                 {frame.tag && (
                   <span className="absolute left-3 top-3 rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-[rgba(26,21,18,0.6)]">
-                    {frame.tag === 'partenaire' ? '🌸 Partenaire' : frame.tag === 'halloween' ? '🎃 Halloween 2026' : 'Hommage anime'}
+                    {frame.tag === 'partenaire' ? 'Partenaire' : frame.tag === 'halloween' ? 'Halloween 2026' : 'Hommage anime'}
                   </span>
                 )}
                 {/* Aperçu vivant : le contour autour d'un avatar d'exemple */}
@@ -854,14 +659,7 @@ const GemManager: React.FC = () => {
                 </div>
                 <p className="text-sm font-bold">{frame.label}</p>
                 <p className="mt-1 min-h-[2.5rem] text-xs leading-snug text-[rgba(26,21,18,0.6)]">{frame.description}</p>
-                <Button
-                  size="sm"
-                  onClick={() => purchaseCustomization('profileBorder', frame.id)}
-                  disabled={bp.disabled}
-                  className={`mt-3 w-full ${bp.className || 'wk-btn-orange'}`}
-                >
-                  {bp.label}{bp.showGemIcon && <><Image src="/badge/braise.svg" alt="" width={14} height={14} className="inline object-contain mx-0.5" />)</>}
-                </Button>
+                <ShopButton {...bp} className="mt-3" onClick={() => purchaseCustomization('profileBorder', frame.id)} />
               </div>
             );
           })}
@@ -886,22 +684,22 @@ const GemManager: React.FC = () => {
           <h2 className="font-serif-display text-2xl leading-none" style={{ marginBottom: 0 }}>Badge de profil</h2>
         </div>
         <p className="text-[rgba(26,21,18,0.62)] mb-4">
-          Affichez un badge a cote de votre pseudo.
+          Affiche un badge à côté de ton pseudo.{' '}
           {!badgeFeatureUnlocked && (
-            <> Deblocage : 5 <Image src="/badge/braise.svg" alt="" width={14} height={14} className="inline object-contain" /> (une seule fois). </>
+            <>Déblocage : 5 <Gem size={14} /> (une seule fois).{' '}</>
           )}
-          Limite : 1 changement par jour.
+          Un changement par jour.
         </p>
 
         {/* Badge actuel */}
         {selectedBadge && (() => {
           const badge = earnedBadges.find(b => b.slug === selectedBadge);
           return badge ? (
-            <div className="flex items-center gap-3 p-3 rounded-xl mb-4" style={{ background: 'var(--bg-[var(--wk-paper-2)])', border: '1px solid rgba(26,21,18,0.08)' }}>
+            <div className="flex items-center gap-3 p-3 rounded-xl mb-4" style={{ background: 'var(--wk-paper)', border: '1px solid rgba(26,21,18,0.08)' }}>
               <Image src={badge.icon} alt={badge.name} width={32} height={32} className="w-8 h-8 object-contain" />
               <div className="flex-1">
-                <p className="text-sm font-medium" style={{ color: 'var(--text-[var(--wk-ink)])' }}>{badge.name}</p>
-                <p className="text-xs" style={{ color: 'var(--text-[rgba(26,21,18,0.62)])' }}>Badge actuel</p>
+                <p className="text-sm font-medium" >{badge.name}</p>
+                <p className="text-xs" >Badge actuel</p>
               </div>
               <Button
                 size="sm"
@@ -928,15 +726,15 @@ const GemManager: React.FC = () => {
                     if (!isActive) handleSelectBadge(badge.slug);
                   }}
                   disabled={isActive || selectingBadge}
-                  className={`relative aspect-square rounded-xl border-2 p-2 flex flex-col items-center justify-center gap-1.5 transition-all duration-200 ${
+                  className={`relative aspect-square rounded-xl border-2 p-2 flex flex-col items-center justify-center gap-1.5 transition-[transform,border-color] duration-150 ease-out active:scale-[0.97] ${
                     isActive
-                      ? 'border-orange-400 ring-2 ring-orange-200 bg-orange-50'
-                      : 'border-[rgba(26,21,18,0.1)] bg-white hover:shadow-md hover:scale-[1.03] hover:border-orange-300'
-                  } disabled:opacity-60`}
+                      ? 'border-[var(--wk-accent)] bg-[rgba(255,106,26,0.06)]'
+                      : 'border-[rgba(26,21,18,0.1)] bg-white hover:border-[rgba(255,106,26,0.5)]'
+                  } ${selectingBadge && !isActive ? 'opacity-60' : ''}`}
                 >
                   {isActive && (
                     <div className="absolute top-1 left-1">
-                      <Star className="w-3.5 h-3.5 text-orange-500 fill-orange-500" />
+                      <Star className="w-3.5 h-3.5 text-[var(--wk-accent)] fill-[var(--wk-accent)]" />
                     </div>
                   )}
                   <Image
@@ -955,51 +753,21 @@ const GemManager: React.FC = () => {
             })}
           </div>
         ) : (
-          <div className="text-center py-6 rounded-xl" style={{ background: 'var(--bg-[var(--wk-paper-2)])' }}>
+          <div className="text-center py-6 rounded-xl" style={{ background: 'var(--wk-paper)' }}>
             <Award className="w-8 h-8 mx-auto mb-2 text-gray-300" />
-            <p className="text-sm" style={{ color: 'var(--text-[rgba(26,21,18,0.62)])' }}>Aucun badge obtenu pour le moment.</p>
-            <p className="text-xs mt-1" style={{ color: 'var(--text-[rgba(26,21,18,0.62)])' }}>Completez des objectifs pour debloquer des badges !</p>
+            <p className="text-sm" >Aucun badge obtenu pour le moment.</p>
+            <p className="text-xs mt-1" >Termine des objectifs pour débloquer des badges.</p>
           </div>
         )}
       </div>
-
-      {/* Aperçu du profil */}
-      <div className="rounded-3xl border border-[rgba(26,21,18,0.08)] bg-white p-5 sm:p-6 md:p-7">
-        <div className="flex items-center gap-2 mb-4">
-          <Sparkles className="h-5 w-5" style={{ color: 'var(--wk-accent)' }} />
-          <h2 className="font-serif-display text-2xl leading-none" style={{ marginBottom: 0 }}>Aperçu de votre profil</h2>
-        </div>
-        <div className="flex items-center justify-center p-6 rounded-2xl" style={{ background: 'var(--bg-[var(--wk-paper-2)])' }}>
-          <ProfileAvatar
-            username={userData?.username || ''}
-            points={userData?.points || 0}
-            size="large"
-            userId={userData?.id}
-            customization={customization || undefined}
-          />
-        </div>
-      </div>
-
-      {/* Messages d'erreur et de succès */}
-      {error && (
-        <Alert variant="destructive">
-          <AlertDescription>{error}</AlertDescription>
-        </Alert>
-      )}
-      
-      {success && (
-        <Alert className="border-green-200 bg-green-50">
-          <AlertDescription className="text-green-800">{success}</AlertDescription>
-        </Alert>
-      )}
 
       {/* Historique des transactions */}
       <div className="rounded-3xl border border-[rgba(26,21,18,0.08)] bg-white p-5 sm:p-6 md:p-7">
         <div className="flex items-center gap-2 mb-1">
           <Coins className="h-5 w-5" style={{ color: 'var(--wk-accent)' }} />
-          <h2 className="font-serif-display text-2xl leading-none" style={{ marginBottom: 0 }}>Historique des transactions</h2>
+          <h2 className="font-serif-display text-2xl leading-none" style={{ marginBottom: 0 }}>Historique</h2>
         </div>
-        <p className="text-[rgba(26,21,18,0.62)] mb-6">Suivez toutes vos transactions de gemmes</p>
+        <p className="text-[rgba(26,21,18,0.62)] mb-6">Toutes tes conversions et tes achats.</p>
         <Button
           onClick={toggleHistory}
           variant="outline"
@@ -1019,7 +787,7 @@ const GemManager: React.FC = () => {
               transactions.map((transaction) => {
                 const status = formatTransactionStatus(transaction.status);
                 return (
-                  <div key={transaction.id} className="rounded-xl p-4" style={{ background: 'var(--bg-[var(--wk-paper-2)])', border: '1px solid rgba(26,21,18,0.08)' }}>
+                  <div key={transaction.id} className="rounded-xl p-4" style={{ background: 'var(--wk-paper)', border: '1px solid rgba(26,21,18,0.08)' }}>
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center gap-2">
                         <span className={`px-2 py-1 text-xs font-medium rounded-full ${status.color}`}>
@@ -1036,7 +804,7 @@ const GemManager: React.FC = () => {
                       </div>
                     </div>
 
-                    <p className="text-sm mb-2" style={{ color: 'var(--text-[var(--wk-ink)])' }}>{transaction.description}</p>
+                    <p className="text-sm mb-2" >{transaction.description}</p>
 
                     <div className="flex items-center justify-between text-xs text-[rgba(26,21,18,0.55)]">
                       <span>{new Date(transaction.createdAt).toLocaleDateString('fr-FR')}</span>
@@ -1067,221 +835,6 @@ const GemManager: React.FC = () => {
         )}
       </div>
 
-      {/* Styles CSS pour toutes les animations améliorées */}
-      <style jsx>{`
-        /* 🌈 RAINBOW - Arc-en-ciel */
-        @keyframes rainbow {
-          0%, 100% { 
-            color: #FF4500;
-            font-family: 'Arial Black', sans-serif;
-            font-weight: 900;
-          }
-          20% { 
-            color: #FF8C00;
-          }
-          40% { 
-            color: #1E90FF;
-          }
-          60% { 
-            color: #32CD32;
-          }
-          80% { 
-            color: #FF1493;
-          }
-        }
-        
-        /* ⚡ NEON - Néon électrique */
-        @keyframes neon {
-          0%, 100% { 
-            color: #00FFFF;
-            text-shadow: 0 0 10px #00FFFF;
-            font-family: 'Impact', sans-serif;
-            font-weight: bold;
-          }
-          50% { 
-            color: #0080FF;
-            text-shadow: 0 0 15px #0080FF;
-          }
-        }
-        
-        /* 🍂 AUTOMNE - Couleurs d'automne */
-        @keyframes automne {
-          0%, 100% { 
-            color: #D2691E;
-            font-family: 'Georgia', serif;
-            font-weight: bold;
-          }
-          50% { 
-            color: #FF8C00;
-          }
-        }
-        
-        /* 🌌 GALAXY - Galaxie */
-        @keyframes galaxy {
-          0%, 100% { 
-            background: linear-gradient(45deg, #4B0082, #8A2BE2, #9370DB);
-            background-size: 200% 100%;
-            background-position: 0% 50%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            font-family: 'Verdana', sans-serif;
-            font-weight: bold;
-          }
-          50% { 
-            background-position: 100% 50%;
-          }
-        }
-        
-        /* 🌌 COSMIC - Cosmique */
-        @keyframes cosmic {
-          0%, 100% { 
-            background: linear-gradient(90deg, #9370DB, #8A2BE2, #4B0082);
-            background-size: 200% 100%;
-            background-position: 0% 50%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            font-family: 'Courier New', monospace;
-            font-weight: bold;
-          }
-          50% { 
-            background-position: 100% 50%;
-          }
-        }
-        
-        /* 🔥 FIRE - Feu */
-        @keyframes fire {
-          0%, 100% { 
-            color: #FF4500;
-            text-shadow: 0 0 8px #FF6347;
-            font-family: 'Arial Black', sans-serif;
-            font-weight: 900;
-          }
-          50% { 
-            color: #FF6347;
-            text-shadow: 0 0 12px #FF4500;
-          }
-        }
-        
-        /* ❄️ ICE - Glace */
-        @keyframes ice {
-          0%, 100% { 
-            color: #0369A1;
-            font-family: 'Trebuchet MS', sans-serif;
-            font-weight: bold;
-            letter-spacing: 1px;
-          }
-          50% { 
-            color: #1E3A8A;
-          }
-        }
-        
-        /* ⚡ LIGHTNING - Éclair */
-        @keyframes lightning {
-          0%, 100% { 
-            color: #FFD700;
-            text-shadow: 0 0 8px #FFFF00;
-            font-family: 'Comic Sans MS', cursive;
-            font-weight: bold;
-          }
-          50% { 
-            color: #FFFF00;
-            text-shadow: 0 0 12px #FFD700;
-          }
-        }
-        
-        /* 💎 DIAMOND - Diamant */
-        @keyframes diamond {
-          0%, 100% { 
-            color: #4A90E2;
-            text-shadow: 0 0 8px #87CEEB;
-            font-family: 'Times New Roman', serif;
-            font-weight: bold;
-            letter-spacing: 2px;
-          }
-          50% { 
-            color: #1E90FF;
-            text-shadow: 0 0 12px #4169E1;
-          }
-        }
-        
-        /* 👑 LEGENDARY - Légendaire */
-        @keyframes legendary {
-          0%, 100% { 
-            background: linear-gradient(45deg, #FFD700, #FFA500, #FF8C00);
-            background-size: 200% 100%;
-            background-position: 0% 50%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            font-family: 'Palatino', serif;
-            font-weight: bold;
-            letter-spacing: 2px;
-          }
-          50% { 
-            background-position: 100% 50%;
-          }
-        }
-        
-        /* 🕶️ GLITCH - Glitch cyberpunk */
-        @keyframes glitch {
-          0%, 100% { 
-            color: #FF0080;
-            font-family: 'Courier New', monospace;
-            font-weight: bold;
-            letter-spacing: 1px;
-          }
-          50% { 
-            color: #00FFFF;
-          }
-        }
-        
-        /* 💫 STARDUST - Poussière d'étoiles */
-        @keyframes stardust {
-          0%, 100% { 
-            color: #9932CC;
-            text-shadow: 0 0 8px #DA70D6;
-            font-family: 'Georgia', serif;
-            font-weight: bold;
-            font-style: italic;
-          }
-          50% { 
-            color: #8A2BE2;
-            text-shadow: 0 0 12px #9932CC;
-          }
-        }
-        
-        /* 🌈 NITRO - Style Discord */
-        @keyframes nitro {
-          0%, 100% { 
-            background: linear-gradient(90deg, #5865F2, #7289DA, #99AAB5);
-            background-size: 200% 100%;
-            background-position: 0% 50%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            font-family: 'Arial', sans-serif;
-            font-weight: bold;
-            letter-spacing: 1px;
-          }
-          50% { 
-            background-position: 100% 50%;
-          }
-        }
-        
-        /* 🕰️ TYPEWRITER - Machine à écrire */
-        @keyframes typewriter {
-          0%, 100% { 
-            color: #22C55E;
-            font-family: 'Courier New', monospace;
-            font-weight: bold;
-          }
-          50% { 
-            color: #10B981;
-          }
-        }
-      `}</style>
     </div>
   );
 };

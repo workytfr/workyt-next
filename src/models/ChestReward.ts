@@ -8,7 +8,7 @@ export interface IChestReward extends Document {
   chest: Types.ObjectId; // Référence au coffre ouvert
   rewardType: 'points' | 'gems' | 'cosmetic' | 'mushrooms';
   amount?: number; // Pour points et gems
-  cosmeticType?: 'profile_image' | 'profile_border' | 'username_color';
+  cosmeticType?: 'profile_image' | 'profile_border' | 'username_color' | 'avatar_accessory';
   cosmeticId?: string; // ID du cosmétique obtenu
   claimed: boolean; // Si la récompense a été réclamée
   claimedAt?: Date; // Date de réclamation
@@ -37,7 +37,7 @@ const ChestRewardSchema = new Schema<IChestReward>({
   },
   cosmeticType: {
     type: String,
-    enum: ['profile_image', 'profile_border', 'username_color']
+    enum: ['profile_image', 'profile_border', 'username_color', 'avatar_accessory']
   },
   cosmeticId: String,
   claimed: {

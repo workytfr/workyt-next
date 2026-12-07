@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { toast } from "sonner";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
 import Image from "next/image";
@@ -23,6 +24,7 @@ import {
     Sparkles,
     Lock,
     X,
+    Check,
 } from "lucide-react";
 
 interface Partner {
@@ -102,6 +104,36 @@ const offerLabel = (offer?: { type: string; value: number; description: string }
     return offer.description;
 };
 
+/** Les partenaires 100 % en ligne n'ont pas de ville : « Sans Adresse » en base. */
+const isOnline = (city?: string) => !city || /sans\s*adresse|en\s*ligne/i.test(city);
+const cityLabel = (city?: string) => (isOnline(city) ? 'En ligne' : city);
+
+/** Courbe ease-out forte (Emil) : réponse immédiate, arrivée douce. */
+const EASE = 'ease-[cubic-bezier(0.23,1,0.32,1)]';
+
+/** Logo du partenaire, avec l'initiale si l'image ne charge pas. */
+const PartnerLogo = ({ src, name, size = 44 }: { src?: string; name: string; size?: number }) => {
+    const [broken, setBroken] = useState(!src);
+    return broken ? (
+        <span
+            className="font-serif-display flex shrink-0 items-center justify-center rounded-full bg-[var(--wk-paper-2)] text-[var(--wk-ink)]"
+            style={{ width: size, height: size, fontSize: size * 0.42 }}
+            aria-hidden="true"
+        >
+            {name.charAt(0).toUpperCase()}
+        </span>
+    ) : (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+            src={src}
+            alt=""
+            onError={() => setBroken(true)}
+            className="shrink-0 rounded-full border border-[rgba(26,21,18,0.1)] object-cover"
+            style={{ width: size, height: size }}
+        />
+    );
+};
+
 const CARD = "rounded-3xl border border-[rgba(26,21,18,0.08)] bg-white";
 const FIELD =
     "w-full rounded-full border border-[rgba(26,21,18,0.12)] bg-white px-4 py-2.5 text-sm outline-none transition focus:border-[var(--wk-accent)] focus:ring-4 focus:ring-[rgba(255,106,26,0.12)]";
@@ -145,13 +177,16 @@ const PartnersFilters = ({
 );
 
 /* ─── Carte partenaire ─── */
-const PartnerCard = ({ partner, userCodes, onClaim, claiming }: {
+const PartnerCard = ({ partner, userCodes, onClaim, claiming, gemBalance, loggedIn }: {
     partner: Partner;
     userCodes: UserPromoCode[];
     onClaim: (partner: Partner, offerType: 'free' | 'premium') => void;
     claiming: boolean;
+    gemBalance: number | null;
+    loggedIn: boolean;
 }) => {
     const [copied, setCopied] = useState(false);
+    const [expanded, setExpanded] = useState(false);
     const myCode = userCodes.find((c) => c.partnerId?._id === partner._id) || null;
     const isMyPartner = !!myCode;
     const freeEnabled = partner.offersEnabled?.free !== false && partner.offers?.free;
@@ -165,12 +200,13 @@ const PartnerCard = ({ partner, userCodes, onClaim, claiming }: {
         if (myCode?.code) {
             navigator.clipboard.writeText(myCode.code);
             setCopied(true);
+            toast.success('Code copié');
             setTimeout(() => setCopied(false), 2000);
         }
     };
 
     return (
-        <article className={`${CARD} flex min-w-0 flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:border-[rgba(26,21,18,0.18)] hover:shadow-[0_16px_40px_rgba(26,21,18,0.09)]`}>
+        <article className={`${CARD} flex min-w-0 flex-col overflow-hidden transition-[transform,box-shadow,border-color] duration-200 ${EASE} [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:border-[rgba(26,21,18,0.16)] [@media(hover:hover)]:hover:shadow-[0_16px_40px_rgba(26,21,18,0.08)] motion-reduce:transition-none motion-reduce:hover:translate-y-0`}>
             <div className="relative aspect-[16/9] shrink-0 overflow-hidden bg-[var(--wk-paper-2)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={partner.image} alt="" className="h-full w-full object-cover" />
@@ -194,17 +230,31 @@ const PartnerCard = ({ partner, userCodes, onClaim, claiming }: {
 
             <div className="flex flex-1 flex-col p-5">
                 <div className="flex items-center gap-3">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={partner.logo} alt="" className="h-11 w-11 shrink-0 rounded-full border border-[rgba(26,21,18,0.1)] object-cover" />
+                    <PartnerLogo src={partner.logo} name={partner.name} />
                     <div className="min-w-0">
                         <h2 className="font-serif-display truncate text-[1.25rem] leading-tight">{partner.name}</h2>
                         <p className="flex items-center gap-1 text-xs text-[rgba(26,21,18,0.55)]">
-                            <MapPin className="h-3.5 w-3.5" /> {partner.city}
+                            {isOnline(partner.city) ? <Globe className="h-3.5 w-3.5" /> : <MapPin className="h-3.5 w-3.5" />}
+                            {cityLabel(partner.city)}
                         </p>
                     </div>
                 </div>
 
-                <p className="mt-3 text-sm leading-relaxed text-[rgba(26,21,18,0.62)] line-clamp-2">{partner.description}</p>
+                <div className="mt-3">
+                    <p className={`whitespace-pre-line text-sm leading-relaxed text-[rgba(26,21,18,0.62)] ${expanded ? '' : 'line-clamp-2'}`}>
+                        {partner.description}
+                    </p>
+                    {partner.description.length > 140 && (
+                        <button
+                            type="button"
+                            onClick={() => setExpanded((v) => !v)}
+                            aria-expanded={expanded}
+                            className="mt-1 text-xs font-semibold text-[var(--wk-accent)] hover:underline"
+                        >
+                            {expanded ? 'Réduire' : 'Lire la suite'}
+                        </button>
+                    )}
+                </div>
 
                 {/* Mon code pour ce partenaire */}
                 {isMyPartner && myCode && (
@@ -248,7 +298,8 @@ const PartnerCard = ({ partner, userCodes, onClaim, claiming }: {
                                 {freeStock > 0 ? (
                                     <>
                                         <button type="button" onClick={() => onClaim(partner, 'free')} disabled={claiming} className="wk-btn-ink mt-3 w-full justify-center !py-2 text-sm disabled:opacity-50">
-                                            <Ticket className="h-4 w-4" /> {claiming ? 'Attribution…' : 'Obtenir mon code'}
+                                            <Ticket className="h-4 w-4" />
+                                            {claiming ? 'Attribution…' : loggedIn ? 'Obtenir mon code' : 'Se connecter pour obtenir'}
                                         </button>
                                         <p className="mt-1.5 text-center text-[11px] text-[rgba(26,21,18,0.5)]">
                                             {freeStock} code{freeStock > 1 ? 's' : ''} restant{freeStock > 1 ? 's' : ''}
@@ -284,10 +335,24 @@ const PartnerCard = ({ partner, userCodes, onClaim, claiming }: {
                                 )}
                                 {premiumStock > 0 ? (
                                     <>
-                                        <button type="button" onClick={() => onClaim(partner, 'premium')} disabled={claiming} className="wk-btn-orange mt-3 w-full justify-center !py-2 text-sm disabled:opacity-50">
-                                            <Ticket className="h-4 w-4" />
-                                            {claiming ? 'Attribution…' : `Échanger ${partner.offers.premium.gemsCost} gemmes`}
-                                        </button>
+                                        {loggedIn && gemBalance !== null && gemBalance < partner.offers.premium.gemsCost ? (
+                                            <Link
+                                                href="/gems"
+                                                className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-full bg-[rgba(26,21,18,0.06)] px-4 py-2 text-sm font-semibold text-[rgba(26,21,18,0.6)] transition-[background-color,transform] duration-150 hover:bg-[rgba(26,21,18,0.1)] active:scale-[0.97]"
+                                            >
+                                                Il manque {partner.offers.premium.gemsCost - gemBalance} gemme{partner.offers.premium.gemsCost - gemBalance > 1 ? 's' : ''}
+                                                <ArrowUpRight className="h-3.5 w-3.5" />
+                                            </Link>
+                                        ) : (
+                                            <button type="button" onClick={() => onClaim(partner, 'premium')} disabled={claiming} className="wk-btn-orange mt-3 w-full justify-center !py-2 text-sm disabled:opacity-50">
+                                                <Ticket className="h-4 w-4" />
+                                                {claiming
+                                                    ? 'Attribution…'
+                                                    : loggedIn
+                                                        ? `Échanger ${partner.offers.premium.gemsCost} gemmes`
+                                                        : 'Se connecter pour échanger'}
+                                            </button>
+                                        )}
                                         <p className="mt-1.5 text-center text-[11px] text-[rgba(26,21,18,0.5)]">
                                             {premiumStock} code{premiumStock > 1 ? 's' : ''} restant{premiumStock > 1 ? 's' : ''}
                                         </p>
@@ -311,7 +376,9 @@ const PartnerCard = ({ partner, userCodes, onClaim, claiming }: {
                     )}
                     {partner.phone && <span className="inline-flex items-center gap-1"><Phone className="h-3 w-3" /> {partner.phone}</span>}
                     {partner.email && <span className="inline-flex items-center gap-1"><Mail className="h-3 w-3" /> {partner.email}</span>}
-                    <span className="inline-flex min-w-0 items-center gap-1"><MapPin className="h-3 w-3 shrink-0" /> <span className="truncate">{partner.address}</span></span>
+                    {!isOnline(partner.city) && partner.address && (
+                        <span className="inline-flex min-w-0 items-center gap-1"><MapPin className="h-3 w-3 shrink-0" /> <span className="truncate">{partner.address}</span></span>
+                    )}
                 </div>
             </div>
         </article>
@@ -319,36 +386,77 @@ const PartnerCard = ({ partner, userCodes, onClaim, claiming }: {
 };
 
 /* ─── Comment ça marche ─── */
-const HowItWorks = () => (
-    <section className="mb-8" aria-label="Comment ça marche">
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
-            {[
-                { n: '01', t: 'Tu travailles', d: 'Cours, fiches, forum, quiz : chaque action utile sur Workyt te rapporte des points.' },
-                { n: '02', t: 'Tu convertis', d: '100 points = 1 gemme, depuis la boutique. Les offres gratuites, elles, ne coûtent rien.' },
-                { n: '03', t: 'Tu choisis une offre', d: 'Un code promo unique et personnel t’est attribué chez le partenaire.' },
-                { n: '04', t: 'Tu en profites', d: 'Tu entres ton code au moment du paiement, chez le partenaire.' },
-            ].map((s) => (
-                <div key={s.n} className={`${CARD} p-5`}>
-                    <span className="font-serif-display text-2xl leading-none text-[var(--wk-accent)]">{s.n}</span>
-                    <h3 className="mt-2 font-semibold">{s.t}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-[rgba(26,21,18,0.62)]">{s.d}</p>
-                </div>
-            ))}
-        </div>
+const STEPS = [
+    { t: 'Tu travailles', d: 'Cours, fiches, forum, quiz : chaque action utile rapporte des points.' },
+    { t: 'Tu convertis', d: '100 points = 1 gemme. Les offres gratuites ne coûtent rien.' },
+    { t: 'Tu choisis une offre', d: 'Un code promo personnel t’est attribué.' },
+    { t: 'Tu en profites', d: 'Tu l’entres au paiement, chez le partenaire.' },
+];
+const RULES = ['Un seul code par partenaire', 'Stocks limités', 'Code personnel, à usage unique'];
 
-        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div className="rounded-2xl bg-[var(--wk-paper-2)] px-4 py-3 text-sm">
-                <b>Un seul code par partenaire.</b> <span className="text-[rgba(26,21,18,0.62)]">Ton code reste affiché sur sa carte.</span>
-            </div>
-            <div className="rounded-2xl bg-[var(--wk-paper-2)] px-4 py-3 text-sm">
-                <b>Les stocks sont limités.</b> <span className="text-[rgba(26,21,18,0.62)]">Chaque partenaire fournit un nombre de codes défini.</span>
-            </div>
-            <div className="rounded-2xl bg-[var(--wk-paper-2)] px-4 py-3 text-sm">
-                <b>Ton code est personnel.</b> <span className="text-[rgba(26,21,18,0.62)]">Ne le partage pas : il est à usage unique.</span>
-            </div>
-        </div>
+const HowItWorks = () => (
+    <section className={`${CARD} mb-6 p-5 md:p-6`} aria-label="Comment ça marche">
+        <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-[rgba(26,21,18,0.08)]">
+            {STEPS.map((step, i) => (
+                <li key={step.t} className="flex gap-3 lg:px-5 lg:first:pl-0 lg:last:pr-0">
+                    <span className="font-serif-display text-xl leading-6 text-[var(--wk-accent)]">{String(i + 1).padStart(2, '0')}</span>
+                    <span>
+                        <span className="block text-sm font-semibold">{step.t}</span>
+                        <span className="mt-0.5 block text-[13px] leading-relaxed text-[rgba(26,21,18,0.6)]">{step.d}</span>
+                    </span>
+                </li>
+            ))}
+        </ol>
+        <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-1.5 border-t border-[rgba(26,21,18,0.06)] pt-4 text-xs text-[rgba(26,21,18,0.6)]">
+            {RULES.map((r) => (
+                <li key={r} className="inline-flex items-center gap-1.5">
+                    <Check className="h-3.5 w-3.5 text-emerald-600" /> {r}
+                </li>
+            ))}
+        </ul>
     </section>
 );
+
+/* ─── Appel aux marques (dans la grille quand il reste une place) ─── */
+const BrandCta = ({ inGrid }: { inGrid: boolean }) =>
+    inGrid ? (
+        // Place libre de la grille : une « carte vide » qui invite les marques, sans voler la vedette aux offres.
+        <div className="flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-[rgba(26,21,18,0.14)] px-8 py-12 text-center">
+            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white">
+                <Store className="h-7 w-7 text-[var(--wk-accent)]" />
+            </span>
+            <span className="font-mono-ui mt-5 text-[11px] uppercase tracking-[0.18em] text-[rgba(26,21,18,0.5)]">Cette place est libre</span>
+            <span className="font-serif-display mt-1 text-2xl leading-tight">Votre marque ici ?</span>
+            <span className="mt-2 max-w-[36ch] text-sm leading-relaxed text-[rgba(26,21,18,0.6)]">
+                Vous fournissez les codes, nous gérons l&apos;attribution, les limites et le suivi.
+            </span>
+            <Link
+                href="/kit-media#contact"
+                className="wk-btn-ink mt-5 !py-2.5 text-sm"
+            >
+                Devenir partenaire <ArrowUpRight className="h-4 w-4" />
+            </Link>
+        </div>
+    ) : (
+        <div className="wk-grain relative mt-8 flex flex-col gap-5 overflow-hidden rounded-3xl bg-[var(--wk-ink)] p-6 text-[var(--wk-paper)] sm:flex-row sm:items-center sm:p-7">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/10">
+                <Store className="h-7 w-7 text-[var(--wk-accent-2)]" />
+            </span>
+            <span className="flex-1">
+                <span className="font-mono-ui block text-[11px] uppercase tracking-[0.18em] text-white/60">Vous êtes une marque ?</span>
+                <span className="font-serif-display mt-1 block text-2xl leading-tight">Proposez une offre à nos membres</span>
+                <span className="mt-2 block max-w-[70ch] text-sm leading-relaxed text-white/70">
+                    Vous fournissez les codes, nous gérons l&apos;attribution, les limites et le suivi.
+                </span>
+            </span>
+            <Link
+                href="/kit-media#contact"
+                className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[var(--wk-ink)] transition-transform duration-150 active:scale-[0.97]"
+            >
+                Devenir partenaire <ArrowUpRight className="h-4 w-4" />
+            </Link>
+        </div>
+    );
 
 export default function AwardPageClient() {
     const { data: session } = useSession();
@@ -377,6 +485,16 @@ export default function AwardPageClient() {
     const successBackdrop = useBackdropDismiss(() => setShowSuccessModal(false));
 
     useEffect(() => { fetchPartners(); }, []);
+    useEffect(() => {
+        if (!showConfirmModal && !showSuccessModal) return;
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key !== 'Escape') return;
+            if (showConfirmModal && !claiming) setShowConfirmModal(false);
+            if (showSuccessModal) setShowSuccessModal(false);
+        };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [showConfirmModal, showSuccessModal, claiming]);
     useEffect(() => {
         if (session?.user?.email) {
             fetchUserCode();
@@ -421,9 +539,9 @@ export default function AwardPageClient() {
     };
 
     const handleClaim = (partner: Partner, offerType: 'free' | 'premium') => {
-        if (!session) { alert('Vous devez être connecté pour obtenir un code promo'); return; }
+        if (!session) { window.dispatchEvent(new Event("workyt:open-auth")); return; }
         const existing = userCodes.find((c) => c.partnerId?._id === partner._id);
-        if (existing) { alert('Vous avez déjà un code promo pour ce partenaire.'); return; }
+        if (existing) { toast.info('Tu as déjà un code pour ce partenaire.'); return; }
         setConfirmPartner(partner);
         setConfirmOfferType(offerType);
         setShowConfirmModal(true);
@@ -443,7 +561,7 @@ export default function AwardPageClient() {
             if (data.success) {
                 if (data.alreadyHasCode) {
                     await fetchUserCode();
-                    alert(data.data.message);
+                    toast.info(data.data.message);
                 } else {
                     setSuccessCode(data.data.promoCode);
                     setSuccessPartner(confirmPartner);
@@ -456,11 +574,11 @@ export default function AwardPageClient() {
                         .catch(() => {});
                 }
             } else {
-                alert(`Erreur : ${data.error}`);
+                toast.error(data.error || 'Impossible d’attribuer le code.');
             }
         } catch (error) {
             console.error('Erreur:', error);
-            alert('Erreur lors de l\'attribution du code promo');
+            toast.error('Erreur lors de l’attribution du code promo.');
         } finally {
             setClaiming(false);
         }
@@ -479,6 +597,9 @@ export default function AwardPageClient() {
         if (selectedCategory && selectedCategory !== 'all' && partner.category !== selectedCategory) return false;
         return true;
     });
+
+    // Avec un nombre impair de cartes, l'appel aux marques comble la place vide de la grille.
+    const ctaInGrid = !loading && filteredPartners.length % 2 === 1;
 
     const totalCodes = partners.reduce((sum, p) => {
         const free = (p.offersEnabled?.free !== false && p.availableCodes?.free) ? p.availableCodes.free : 0;
@@ -557,12 +678,12 @@ export default function AwardPageClient() {
                         </div>
                     ) : null}
 
-                    <PartnersFilters
+                    {partners.length > 3 && <PartnersFilters
                         searchTerm={searchTerm} setSearchTerm={setSearchTerm}
                         selectedCity={selectedCity} setSelectedCity={setSelectedCity}
                         selectedCategory={selectedCategory} setSelectedCategory={setSelectedCategory}
                         cities={cities} filteredCount={filteredPartners.length}
-                    />
+                    />}
 
                     {/* Grille des partenaires */}
                     {loading ? (
@@ -580,8 +701,11 @@ export default function AwardPageClient() {
                                     userCodes={userCodes}
                                     onClaim={handleClaim}
                                     claiming={claiming}
+                                    gemBalance={gemBalance}
+                                    loggedIn={!!session}
                                 />
                             ))}
+                            {ctaInGrid && <BrandCta inGrid />}
                         </div>
                     ) : (
                         <div className="rounded-3xl border border-dashed border-[rgba(26,21,18,0.18)] bg-white/60 px-6 py-12 text-center">
@@ -591,34 +715,18 @@ export default function AwardPageClient() {
                         </div>
                     )}
 
-                    {/* Appel aux marques */}
-                    <div className="wk-grain group relative mt-8 flex flex-col gap-5 overflow-hidden rounded-3xl bg-[var(--wk-ink)] p-6 text-[var(--wk-paper)] sm:flex-row sm:items-center sm:p-7">
-                        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/10">
-                            <Store className="h-7 w-7 text-[var(--wk-accent-2)]" />
-                        </span>
-                        <span className="flex-1">
-                            <span className="font-mono-ui block text-[11px] uppercase tracking-[0.18em] text-white/60">Vous êtes une marque ?</span>
-                            <span className="font-serif-display mt-1 block text-2xl leading-tight">Proposez une offre à nos membres</span>
-                            <span className="mt-2 block max-w-[70ch] text-sm leading-relaxed text-white/70">
-                                Vous fournissez les codes, nous gérons l&apos;attribution, les limites et le suivi.
-                            </span>
-                        </span>
-                        <Link href="/kit-media#contact" className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[var(--wk-ink)]">
-                            Devenir partenaire <ArrowUpRight className="h-4 w-4" />
-                        </Link>
-                    </div>
+                    {!ctaInGrid && <BrandCta inGrid={false} />}
                 </div>
 
                 {/* Confirmation */}
                 {showConfirmModal && confirmPartner && (
-                    <div className="fixed inset-0 z-[300] flex items-center justify-center bg-black/40 p-4" {...confirmBackdrop}>
-                        <div className="w-full max-w-md rounded-3xl bg-white p-6">
+                    <div className="wk-modal-fade fixed inset-0 z-[300] flex items-center justify-center bg-black/40 p-4" {...confirmBackdrop}>
+                        <div role="dialog" aria-modal="true" className="wk-modal-pop w-full max-w-md rounded-3xl bg-white p-6">
                             <div className="flex items-center gap-3">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img src={confirmPartner.logo} alt="" className="h-12 w-12 rounded-full border border-[rgba(26,21,18,0.1)] object-cover" />
+                                <PartnerLogo src={confirmPartner.logo} name={confirmPartner.name} size={48} />
                                 <div className="min-w-0">
                                     <h3 className="font-serif-display truncate text-xl">{confirmPartner.name}</h3>
-                                    <p className="text-sm text-[rgba(26,21,18,0.55)]">{confirmPartner.city}</p>
+                                    <p className="text-sm text-[rgba(26,21,18,0.55)]">{cityLabel(confirmPartner.city)}</p>
                                 </div>
                                 <button type="button" onClick={() => setShowConfirmModal(false)} className="ml-auto inline-flex h-9 w-9 items-center justify-center rounded-full hover:bg-[var(--wk-paper-2)]" aria-label="Fermer">
                                     <X className="h-4 w-4" />
@@ -659,8 +767,8 @@ export default function AwardPageClient() {
 
                 {/* Succès */}
                 {showSuccessModal && successPartner && (
-                    <div className="fixed inset-0 z-[300] flex items-center justify-center bg-black/40 p-4" {...successBackdrop}>
-                        <div className="w-full max-w-md rounded-3xl bg-white p-6 text-center">
+                    <div className="wk-modal-fade fixed inset-0 z-[300] flex items-center justify-center bg-black/40 p-4" {...successBackdrop}>
+                        <div role="dialog" aria-modal="true" className="wk-modal-pop w-full max-w-md rounded-3xl bg-white p-6 text-center">
                             <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50">
                                 <CheckCircle className="h-7 w-7 text-emerald-600" />
                             </span>
@@ -696,6 +804,15 @@ export default function AwardPageClient() {
                     </div>
                 )}
             </div>
+            <style jsx global>{`
+                .wk-modal-fade { animation: wk-fade 180ms cubic-bezier(0.23, 1, 0.32, 1); }
+                .wk-modal-pop { animation: wk-pop 220ms cubic-bezier(0.23, 1, 0.32, 1); }
+                @keyframes wk-fade { from { opacity: 0; } }
+                @keyframes wk-pop { from { opacity: 0; transform: scale(0.96) translateY(6px); } }
+                @media (prefers-reduced-motion: reduce) {
+                    .wk-modal-fade, .wk-modal-pop { animation: none; }
+                }
+            `}</style>
         </NoSSR>
     );
 }

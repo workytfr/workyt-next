@@ -28,6 +28,8 @@ export interface IProfileCustomization extends Document {
     glasses: string;
     face: string;
     mark: string;
+    item: string;
+    skin: string;
   };
   customPhoto: {
     url: string;
@@ -87,7 +89,9 @@ const ProfileCustomizationSchema = new Schema<IProfileCustomization>({
     hat: { type: String, default: '' },
     glasses: { type: String, default: '' },
     face: { type: String, default: '' },
-    mark: { type: String, default: '' }
+    mark: { type: String, default: '' },
+    item: { type: String, default: '' },
+    skin: { type: String, default: '' }
   },
   customPhoto: {
     url: { type: String, default: '' },

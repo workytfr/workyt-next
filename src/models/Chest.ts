@@ -20,7 +20,7 @@ export interface IChest extends Document {
   possibleRewards: {
     type: ChestRewardType;
     amount?: number; // Pour points et gems
-    cosmeticType?: 'profile_image' | 'profile_border' | 'username_color';
+    cosmeticType?: 'profile_image' | 'profile_border' | 'username_color' | 'avatar_accessory';
     cosmeticId?: string; // ID du cosmétique spécifique
     weight: number; // Poids pour la probabilité (plus élevé = plus probable)
   }[];
@@ -57,7 +57,7 @@ const ChestSchema = new Schema<IChest>({
     },
     cosmeticType: {
       type: String,
-      enum: ['profile_image', 'profile_border', 'username_color']
+      enum: ['profile_image', 'profile_border', 'username_color', 'avatar_accessory']
     },
     cosmeticId: String,
     weight: {

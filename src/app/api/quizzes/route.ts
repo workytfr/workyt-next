@@ -23,6 +23,7 @@ export async function GET(request: NextRequest) {
         const lessonId = searchParams.get('lessonId');
         const courseId = searchParams.get('courseId');
         const search = searchParams.get('search') || '';
+        const authorId = searchParams.get('authorId') || '';
         const page = parseInt(searchParams.get('page') || '1');
         const limit = Math.min(Math.max(parseInt(searchParams.get('limit') || '10', 10) || 10, 1), 200);
         const sortBy = searchParams.get('sortBy') || 'createdAt';
@@ -31,6 +32,7 @@ export async function GET(request: NextRequest) {
         let query: any = {};
         if (sectionId) query.sectionId = sectionId;
         if (lessonId) query.lessonId = lessonId;
+        if (authorId) query.author = authorId;
 
         if (search) {
             query.title = { $regex: escapeRegex(search), $options: 'i' };

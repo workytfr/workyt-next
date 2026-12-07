@@ -39,6 +39,18 @@ export async function GET(
             return NextResponse.json({ error: 'Accès interdit' }, { status: 403 });
         }
 
+        // L'élève ne reçoit ni les réponses attendues ni le lien du sujet : les sujets
+        // sont réutilisés d'un élève à l'autre (même règle que pendant l'épreuve).
+        if (!isHelper) {
+            const ev: any = submission.evaluationId;
+            if (ev) {
+                delete ev.pdfUrl;
+                if (Array.isArray(ev.questions)) {
+                    ev.questions = ev.questions.map(({ correctAnswer: _hidden, ...q }: any) => q);
+                }
+            }
+        }
+
         // Récupérer la correction si elle existe
         const grade = await EvaluationGrade.findOne({ submissionId })
             .populate('evaluatorId', 'username')

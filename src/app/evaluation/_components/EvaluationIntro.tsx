@@ -75,11 +75,9 @@ export default function EvaluationIntro({ evaluation, timeLeftMs, onStart }: Eva
                 {/* Bandeau dégradé animé */}
                 <motion.div
                     variants={item}
-                    className="relative px-6 py-7 text-white bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600 bg-[length:200%_100%]"
-                    animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
-                    transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+                    className="relative px-6 py-7 text-white bg-[#1a1512]"
                 >
-                    <p className="text-xs font-semibold uppercase tracking-wider text-white/80">Évaluation chronométrée</p>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#ff6a1a]">Évaluation chronométrée</p>
                     <h1 className="mt-1 text-2xl font-bold leading-tight">{evaluation.title}</h1>
                     <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 backdrop-blur-sm">
@@ -119,14 +117,12 @@ export default function EvaluationIntro({ evaluation, timeLeftMs, onStart }: Eva
                         const Icon = s.icon;
                         return (
                             <motion.div key={i} variants={item} className="flex items-start gap-4 rounded-2xl border border-gray-100 bg-gray-50/60 p-3.5">
-                                <motion.div
+                                <div
                                     className="shrink-0 grid place-items-center w-11 h-11 rounded-xl text-white"
                                     style={{ backgroundColor: s.tint }}
-                                    animate={{ scale: [1, 1.08, 1] }}
-                                    transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut", delay: i * 0.3 }}
                                 >
                                     <Icon className="w-5 h-5" />
-                                </motion.div>
+                                </div>
                                 <div className="min-w-0">
                                     <p className="text-sm font-semibold text-[#37352f]">
                                         <span className="text-gray-400 mr-1.5">{i + 1}.</span>
@@ -154,13 +150,13 @@ export default function EvaluationIntro({ evaluation, timeLeftMs, onStart }: Eva
                 <motion.div variants={item} className="px-6 pb-6">
                     <button
                         onClick={onStart}
-                        className="group w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-[#1a1512] px-5 py-3.5 text-base font-semibold text-white transition-transform hover:-translate-y-0.5 active:translate-y-0"
+                        className="group w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-[#ff6a1a] px-5 py-3.5 text-base font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[#c24a0a] active:scale-[0.98]"
                     >
                         J&apos;ai compris, je commence
                         <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
                     </button>
                     <p className="mt-2 text-center text-[11px] text-gray-400">
-                        En continuant, tu accèdes au sujet&nbsp;; le temps restant s&apos;affiche en haut de l&apos;écran.
+                        En continuant, tu accèdes au sujet&nbsp;; le temps restant s&apos;affiche en haut de l&apos;écran. Tes réponses sont gardées sur cet appareil si la page se recharge.
                     </p>
                 </motion.div>
             </motion.div>

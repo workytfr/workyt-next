@@ -61,8 +61,8 @@ async function seedQuests() {
           { type: 'gems' as const, amount: 12, weight: 3 },     // Très rare : 12 gemmes
           { type: 'mushrooms' as const, amount: 3, weight: 3 }, // ~3% : 3 champignons
           { type: 'mushrooms' as const, amount: 5, weight: 1 }, // ~1% : 5 champignons
-          { type: 'cosmetic' as const, cosmeticType: 'profile_image' as const, cosmeticId: 'FoxyPink.webp', weight: 1 },  // ~1% : Cosmétique
-          { type: 'cosmetic' as const, cosmeticType: 'profile_image' as const, cosmeticId: 'FoxyWaMe.webp', weight: 1 },  // ~1% : Cosmétique
+          { type: 'cosmetic' as const, cosmeticType: 'avatar_accessory' as const, cosmeticId: 'skin-pink', weight: 1 },  // ~1% : Cosmétique
+          { type: 'cosmetic' as const, cosmeticType: 'avatar_accessory' as const, cosmeticId: 'skin-wame', weight: 1 },  // ~1% : Cosmétique
         ],
         isActive: true
       },
@@ -80,9 +80,9 @@ async function seedQuests() {
           { type: 'gems' as const, amount: 25, weight: 3 },      // Très rare : 25 gemmes
           { type: 'mushrooms' as const, amount: 5, weight: 3 },  // ~3% : 5 champignons
           { type: 'mushrooms' as const, amount: 10, weight: 1 }, // ~1% : 10 champignons
-          { type: 'cosmetic' as const, cosmeticType: 'profile_image' as const, cosmeticId: 'FoxyFrenchies.webp', weight: 1 }, // ~1% : Cosmétique exclusif
-          { type: 'cosmetic' as const, cosmeticType: 'profile_image' as const, cosmeticId: 'FoxyMecha.webp', weight: 1 },     // ~1% : Cosmétique exclusif
-          { type: 'cosmetic' as const, cosmeticType: 'profile_image' as const, cosmeticId: 'FoxyTerreur.webp', weight: 1 },   // ~1% : Cosmétique exclusif
+          { type: 'cosmetic' as const, cosmeticType: 'avatar_accessory' as const, cosmeticId: 'skin-tricolore', weight: 1 }, // ~1% : Cosmétique exclusif
+          { type: 'cosmetic' as const, cosmeticType: 'avatar_accessory' as const, cosmeticId: 'skin-mecha', weight: 1 },     // ~1% : Cosmétique exclusif
+          { type: 'cosmetic' as const, cosmeticType: 'avatar_accessory' as const, cosmeticId: 'skin-citrouille', weight: 1 },   // ~1% : Cosmétique exclusif
         ],
         isActive: true
       }

@@ -1,5 +1,6 @@
 import { jsonLd } from "@/lib/jsonLd";
 import "./globals.css";
+import "./username-effects.css";
 import Script from "next/script";
 import CookieConsent from "@/components/consent/CookieConsent";
 import { CONSENT_BOOTSTRAP_SCRIPT } from "@/lib/consent";

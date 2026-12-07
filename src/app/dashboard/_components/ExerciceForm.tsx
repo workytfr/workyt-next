@@ -16,6 +16,8 @@ import { useSession, signIn } from "next-auth/react";
 import { Loader2 } from "lucide-react";
 import { UploadButton } from "@/utils/uploadthing";
 import dynamic from "next/dynamic";
+import { DIFFICULTY_LEVELS } from "@/lib/difficulty";
+import { DifficultyIcon, IntensityGauge } from "./DifficultyBadge";
 
 // Éditeur Markdown au style Workyt, chargé à la demande (Tiptap + KaTeX)
 const MarkdownEditor = dynamic(() => import("@/components/ui/MarkdownEditor"), {
@@ -268,24 +270,36 @@ export default function ExerciseForm({ exercise, onSuccess, lockedSectionId, loc
             </div>
 
             {/* 📌 Sélection de la difficulté */}
-            <label className="block text-sm font-medium text-gray-700">Sélectionner une difficulté</label>
-            <Select
-                onValueChange={(value) => setFormData({ ...formData, difficulty: value })}
-                value={formData.difficulty}
-            >
-                <SelectTrigger>
-                    <SelectValue placeholder="Choisissez un niveau" />
-                </SelectTrigger>
-                <SelectContent>
-                    <SelectItem value="Facile 1">Facile 1</SelectItem>
-                    <SelectItem value="Facile 2">Facile 2</SelectItem>
-                    <SelectItem value="Moyen 1">Moyen 1</SelectItem>
-                    <SelectItem value="Moyen 2">Moyen 2</SelectItem>
-                    <SelectItem value="Difficile 1">Difficile 1</SelectItem>
-                    <SelectItem value="Difficile 2">Difficile 2</SelectItem>
-                    <SelectItem value="Élite">Élite</SelectItem>
-                </SelectContent>
-            </Select>
+            <fieldset>
+                <legend className="mb-2 block text-sm font-medium text-gray-700">Difficulté</legend>
+                <div className="grid grid-cols-4 gap-2 sm:grid-cols-7">
+                    {DIFFICULTY_LEVELS.map((level) => {
+                        const active = formData.difficulty === level;
+                        return (
+                            <label
+                                key={level}
+                                className={`flex cursor-pointer flex-col items-center gap-1.5 rounded-2xl border px-1 pb-2 pt-2.5 text-center text-xs font-semibold transition-[border-color,background-color,transform] duration-150 ease-out active:scale-[0.97] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#ff6a1a] ${
+                                    active
+                                        ? "border-[#1a1512] bg-white shadow-[0_0_0_1px_#1a1512]"
+                                        : "border-[#e6e0d6] bg-[#fdfaf4] hover:border-[#d6cec2]"
+                                }`}
+                            >
+                                <input
+                                    type="radio"
+                                    name="difficulty"
+                                    value={level}
+                                    checked={active}
+                                    onChange={() => setFormData({ ...formData, difficulty: level })}
+                                    className="sr-only"
+                                />
+                                <DifficultyIcon level={level} size={36} />
+                                <span className="leading-tight text-[#1a1512]">{level}</span>
+                                <IntensityGauge level={level} />
+                            </label>
+                        );
+                    })}
+                </div>
+            </fieldset>
 
             {/* Upload d'image d'exercice via Uploadthing */}
             <label className="block text-sm font-medium text-gray-700">Ajouter une image d&apos;exercice</label>
