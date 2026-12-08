@@ -1,4 +1,5 @@
 import { hasRole } from "@/lib/userRoles";
+import { parseHints } from "@/lib/exerciseHints";
 import { NextRequest, NextResponse } from "next/server";
 import dbConnect from "@/lib/mongodb";
 import Exercise, { DifficultyLevel } from "@/models/Exercise";
@@ -52,6 +53,9 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
         for (const [key, value] of formData.entries()) {
             body[key] = value;
         }
+
+        // Indices : JSON du formulaire → tableau propre (absent = inchangé, [] = tout effacer)
+        if (body.hints !== undefined) body.hints = parseHints(body.hints) ?? [];
 
         // Vérifier si la difficulté est valide
         if (body.difficulty) {

@@ -11,6 +11,12 @@ import { hasPermission, getRolesMap } from '@/lib/roles';
 // Forcer le rendu dynamique pour cette route
 export const dynamic = "force-dynamic";
 
+const ALL_ROLES = ['Apprenti', 'Helpeur', 'Rédacteur', 'Correcteur', 'Modérateur', 'Admin'] as const;
+/** Fenêtre des « nouveaux inscrits » pour les stats de points et d'activité */
+const RECENT_DAYS = 30;
+/** Points offerts à l'inscription (défaut du modèle User) */
+const STARTING_POINTS = 20;
+
 /** Rôles secondaires reçus du client : liste de rôles existants, dédoublonnée. null si invalide. */
 async function validateRoles(roles: unknown): Promise<string[] | null> {
     if (!Array.isArray(roles) || !roles.every((r) => typeof r === 'string')) return null;
@@ -95,19 +101,36 @@ export async function GET(req: NextRequest) {
             .skip((pageNum - 1) * limitNum)
             .limit(limitNum);
 
-        // Calculer les statistiques pour les filtres
-        const stats = await Promise.all([
-            User.countDocuments({ role: 'Apprenti' }),
-            User.countDocuments(roleFilter('Rédacteur')),
-            User.countDocuments(roleFilter('Correcteur')),
-            User.countDocuments(roleFilter('Admin')),
-            User.countDocuments({ badges: { $exists: true, $ne: [], $not: { $size: 0 } } }),
+        // Statistiques : rôles (principal ou secondaire), badges, activité et points des nouveaux inscrits.
+        // La moyenne sur toute la base est écrasée par les comptes jamais revenus (20 pts de départ) :
+        // on la calcule sur les inscrits des RECENT_DAYS derniers jours.
+        const since = new Date(Date.now() - RECENT_DAYS * 24 * 60 * 60 * 1000);
+        const [roleCounts, withBadgesCount, activeCount, recentAgg] = await Promise.all([
+            Promise.all(ALL_ROLES.map((r) => User.countDocuments(r === 'Apprenti' ? { role: 'Apprenti' } : roleFilter(r)))),
+            User.countDocuments({ 'badges.0': { $exists: true } }),
+            User.countDocuments({ lastSeenAt: { $gte: since } }),
             User.aggregate([
-                { $group: { _id: null, minPoints: { $min: '$points' }, maxPoints: { $max: '$points' }, avgPoints: { $avg: '$points' } } }
-            ])
+                { $match: { createdAt: { $gte: since } } },
+                {
+                    $group: {
+                        _id: null,
+                        count: { $sum: 1 },
+                        avgPoints: { $avg: '$points' },
+                        maxPoints: { $max: '$points' },
+                        moved: { $sum: { $cond: [{ $ne: ['$points', STARTING_POINTS] }, 1, 0] } },
+                        points: { $push: '$points' },
+                    },
+                },
+            ]),
         ]);
 
-        const [apprentiCount, redacteurCount, correcteurCount, adminCount, withBadgesCount, pointsStats] = stats;
+        const recent = recentAgg[0];
+        const sorted: number[] = recent ? [...recent.points].sort((x: number, y: number) => x - y) : [];
+        const median = sorted.length
+            ? sorted.length % 2
+                ? sorted[(sorted.length - 1) / 2]
+                : (sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2
+            : 0;
 
         return NextResponse.json({
             users,
@@ -116,14 +139,18 @@ export async function GET(req: NextRequest) {
             limit: limitNum,
             totalPages: Math.ceil(total / limitNum),
             stats: {
-                roles: {
-                    apprenti: apprentiCount,
-                    redacteur: redacteurCount,
-                    correcteur: correcteurCount,
-                    admin: adminCount
-                },
+                all: await User.estimatedDocumentCount(),
+                roles: Object.fromEntries(ALL_ROLES.map((r, i) => [r, roleCounts[i]])),
                 withBadges: withBadgesCount,
-                points: pointsStats[0] || { minPoints: 0, maxPoints: 0, avgPoints: 0 }
+                active: activeCount,
+                recent: {
+                    days: RECENT_DAYS,
+                    count: recent?.count ?? 0,
+                    avgPoints: recent?.avgPoints ?? 0,
+                    medianPoints: median,
+                    maxPoints: recent?.maxPoints ?? 0,
+                    moved: recent?.moved ?? 0,
+                },
             }
         }, { status: 200 });
     } catch (error) {

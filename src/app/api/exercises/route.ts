@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { parseHints } from "@/lib/exerciseHints";
 import dbConnect from "@/lib/mongodb";
 import Exercise, { DifficultyLevel } from "@/models/Exercise";
 import Section from "@/models/Section";
@@ -107,6 +108,7 @@ export async function POST(req: NextRequest) {
         const correctionText = formData.get("correctionText") as string;
         const correctionImageFile = formData.get("correctionImage") as File | null;
         const imageFile = formData.get("image") as File | null;
+        const hints = parseHints(formData.get("hints")) ?? [];
 
         if (!sectionId || !title || !content || !difficulty) {
             return NextResponse.json({ error: "Données obligatoires manquantes." }, { status: 400 });
@@ -150,6 +152,7 @@ export async function POST(req: NextRequest) {
                 image: correctionImageUrl || null,
             },
             difficulty,
+            ...(hints.length ? { hints } : {}),
             createdAt: new Date(),
         });
 

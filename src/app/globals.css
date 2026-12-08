@@ -1795,8 +1795,9 @@ html, body {
 }
 
 .notion-lesson-content pre {
-  background: #1a1a1a;
-  color: #e5e5e5;
+  background: #fdfaf4;
+  color: #1a1512;
+  border: 1px solid #e6e0d6;
   padding: 1.25rem;
   border-radius: 8px;
   overflow-x: auto;

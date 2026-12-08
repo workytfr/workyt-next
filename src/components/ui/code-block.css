@@ -1,16 +1,27 @@
 /* ==========================================
    BLOC DE CODE WORKYT
-   Thème sombre chaud, accents orange — cohérent avec le reste du site.
+   Thème « papier » aux couleurs de la charte : fond crème, encre, et les
+   accents Workyt (orange, vert, ambre, bleu) assombris pour garder un
+   contraste AA sur le papier.
    Partagé par les leçons (HTML injecté), les exercices (react-markdown)
    et les quiz : mêmes classes, même rendu.
    ========================================== */
 
 .wk-code {
-    --wk-code-bg: #1f1d1b;
-    --wk-code-bar: #26231f;
-    --wk-code-border: #332f2a;
-    --wk-code-text: #e8e6e3;
+    --wk-code-bg: #fdfaf4;          /* papier */
+    --wk-code-bar: #f5efe3;         /* papier 2 */
+    --wk-code-border: #e6e0d6;
+    --wk-code-text: #1a1512;        /* encre */
     --wk-code-muted: #8a8178;
+
+    /* Coloration : accents Workyt foncés */
+    --wk-code-keyword: #c24a0a;     /* orange #ff6a1a foncé */
+    --wk-code-string: #2c7a1c;      /* vert #7ed957 foncé */
+    --wk-code-number: #9a5d00;      /* ambre #ffb547 foncé */
+    --wk-code-function: #1f6f99;    /* bleu #6ec1e4 foncé */
+    --wk-code-type: #8f3d0a;        /* brun orangé */
+    --wk-code-comment: #97938e;
+    --wk-code-comment-strong: #6b4a1f;  /* commentaire de la ligne survolée */
 
     margin: 1.5rem 0;
     border-radius: 12px;
@@ -33,12 +44,21 @@
 }
 
 .wk-code .wk-code__lang {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4375rem;
     font-size: 0.6875rem;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--wk-code-muted);
     user-select: none;
+}
+
+.wk-code .wk-code__icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
 }
 
 .wk-code .wk-code__copy {
@@ -58,18 +78,18 @@
 }
 
 .wk-code__copy:hover {
-    color: #f97316;
-    background: rgba(249, 115, 22, 0.1);
-    border-color: rgba(249, 115, 22, 0.25);
+    color: #c24a0a;
+    background: #fff4ec;
+    border-color: rgba(255, 106, 26, 0.25);
 }
 
 .wk-code__copy:focus-visible {
-    outline: 2px solid #f97316;
+    outline: 2px solid #ff6a1a;
     outline-offset: 1px;
 }
 
 .wk-code__copy[data-copied="true"] {
-    color: #4ade80;
+    color: #2c7a1c;
 }
 
 .wk-code__copy svg {
@@ -136,7 +156,7 @@
 }
 
 .wk-code__pre::-webkit-scrollbar-thumb:hover {
-    background: #4a443d;
+    background: #d6cec2;
 }
 
 /* ==========================================
@@ -145,16 +165,16 @@
 
 .wk-code .hljs-comment,
 .wk-code .hljs-quote {
-    color: #7d7669;
+    color: var(--wk-code-comment);
     font-style: italic;
 }
 
 .wk-code .hljs-keyword,
 .wk-code .hljs-selector-tag,
-.wk-code .hljs-literal,
 .wk-code .hljs-doctag,
 .wk-code .hljs-formula {
-    color: #ff9d5c;
+    color: var(--wk-code-keyword);
+    font-weight: 600;
 }
 
 .wk-code .hljs-string,
@@ -162,17 +182,18 @@
 .wk-code .hljs-addition,
 .wk-code .hljs-attribute,
 .wk-code .hljs-meta .hljs-string {
-    color: #9fd28a;
+    color: var(--wk-code-string);
 }
 
 .wk-code .hljs-number,
+.wk-code .hljs-literal,
 .wk-code .hljs-symbol,
 .wk-code .hljs-bullet,
 .wk-code .hljs-variable,
 .wk-code .hljs-template-variable,
 .wk-code .hljs-link,
 .wk-code .hljs-selector-attr {
-    color: #e5c07b;
+    color: var(--wk-code-number);
 }
 
 .wk-code .hljs-title,
@@ -181,31 +202,32 @@
 .wk-code .hljs-name,
 .wk-code .hljs-selector-id,
 .wk-code .hljs-selector-class {
-    color: #7dc4e4;
+    color: var(--wk-code-function);
 }
 
 .wk-code .hljs-type,
 .wk-code .hljs-title.class_,
 .wk-code .hljs-class .hljs-title,
 .wk-code .hljs-built_in,
-.wk-code .hljs-builtin-name,
-.wk-code .hljs-params {
-    color: #d9a7e8;
+.wk-code .hljs-builtin-name {
+    color: var(--wk-code-type);
 }
 
+.wk-code .hljs-params,
 .wk-code .hljs-attr,
 .wk-code .hljs-property,
-.wk-code .hljs-operator {
-    color: #e8e6e3;
+.wk-code .hljs-operator,
+.wk-code .hljs-punctuation {
+    color: var(--wk-code-text);
 }
 
 .wk-code .hljs-meta,
 .wk-code .hljs-subst {
-    color: #8a8178;
+    color: var(--wk-code-muted);
 }
 
 .wk-code .hljs-deletion {
-    color: #f2777a;
+    color: #c2272d;
 }
 
 .wk-code .hljs-emphasis {
@@ -216,9 +238,70 @@
     font-weight: 600;
 }
 
+/* --- Lignes : survol = ligne surlignée et commentaire mis en avant ---
+   Une ligne = un span bloc (voir splitLines dans lib/codeHighlight). Rien n'est
+   caché : sur mobile (pas de survol), le commentaire reste lisible en gris. */
+
+/* inline-block pleine largeur (et non block) : voir splitLines, pour la copie */
+.wk-code .wk-code__line {
+    display: inline-block;
+    box-sizing: border-box;
+    width: calc(100% + 2.5rem);
+    min-height: 1lh;
+    margin: 0 -1.25rem;
+    padding: 0 1.25rem;
+    vertical-align: top;
+    transition: background-color 120ms ease;
+}
+
+.wk-code .wk-code__line .hljs-comment {
+    transition: color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .wk-code .wk-code__line:hover {
+        background-color: rgba(255, 106, 26, 0.07);
+    }
+
+    .wk-code .wk-code__line:hover .hljs-comment {
+        color: var(--wk-code-comment-strong);
+    }
+}
+
+/* --- Pied : « Propulsé par » + logo Workyt en encre --- */
+
+.wk-code .wk-code__foot {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.375rem;
+    padding: 0 0.875rem 0.625rem;
+    font-family: var(--font-montserrat), system-ui, sans-serif;
+    font-size: 0.625rem;
+    font-weight: 500;
+    color: var(--wk-code-muted);
+    user-select: none;
+}
+
+/* Logo monochrome : le SVG officiel sert de masque, la couleur vient du fond */
+.wk-code .wk-code__brand {
+    display: inline-block;
+    width: 3.25rem;
+    height: 0.6875rem;
+    background-color: var(--wk-code-text);
+    -webkit-mask: url("/workyt-logo-26.svg") center / contain no-repeat;
+    mask: url("/workyt-logo-26.svg") center / contain no-repeat;
+}
+
 /* --- Mobile --- */
 
 @media (max-width: 640px) {
+    .wk-code .wk-code__line {
+        width: calc(100% + 2rem);
+        margin: 0 -1rem;
+        padding: 0 1rem;
+    }
+
     .wk-code {
         margin: 1.25rem 0;
         border-radius: 10px;

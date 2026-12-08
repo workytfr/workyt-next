@@ -114,6 +114,13 @@ export const AVATAR_ACCESSORIES: AvatarAccessory[] = [
     { id: "skin-sakura", slot: "skin", label: "Foxy sakura", price: 5, rarity: "rare", partner: "YumeGo" },
     { id: "skin-gamer", slot: "skin", label: "Foxy gamer", price: 5, rarity: "rare", partner: "Le Monde du PC" },
     { id: "skin-costume", slot: "skin", label: "Foxy en costume", price: 5, rarity: "rare", partner: "Stagey" },
+
+    // Tenues Workyt animées
+    { id: "skin-sirop", slot: "skin", label: "Foxy Sirop d'érable", price: 30, rarity: "epic" },
+    { id: "skin-sherif", slot: "skin", label: "Foxy Shérif", price: 30, rarity: "epic" },
+    { id: "skin-arcade", slot: "skin", label: "Foxy Arcade 8-bit", price: 35, rarity: "epic" },
+    { id: "skin-jarl", slot: "skin", label: "Foxy Jarl du Nord", price: 40, rarity: "legendary" },
+    { id: "skin-or", slot: "skin", label: "Foxy Or massif", price: 60, rarity: "legendary" },
 ];
 
 const BY_ID = new Map(AVATAR_ACCESSORIES.map((a) => [a.id, a]));
@@ -1090,6 +1097,23 @@ function scatter(g: Geometry, spots: Pt[], draw: (x: number, y: number) => strin
 const FOX_ORANGE = "#ff6a1a";
 const FOX_WHITE = "#fff8ee";
 
+/** Petite étincelle à 4 branches autour de (0,0). */
+const star4 = (c: string, cls = "") => `<path${cls ? ` class="${cls}"` : ""} d="M0-3Q.5-.5 3 0Q.5 .5 0 3Q-.5 .5-3 0Q-.5-.5 0-3Z" fill="${c}"/>`;
+/** Étoile à 5 branches de rayon r autour de (0,0). */
+const star5 = (r: number, c: string) => {
+    const pts = Array.from({ length: 10 }, (_, i) => {
+        const a = (Math.PI / 5) * i - Math.PI / 2;
+        const k = i % 2 ? r * 0.45 : r;
+        return `${f(Math.cos(a) * k)} ${f(Math.sin(a) * k)}`;
+    });
+    return `<path d="M${pts.join("L")}Z" fill="${c}" stroke="#a8740f" stroke-width=".4" stroke-linejoin="round"/>`;
+};
+/** Feuille d'érable d'environ 12 unités autour de (0,0). */
+const mapleLeaf = (c: string) =>
+    `<path d="M0-6L1.4-3.2L3.6-4L3-1.2L5.6-1.6L4.6 .6L6 1.6L2 3L2.4 4.6L.6 4.2L.6 6.4L-.6 6.4L-.6 4.2L-2.4 4.6L-2 3L-6 1.6L-4.6 .6L-5.6-1.6L-3-1.2L-3.6-4L-1.4-3.2Z" fill="${c}"/>`;
+/** Scintillement des étincelles (transform-box pour grossir sur place). */
+const TWINKLE = `.wk-twinkle{transform-box:fill-box;transform-origin:center;animation:wk-twinkle 2.2s ease-in-out infinite}@keyframes wk-twinkle{0%,100%{opacity:0;scale:.4}50%{opacity:1;scale:1}}`;
+
 const SKINS: Record<string, SkinDef> = {
     "skin-foxy": {
         paint: (g) => fill(FOX_ORANGE) + shade(g, ORANGE_DARK) + gloss(g),
@@ -1359,6 +1383,185 @@ const SKINS: Record<string, SkinDef> = {
         nose: "#56703c",
         top: (g) => crest(g, "#f8a0b4", "#d9607c"),
     },
+    // ── Tenues Workyt animées ──
+    // Foxy Or massif : lingot doré, reflet qui balaie la tête, étincelles
+    "skin-or": {
+        paint: (g) =>
+            `<defs><linearGradient id="wk-or-g" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#ffe58a"/><stop offset=".55" stop-color="#f5c542"/><stop offset="1" stop-color="#c9921a"/></linearGradient></defs>` +
+            `<rect x="-20" y="-20" width="140" height="140" fill="url(#wk-or-g)"/>` +
+            shade(g, "#a8740f") +
+            `<g transform="skewX(-20)"><rect class="wk-a wk-shine" x="-40" y="-20" width="12" height="140" fill="#fff" fill-opacity=".6"/></g>` +
+            scatter(g, [[-0.6, -0.55], [0.65, -0.35], [0.55, 0.6]], (x, y) => `<g transform="translate(${f(x)} ${f(y)}) scale(${f(g.s)})">${star4("#fff", "wk-a wk-twinkle")}</g>`),
+        mask: "#fff4cf",
+        ears: { outer: "#f5c542", inner: "#ffe58a", tip: "#b8860b", fur: "#fff4cf" },
+        eyes: INK,
+        sparkle: true,
+        nose: "#7a5208",
+        top: (g) => crest(g, "#ffe58a", "#c9921a"),
+        css:
+            `.wk-shine{animation:wk-shine 3.6s cubic-bezier(.4,0,.2,1) infinite}@keyframes wk-shine{0%{translate:0 0}40%,100%{translate:200px 0}}` +
+            TWINKLE,
+    },
+    // Foxy Arcade 8-bit : pixels, lignes d'écran cathodique qui défilent, cœur pixel qui sautille
+    "skin-arcade": {
+        paint: (g) => {
+            let px = "";
+            for (let x = Math.floor(g.cx - g.rx - 6); x < g.cx + g.rx + 6; x += 6) {
+                for (let y = Math.floor(g.cy - g.ry - 6); y < g.cy + g.ry + 6; y += 6) {
+                    if (((x + y) / 6) % 2 === 0) px += `<rect x="${x}" y="${y}" width="3" height="3" fill="#7a2a00" fill-opacity=".14"/>`;
+                }
+            }
+            let scan = "";
+            for (let y = -21; y < 124; y += 3) scan += `<path d="M-20 ${y}H120" stroke="#1a0a00" stroke-opacity=".1"/>`;
+            return (
+                fill("#ff7a2a") +
+                px +
+                `<rect x="${f(g.cx - g.rx * 0.62)}" y="${f(g.cy - g.ry * 0.72)}" width="${f(4 * g.s)}" height="${f(4 * g.s)}" fill="#fff" fill-opacity=".45"/>` +
+                `<rect x="${f(g.cx - g.rx * 0.62 + 4 * g.s)}" y="${f(g.cy - g.ry * 0.72)}" width="${f(4 * g.s)}" height="${f(4 * g.s)}" fill="#fff" fill-opacity=".25"/>` +
+                `<g class="wk-a wk-scan">${scan}</g>`
+            );
+        },
+        mask: "#ffe9c9",
+        ears: { outer: "#ff7a2a", inner: "#ffd2b0", tip: "#3a2e27", fur: "#ffe9c9" },
+        eyes: INK,
+        sparkle: true,
+        nose: INK,
+        top: (g) => {
+            const top = g.crown(g.cx, g.rx * 0.25);
+            const rows = [".XX.XX.", "XXXXXXX", "XXXXXXX", ".XXXXX.", "..XXX..", "...X..."];
+            const c = 2.2;
+            const cells = rows
+                .flatMap((row, j) => [...row].map((ch, i) => (ch === "X" ? `<rect x="${f((i - 3.5) * c)}" y="${f((j - 6) * c)}" width="${c}" height="${c}" fill="${j === 1 && i === 1 ? "#fff" : "#ff3d6e"}"/>` : "")))
+                .join("");
+            return place(g.cx, top + 3 * g.s, g.s, `<g class="wk-a wk-bob">${cells}</g>`, [[-8, -14], [8, -14], [0, 0]]);
+        },
+        css:
+            `.wk-scan{animation:wk-scan 1.4s linear infinite}@keyframes wk-scan{to{translate:0 3px}}` +
+            `.wk-bob{animation:wk-bob 1s steps(1) infinite}@keyframes wk-bob{50%{translate:0 -1.5px}}`,
+    },
+    // Foxy Shérif : pelage fauve, bandana rouge, chapeau de cow-boy qui se soulève, étoile qui brille
+    "skin-sherif": {
+        paint: (g) => fill("#d9822b") + shade(g, "#a85d17") + gloss(g),
+        mask: "#fbe6c8",
+        ears: { outer: "#d9822b", inner: "#f3c08a", tip: "#5a3416", fur: "#fbe6c8" },
+        eyes: INK,
+        sparkle: true,
+        nose: INK,
+        detail: (g) => {
+            const y = g.cy + g.ry * 0.66;
+            const x = g.mouthX;
+            return (
+                `<path d="M-20 ${f(y)}H120V120H-20Z" fill="#c62f2a"/>` +
+                `<path d="M${f(x - 9 * g.s)} ${f(y)}L${f(x)} ${f(y + 9 * g.s)}L${f(x + 9 * g.s)} ${f(y)}Z" fill="#a8231f"/>` +
+                [-0.6, -0.2, 0.2, 0.6].map((u) => `<circle cx="${f(g.cx + u * g.rx)}" cy="${f(y + 3 * g.s)}" r="${f(0.9 * g.s)}" fill="#fff" fill-opacity=".85"/>`).join("")
+            );
+        },
+        top: (g) => {
+            const top = g.crown(g.cx, g.rx * 0.25);
+            return place(
+                g.cx,
+                top + 6 * g.s,
+                g.s,
+                `<g class="wk-a wk-hat">` +
+                    `<path d="M-12-3Q-13-17-6-18Q0-14 6-18Q13-17 12-3Z" fill="#a06a35"/>` +
+                    `<path d="M-12.2-5Q0-2 12.2-5L12.6-8.5Q0-5.5-12.6-8.5Z" fill="#3a2e27"/>` +
+                    `<path d="M-23 0Q-25-7-19-5.5Q0-1 19-5.5Q25-7 23 0Q0 6-23 0Z" fill="#8b5a2b"/>` +
+                    `<path d="M-19-3Q0 1 19-3" fill="none" stroke="#5a3416" stroke-width="1" stroke-linecap="round"/>` +
+                    `<g transform="translate(0 -12.5)">${star5(2.6, "#ffd23f")}</g>` +
+                    `<g transform="translate(1.6 -14)">${star4("#fff", "wk-a wk-twinkle")}</g>` +
+                    `</g>`,
+                [[-25, 0], [25, 0], [0, -19]],
+            );
+        },
+        css:
+            `.wk-hat{transform-box:fill-box;transform-origin:50% 100%;animation:wk-hat 5s ease-in-out infinite}@keyframes wk-hat{0%,78%,100%{translate:0 0;rotate:0deg}84%{translate:0 -2px;rotate:-6deg}92%{translate:0 0;rotate:2deg}}` +
+            TWINKLE,
+    },
+    // Foxy Jarl du Nord : renard roux, barbe tressée, casque à cornes, neige qui tombe
+    "skin-jarl": {
+        paint: (g) => {
+            const flake = (u: number, delay: number, dur: number) =>
+                `<g transform="translate(${f(g.cx + u * g.rx)} ${f(g.cy - g.ry - 4)})"><circle class="wk-a wk-snow" style="animation-delay:-${delay}s;animation-duration:${dur}s" r="${f(1.1 * g.s)}" fill="#fff"/></g>`;
+            return fill("#c95f24") + shade(g, "#8f3d0a") + gloss(g) + flake(-0.7, 0, 5) + flake(-0.25, 2.1, 6) + flake(0.3, 3.7, 5.5) + flake(0.75, 1.2, 6.5);
+        },
+        mask: "#f6e3c4",
+        ears: { outer: "#c95f24", inner: "#f0b07a", tip: "#4a2410", fur: "#f6e3c4" },
+        eyes: INK,
+        sparkle: true,
+        nose: INK,
+        detail: (g) => {
+            const y = g.mouthY + 2.6 * g.s;
+            const x = g.mouthX;
+            const w = 11 * g.s;
+            const braid = (bx: number) =>
+                [0, 1, 2].map((i) => `<ellipse cx="${f(bx)}" cy="${f(y + (8 + i * 3.4) * g.s)}" rx="${f(1.9 * g.s)}" ry="${f(1.8 * g.s)}" fill="#e8c170" stroke="#b8862f" stroke-width=".6"/>`).join("");
+            return (
+                `<path d="M${f(x - w)} ${f(y)}Q${f(x)} ${f(y - 2 * g.s)} ${f(x + w)} ${f(y)}Q${f(x + w * 0.7)} ${f(y + 9 * g.s)} ${f(x)} ${f(y + 9 * g.s)}Q${f(x - w * 0.7)} ${f(y + 9 * g.s)} ${f(x - w)} ${f(y)}Z" fill="#e8c170"/>` +
+                `<path d="M${f(x - w * 0.5)} ${f(y + 2 * g.s)}Q${f(x - w * 0.4)} ${f(y + 6 * g.s)} ${f(x - w * 0.2)} ${f(y + 8 * g.s)}M${f(x + w * 0.5)} ${f(y + 2 * g.s)}Q${f(x + w * 0.4)} ${f(y + 6 * g.s)} ${f(x + w * 0.2)} ${f(y + 8 * g.s)}" fill="none" stroke="#b8862f" stroke-width=".8" stroke-linecap="round"/>` +
+                braid(x - 3.4 * g.s) +
+                braid(x + 3.4 * g.s)
+            );
+        },
+        top: (g) => {
+            const top = g.crown(g.cx, g.rx * 0.3);
+            return place(
+                g.cx,
+                top + 7 * g.s,
+                g.s,
+                `<path d="M-13-6Q-25-8-27-22Q-20-15-12-12Z" fill="#f3e6c8" stroke="#c9b48a" stroke-width=".8"/>` +
+                    `<path d="M13-6Q25-8 27-22Q20-15 12-12Z" fill="#f3e6c8" stroke="#c9b48a" stroke-width=".8"/>` +
+                    `<path d="M-15 0Q-15-17 0-17Q15-17 15 0Z" fill="#9aa7b4"/>` +
+                    `<path d="M0-17V0" stroke="#7a8796" stroke-width="1.4"/>` +
+                    `<path d="M-16 0.5H16V-4H-16Z" fill="#6b4a1f"/>` +
+                    [-11, -5.5, 5.5, 11].map((x) => `<circle cx="${x}" cy="-1.75" r=".9" fill="#e8c170"/>`).join("") +
+                    shine("M-9-12Q-6-15-2-15.5", 1.6, 0.6),
+                [[-28, -22], [28, -22], [0, -17], [-16, 0], [16, 0]],
+            );
+        },
+        css: `.wk-snow{animation:wk-snow 5s linear infinite}@keyframes wk-snow{0%{translate:0 0;opacity:0}10%{opacity:1}100%{translate:5px 80px;opacity:.2}}`,
+    },
+    // Foxy Sirop d'érable : rouge et blanc, feuille d'érable sur le front, tuque à pompon, feuilles qui tombent
+    "skin-sirop": {
+        paint: (g) => {
+            const leaf = (u: number, delay: number, dur: number, c: string) =>
+                `<g transform="translate(${f(g.cx + u * g.rx)} ${f(g.cy - g.ry - 4)})"><g class="wk-a wk-leaf" style="animation-delay:-${delay}s;animation-duration:${dur}s"><g transform="scale(${f(0.5 * g.s)})">${mapleLeaf(c)}</g></g></g>`;
+            return (
+                fill("#e0312b") +
+                shade(g, "#a81f1a") +
+                gloss(g) +
+                leaf(-0.65, 0, 6, "#ffb547") +
+                leaf(-0.1, 2.4, 7, "#f5891f") +
+                leaf(0.5, 4.2, 6.5, "#ffd23f") +
+                leaf(0.85, 1.3, 7.5, "#f5891f")
+            );
+        },
+        mask: "#fff8f3",
+        ears: { outer: "#e0312b", inner: "#fff8f3", tip: "#7a1410", fur: "#fff8f3" },
+        eyes: INK,
+        sparkle: true,
+        nose: INK,
+        detail: (g) => {
+            const eyeTop = Math.min(...g.eyes.map((e) => e.cy - e.ry));
+            return `<g transform="translate(${f(g.mouthX)} ${f(eyeTop - 5.5 * g.s)}) scale(${f(0.55 * g.s)})">${mapleLeaf("#fff8f3")}</g>`;
+        },
+        top: (g) => {
+            const top = g.crown(g.cx, g.rx * 0.3);
+            return place(
+                g.cx,
+                top + 7 * g.s,
+                g.s,
+                `<path d="M-15 0Q-15-16 0-16Q15-16 15 0Z" fill="#e0312b"/>` +
+                    `<path d="M-13.8-7.5Q0-10 13.8-7.5L12.8-10.8Q0-13-12.8-10.8Z" fill="#fff8f3"/>` +
+                    `<rect x="-16.5" y="-4.5" width="33" height="5.5" rx="2.5" fill="#fff8f3"/>` +
+                    `<g transform="translate(0 -1.8) scale(.32)">${mapleLeaf("#e0312b")}</g>` +
+                    `<circle class="wk-a wk-pom" cx="0" cy="-18.5" r="4.6" fill="#fff8f3"/>`,
+                [[-17, 1], [17, 1], [0, -23]],
+            );
+        },
+        css:
+            `.wk-leaf{animation:wk-leaf 6s linear infinite}@keyframes wk-leaf{0%{translate:0 0;rotate:0deg;opacity:0}10%{opacity:1}100%{translate:-12px 82px;rotate:260deg;opacity:.2}}` +
+            `.wk-pom{animation:wk-pom 2.4s ease-in-out infinite}@keyframes wk-pom{50%{translate:0 -1.2px}}`,
+    },
 };
 
 /**
@@ -1412,6 +1615,11 @@ function skinLayer(g: Geometry, def: SkinDef): Layer {
         svg: `<g fill="${def.eyes}" ${def.eyeAttrs ?? ""}>${g.eyeShapes}</g>` + (def.sparkle ? sparkles(g) : "") + (top?.svg ?? ""),
         pts: [...(ears.pts ?? []), ...(tufts?.pts ?? []), ...(top?.pts ?? [])],
     };
+}
+
+/** Tenue animée (reflet, neige, néons…) : la boutique l'indique. */
+export function isAnimatedAccessory(id: string): boolean {
+    return Boolean(SKINS[id]?.css);
 }
 
 const SKIN_RENDERERS: Record<string, (g: Geometry) => Layer> = Object.fromEntries(

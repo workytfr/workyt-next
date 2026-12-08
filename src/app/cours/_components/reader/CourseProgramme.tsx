@@ -34,7 +34,7 @@ export default function CourseProgramme({ courseId }: { courseId: string }) {
     const skillsCount = data.chapters.reduce((n, c) => n + c.skills.length, 0);
 
     return (
-        <div className="mt-4 max-w-3xl rounded-2xl border border-[rgba(26,21,18,0.08)] bg-white">
+        <div className="mt-4 rounded-2xl border border-[rgba(26,21,18,0.08)] bg-white">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fff1e6] px-2.5 py-1 text-xs font-semibold text-[#c24a0a]">
                     <ScrollText className="h-3.5 w-3.5" /> Programme officiel {data.version}

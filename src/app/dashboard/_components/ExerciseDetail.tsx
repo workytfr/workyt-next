@@ -1,13 +1,6 @@
 "use client";
 
-import ReactMarkdown from "react-markdown";
-import rehypeKatex from "rehype-katex";
-import remarkMath from "remark-math";
-import remarkGfm from "remark-gfm";
-import { CheckCircle } from "lucide-react";
-import { markdownCodeComponents } from "@/components/ui/CodeBlock";
-import DifficultyBadge from "./DifficultyBadge";
-import "katex/dist/katex.min.css";
+import ManualExercise from "@/components/exercises/ManualExercise";
 
 interface IExercise {
     _id: string;
@@ -27,49 +20,15 @@ interface ExerciseDetailProps {
     onClose: () => void;
 }
 
-const PROSE =
-    "prose max-w-none text-[var(--dash-text)] leading-relaxed prose-headings:font-[family-name:var(--dash-font-display)] prose-headings:font-normal prose-p:my-3";
-
-function Markdown({ children }: { children: string }) {
-    return (
-        <div className={PROSE}>
-            <ReactMarkdown rehypePlugins={[rehypeKatex]} remarkPlugins={[remarkMath, remarkGfm]} components={markdownCodeComponents}>
-                {children}
-            </ReactMarkdown>
-        </div>
-    );
-}
-
-/** Aperçu d'un exercice tel que l'élève le lit : énoncé, puis correction. */
+/** Aperçu d'un exercice tel que l'élève le lit, sur la même page « manuel » que le site. */
 export default function ExerciseDetail({ exercise, onClose }: ExerciseDetailProps) {
     return (
-        <div className="space-y-6 pt-2">
-            <DifficultyBadge level={exercise.difficulty} />
-
-            <section>
-                <p className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--dash-text-tertiary)]">Énoncé</p>
-                <Markdown>{exercise.content}</Markdown>
-                {exercise.image && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={exercise.image} alt="Illustration de l'exercice" className="mt-4 w-full rounded-2xl border border-[var(--dash-border)] object-contain" />
-                )}
-            </section>
-
-            {(exercise.correction?.text || exercise.correction?.image) && (
-                <section className="rounded-2xl border border-[var(--dash-border)] bg-[var(--dash-bg-secondary)] p-5">
-                    <p className="mb-2 flex items-center gap-2 font-semibold">
-                        <CheckCircle className="h-4 w-4 text-[#2c7a1c]" />
-                        Correction
-                    </p>
-                    {exercise.correction.text && <Markdown>{exercise.correction.text}</Markdown>}
-                    {exercise.correction.image && (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={exercise.correction.image} alt="Illustration de la correction" className="mt-4 w-full rounded-2xl border border-[var(--dash-border)] object-contain" />
-                    )}
-                </section>
-            )}
-
-            <div className="flex justify-end">
+        <div className="space-y-4 pt-2">
+            <div className="-mx-2 rounded-[28px] bg-[#fdfaf4] p-2 sm:-mx-1 sm:p-4">
+                <ManualExercise exercise={exercise} defaultShowCorrection />
+            </div>
+            <div className="flex items-center justify-between gap-3">
+                <p className="text-xs text-[var(--dash-text-tertiary)]">Aperçu élève · le corrigé est replié par défaut sur le site.</p>
                 <button type="button" onClick={onClose} className="dash-button dash-button-secondary active:scale-[0.97]">
                     Fermer
                 </button>

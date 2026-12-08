@@ -1,0 +1,504 @@
+/* ==========================================
+   Exercice façon manuel scolaire.
+   Partagé par la page élève (/cours/…/exercices) et l'aperçu du dashboard.
+
+   Codes du manuel : numéro dans une pastille de couleur (couleur = palier),
+   rubrique en capitales, consignes numérotées colorées, document encadré,
+   corrigé séparé par un pointillé « à découper ».
+   ========================================== */
+
+.wk-ex {
+  --ex-tone: #10b981;
+  --ex-tone-soft: #ecfdf5;
+  --ex-ink: #1a1512;
+  --ex-muted: rgba(26, 21, 18, 0.6);
+  --ex-rule: rgba(26, 21, 18, 0.1);
+  --ex-paper: #f5efe3;
+  --ex-ease: cubic-bezier(0.23, 1, 0.32, 1);
+
+  position: relative;
+  scroll-margin-top: 6rem;
+  background: #ffffff;
+  border: 1px solid rgba(26, 21, 18, 0.08);
+  border-radius: 24px;
+  color: var(--ex-ink);
+}
+
+/* ---------- En-tête ---------- */
+
+/* Mobile : [n°] [rubrique + niveau] [actions] puis le titre sur toute la largeur.
+   Desktop : la pastille reste seule dans la marge, le titre s'aligne sur la rubrique. */
+.wk-ex__head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.75rem;
+  padding: 1.125rem 1.125rem 0.875rem;
+}
+
+@media (min-width: 640px) {
+  .wk-ex__head { column-gap: 1.125rem; padding: 1.5rem 1.75rem 1.125rem; }
+}
+
+.wk-ex__num {
+  grid-row: 1;
+  grid-column: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 0.5rem;
+  border-radius: 13px;
+  background: var(--ex-tone);
+  color: #ffffff;
+  font-family: var(--font-funnel-display), system-ui, sans-serif;
+  font-size: 1.25rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  /* Léger relief, comme une pastille imprimée */
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.12);
+}
+
+@media (min-width: 640px) {
+  .wk-ex__num { grid-row: 1 / 3; align-self: start; min-width: 2.75rem; height: 2.75rem; border-radius: 14px; font-size: 1.375rem; }
+}
+
+.wk-ex__meta {
+  grid-row: 1;
+  grid-column: 2;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+@media (min-width: 640px) {
+  .wk-ex__meta { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 0.75rem; }
+}
+
+.wk-ex__kicker {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--ex-muted);
+}
+
+.wk-ex__kicker-tone { color: var(--ex-tone); white-space: nowrap; }
+
+.wk-ex__level {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.wk-ex__title {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  margin-top: 0.875rem;
+  font-family: var(--font-funnel-display), system-ui, sans-serif;
+  font-size: 1.375rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+@media (min-width: 640px) {
+  .wk-ex__title { grid-column: 2 / -1; margin-top: 0.25rem; font-size: 1.5rem; }
+}
+
+.wk-ex__actions {
+  grid-row: 1;
+  grid-column: 3;
+  align-self: start;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.wk-ex__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  color: var(--ex-muted);
+  transition: background-color 150ms ease, color 150ms ease, transform 160ms var(--ex-ease);
+}
+
+.wk-ex__icon-btn:active { transform: scale(0.94); }
+
+@media (hover: hover) and (pointer: fine) {
+  .wk-ex__icon-btn:hover { background: var(--ex-paper); color: var(--ex-ink); }
+}
+
+/* Échelle de difficulté : 7 points, remplis jusqu'au niveau */
+.wk-ex__scale {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.wk-ex__scale > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ex-rule);
+}
+
+.wk-ex__scale > span[data-on] { background: var(--ex-tone); }
+
+/* ---------- Énoncé ---------- */
+
+.wk-ex__body {
+  padding: 0 1.125rem 1.125rem;
+}
+
+@media (min-width: 640px) {
+  /* Aligné sur le titre, la pastille reste seule dans la marge */
+  .wk-ex__body { padding: 0 1.75rem 1.5rem calc(1.75rem + 2.75rem + 1.125rem); }
+}
+
+.wk-ex__prose { line-height: 1.75; }
+.wk-ex__prose > :first-child { margin-top: 0; }
+.wk-ex__prose > :last-child { margin-bottom: 0; }
+
+/* Consignes numérotées comme dans un manuel : 1. 2. 3. puis a. b. c. */
+.wk-ex__prose ol { padding-left: 1.5rem; }
+.wk-ex__prose ol > li { padding-left: 0.375rem; }
+.wk-ex__prose ol > li::marker {
+  color: var(--ex-tone);
+  font-family: var(--font-funnel-display), system-ui, sans-serif;
+  font-weight: 600;
+}
+.wk-ex__prose ol ol { list-style-type: lower-alpha; }
+.wk-ex__prose ul > li::marker { color: var(--ex-tone); }
+
+/* Document / figure encadré */
+.wk-ex__figure {
+  margin: 1.5rem 0 0;
+  padding: 0.75rem;
+  background: var(--ex-paper);
+  border-radius: 18px;
+}
+
+.wk-ex__figure img {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  background: #ffffff;
+  object-fit: contain;
+}
+
+.wk-ex__figure figcaption {
+  margin-top: 0.5rem;
+  padding: 0 0.25rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ex-muted);
+}
+
+/* ---------- Corrigé ---------- */
+
+.wk-ex__cut {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.wk-ex__cut::before {
+  content: "";
+  flex: 1;
+  border-top: 1.5px dashed var(--ex-rule);
+}
+
+@media (max-width: 639px) {
+  .wk-ex__cut { flex-direction: column; align-items: stretch; gap: 1rem; }
+  .wk-ex__cut .wk-ex__toggle { justify-content: center; }
+  .wk-ex__solution { margin-left: -0.375rem; margin-right: -0.375rem; padding: 1rem; }
+  /* Énoncés en lignes courtes (« a) 20 - 12 ÷ 4 = ») : moins d'air entre paragraphes */
+  .wk-ex__prose p { margin-top: 0.5rem; margin-bottom: 0.5rem; }
+}
+
+.wk-ex__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding: 0 1.125rem;
+  border-radius: 999px;
+  border: 1px solid rgba(26, 21, 18, 0.12);
+  background: #ffffff;
+  color: var(--ex-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 160ms var(--ex-ease);
+}
+
+.wk-ex__toggle:active { transform: scale(0.97); }
+
+.wk-ex__toggle[aria-expanded="true"] {
+  background: var(--ex-ink);
+  border-color: var(--ex-ink);
+  color: #ffffff;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wk-ex__toggle[aria-expanded="false"]:hover { background: var(--ex-paper); }
+}
+
+.wk-ex__solution {
+  margin-top: 1rem;
+  padding: 1.125rem 1.25rem 1.25rem;
+  background: var(--ex-paper);
+  border-radius: 18px;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 220ms var(--ex-ease), transform 220ms var(--ex-ease);
+}
+
+@starting-style {
+  .wk-ex__solution { opacity: 0; transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wk-ex__solution { transition: opacity 160ms ease; transform: none; }
+  @starting-style { .wk-ex__solution { transform: none; } }
+}
+
+.wk-ex__solution-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-funnel-display), system-ui, sans-serif;
+  font-size: 1.125rem;
+}
+
+.wk-ex__solution-head svg { color: #2c7a1c; }
+
+.wk-ex__solution .wk-ex__figure { background: #ffffff; }
+
+/* ---------- Pied ---------- */
+
+.wk-ex__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  font-size: 0.75rem;
+  color: var(--ex-muted);
+}
+
+/* ==========================================
+   Page « chapitre d'exercices » : ouverture + sommaire + paliers
+   ========================================== */
+
+/* Sommaire façon table des matières : n°  titre ........ niveau */
+.wk-ex-toc {
+  max-width: 48rem;
+  column-gap: 2.5rem;
+}
+
+/* Deux colonnes lues de haut en bas, comme une table des matières */
+@media (min-width: 768px) {
+  .wk-ex-toc { columns: 2; }
+}
+
+.wk-ex-toc li {
+  min-width: 0;
+  break-inside: avoid;
+}
+
+.wk-ex-toc a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.625rem;
+  min-width: 0;
+  padding: 0.3125rem 0;
+  color: #1a1512;
+  font-size: 0.875rem;
+}
+
+.wk-ex-toc__num {
+  min-width: 1.25rem;
+  font-family: var(--font-funnel-display), system-ui, sans-serif;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--wk-accent);
+}
+
+.wk-ex-toc__title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms ease;
+}
+
+.wk-ex-toc__dots {
+  flex: 1;
+  min-width: 1rem;
+  border-bottom: 1.5px dotted rgba(26, 21, 18, 0.25);
+  transform: translateY(-0.25em);
+}
+
+.wk-ex-toc__level {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  color: rgba(26, 21, 18, 0.55);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wk-ex-toc a:hover .wk-ex-toc__title {
+    text-decoration-line: underline;
+    text-decoration-color: rgba(26, 21, 18, 0.4);
+  }
+}
+
+.wk-ex-tier {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+}
+
+.wk-ex-tier:first-child { margin-top: 0; }
+
+.wk-ex-tier__mark {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 4px;
+  background: var(--ex-tone);
+  flex-shrink: 0;
+}
+
+.wk-ex-tier__title {
+  font-family: var(--font-funnel-display), system-ui, sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.wk-ex-tier__count {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(26, 21, 18, 0.5);
+}
+
+.wk-ex-tier::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid rgba(26, 21, 18, 0.1);
+}
+
+/* Code dans le corrigé : fond blanc pour se détacher du papier */
+.wk-ex__solution .wk-code {
+  --wk-code-bg: #ffffff;
+  --wk-code-bar: #fdfaf4;
+}
+
+/* ==========================================
+   Coup de pouce : indices dévoilés un par un, avant le corrigé.
+   Ambre (accent Workyt #ffb547 foncé) : ce n'est ni l'énoncé ni la réponse.
+   ========================================== */
+
+.wk-ex__cut .wk-ex__toggle--hint { order: -1; }
+
+.wk-ex__toggle--hint {
+  border-color: #f0d6a6;
+  background: #fffaf0;
+  color: #7a4a00;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wk-ex__toggle--hint:hover { background: #fff1d6; }
+}
+
+.wk-ex__toggle-count {
+  margin-left: 0.125rem;
+  padding: 0.0625rem 0.4375rem;
+  border-radius: 999px;
+  background: rgba(154, 93, 0, 0.12);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.wk-ex__hints {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wk-ex__hint {
+  padding: 0.875rem 1.125rem 1rem;
+  background: #fffaf0;
+  border: 1px solid #f3e2c0;
+  border-radius: 18px;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 220ms var(--ex-ease), transform 220ms var(--ex-ease);
+}
+
+@starting-style {
+  .wk-ex__hint { opacity: 0; transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wk-ex__hint { transition: opacity 160ms ease; transform: none; }
+  @starting-style { .wk-ex__hint { transform: none; } }
+}
+
+.wk-ex__hint-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4375rem;
+  margin-bottom: 0.375rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9a5d00;
+}
+
+.wk-ex__hint .wk-ex__prose p { margin-top: 0.25rem; margin-bottom: 0.25rem; }
+
+/* Foxy à côté de l'indice */
+.wk-ex__hint {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+.wk-ex__hint-text { flex: 1; min-width: 0; }
+.wk-ex__hint-foxy {
+  flex-shrink: 0;
+  width: 84px;
+  height: auto;
+  margin: -0.25rem -0.25rem -0.5rem 0;
+  user-select: none;
+  pointer-events: none;
+}
+@media (max-width: 639px) {
+  .wk-ex__hint-foxy { width: 64px; }
+}

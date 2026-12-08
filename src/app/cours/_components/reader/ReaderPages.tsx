@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import React, { useState } from "react";
 import { useSession } from "next-auth/react";
 import { Skeleton } from "@/components/ui/skeleton";
 import ExerciseCard from "../ExerciseCard";
+import { exerciseTier, tierStyle } from "@/components/exercises/ManualExercise";
 import QuizCard from "../QuizCard";
 import QuizViewer from "../QuizViewer";
 import AskQuestionModal from "./AskQuestionModal";
@@ -71,26 +72,66 @@ export function ExercisesPage({ courseId, sectionId, initial }: { courseId: stri
     if (error) return <NotFound />;
     if (!data) return <Loading />;
     const { sectionTitle, exercises } = data.exercises;
+    // Rubriques du manuel (Pour démarrer → Défi) seulement si l'ordre choisi suit la difficulté
+    const order = ["facile", "moyen", "difficile", "elite"];
+    const ranks = exercises.map((e) => order.indexOf(exerciseTier(e.difficulty).key));
+    const byTier = ranks.every((r, i) => i === 0 || r >= ranks[i - 1]);
 
     return (
         <div className="max-w-[56rem]">
             <ReadingBreadcrumb kind="exercises" id={sectionId} label="Exercices" />
-            <header className="mb-8 border-b border-[rgba(26,21,18,0.1)] pb-6">
-                <p className="font-mono-ui text-[11px] uppercase tracking-[0.18em] text-[var(--wk-accent)]">Exercices</p>
-                <h1 className="font-serif-display mt-2 text-3xl leading-[1.05] md:text-[2.6rem]">{sectionTitle}</h1>
-                <p className="mt-2 text-sm text-[rgba(26,21,18,0.6)]">
-                    {exercises.length} exercice{exercises.length > 1 ? "s" : ""}, du plus simple au plus corsé. Essaie avant de regarder la correction !
+            <header className="mb-10 border-b border-[rgba(26,21,18,0.1)] pb-7">
+                <p className="font-mono-ui text-[11px] uppercase tracking-[0.18em] text-[var(--wk-accent)]">Exercices · Je m&apos;entraîne</p>
+                <h1 className="font-serif-display mt-2 text-3xl leading-[1.05] text-balance md:text-[2.6rem]">{sectionTitle}</h1>
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-[rgba(26,21,18,0.65)]">
+                    {exercises.length} exercice{exercises.length > 1 ? "s" : ""} corrigé{exercises.length > 1 ? "s" : ""}, du plus simple au plus corsé.
+                    Cherche d&apos;abord au brouillon, puis compare avec le corrigé.
                 </p>
+                {exercises.length > 1 && (
+                    <nav aria-label="Sommaire des exercices" className="mt-6">
+                        <p className="font-mono-ui mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[rgba(26,21,18,0.5)]">Sommaire</p>
+                        <ol className="wk-ex-toc">
+                            {exercises.map((ex, i) => (
+                                <li key={ex._id}>
+                                    <a href={`#exercice-${i + 1}`}>
+                                        <span className="wk-ex-toc__num">{i + 1}</span>
+                                        <span className="wk-ex-toc__title">{ex.title}</span>
+                                        <span className="wk-ex-toc__dots" aria-hidden />
+                                        <span className="wk-ex-toc__level">{ex.difficulty}</span>
+                                    </a>
+                                </li>
+                            ))}
+                        </ol>
+                    </nav>
+                )}
             </header>
-            <div className="space-y-6">
-                {exercises.map((ex, i) => (
-                    <ExerciseCard
-                        key={ex._id}
-                        exercise={{ ...ex, content: ex.content || "" }}
-                        index={i}
-                        onAskQuestion={() => setAsking({ _id: ex._id, title: ex.title })}
-                    />
-                ))}
+            <div className="flex flex-col gap-5">
+                {exercises.map((ex, i) => {
+                    const tier = exerciseTier(ex.difficulty);
+                    const startsTier = byTier && (i === 0 || exerciseTier(exercises[i - 1].difficulty).key !== tier.key);
+                    const tierCount = startsTier
+                        ? exercises.slice(i).findIndex((e) => exerciseTier(e.difficulty).key !== tier.key)
+                        : 0;
+                    const count = tierCount === -1 ? exercises.length - i : tierCount;
+                    return (
+                        <React.Fragment key={ex._id}>
+                            {startsTier && (
+                                <h2 className="wk-ex-tier" style={tierStyle(ex.difficulty)}>
+                                    <span className="wk-ex-tier__mark" aria-hidden />
+                                    <span className="wk-ex-tier__title">{tier.label}</span>
+                                    <span className="wk-ex-tier__count">
+                                        {count} exo{count > 1 ? "s" : ""}
+                                    </span>
+                                </h2>
+                            )}
+                            <ExerciseCard
+                                exercise={{ ...ex, content: ex.content || "" }}
+                                index={i}
+                                onAskQuestion={() => setAsking({ _id: ex._id, title: ex.title })}
+                            />
+                        </React.Fragment>
+                    );
+                })}
             </div>
             <ReadingFooter kind="exercises" id={sectionId} />
 

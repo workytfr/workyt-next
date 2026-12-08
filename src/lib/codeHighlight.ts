@@ -16,7 +16,8 @@
 
 import { common, createLowlight } from "lowlight";
 
-const lowlight = createLowlight(common);
+/** Instance partagée : aussi branchée dans l'éditeur Markdown (coloration pendant la saisie). */
+export const lowlight = createLowlight(common);
 
 /** Noeud hast minimal tel que produit par lowlight. */
 export type HighlightNode =
@@ -63,6 +64,14 @@ const LANGUAGE_ALIASES: Record<string, string> = {
     txt: "plaintext",
     pseudo: "plaintext",
     pseudocode: "plaintext",
+    nodejs: "javascript",
+    "node.js": "javascript",
+    kt: "kotlin",
+    rs: "rust",
+    golang: "go",
+    "objective-c": "objectivec",
+    vb: "vbnet",
+    ino: "arduino",
 };
 
 /** Libellé affiché dans la barre du bloc. */
@@ -97,6 +106,13 @@ const LANGUAGE_LABELS: Record<string, string> = {
     lua: "Lua",
     dart: "Dart",
     plaintext: "Texte",
+    objectivec: "Objective-C",
+    vbnet: "VB.NET",
+    arduino: "Arduino",
+    graphql: "GraphQL",
+    makefile: "Makefile",
+    ini: "INI",
+    diff: "Diff",
 };
 
 /**
@@ -118,6 +134,21 @@ export function normalizeLanguage(raw?: string | null): string | null {
     return lowlight.registered(resolved) ? resolved : null;
 }
 
+/**
+ * Langages qui ont un logo sur le S3 de Youss (workyt-learn/public/lang/<langage>.svg).
+ * Générés et envoyés par scripts/build-lang-icons.mjs : garder les deux listes alignées.
+ */
+const LANGUAGE_ICONS = new Set([
+    "python", "javascript", "typescript", "php", "xml", "css", "scss", "less", "c", "cpp",
+    "csharp", "java", "kotlin", "swift", "go", "rust", "ruby", "perl", "lua", "r",
+    "arduino", "bash", "sql", "json", "yaml", "markdown", "graphql",
+]);
+
+/** URL du logo d'un langage, ou null s'il n'en a pas (texte brut, langage rare…). */
+export function getLanguageIcon(language: string | null): string | null {
+    return language && LANGUAGE_ICONS.has(language) ? `https://s3.youss.dev/workyt-learn/public/lang/${language}.svg` : null;
+}
+
 /** Libellé lisible pour la barre du bloc (« Python », « Terminal »…). */
 export function getLanguageLabel(language: string | null): string {
     if (!language) return "Code";
@@ -125,21 +156,58 @@ export function getLanguageLabel(language: string | null): string {
 }
 
 /**
- * Colorise du code et renvoie les noeuds hast correspondants.
- * Sans langage reconnu, le code est renvoyé tel quel (un seul noeud texte) :
- * mieux vaut du code non colorisé qu'une détection automatique fantaisiste.
+ * Colorise du code et renvoie une ligne par `span.wk-code__line`.
+ * Sans langage reconnu, le code n'est pas colorisé (mieux vaut ça qu'une
+ * détection automatique fantaisiste), mais il est quand même découpé en lignes.
  */
 export function highlightToHast(code: string, language: string | null): HighlightNode[] {
-    if (!language) {
-        return [{ type: "text", value: code }];
+    let nodes: HighlightNode[] = [{ type: "text", value: code }];
+    if (language) {
+        try {
+            nodes = (lowlight.highlight(language, code).children ?? []) as HighlightNode[];
+        } catch {
+            /* langage refusé par lowlight : texte brut */
+        }
     }
+    return splitLines(nodes);
+}
 
-    try {
-        const tree = lowlight.highlight(language, code);
-        return (tree.children ?? []) as HighlightNode[];
-    } catch {
-        return [{ type: "text", value: code }];
-    }
+type SpanNode = Extract<HighlightNode, { type: "element" }>;
+
+/**
+ * Découpe l'arbre coloré ligne par ligne (survol d'une ligne, commentaire mis
+ * en avant). Une balise qui court sur plusieurs lignes — commentaire de bloc,
+ * chaîne multiligne — est rouverte au début de chaque ligne.
+ */
+function splitLines(nodes: HighlightNode[]): HighlightNode[] {
+    const lines: HighlightNode[][] = [[]];
+
+    const wrap = (text: string, stack: SpanNode[]): HighlightNode =>
+        stack.reduceRight<HighlightNode>(
+            (child, el) => ({ type: "element", tagName: "span", properties: el.properties, children: [child] }),
+            { type: "text", value: text }
+        );
+
+    const walk = (list: HighlightNode[], stack: SpanNode[]) => {
+        for (const node of list) {
+            if (node.type === "element") {
+                walk(node.children ?? [], [...stack, node]);
+                continue;
+            }
+            node.value.split("\n").forEach((part, i) => {
+                if (i > 0) lines.push([]);
+                if (part) lines[lines.length - 1].push(wrap(part, stack));
+            });
+        }
+    };
+    walk(nodes, []);
+
+    // Les « \n » restent entre les lignes, hors des spans : la copie à la main
+    // garde un seul retour par ligne (un span « bloc » en ajouterait un second).
+    return lines.flatMap<HighlightNode>((children, i) => [
+        ...(i > 0 ? [{ type: "text" as const, value: "\n" }] : []),
+        { type: "element", tagName: "span", properties: { className: ["wk-code__line"] }, children },
+    ]);
 }
 
 // ---------------------------------------------------------------------------
@@ -224,7 +292,26 @@ export function highlightCodeBlocks(tree: HastElement): void {
                                 type: "element",
                                 tagName: "span",
                                 properties: { className: ["wk-code__lang"] },
-                                children: [{ type: "text", value: getLanguageLabel(language) }],
+                                children: [
+                                    ...(getLanguageIcon(language)
+                                        ? [
+                                              {
+                                                  type: "element" as const,
+                                                  tagName: "img",
+                                                  properties: {
+                                                      className: ["wk-code__icon"],
+                                                      src: getLanguageIcon(language),
+                                                      alt: "",
+                                                      width: 14,
+                                                      height: 14,
+                                                      loading: "lazy",
+                                                  },
+                                                  children: [],
+                                              },
+                                          ]
+                                        : []),
+                                    { type: "text" as const, value: getLanguageLabel(language) },
+                                ],
                             },
                             {
                                 type: "element",
@@ -240,6 +327,20 @@ export function highlightCodeBlocks(tree: HastElement): void {
                         ],
                     },
                     child,
+                    {
+                        type: "element",
+                        tagName: "div",
+                        properties: { className: ["wk-code__foot"] },
+                        children: [
+                            { type: "text", value: "Propulsé par " },
+                            {
+                                type: "element",
+                                tagName: "span",
+                                properties: { className: ["wk-code__brand"], role: "img", "aria-label": "Workyt" },
+                                children: [],
+                            },
+                        ],
+                    },
                 ],
             };
         });

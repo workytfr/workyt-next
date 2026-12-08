@@ -251,3 +251,54 @@
     --tw-ring-color: rgba(255, 106, 26, 0.55);
     background: #fff4ec;
 }
+
+/* ─── Bloc de code dans l'éditeur Markdown : même thème sombre que sur le site ─── */
+.wk-tb-hint {
+    margin: 0 6px;
+    font-size: 0.75rem;
+    color: #9a5d00;
+}
+.wk-md-editor .wk-md-content pre.wk-md-code {
+    margin: 0.75rem 0;
+    padding: 0.875rem 1.125rem;
+    color: var(--wk-code-text);
+    font-size: 0.8125rem;
+    line-height: 1.7;
+    tab-size: 4;
+    overflow-x: auto;
+}
+.wk-md-editor .wk-md-content pre.wk-md-code code {
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 400;
+}
+.wk-md-editor .wk-md-content pre.wk-md-code code::before,
+.wk-md-editor .wk-md-content pre.wk-md-code code::after {
+    content: none;
+}
+.wk-tb-select {
+    height: 32px;
+    margin-left: 2px;
+    padding: 0 8px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: rgba(26, 21, 18, 0.72);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+.wk-tb-select[data-active='true'] {
+    background: #fff4ec;
+    color: #c24a0a;
+}
+@media (hover: hover) and (pointer: fine) {
+    .wk-tb-select:hover {
+        background: #f0e9dc;
+        color: #1a1512;
+    }
+}

@@ -23,6 +23,8 @@ export interface IExercise extends Document {
         image?: string; // Image de la correction (optionnel)
     };
     difficulty: DifficultyLevel; // Niveau de difficulté
+    /** « Coup de pouce » : 0 à 3 indices, dévoilés un par un avant le corrigé */
+    hints?: string[];
     createdAt: Date;
     updatedAt: Date;
 }
@@ -44,6 +46,11 @@ const ExerciseSchema: Schema = new Schema({
         type: String,
         enum: ['Facile 1', 'Facile 2', 'Moyen 1', 'Moyen 2', 'Difficile 1', 'Difficile 2', 'Élite'],
         required: true
+    },
+    hints: {
+        type: [String],
+        default: undefined,
+        validate: { validator: (v: string[]) => !v || v.length <= 3, message: 'Trois indices au maximum.' },
     },
     createdAt: { type: Date, default: Date.now },
     updatedAt: { type: Date, default: Date.now }

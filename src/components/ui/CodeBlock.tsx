@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
 import {
+    getLanguageIcon,
     getLanguageLabel,
     highlightToHast,
     normalizeLanguage,
@@ -91,7 +92,13 @@ export default function CodeBlock({
             data-language={resolvedLanguage ?? "plaintext"}
         >
             <div className="wk-code__bar">
-                <span className="wk-code__lang">{getLanguageLabel(resolvedLanguage)}</span>
+                <span className="wk-code__lang">
+                    {getLanguageIcon(resolvedLanguage) && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img className="wk-code__icon" src={getLanguageIcon(resolvedLanguage)!} alt="" width={14} height={14} loading="lazy" />
+                    )}
+                    {getLanguageLabel(resolvedLanguage)}
+                </span>
                 <button
                     type="button"
                     className="wk-code__copy"
@@ -116,6 +123,10 @@ export default function CodeBlock({
                     {renderNodes(nodes)}
                 </code>
             </pre>
+
+            <div className="wk-code__foot">
+                Propulsé par <span className="wk-code__brand" role="img" aria-label="Workyt" />
+            </div>
         </div>
     );
 }

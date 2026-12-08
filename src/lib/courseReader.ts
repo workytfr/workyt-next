@@ -144,7 +144,7 @@ export const getSectionExercises = cache(async (courseId: string, sectionId: str
     if (!section) return null;
 
     const exercises = await Exercise.find({ sectionId })
-        .select("title content image correction difficulty author createdAt")
+        .select("title content image correction hints difficulty author createdAt")
         .populate("author", "username image")
         .sort({ order: 1, createdAt: 1 })
         .lean();
@@ -199,7 +199,7 @@ export const getPrintableCourse = cache(async (courseId: string, preview = false
             .sort({ order: 1 })
             .lean(),
         Exercise.find({ sectionId: { $in: sectionIds } })
-            .select("title content image correction difficulty sectionId createdAt")
+            .select("title content image correction hints difficulty sectionId createdAt")
             .sort({ order: 1, createdAt: 1 })
             .lean(),
         // Jamais le contenu des quiz (ils rapportent des points) : seulement

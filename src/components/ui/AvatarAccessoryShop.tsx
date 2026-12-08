@@ -6,6 +6,7 @@ import { ShopButton, RarityChip, type ShopButtonProps } from "@/components/ui/Sh
 import {
     ACCESSORY_SLOTS,
     AVATAR_ACCESSORIES,
+    isAnimatedAccessory,
     renderAvatarUri,
     type AccessorySlot,
     type AvatarAccessory,
@@ -158,6 +159,10 @@ export default function AvatarAccessoryShop({ userId, look, hasProfileImage, get
                                         <span className="mt-1 text-sm font-semibold leading-tight">{item.label}</span>
                                         {item.partner ? (
                                             <span className="mt-0.5 text-xs text-[rgba(26,21,18,0.55)]">Partenaire · {item.partner}</span>
+                                        ) : isAnimatedAccessory(item.id) ? (
+                                            <span className="mt-0.5 text-xs text-[rgba(26,21,18,0.45)]">
+                                                <span className="font-medium text-[#c24a0a]">Animée</span> · {isTrying ? "Essayé" : "Essayer"}
+                                            </span>
                                         ) : (
                                             <span className="mt-0.5 text-xs text-[rgba(26,21,18,0.45)]">
                                                 {isTrying ? "Essayé" : "Essayer"}

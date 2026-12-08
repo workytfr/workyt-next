@@ -389,8 +389,12 @@ export default function ExercisePage() {
                     <Dialog open onOpenChange={() => setViewExercise(null)}>
                         <DialogContent overlayClassName="dash-dialog-overlay" className="dash-dialog max-w-4xl w-full max-h-[90vh] overflow-y-auto">
                             <DialogHeader className="dash-dialog-header">
-                                <DialogTitle>{viewExercise.title}</DialogTitle>
-                                <DialogDescription className="sr-only">Énoncé et correction de l&apos;exercice.</DialogDescription>
+                                <DialogTitle>Aperçu élève</DialogTitle>
+                                <DialogDescription className="text-xs text-[var(--dash-text-tertiary)]">
+                                    {typeof viewExercise.sectionId === "object"
+                                        ? [viewExercise.sectionId.courseId?.title, viewExercise.sectionId.title].filter(Boolean).join(" · ")
+                                        : viewExercise.title}
+                                </DialogDescription>
                             </DialogHeader>
                             <ExerciseDetail exercise={{
                                 ...viewExercise,

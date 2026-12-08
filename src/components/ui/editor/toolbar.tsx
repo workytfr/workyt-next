@@ -162,3 +162,109 @@ export function TableTools({ editor }: { editor: Editor }) {
         </div>
     );
 }
+
+/** Langages les plus utilisés en cours : un bouton chacun. */
+const CODE_LANGUAGES: { value: string; label: string; title?: string }[] = [
+    { value: "python", label: "Python" },
+    { value: "javascript", label: "JavaScript · Node", title: "JavaScript, côté navigateur ou Node.js" },
+    { value: "php", label: "PHP" },
+    { value: "html", label: "HTML" },
+    { value: "css", label: "CSS" },
+    { value: "sql", label: "SQL" },
+    { value: "java", label: "Java" },
+    { value: "c", label: "C" },
+    { value: "bash", label: "Terminal", title: "Commandes shell / terminal" },
+    { value: "plaintext", label: "Texte", title: "Pas de coloration (pseudo-code, sortie d'un programme…)" },
+];
+
+/** Les autres langages que la coloration du site reconnaît (lowlight « common »). */
+const MORE_CODE_LANGUAGES: { value: string; label: string }[] = [
+    { value: "typescript", label: "TypeScript" },
+    { value: "cpp", label: "C++" },
+    { value: "csharp", label: "C#" },
+    { value: "go", label: "Go" },
+    { value: "rust", label: "Rust" },
+    { value: "kotlin", label: "Kotlin" },
+    { value: "swift", label: "Swift" },
+    { value: "objectivec", label: "Objective-C" },
+    { value: "ruby", label: "Ruby" },
+    { value: "perl", label: "Perl" },
+    { value: "lua", label: "Lua" },
+    { value: "r", label: "R" },
+    { value: "vbnet", label: "VB.NET" },
+    { value: "arduino", label: "Arduino" },
+    { value: "json", label: "JSON" },
+    { value: "yaml", label: "YAML" },
+    { value: "xml", label: "XML" },
+    { value: "scss", label: "SCSS" },
+    { value: "less", label: "Less" },
+    { value: "graphql", label: "GraphQL" },
+    { value: "markdown", label: "Markdown" },
+    { value: "makefile", label: "Makefile" },
+    { value: "ini", label: "INI / config" },
+    { value: "diff", label: "Diff" },
+];
+
+/**
+ * Barre contextuelle d'un bloc de code : choix du langage (qui donne la
+ * coloration sur le site) et sortie du bloc.
+ */
+export function CodeTools({
+    editor,
+    language: current,
+    onPick,
+}: {
+    editor: Editor;
+    language: string | null;
+    onPick?: (language: string) => void;
+}) {
+    const keep = (e: React.MouseEvent) => e.preventDefault();
+    const pick = (value: string) => {
+        editor.chain().focus().updateAttributes("codeBlock", { language: value }).run();
+        onPick?.(value);
+    };
+    const inMore = MORE_CODE_LANGUAGES.some((l) => l.value === current);
+
+    return (
+        <div className="wk-tb-row wk-tb-row--context">
+            <span className="wk-tb-context-label">Langage</span>
+            {CODE_LANGUAGES.map((lang) => (
+                <button
+                    key={lang.value}
+                    type="button"
+                    title={lang.title}
+                    aria-pressed={current === lang.value}
+                    onMouseDown={keep}
+                    onClick={() => pick(lang.value)}
+                    className="wk-tb-btn wk-tb-btn--text"
+                >
+                    {lang.label}
+                </button>
+            ))}
+            <select
+                aria-label="Autre langage"
+                value={inMore ? current! : ""}
+                data-active={inMore}
+                onChange={(e) => e.target.value && pick(e.target.value)}
+                className="wk-tb-select"
+            >
+                <option value="">Autre…</option>
+                {MORE_CODE_LANGUAGES.map((lang) => (
+                    <option key={lang.value} value={lang.value}>
+                        {lang.label}
+                    </option>
+                ))}
+            </select>
+            {!current && <span className="wk-tb-hint">← choisis un langage pour colorer le code</span>}
+            <Sep />
+            <button
+                type="button"
+                onMouseDown={keep}
+                onClick={() => editor.chain().focus().toggleCodeBlock().run()}
+                className="wk-tb-btn wk-tb-btn--text"
+            >
+                Retirer le bloc
+            </button>
+        </div>
+    );
+}

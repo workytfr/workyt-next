@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties } from "react";
-import { useEditor, EditorContent } from "@tiptap/react";
+import CodeBlockLowlight from "@tiptap/extension-code-block-lowlight";
+import { lowlight } from "@/lib/codeHighlight";
+import { useEditor, useEditorState, EditorContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Image from "@tiptap/extension-image";
 import Placeholder from "@tiptap/extension-placeholder";
@@ -30,8 +32,9 @@ import {
     Undo2,
 } from "lucide-react";
 import { MathInline, MathBlock, preprocessMarkdownMath } from "@/app/fiches/_components/MathNode";
-import { LinkTool, Sep, TableTools, ToolButton } from "./editor/toolbar";
+import { CodeTools, LinkTool, Sep, TableTools, ToolButton } from "./editor/toolbar";
 import "katex/dist/katex.min.css";
+import "./code-block.css";
 
 /**
  * Éditeur Markdown au style Workyt — remplace @uiw/react-md-editor (deux
@@ -69,6 +72,8 @@ export default function MarkdownEditor({
     // me renvoie ce que je viens d'écrire » de « le parent a chargé autre chose ».
     const lastEmitted = useRef(value ?? "");
     const onChangeRef = useRef(onChange);
+    // Langage proposé pour le prochain bloc de code : le dernier choisi (Python au départ)
+    const lastLanguage = useRef("python");
     useEffect(() => {
         onChangeRef.current = onChange;
     }, [onChange]);
@@ -78,6 +83,8 @@ export default function MarkdownEditor({
         extensions: [
             StarterKit.configure({
                 heading: { levels: [1, 2, 3] },
+                // Remplacé par CodeBlockLowlight : même nœud « codeBlock », mais coloré pendant la saisie
+                codeBlock: false,
                 // Le souligné s'enregistrerait en <u>, que la page publique n'affiche pas
                 underline: false,
                 link: {
@@ -90,6 +97,12 @@ export default function MarkdownEditor({
             // présentes dans un texte doivent survivre à une modification.
             // inline : l'image reste dans son paragraphe, comme en Markdown
             Image.configure({ inline: true }),
+            // Le langage est enregistré en Markdown (```python) : c'est lui qui colore le code sur le site
+            CodeBlockLowlight.configure({
+                lowlight,
+                languageClassPrefix: "language-",
+                HTMLAttributes: { class: "wk-code wk-md-code" },
+            }),
             TaskList,
             TaskItem.configure({ nested: true }),
             Table.configure({ resizable: false }),
@@ -140,12 +153,23 @@ export default function MarkdownEditor({
         });
     }, [value, editor]);
 
+    // Barres contextuelles (tableau, code) : suivent le curseur, pas seulement la saisie
+    const context = useEditorState({
+        editor,
+        selector: ({ editor: e }) => ({
+            inTable: !!e?.isActive("table"),
+            inCode: !!e?.isActive("codeBlock"),
+            language: (e?.getAttributes("codeBlock").language as string | null) ?? null,
+        }),
+    });
+
     if (!editor) {
         return <div className="wk-editor-field" style={{ minHeight: minHeight + 43 }} aria-hidden="true" />;
     }
 
     const chain = () => editor.chain().focus();
-    const inTable = editor.isActive("table");
+    const inTable = context?.inTable ?? false;
+    const inCode = context?.inCode ?? false;
 
     return (
         <div className="wk-editor-field wk-md-editor">
@@ -200,10 +224,22 @@ export default function MarkdownEditor({
                     <ToolButton label="Formule centrée" onClick={() => chain().insertContent({ type: "mathBlock", attrs: { latex: "" } }).run()}>
                         <SquareSigma />
                     </ToolButton>
-                    <ToolButton label="Code" active={editor.isActive("code")} onClick={() => chain().toggleCode().run()}>
+                    <ToolButton
+                        label="Code dans le texte"
+                        active={editor.isActive("code")}
+                        onClick={() => {
+                            // Sur une ligne vide, du code « en ligne » n'a pas de sens : on ouvre un bloc
+                            const { $from, empty } = editor.state.selection;
+                            if (empty && $from.parent.type.name === "paragraph" && $from.parent.content.size === 0) {
+                                chain().setCodeBlock({ language: lastLanguage.current }).run();
+                            } else {
+                                chain().toggleCode().run();
+                            }
+                        }}
+                    >
                         <Code />
                     </ToolButton>
-                    <ToolButton label="Bloc de code" active={editor.isActive("codeBlock")} onClick={() => chain().toggleCodeBlock().run()}>
+                    <ToolButton label="Bloc de code (Python, JavaScript…)" active={editor.isActive("codeBlock")} onClick={() => chain().toggleCodeBlock(inCode ? undefined : { language: lastLanguage.current }).run()}>
                         <SquareCode />
                     </ToolButton>
                     <ToolButton
@@ -217,6 +253,7 @@ export default function MarkdownEditor({
                 </div>
 
                 {inTable && <TableTools editor={editor} />}
+                {inCode && <CodeTools editor={editor} language={context?.language ?? null} onPick={(lang) => (lastLanguage.current = lang)} />}
             </div>
 
             <EditorContent editor={editor} style={{ "--wk-md-min-height": `${minHeight}px` } as CSSProperties} />

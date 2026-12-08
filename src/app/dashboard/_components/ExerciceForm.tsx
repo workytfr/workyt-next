@@ -13,10 +13,11 @@ import {
 import Image from "next/image";
 import "katex/dist/katex.min.css";
 import { useSession, signIn } from "next-auth/react";
-import { Loader2 } from "lucide-react";
+import { Lightbulb, Loader2, Plus, X } from "lucide-react";
 import { UploadButton } from "@/utils/uploadthing";
 import dynamic from "next/dynamic";
 import { DIFFICULTY_LEVELS } from "@/lib/difficulty";
+import { MAX_HINTS } from "@/lib/exerciseHints";
 import { DifficultyIcon, IntensityGauge } from "./DifficultyBadge";
 
 // Éditeur Markdown au style Workyt, chargé à la demande (Tiptap + KaTeX)
@@ -32,6 +33,11 @@ interface ICourse {
 }
 
 /** Extrait un id depuis une valeur qui peut être une string ou un objet peuplé {_id}. */
+/** Indice du formulaire : l'id stable garde chaque éditeur à sa place quand on en retire un. */
+type HintDraft = { id: number; text: string };
+let hintSeq = 0;
+const toDrafts = (hints?: string[]): HintDraft[] => (hints || []).map((text) => ({ id: ++hintSeq, text }));
+
 const extractId = (value: any): string => {
     if (!value) return "";
     if (typeof value === "object") return String(value._id || "");
@@ -66,6 +72,7 @@ export default function ExerciseForm({ exercise, onSuccess, lockedSectionId, loc
     // Stocker les URLs d'image issues d'Uploadthing
     const [imagePreview, setImagePreview] = useState<string>(exercise?.image || "");
     const [correctionImagePreview, setCorrectionImagePreview] = useState<string>(exercise?.correction?.image || "");
+    const [hints, setHints] = useState<HintDraft[]>(() => toDrafts(exercise?.hints));
     const [loading, setLoading] = useState(false);
     const [loadingCourses, setLoadingCourses] = useState(false);
 
@@ -81,6 +88,7 @@ export default function ExerciseForm({ exercise, onSuccess, lockedSectionId, loc
             setSectionId(extractId(exercise.sectionId));
             setImagePreview(exercise.image || "");
             setCorrectionImagePreview(exercise.correction?.image || "");
+            setHints(toDrafts(exercise.hints));
         }
     }, [exercise]);
 
@@ -156,6 +164,7 @@ export default function ExerciseForm({ exercise, onSuccess, lockedSectionId, loc
         formDataToSend.append("content", formData.content);
         formDataToSend.append("correctionText", formData.correctionText);
         formDataToSend.append("difficulty", formData.difficulty);
+        formDataToSend.append("hints", JSON.stringify(hints.map((h) => h.text.trim()).filter(Boolean)));
 
         if (imagePreview) {
             formDataToSend.append("image", imagePreview);
@@ -256,6 +265,54 @@ export default function ExerciseForm({ exercise, onSuccess, lockedSectionId, loc
                     minHeight={200}
                 />
             </div>
+
+            {/* Coup de pouce : indices dévoilés un par un avant le corrigé */}
+            <fieldset className="rounded-2xl border border-[#e6e0d6] bg-[#fdfaf4] p-4">
+                <legend className="sr-only">Coup de pouce</legend>
+                <div className="mb-3 flex items-start gap-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#fff4e0] text-[#9a5d00]">
+                        <Lightbulb className="h-[18px] w-[18px]" />
+                    </span>
+                    <div>
+                        <p className="text-sm font-semibold text-[#1a1512]">Coup de pouce <span className="font-normal text-gray-500">(facultatif)</span></p>
+                        <p className="text-xs text-gray-500">
+                            Jusqu&apos;à {MAX_HINTS} indices, du plus léger au plus précis. L&apos;élève les dévoile un par un avant de voir le corrigé.
+                        </p>
+                    </div>
+                </div>
+                <div className="space-y-3">
+                    {hints.map((hint, i) => (
+                        <div key={hint.id}>
+                            <div className="mb-1.5 flex items-center justify-between">
+                                <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#9a5d00]">Indice {i + 1}</span>
+                                <button
+                                    type="button"
+                                    onClick={() => setHints((prev) => prev.filter((h) => h.id !== hint.id))}
+                                    className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-medium text-gray-500 transition-colors duration-150 hover:bg-[#fdecec] hover:text-[#c2272d]"
+                                >
+                                    <X className="h-3.5 w-3.5" /> Retirer
+                                </button>
+                            </div>
+                            <MarkdownEditor
+                                value={hint.text}
+                                onChange={(value) => setHints((prev) => prev.map((h) => (h.id === hint.id ? { ...h, text: value } : h)))}
+                                placeholder={i === 0 ? "Ex. : « Commence par les multiplications et les divisions. »" : "Un indice un peu plus précis…"}
+                                ariaLabel={`Indice ${i + 1}`}
+                                minHeight={64}
+                            />
+                        </div>
+                    ))}
+                    {hints.length < MAX_HINTS && (
+                        <button
+                            type="button"
+                            onClick={() => setHints((prev) => [...prev, { id: ++hintSeq, text: "" }])}
+                            className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-[#d6cec2] bg-white px-3.5 py-2 text-sm font-semibold text-[#1a1512] transition-[border-color,transform] duration-150 ease-out hover:border-[#9a5d00] active:scale-[0.97]"
+                        >
+                            <Plus className="h-4 w-4" /> {hints.length === 0 ? "Ajouter un coup de pouce" : "Ajouter un indice"}
+                        </button>
+                    )}
+                </div>
+            </fieldset>
 
             {/* Correction */}
             <div>
