@@ -2,7 +2,8 @@
 
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import { Input } from "@/components/ui/input";
-import { signIn } from "next-auth/react";
+import { signIn, getProviders } from "next-auth/react";
+import { authErrorMessage } from "@/lib/authErrors";
 import { FaDiscord } from "react-icons/fa";
 import { Eye, EyeOff, Loader2, ArrowLeft, ArrowRight } from "lucide-react";
 import PrivacyConsent from "./PrivacyConsent";
@@ -211,8 +212,15 @@ function validateUsername(username: string): { isValid: boolean; error?: string 
     return { isValid: true };
 }
 
-export default function AuthPage() {
+export default function AuthPage({ initialError }: { initialError?: string | null } = {}) {
     const [mode, setMode] = useState<Mode>("login");
+    // Échec d'une connexion Discord (retour sur /?error=…) : affiché au-dessus du bouton concerné
+    const [providerError, setProviderError] = useState<string | null>(
+        initialError ? authErrorMessage(initialError) : null
+    );
+    // Bouton masqué seulement si le serveur confirme que Discord n'est pas configuré :
+    // affiché par défaut pour ne pas le faire apparaître après coup.
+    const [discordEnabled, setDiscordEnabled] = useState(true);
     const [isLoading, setIsLoading] = useState(false);
     const [name, setName] = useState("");
     const [username, setUsername] = useState("");
@@ -391,7 +399,18 @@ export default function AuthPage() {
         }
     };
 
+    useEffect(() => {
+        let alive = true;
+        getProviders()
+            .then((providers) => {
+                if (alive && providers && !providers.discord) setDiscordEnabled(false);
+            })
+            .catch(() => {});
+        return () => { alive = false; };
+    }, []);
+
     const handleDiscordSignIn = async () => {
+        setProviderError(null);
         setIsLoading(true);
         await signIn("discord", { callbackUrl: "/" });
     };
@@ -415,18 +434,19 @@ export default function AuthPage() {
         );
     }
 
-    const noticeEl = notice && (
+    const renderNotice = (n: NonNullable<Notice>) => (
         <p
-            role={notice.kind === "error" ? "alert" : "status"}
+            role={n.kind === "error" ? "alert" : "status"}
             className={`wk-auth-in rounded-xl px-3 py-2.5 text-sm ${
-                notice.kind === "success"
+                n.kind === "success"
                     ? "bg-green-50 text-green-800 ring-1 ring-green-200"
                     : "bg-red-50 text-red-700 ring-1 ring-red-200"
             }`}
         >
-            {notice.text}
+            {n.text}
         </p>
     );
+    const noticeEl = notice && renderNotice(notice);
 
     const submitLabel = (idle: string, busy: string) =>
         isLoading ? <><Loader2 className="h-4 w-4 animate-spin" /> {busy}</> : idle;
@@ -490,7 +510,9 @@ export default function AuthPage() {
                 </div>
             )}
 
-            {mode !== "forgot" && (
+            {mode !== "forgot" && providerError && renderNotice({ kind: "error", text: providerError })}
+
+            {mode !== "forgot" && discordEnabled && (
                 <>
                     <button
                         type="button"
