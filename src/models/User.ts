@@ -26,6 +26,7 @@ export interface IUser extends Document {
     profileType?: ProfileType;
     /** Étape « Dis-nous qui tu es » vue (remplie ou passée) : on ne la repropose plus */
     onboardingDoneAt?: Date;
+    usernameToConfirm?: boolean;
     discordId?: string;
     verified: boolean;
     newsletterOptIn: boolean;
@@ -170,6 +171,14 @@ const UserSchema = new Schema<IUser>({
     onboardingDoneAt: {
         type: Date,
         required: false,
+    },
+    /**
+     * Pseudo généré automatiquement (compte créé via Discord) : on propose à
+     * l'élève de le confirmer ou de le changer à sa première connexion.
+     */
+    usernameToConfirm: {
+        type: Boolean,
+        default: false,
     },
     /**
      * Abonnement à la newsletter.

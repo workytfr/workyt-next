@@ -9,6 +9,7 @@ import jwt from "jsonwebtoken";
 import { rateLimit, getIPFromHeaders } from "@/lib/rateLimit";
 import { SIGNUP_POINTS } from "@/lib/signupPoints";
 import { escapeRegex } from "@/utils/escapeRegex";
+import { normalizeUsername, USERNAME_MIN } from "@/lib/username";
 
 // Sans ces deux clés, NextAuth échoue en « OAuthSignin » avant même d'envoyer
 // l'élève chez Discord. On n'active alors pas le fournisseur, et on le dit.
@@ -26,17 +27,11 @@ function findUserByEmail(email: string) {
 }
 
 /**
- * Pseudo dérivé du nom Discord, conforme au modèle User (3 à 20 caractères,
- * [a-z0-9_], ne commence pas par « _ »). Les accents sont convertis au lieu
- * d'être supprimés : « Léa » donnait « la », refusé car trop court.
+ * Pseudo proposé à partir du nom Discord (l'élève le confirme ou le change
+ * ensuite, voir OnboardingPrompt). Toujours valide et libre.
  */
 async function generateDiscordUsername(displayName: string | null | undefined): Promise<string> {
-    const base = (displayName ?? "")
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .replace(/\s+/g, "_")
-        .replace(/[^a-z0-9_]/g, "")
+    const base = normalizeUsername((displayName ?? "").replace(/\s+/g, "_"))
         .replace(/_+/g, "_")
         .replace(/^_+/, "")
         .substring(0, 15) || "discorduser";
@@ -45,10 +40,10 @@ async function generateDiscordUsername(displayName: string | null | undefined): 
     const taken = async (u: string) =>
         Boolean(await User.exists({ username: { $regex: `^${escapeRegex(u)}$`, $options: "i" } }));
 
-    if (base.length >= 3 && !(await taken(base))) return base;
+    if (base.length >= USERNAME_MIN && !(await taken(base))) return base;
     for (let counter = 1; ; counter++) {
         // « jo » → « jo1 », « j » → « j01 » : toujours au moins 3 caractères
-        const candidate = `${base}${String(counter).padStart(Math.max(1, 3 - base.length), "0")}`;
+        const candidate = `${base}${String(counter).padStart(Math.max(1, USERNAME_MIN - base.length), "0")}`;
         if (!(await taken(candidate))) return candidate;
     }
 }
@@ -179,6 +174,7 @@ export const authOptions: NextAuthOptions = {
                         bio: '',
                         isAdmin: false,
                         verified: true, // Les comptes Discord sont considérés comme vérifiés
+                        usernameToConfirm: true, // pseudo deviné : l'élève le confirme à la 1re connexion
                     }).save();
 
                     return true;

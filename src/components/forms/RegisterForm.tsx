@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, type ReactNode } from "react";
 import { Input } from "@/components/ui/input";
 import { signIn, getProviders } from "next-auth/react";
 import { authErrorMessage } from "@/lib/authErrors";
+import { normalizeUsername, validateUsername } from "@/lib/username";
 import { FaDiscord } from "react-icons/fa";
 import { Eye, EyeOff, Loader2, ArrowLeft, ArrowRight } from "lucide-react";
 import PrivacyConsent from "./PrivacyConsent";
@@ -174,42 +175,6 @@ function SignupReward({ name, status, onRetryLogin, children }: {
             )}
         </div>
     );
-}
-
-// Fonction pour normaliser le username côté client
-function normalizeUsername(username: string): string {
-    return username
-        .toLowerCase()
-        .trim()
-        .replace(/\s+/g, '')
-        .replace(/[^a-z0-9_]/g, '')
-        .substring(0, 20);
-}
-
-// Fonction pour valider le username
-function validateUsername(username: string): { isValid: boolean; error?: string } {
-    if (!username || username.length === 0) {
-        return { isValid: false, error: "Le nom d'utilisateur est requis" };
-    }
-
-    if (username.length < 3) {
-        return { isValid: false, error: "Au moins 3 caractères requis" };
-    }
-
-    if (username.length > 20) {
-        return { isValid: false, error: "Maximum 20 caractères" };
-    }
-
-    const validPattern = /^[a-zA-Z0-9][a-z0-9_]*$/;
-    if (!validPattern.test(username)) {
-        return { isValid: false, error: "Seules les lettres, chiffres et _ sont autorisés (première lettre peut être majuscule)" };
-    }
-
-    if (username.startsWith('_')) {
-        return { isValid: false, error: "Ne peut pas commencer par un underscore" };
-    }
-
-    return { isValid: true };
 }
 
 export default function AuthPage({ initialError }: { initialError?: string | null } = {}) {
