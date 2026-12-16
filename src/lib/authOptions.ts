@@ -8,6 +8,45 @@ import User from "@/models/User";
 import jwt from "jsonwebtoken";
 import { rateLimit, getIPFromHeaders } from "@/lib/rateLimit";
 import { SIGNUP_POINTS } from "@/lib/signupPoints";
+import { escapeRegex } from "@/utils/escapeRegex";
+import { normalizeUsername, USERNAME_MIN } from "@/lib/username";
+
+// Sans ces deux clés, NextAuth échoue en « OAuthSignin » avant même d'envoyer
+// l'élève chez Discord. On n'active alors pas le fournisseur, et on le dit.
+const discordConfigured = Boolean(process.env.DISCORD_CLIENT_ID && process.env.DISCORD_CLIENT_SECRET);
+if (!discordConfigured) {
+    console.error("[auth] DISCORD_CLIENT_ID ou DISCORD_CLIENT_SECRET manquant : connexion Discord désactivée.");
+}
+
+/** Redirection vers l'accueil avec un code lu par la fenêtre de connexion (voir authErrors). */
+const discordError = (code: string) => `/?error=${code}`;
+
+/** Recherche d'e-mail insensible à la casse : des comptes importés ont des majuscules en base. */
+function findUserByEmail(email: string) {
+    return User.findOne({ email: { $regex: `^${escapeRegex(email.trim())}$`, $options: "i" } });
+}
+
+/**
+ * Pseudo proposé à partir du nom Discord (l'élève le confirme ou le change
+ * ensuite, voir OnboardingPrompt). Toujours valide et libre.
+ */
+async function generateDiscordUsername(displayName: string | null | undefined): Promise<string> {
+    const base = normalizeUsername((displayName ?? "").replace(/\s+/g, "_"))
+        .replace(/_+/g, "_")
+        .replace(/^_+/, "")
+        .substring(0, 15) || "discorduser";
+
+    // Comparaison insensible à la casse, comme le validateur du modèle
+    const taken = async (u: string) =>
+        Boolean(await User.exists({ username: { $regex: `^${escapeRegex(u)}$`, $options: "i" } }));
+
+    if (base.length >= USERNAME_MIN && !(await taken(base))) return base;
+    for (let counter = 1; ; counter++) {
+        // « jo » → « jo1 », « j » → « j01 » : toujours au moins 3 caractères
+        const candidate = `${base}${String(counter).padStart(Math.max(1, USERNAME_MIN - base.length), "0")}`;
+        if (!(await taken(candidate))) return candidate;
+    }
+}
 
 // Fonction pour générer un JWT
 function generateJWT(user: any) {
@@ -30,10 +69,14 @@ function generateJWT(user: any) {
 // Configuration NextAuth
 export const authOptions: NextAuthOptions = {
     providers: [
-        DiscordProvider({
-            clientId: process.env.DISCORD_CLIENT_ID!,
-            clientSecret: process.env.DISCORD_CLIENT_SECRET!,
-        }),
+        ...(discordConfigured
+            ? [
+                  DiscordProvider({
+                      clientId: process.env.DISCORD_CLIENT_ID!,
+                      clientSecret: process.env.DISCORD_CLIENT_SECRET!,
+                  }),
+              ]
+            : []),
         CredentialsProvider({
             name: "Email and Password",
             credentials: {
@@ -82,70 +125,75 @@ export const authOptions: NextAuthOptions = {
         async signIn({ user, account, profile }) {
             // Si c'est une connexion Discord
             if (account?.provider === "discord") {
+                const discordId = account.providerAccountId;
+                const email = user.email?.trim().toLowerCase() || null;
                 try {
                     await connectDB();
-                    
+
                     // Un email non vérifié côté Discord ne prouve pas que la
                     // personne le possède : on ne s'en sert ni pour rattacher un
                     // compte existant ni pour en créer un.
                     const discordEmailVerified = (profile as { verified?: boolean } | undefined)?.verified === true;
 
-                    // Vérifier si l'utilisateur existe déjà
-                    let existingUser = await User.findOne({ discordId: account.providerAccountId });
-                    if (!existingUser && user.email) {
-                        if (!discordEmailVerified) return false;
-                        existingUser = await User.findOne({ email: user.email });
+                    // 1. Compte déjà relié à ce Discord : rien à faire
+                    if (await User.exists({ discordId })) return true;
+
+                    if (!email) {
+                        console.warn(`[auth] Discord ${discordId} refusé : aucun e-mail sur le compte Discord`);
+                        return discordError("DiscordNoEmail");
+                    }
+                    if (!discordEmailVerified) {
+                        console.warn(`[auth] Discord ${discordId} refusé : e-mail non vérifié chez Discord`);
+                        return discordError("DiscordEmailUnverified");
                     }
 
+                    // 2. Compte existant avec le même e-mail : on le relie.
+                    // updateOne et pas save() : save() revalide tout le document,
+                    // et les anciens pseudos (majuscules, points…) faisaient
+                    // échouer la liaison alors qu'on ne touche qu'au discordId.
+                    const existingUser = await findUserByEmail(email).select("_id");
                     if (existingUser) {
-                        // Mettre à jour l'utilisateur existant avec les infos Discord
-                        existingUser.discordId = account.providerAccountId;
-                        // Ne pas modifier le nom existant
-                        await existingUser.save();
-                    } else {
-                        // Générer un username valide basé sur le nom Discord
-                        const baseUsername = user.name?.toLowerCase()
-                            .replace(/\s+/g, '_')           // Remplacer espaces par _
-                            .replace(/[^a-z0-9_]/g, '')     // Garder seulement lettres, chiffres, _
-                            .replace(/^_+/, '')             // Supprimer underscores au début
-                            .replace(/_+/g, '_')            // Remplacer multiples underscores par un seul
-                            .substring(0, 15) || 'discorduser';
-                        
-                        // S'assurer qu'on a au moins un caractère valide
-                        const finalBaseUsername = baseUsername.length > 0 ? baseUsername : 'discorduser';
-                        
-                        // Vérifier si le username est disponible, sinon ajouter des chiffres
-                        let finalUsername = finalBaseUsername;
-                        let counter = 1;
-                        
-                        while (await User.findOne({ username: finalUsername })) {
-                            finalUsername = `${finalBaseUsername}${counter}`;
-                            counter++;
-                        }
-                        
-                        // Créer un nouvel utilisateur
-                        const newUser = new User({
-                            name: user.name,
-                            email: user.email,
-                            username: finalUsername,
-                            discordId: account.providerAccountId,
-                            role: 'Apprenti',
-                            points: SIGNUP_POINTS, // même bonus de bienvenue qu'une inscription par e-mail
-                            badges: [],
-                            bio: '',
-                            isAdmin: false,
-                            verified: true, // Les comptes Discord sont considérés comme vérifiés
-                        });
-                        await newUser.save();
+                        await User.updateOne({ _id: existingUser._id }, { $set: { discordId } });
+                        return true;
                     }
-                    
+
+                    // 3. Nouveau compte
+                    const username = await generateDiscordUsername(user.name);
+                    // Le nom Discord peut faire 1 caractère ou plus de 50 : le modèle exige 2 à 50
+                    const rawName = user.name?.trim() ?? "";
+                    const name = rawName.length >= 2 ? rawName.slice(0, 50) : username;
+
+                    await new User({
+                        name,
+                        email,
+                        username,
+                        discordId,
+                        role: 'Apprenti',
+                        points: SIGNUP_POINTS, // même bonus de bienvenue qu'une inscription par e-mail
+                        badges: [],
+                        bio: '',
+                        isAdmin: false,
+                        verified: true, // Les comptes Discord sont considérés comme vérifiés
+                        usernameToConfirm: true, // pseudo deviné : l'élève le confirme à la 1re connexion
+                    }).save();
+
                     return true;
-                } catch (error) {
-                    console.error('Erreur lors de la connexion Discord:', error);
-                    return false;
+                } catch (error: any) {
+                    // Raison précise dans les logs (champ fautif, doublon…) pour le diagnostic
+                    const reason =
+                        error?.name === "ValidationError"
+                            ? `validation:${Object.keys(error.errors ?? {}).join(",")}`
+                            : error?.code === 11000
+                              ? `doublon:${Object.keys(error.keyPattern ?? {}).join(",")}`
+                              : error?.message;
+                    console.error(`[auth] Échec connexion Discord ${discordId} (${reason})`, error);
+
+                    if (error?.code === 11000) return discordError("DiscordAccountConflict");
+                    if (error?.name === "ValidationError" && error.errors?.email) return discordError("DiscordEmailInvalid");
+                    return discordError("DiscordUnavailable");
                 }
             }
-            
+
             // Pour les autres providers, autoriser la connexion
             return true;
         },
@@ -172,7 +220,7 @@ export const authOptions: NextAuthOptions = {
                     // discordId d'abord : c'est l'identité prouvée par Discord
                     const dbUser =
                         (await User.findOne({ discordId: account.providerAccountId })) ||
-                        (await User.findOne({ email: user.email }));
+                        (user.email ? await findUserByEmail(user.email) : null);
 
                     if (dbUser) {
                         token.id = dbUser._id.toString();
@@ -259,6 +307,9 @@ export const authOptions: NextAuthOptions = {
     },
     pages: {
         signIn: "/",
+        // Les échecs reviennent sur l'accueil (/?error=…) : la navbar rouvre la
+        // fenêtre de connexion avec un message, au lieu de la page brute de NextAuth.
+        error: "/",
     },
     secret: process.env.NEXTAUTH_SECRET,
     session: {

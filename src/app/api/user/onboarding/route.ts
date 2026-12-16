@@ -18,13 +18,16 @@ import { rateLimit, rateLimitResponse } from "@/lib/rateLimit";
 /** Mise en ligne de l'étape : les comptes plus anciens ne la voient pas. */
 const ONBOARDING_SINCE = new Date("2026-12-02T00:00:00Z");
 
-/** GET → { needed } : faut-il proposer l'étape à l'utilisateur connecté ? */
+/**
+ * GET → { needed, usernameToConfirm } : faut-il proposer l'étape profil, et le
+ * pseudo deviné d'un compte Discord à confirmer (null sinon) ?
+ */
 export async function GET() {
     const userId = await currentUserId();
     if (!userId) return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
 
     await connectDB();
-    const user = await User.findById(userId).select("profileType onboardingDoneAt createdAt").lean();
+    const user = await User.findById(userId).select("profileType onboardingDoneAt createdAt username usernameToConfirm").lean();
     if (!user) return NextResponse.json({ error: "Utilisateur introuvable" }, { status: 404 });
 
     const needed =
@@ -33,7 +36,7 @@ export async function GET() {
         !!user.createdAt &&
         new Date(user.createdAt) >= ONBOARDING_SINCE;
 
-    return NextResponse.json({ needed });
+    return NextResponse.json({ needed, usernameToConfirm: user.usernameToConfirm ? user.username : null });
 }
 
 /**

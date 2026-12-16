@@ -92,6 +92,8 @@ const socialLinks = [
 export default function Navbar() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isAuthOpen, setIsAuthOpen] = useState(false);
+    // Code d'échec de connexion (NextAuth renvoie sur /?error=…), transmis au formulaire
+    const [authError, setAuthError] = useState<string | null>(null);
     const [isProfileOpen, setIsProfileOpen] = useState(false);
     const [isQuestsOpen, setIsQuestsOpen] = useState(false);
     const [isBlogOpenMobile, setIsBlogOpenMobile] = useState(false);
@@ -115,6 +117,21 @@ export default function Navbar() {
         update();
         mq.addEventListener("change", update);
         return () => mq.removeEventListener("change", update);
+    }, []);
+
+    // Retour d'une connexion Discord ratée : on rouvre la fenêtre avec le message,
+    // et on retire le code de l'adresse pour qu'un rechargement ne le réaffiche pas.
+    useEffect(() => {
+        if (window.location.pathname !== "/") return;
+        const params = new URLSearchParams(window.location.search);
+        const code = params.get("error");
+        if (!code) return;
+        params.delete("error");
+        params.delete("callbackUrl");
+        const qs = params.toString();
+        window.history.replaceState(window.history.state, "", `/${qs ? `?${qs}` : ""}${window.location.hash}`);
+        setAuthError(code);
+        setIsAuthOpen(true);
     }, []);
 
     useEffect(() => {
@@ -718,14 +735,20 @@ export default function Navbar() {
             </div>
 
             {/* Auth Dialog */}
-            <Dialog open={isAuthOpen} onOpenChange={setIsAuthOpen}>
+            <Dialog
+                open={isAuthOpen}
+                onOpenChange={(open) => {
+                    setIsAuthOpen(open);
+                    if (!open) setAuthError(null);
+                }}
+            >
                 {/* z au-dessus de l'en-tête collant (z-[100]) et du menu mobile, sinon il couvre le haut du formulaire */}
                 <DialogContent className="z-[110] sm:max-w-md" overlayClassName="z-[110]">
                     {/* Le formulaire porte déjà son propre titre : celui-ci reste pour les lecteurs d'écran */}
                     <DialogHeader className="sr-only">
                         <DialogTitle>Connexion / Inscription</DialogTitle>
                     </DialogHeader>
-                    <AuthPage />
+                    <AuthPage initialError={authError} />
                 </DialogContent>
             </Dialog>
 
