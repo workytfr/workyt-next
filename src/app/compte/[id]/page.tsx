@@ -484,6 +484,7 @@ export default function UserAccountPage({ params }: { params: Promise<{ id: stri
                                                 likes: f.likes,
                                                 comments: f.comments,
                                                 date: f.createdAt,
+                                                interactive: f.hasWkt,
                                             }}
                                         />
                                     ))}

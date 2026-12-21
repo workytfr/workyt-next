@@ -32,9 +32,9 @@ import ReportButton from "@/components/ReportButton";
 import BookmarkButton from "@/components/BookmarkButton";
 import { PAGE_CONTAINER, SubjectLabel, LevelChip } from "@/components/wk/primitives";
 import { subjectToSlug, levelToSlug } from "@/utils/subjectSlug";
-import { FicheStatusChip, ficheStatusTint } from "./ficheUi";
+import { FicheStatusChip, InteractiveChip, ficheStatusTint, hasInteractiveFile } from "./ficheUi";
 import AuthorLevel from "@/components/ui/AuthorLevel";
-import { FicheIcon } from "@/components/ui/WkIcons";
+import { FicheIcon, FlashcardsIcon } from "@/components/ui/WkIcons";
 import { FicheCompetencyList, FicheCompetencyPicker, isCertified, type FicheSkill } from "./FicheCompetencies";
 
 interface FicheViewProps {
@@ -186,6 +186,7 @@ export default function FicheView({ id, initialFiche, initialSkills = [] }: Fich
     const firstFileUrl = fiche.files?.[0] || "";
     const firstFileBase = firstFileUrl.split("?")[0].toLowerCase();
     const hasPdfFile = fiche.files?.length > 0 && firstFileBase.endsWith(".pdf");
+    const hasWktFile = hasInteractiveFile(fiche.files);
     const hasImageFile =
         fiche.files?.length > 0 &&
         (firstFileBase.endsWith(".jpg") || firstFileBase.endsWith(".jpeg") || firstFileBase.endsWith(".png") || firstFileBase.endsWith(".webp"));
@@ -220,6 +221,7 @@ export default function FicheView({ id, initialFiche, initialSkills = [] }: Fich
                         {fiche.subject && <SubjectLabel subject={fiche.subject} />}
                         {fiche.level && <LevelChip level={fiche.level} />}
                         <FicheStatusChip status={fiche.status} />
+                        {hasWktFile && <InteractiveChip />}
                     </div>
                     <h1 className="font-serif-display mt-4 max-w-5xl text-[clamp(1.9rem,4vw,3.25rem)] leading-[1.02]">{fiche.title}</h1>
 
@@ -295,8 +297,12 @@ export default function FicheView({ id, initialFiche, initialSkills = [] }: Fich
                         {fiche.files?.length > 0 && (
                             <section className={`${card} overflow-hidden p-5 sm:p-6`}>
                                 <h2 className="font-serif-display mb-4 flex items-center gap-2 text-2xl">
-                                    <FicheIcon className="h-6 w-6 text-[var(--wk-accent)]" />
-                                    {hasPdfFile ? "Document" : "Fichiers attachés"}
+                                    {hasWktFile ? (
+                                        <FlashcardsIcon className="h-6 w-6 text-[var(--wk-accent)]" />
+                                    ) : (
+                                        <FicheIcon className="h-6 w-6 text-[var(--wk-accent)]" />
+                                    )}
+                                    {hasWktFile ? "Fiche interactive" : hasPdfFile ? "Document" : "Fichiers attachés"}
                                     <span className="text-base text-[rgba(26,21,18,0.45)]">({fiche.files.length})</span>
                                 </h2>
                                 <FileViewer ficheId={fiche._id} files={fiche.files} />

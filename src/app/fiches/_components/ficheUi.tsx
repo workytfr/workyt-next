@@ -6,7 +6,7 @@ import ContentCard from "@/components/wk/ContentCard";
 import BookmarkButton from "@/components/BookmarkButton";
 import { relativeTime } from "@/app/forum/_components/forumUi";
 import { buildIdSlug } from "@/utils/slugify";
-import { FicheIcon, FlammeIcon } from "@/components/ui/WkIcons";
+import { FicheIcon, FlammeIcon, FlashcardsIcon } from "@/components/ui/WkIcons";
 
 /**
  * Briques des fiches de révision, sans hook : utilisables dans la liste
@@ -71,6 +71,27 @@ export function ficheExcerpt(content: string | undefined, max = 180): string {
     return text.length > max ? `${text.slice(0, max).trimEnd()}…` : text;
 }
 
+/** Une fiche Workyt Ultra (.wkt) se lit de façon interactive sur le site. */
+export function hasInteractiveFile(files?: unknown): boolean {
+    return Array.isArray(files) && files.some((f) => typeof f === "string" && /\.wkt(\?|$)/i.test(f));
+}
+
+/**
+ * Pastille « Interactive » : la fiche s'ouvre dans le lecteur Workyt Ultra
+ * (cartes cliquables, caches à révéler, éléments à agrandir).
+ */
+export function InteractiveChip({ className = "" }: { className?: string }) {
+    return (
+        <span
+            className={`inline-flex h-6 shrink-0 items-center gap-1 rounded-full border border-[#ffd9bf] bg-[#fff3ea] pl-1.5 pr-2.5 text-xs font-semibold normal-case tracking-normal text-[#c24a0a] ${className}`}
+            title="Fiche interactive : cartes cliquables, réponses à révéler, schémas à agrandir"
+        >
+            <FlashcardsIcon className="h-4 w-4" aria-hidden />
+            Interactive
+        </span>
+    );
+}
+
 export interface FicheTileData {
     id: string;
     title: string;
@@ -82,6 +103,8 @@ export interface FicheTileData {
     likes?: number;
     comments?: number;
     date?: string | Date;
+    /** Une pièce jointe est une fiche Workyt Ultra (.wkt). */
+    interactive?: boolean;
 }
 
 /** Date d'une fiche : absolue par défaut (pages servies en cache), relative dans la liste */
@@ -116,6 +139,7 @@ export function FicheTile({
             kindLabel={
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--wk-accent)]">
                     <FicheIcon className="h-5 w-5" /> Fiche
+                    {f.interactive && <InteractiveChip className="ml-1" />}
                 </span>
             }
             level={f.level}

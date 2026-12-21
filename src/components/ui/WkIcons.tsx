@@ -19,6 +19,7 @@ export {
     ExerciceIcon,
     FavoriIcon,
     FicheIcon,
+    FlashcardsIcon,
     FlammeIcon,
     GamingIcon,
     GroupeIcon,

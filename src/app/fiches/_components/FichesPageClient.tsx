@@ -25,6 +25,7 @@ interface Fiche {
     level: string;
     subject: string;
     createdAt: string;
+    hasWkt?: boolean;
 }
 
 const today = () => new Date().toISOString().split("T")[0];
@@ -257,7 +258,7 @@ export default function FichesPageClient() {
                             {sorted.map((f) => (
                                 <FicheTile
                                     key={f.id}
-                                    f={{ id: f.id, title: f.title, subject: f.subject, level: f.level, status: f.status, content: f.content, likes: f.likes, comments: f.comments, date: f.createdAt }}
+                                    f={{ id: f.id, title: f.title, subject: f.subject, level: f.level, status: f.status, content: f.content, likes: f.likes, comments: f.comments, date: f.createdAt, interactive: f.hasWkt }}
                                     relativeDate
                                     author={{
                                         avatar: (

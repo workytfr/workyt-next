@@ -90,6 +90,7 @@ export const GET = async (req: NextRequest) => {
             })(),
             fileCount: fiche.files?.length || 0,
             hasPdf: (fiche.files || []).some((f: string) => /\.pdf(\?|$)/i.test(f)),
+            hasWkt: (fiche.files || []).some((f: string) => /\.wkt(\?|$)/i.test(f)),
         })));
 
         return NextResponse.json({

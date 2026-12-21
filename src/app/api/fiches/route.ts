@@ -39,12 +39,24 @@ const ALLOWED_FILE_TYPES: Record<string, string> = {
     jpeg: "image/jpeg",
     webp: "image/webp",
     gif: "image/gif",
+    // Fiche Workyt Ultra : du JSON, lu par le lecteur du site (jamais servi inline).
+    wkt: "application/json",
 };
 const MAX_FILE_BYTES = 20 * 1024 * 1024;
 const MAX_FILES = 10;
 
 function fileExtension(name: string): string {
     return name.split(".").pop()?.toLowerCase() ?? "";
+}
+
+// Un .wkt doit être une fiche Workyt Ultra (JSON « format: workyt-ultra »).
+async function isWorkytUltraFiche(file: File): Promise<boolean> {
+    try {
+        const doc = JSON.parse(await file.text());
+        return doc?.format === "workyt-ultra" && (doc.kind === undefined || doc.kind === "fiche") && Array.isArray(doc.pages);
+    } catch {
+        return false;
+    }
 }
 
 // Fonction pour téléverser un fichier sur Cloudflare R2
@@ -113,10 +125,13 @@ export async function POST(req: NextRequest) {
         }
         for (const file of files) {
             if (!ALLOWED_FILE_TYPES[fileExtension(file.name)]) {
-                return NextResponse.json({ error: "Formats acceptés : PDF, PNG, JPG, WEBP, GIF." }, { status: 400 });
+                return NextResponse.json({ error: "Formats acceptés : PDF, PNG, JPG, WEBP, GIF, WKT." }, { status: 400 });
             }
             if (file.size > MAX_FILE_BYTES) {
                 return NextResponse.json({ error: "Fichier trop lourd (20 Mo max)." }, { status: 400 });
+            }
+            if (fileExtension(file.name) === "wkt" && !(await isWorkytUltraFiche(file))) {
+                return NextResponse.json({ error: "Ce fichier .wkt n'est pas une fiche Workyt Ultra valide." }, { status: 400 });
             }
         }
 

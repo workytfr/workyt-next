@@ -1,0 +1,190 @@
+/*
+ * Lecteur de fiches .wkt (Workyt Ultra).
+ * Les polices ci-dessous ne servent qu'au contenu des fiches : le SVG y place
+ * chaque lettre à la position calculée par l'appli, il faut donc les mêmes polices.
+ * Le navigateur ne les télécharge que si une fiche les utilise.
+ */
+@font-face { font-family: "Montserrat"; src: url("/workyt-ultra/fonts/Montserrat-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url("/workyt-ultra/fonts/Montserrat-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Funnel Display"; src: url("/workyt-ultra/fonts/FunnelDisplay-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Funnel Display"; src: url("/workyt-ultra/fonts/FunnelDisplay-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Andika"; src: url("/workyt-ultra/fonts/Andika-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Andika"; src: url("/workyt-ultra/fonts/Andika-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Playwrite FR Moderne"; src: url("/workyt-ultra/fonts/PlaywriteFRModerne.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "STIX Two Math"; src: url("/workyt-ultra/fonts/STIXTwoMath-Regular.ttf") format("truetype"); font-display: swap; }
+
+.wkt-view .wk-page {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 6px 24px rgba(26, 21, 18, 0.12);
+    user-select: text;
+}
+
+/* ── Caches à révéler ── */
+.wkt-view .wk-cache,
+.wkt-view .wk-trou-cache { display: none; }
+
+.wkt-view.is-revision .wk-cache {
+    display: inline;
+    cursor: pointer;
+    transition: opacity 260ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.wkt-view .wk-cache rect {
+    fill: #fff0e4;
+    stroke: #ff6a1a;
+    stroke-width: 1.5;
+}
+.wkt-view .wk-cache text {
+    fill: #c24a0a;
+    font-family: "Funnel Display", sans-serif;
+    font-weight: 700;
+    pointer-events: none;
+}
+.wkt-view.is-revision .wk-cache:hover rect { fill: #ffe3cc; }
+.wkt-view.is-revision .wk-cache.is-revealed { opacity: 0; pointer-events: none; }
+
+.wkt-view.is-revision .wk-trou { cursor: pointer; }
+.wkt-view.is-revision .wk-trou-cache {
+    display: inline;
+    fill: #fff0e4;
+    stroke: #ff6a1a;
+    stroke-width: 1.2;
+    stroke-dasharray: 4 3;
+    transition: opacity 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.wkt-view.is-revision .wk-trou:hover .wk-trou-cache { fill: #ffe3cc; }
+.wkt-view.is-revision .wk-trou.is-revealed .wk-trou-cache { opacity: 0; }
+
+/* ── Cartes ── */
+.wkt-view .wk-lieu {
+    cursor: pointer;
+    pointer-events: all;
+    transition: fill 140ms ease, stroke 140ms ease;
+}
+.wkt-view .wk-lieu[data-wk-type="region"]:hover,
+.wkt-view .wk-lieu[data-wk-type="zone"]:hover { fill: rgba(255, 106, 26, 0.18); }
+.wkt-view .wk-lieu[data-wk-type="lieu"]:hover { fill: rgba(255, 106, 26, 0.25); }
+.wkt-view .wk-lieu[data-wk-type="fleche"] { pointer-events: stroke; fill: none !important; }
+.wkt-view .wk-lieu[data-wk-type="fleche"]:hover { stroke: rgba(255, 106, 26, 0.3); }
+.wkt-view .wk-lieu.is-picked { fill: rgba(255, 181, 71, 0.35); }
+
+/* Jeu de la carte : les noms disparaissent, on doit retrouver chaque lieu. */
+.wkt-view.is-jeu .wk-nom { opacity: 0; }
+.wkt-view.is-jeu .wk-lieu.is-good { fill: rgba(126, 217, 87, 0.55); stroke: #3f9a1f; stroke-width: 2; }
+.wkt-view.is-jeu .wk-lieu[data-wk-type="fleche"].is-good { stroke: rgba(63, 154, 31, 0.6); }
+.wkt-view.is-jeu .wk-lieu.is-wrong { fill: rgba(229, 72, 77, 0.45); }
+.wkt-view.is-jeu .wk-lieu.is-answer { fill: rgba(255, 181, 71, 0.55); stroke: #ff6a1a; stroke-width: 2; }
+
+/* ── Éléments qui s'ouvrent en grand ── */
+.wkt-view .wk-page g[data-wk-kind="carte"],
+.wkt-view .wk-page g[data-wk-kind="frise"],
+.wkt-view .wk-page g[data-wk-kind="circuit"],
+.wkt-view .wk-page g[data-wk-kind="science"],
+.wkt-view .wk-page g[data-wk-kind="geometrie"],
+.wkt-view .wk-page g[data-wk-kind="formule"],
+.wkt-view .wk-page g[data-wk-kind="image"],
+.wkt-view .wk-page g[data-wk-kind="code"] { cursor: zoom-in; outline: none; }
+.wkt-view .wk-page g[data-wk-kind]:focus-visible { outline: 2px solid #ff6a1a; outline-offset: 4px; }
+/* Sur une carte, les lieux gardent la main (leur nom), le reste ouvre la carte. */
+.wkt-view .wk-page .wk-lieu { cursor: zoom-in; }
+.wkt-view.is-jeu .wk-lieu,
+.wkt-focus .wk-lieu { cursor: pointer; }
+
+/* ── Retour au toucher : les boutons s'enfoncent légèrement ── */
+.wkt-press {
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease, color 150ms ease;
+}
+.wkt-press:active { transform: scale(0.97); }
+.wkt-bar { transition: background-color 180ms ease; }
+
+/* ── Bulle du nom d'un lieu : placée par transform, sans rendu React ── */
+.wkt-tip {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 400;
+    pointer-events: none;
+    white-space: nowrap;
+    border-radius: 9999px;
+    background: #1a1512;
+    color: #fdfaf4;
+    padding: 4px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(26, 21, 18, 0.25);
+    opacity: 0;
+    visibility: hidden;
+    will-change: transform;
+}
+.wkt-tip.is-on { opacity: 1; visibility: visible; }
+
+/* ── Vue agrandie : <dialog> natif, entrée en fondu + léger zoom (sortie immédiate) ── */
+.wkt-focus {
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 18px;
+    background: #fff;
+    color: #1a1512;
+    max-width: 96vw;
+    max-height: 94vh;
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(26, 21, 18, 0.35);
+    opacity: 1;
+    transform: none;
+    transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1), transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.wkt-focus[open] { display: flex; flex-direction: column; }
+@starting-style {
+    .wkt-focus[open] { opacity: 0; transform: scale(0.96); }
+}
+.wkt-focus::backdrop {
+    background: rgba(26, 21, 18, 0.55);
+    opacity: 1;
+    transition: opacity 200ms ease;
+}
+@starting-style {
+    .wkt-focus[open]::backdrop { opacity: 0; }
+}
+.wkt-focus-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 8px 8px 18px;
+    border-bottom: 1px solid rgba(26, 21, 18, 0.08);
+    font-size: 14px;
+}
+.wkt-focus-body {
+    overflow: auto;
+    padding: 12px;
+    background: #fdfaf4;
+}
+/* L'élément remplit l'écran en gardant ses proportions. */
+.wkt-focus-svg {
+    display: block;
+    margin: 0 auto;
+    width: min(calc(96vw - 24px), calc((94vh - 90px) * var(--wkt-ratio)));
+    height: auto;
+    aspect-ratio: var(--wkt-ratio);
+}
+
+@media (hover: none) {
+    .wkt-view .wk-lieu[data-wk-type="region"]:hover,
+    .wkt-view .wk-lieu[data-wk-type="zone"]:hover,
+    .wkt-view .wk-lieu[data-wk-type="lieu"]:hover { fill: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wkt-view .wk-cache,
+    .wkt-view .wk-trou-cache,
+    .wkt-view .wk-lieu,
+    .wkt-press { transition: none; }
+    /* Pas de zoom : un simple fondu. */
+    .wkt-focus { transition: opacity 150ms ease; transform: none; }
+    @starting-style {
+        .wkt-focus[open] { transform: none; }
+    }
+}

@@ -105,7 +105,7 @@ export default function UploadForm() {
     const handleFilePick = (e: React.ChangeEvent<HTMLInputElement>) => {
         const selectedFiles = Array.from(e.target.files || []);
         const validFiles = selectedFiles.filter(
-            (file) => file.type === "application/pdf" || file.type.startsWith("image/")
+            (file) => file.type === "application/pdf" || file.type.startsWith("image/") || file.name.toLowerCase().endsWith(".wkt")
         );
         setFiles((prev) => [...prev, ...validFiles]);
         if (validFiles.length < selectedFiles.length) {
@@ -370,7 +370,7 @@ export default function UploadForm() {
                                 color="blue"
                                 icon={<FileUp size={22} />}
                                 title="Joindre un fichier"
-                                hint="PDF, photos de notes manuscrites…"
+                                hint="PDF, photos de notes, fiches Workyt Ultra (.wkt)…"
                                 asLabel
                                 htmlFor="file-pick"
                             />
@@ -387,7 +387,7 @@ export default function UploadForm() {
                             id="file-pick"
                             type="file"
                             multiple
-                            accept="application/pdf,image/*"
+                            accept="application/pdf,image/*,.wkt"
                             onChange={handleFilePick}
                             hidden
                         />
@@ -544,6 +544,10 @@ function FileBadge({ file }: { file: File }) {
     }
     if (file.type === "application/pdf") {
         return <FileText size={16} className="text-red-500 shrink-0" />;
+    }
+    if (file.name.toLowerCase().endsWith(".wkt")) {
+        // eslint-disable-next-line @next/next/no-img-element
+        return <img src="/workyt-ultra/wkt-file/wkt-file-icon-small.svg" alt="" className="h-4 w-4 shrink-0" />;
     }
     return <FileIcon size={16} className="text-gray-500 shrink-0" />;
 }

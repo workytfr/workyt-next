@@ -38,7 +38,7 @@ export const GET = async (req: Request, { params }: { params: Promise<{ id: stri
                 .sort({ createdAt: -1 })
                 .skip(skip)
                 .limit(limit)
-                .select("title content likes status subject level createdAt comments")
+                .select("title content likes status subject level createdAt comments files")
                 .lean(),
             Question.countDocuments({ user: id }),
             Question.find({ user: id })
@@ -62,9 +62,11 @@ export const GET = async (req: Request, { params }: { params: Promise<{ id: stri
             return NextResponse.json({ error: "User not found" }, { status: 404 });
         }
 
-        const revisionsWithCommentCount = revisions.map((revision) => ({
+        // Les URL des fichiers ne sortent pas : seule l'info « fiche interactive » (.wkt) est utile.
+        const revisionsWithCommentCount = revisions.map(({ files, ...revision }) => ({
             ...revision,
             comments: revision.comments?.length || 0,
+            hasWkt: Array.isArray(files) && files.some((f: unknown) => typeof f === "string" && /\.wkt(\?|$)/i.test(f)),
         }));
 
         // Nombre de réponses de chaque question : une seule requête groupée (avant : une par question)

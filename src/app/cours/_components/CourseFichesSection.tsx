@@ -248,7 +248,7 @@ function CreateFicheModal({
     const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const selectedFiles = Array.from(e.target.files || []);
         const validFiles = selectedFiles.filter(
-            (file) => file.type === "application/pdf" || file.type.startsWith("image/")
+            (file) => file.type === "application/pdf" || file.type.startsWith("image/") || file.name.toLowerCase().endsWith(".wkt")
         );
         setFiles(validFiles);
     };
@@ -380,7 +380,7 @@ function CreateFicheModal({
                         <input
                             type="file"
                             multiple
-                            accept="application/pdf,image/*"
+                            accept="application/pdf,image/*,.wkt"
                             onChange={handleFileChange}
                             className="w-full text-sm text-[#6b625a] file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-orange-50 file:text-orange-600 file:font-medium file:text-sm hover:file:bg-orange-100 file:cursor-pointer"
                         />

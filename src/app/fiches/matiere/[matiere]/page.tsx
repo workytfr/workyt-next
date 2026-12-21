@@ -1,7 +1,7 @@
 import { jsonLd } from "@/lib/jsonLd";
 import { Metadata } from 'next'
 import FicheHub from '@/app/fiches/_components/FicheHub'
-import type { FicheTileData } from '@/app/fiches/_components/ficheUi'
+import { hasInteractiveFile, type FicheTileData } from '@/app/fiches/_components/ficheUi'
 import { notFound } from 'next/navigation'
 import dbConnect from '@/lib/mongodb'
 import Revision from '@/models/Revision'
@@ -71,6 +71,7 @@ export default async function MatiereFichesPage({ params }: PageProps) {
         content: typeof f.content === 'string' ? f.content.slice(0, 1200) : '',
         likes: typeof f.likes === 'number' ? f.likes : undefined,
         date: f.createdAt,
+        interactive: hasInteractiveFile(f.files),
     }))
 
     const url = `https://workyt.fr/fiches/matiere/${slug}`

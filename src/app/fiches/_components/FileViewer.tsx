@@ -16,6 +16,8 @@ import {
 
 // Import dynamique pour éviter DOMMatrix SSR crash (pdfjs-dist utilise des API navigateur)
 const PdfViewer = dynamic(() => import("./PdfViewer"), { ssr: false });
+// Fiches Workyt Ultra : lecture interactive (caches, cartes), uniquement côté navigateur
+const WktViewer = dynamic(() => import("./wkt/WktViewer"), { ssr: false });
 
 interface FileViewerProps {
     ficheId: string;
@@ -43,7 +45,10 @@ const FileViewer: React.FC<FileViewerProps> = ({ ficheId, files }) => {
         return path.toLowerCase().endsWith(".pdf");
     };
 
+    const isWkt = (url: string): boolean => url.split("?")[0].toLowerCase().endsWith(".wkt");
+
     const currentIsPdf = isPdf(currentFile);
+    const currentIsWkt = isWkt(currentFile);
     const pdfReady = pdfState?.src === proxyUrl ? pdfState : null;
     const loading = currentIsPdf && !pdfReady;
     const blobUrl = pdfReady?.blobUrl ?? null;
@@ -124,12 +129,24 @@ const FileViewer: React.FC<FileViewerProps> = ({ ficheId, files }) => {
         </div>
     ) : (
         <span className="hidden items-center gap-1.5 pl-2 text-xs font-semibold uppercase tracking-[0.12em] text-[rgba(26,21,18,0.5)] sm:inline-flex">
-            {currentIsPdf ? <FileText className="h-3.5 w-3.5" /> : <ImageIcon className="h-3.5 w-3.5" />}
-            {currentIsPdf ? "Document PDF" : "Image"}
+            {currentIsPdf || currentIsWkt ? <FileText className="h-3.5 w-3.5" /> : <ImageIcon className="h-3.5 w-3.5" />}
+            {currentIsWkt ? "Fiche Workyt Ultra" : currentIsPdf ? "Document PDF" : "Image"}
         </span>
     );
 
     const renderContent = () => {
+        if (currentIsWkt) {
+            return (
+                <WktViewer
+                    key={proxyUrl}
+                    proxyUrl={proxyUrl}
+                    fileNav={fileNav}
+                    isFullscreen={isFullscreen}
+                    toggleFullscreen={toggleFullscreen}
+                    onDownload={handleDownload}
+                />
+            );
+        }
         if (currentIsPdf) {
             if (loading) {
                 return (
@@ -233,7 +250,7 @@ const FileViewer: React.FC<FileViewerProps> = ({ ficheId, files }) => {
             {/* Vue normale (masquée pendant le plein écran pour ne pas charger deux lecteurs) */}
             <div
                 className="overflow-hidden rounded-2xl border border-[rgba(26,21,18,0.1)] bg-white"
-                style={currentIsPdf ? { height: "80vh", minHeight: 500 } : undefined}
+                style={currentIsPdf || currentIsWkt ? { height: "80vh", minHeight: 500 } : undefined}
             >
                 {isFullscreen ? (
                     <div className="flex h-full min-h-[200px] flex-col items-center justify-center gap-3 bg-[var(--wk-paper-2)] p-6 text-center">
