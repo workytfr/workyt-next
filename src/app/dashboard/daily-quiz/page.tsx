@@ -11,6 +11,7 @@ import {
     ToastClose,
 } from "@/components/ui/UseToast";
 import { IconAction, ListSkeleton, ListEmpty } from "../_components/ContentListParts";
+import DailyQuizStats from "./DailyQuizStats";
 
 interface DailyQuiz {
     _id: string;
@@ -313,6 +314,8 @@ export default function DailyQuizPage() {
                         <span>Sans quiz publié, la récompense du jour reste accessible sans condition.</span>
                     </p>
                 </section>
+
+                <DailyQuizStats />
 
                 {/* Liste à venir */}
                 <section className="overflow-hidden rounded-3xl border border-[var(--dash-border)] bg-white">

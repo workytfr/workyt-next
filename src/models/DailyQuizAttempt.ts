@@ -26,6 +26,14 @@ export interface IDailyQuizAttempt extends Document {
      * été donnée, pour ne pas pénaliser celui qui revient plus tard.
      */
     startedAt?: Date;
+    /**
+     * Part de `attemptCount` donnée depuis le site (et non l'application mobile).
+     * Sans valeur par défaut, exprès : absent = ligne antérieure à ce suivi, dont
+     * la provenance est inconnue (voir dailyQuizStats).
+     */
+    siteAnswerCount?: number;
+    /** Vrai si la bonne réponse a été donnée depuis le site. */
+    siteSolved?: boolean;
 }
 
 const DailyQuizAttemptSchema = new Schema<IDailyQuizAttempt>({
@@ -67,6 +75,13 @@ const DailyQuizAttemptSchema = new Schema<IDailyQuizAttempt>({
     },
     solvedAt: {
         type: Date
+    },
+    siteAnswerCount: {
+        type: Number,
+        min: 0
+    },
+    siteSolved: {
+        type: Boolean
     }
 });
 

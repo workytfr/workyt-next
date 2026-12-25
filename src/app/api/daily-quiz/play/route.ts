@@ -9,6 +9,7 @@ import {
     normalizeDate,
     submitDailyQuizAnswer
 } from '@/lib/dailyQuizService';
+import { quizSourceFromAuthorization } from '@/lib/dailyQuizStats';
 
 export const dynamic = 'force-dynamic';
 
@@ -98,7 +99,8 @@ export async function POST(req: NextRequest) {
         const result = await submitDailyQuizAnswer(
             user._id.toString(),
             new Date(),
-            body.answerIndex
+            body.answerIndex,
+            quizSourceFromAuthorization(req.headers.get('authorization'))
         );
 
         if (!result.success) {

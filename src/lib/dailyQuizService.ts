@@ -12,6 +12,7 @@
 import DailyQuiz from '@/models/DailyQuiz';
 import DailyQuizAttempt from '@/models/DailyQuizAttempt';
 import dbConnect from '@/lib/mongodb';
+import type { DailyQuizSource } from '@/lib/dailyQuizStats';
 
 /**
  * Ramène une date à minuit heure locale, comme le fait calendarService.
@@ -114,7 +115,8 @@ export async function hasSolvedDailyQuiz(userId: string, date: Date): Promise<bo
 export async function submitDailyQuizAnswer(
     userId: string,
     date: Date,
-    answerIndex: number
+    answerIndex: number,
+    source: DailyQuizSource
 ): Promise<{
     success: boolean;
     isCorrect?: boolean;
@@ -159,6 +161,7 @@ export async function submitDailyQuizAnswer(
 
     const isCorrect = answerIndex === quiz.correctAnswer;
     const now = new Date();
+    const siteAnswer = source === 'site' ? 1 : 0;
 
     // Chrono anti-triche : mesuré côté serveur depuis l'affichage de la question.
     // Le client n'envoie rien, il n'y a donc rien à falsifier.
@@ -172,6 +175,12 @@ export async function submitDailyQuizAnswer(
         existing.attemptCount += 1;
         if (!existing.firstAttemptAt) existing.firstAttemptAt = now;
         if (isCorrect) existing.solvedAt = now;
+        // Réponses déjà données avant le suivi de la provenance : la ligne reste
+        // « inconnue », un compte partiel fausserait les statistiques.
+        if (existing.siteAnswerCount != null || existing.attemptCount === 1) {
+            existing.siteAnswerCount = (existing.siteAnswerCount ?? 0) + siteAnswer;
+            existing.siteSolved = isCorrect && source === 'site';
+        }
         await existing.save();
     } else {
         await DailyQuizAttempt.create({
@@ -182,7 +191,9 @@ export async function submitDailyQuizAnswer(
             isCorrect,
             attemptCount: 1,
             firstAttemptAt: now,
-            solvedAt: isCorrect ? now : undefined
+            solvedAt: isCorrect ? now : undefined,
+            siteAnswerCount: siteAnswer,
+            siteSolved: isCorrect && source === 'site'
         });
     }
 

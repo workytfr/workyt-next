@@ -1,0 +1,20 @@
+/* Barre bonnes / mauvaises réponses. La part verte glisse (transform) au lieu de
+   changer de largeur : fluide, et interruptible si on change vite de période. */
+.quiz-bar { position: relative; overflow: hidden; border-radius: 999px; background: var(--dash-bg-secondary); }
+.quiz-bar--jouee { background: #f0a070; }
+.quiz-bar__bonnes {
+    position: absolute;
+    inset: 0;
+    background: #3f8a1f;
+    border-right: 2px solid #fff;
+    transition: transform 250ms cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.quiz-plus { transition: background-color 150ms ease; }
+.quiz-plus:active { background-color: var(--dash-bg-secondary); }
+@media (hover: hover) and (pointer: fine) {
+    .quiz-plus:hover:not(:active) { background-color: var(--dash-paper); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .quiz-bar__bonnes { transition: none; }
+}
