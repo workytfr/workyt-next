@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import WorkytLogo from '@/components/ui/WorkytLogo';
 import ConsentSettingsButton from '@/components/consent/ConsentSettingsButton';
+import { ULTRA_STORE_URL } from '@/lib/workytUltra';
 import {
     InstagramLogoIcon,
     TwitterLogoIcon,
@@ -131,6 +132,7 @@ const Footer: React.FC = () => {
                                     { href: "/amis", label: "Mes amis" },
                                     { href: "/clan", label: "Guerre des Clans" },
                                     { href: "/kits", label: "Kits de l'élève" },
+                                    { href: ULTRA_STORE_URL, label: "Workyt Ultra (appli Windows)" },
                                     { href: "https://blog.workyt.fr/", label: "Blog" },
                                     { href: "https://blog.workyt.fr/category/conseils-methodes/", label: "Nos conseils" },
                                 ].map((link) => (

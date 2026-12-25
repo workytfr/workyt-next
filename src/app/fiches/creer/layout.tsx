@@ -2,28 +2,28 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
     title:
-        { absolute: "Créer une fiche de révision | Workyt" },
+        { absolute: "Publier une fiche de révision | Workyt" },
     description:
-        "Créez une fiche de révision pour aider les autres étudiants à réussir leurs examens.",
+        "Partage ta fiche de révision avec les autres élèves : PDF, photo ou fiche interactive.",
     openGraph: {
-        title: "Créer une fiche de révision | Workyt",
+        title: "Publier une fiche de révision | Workyt",
         description:
-            "Partagez vos connaissances en créant une fiche de révision pour les autres étudiants.",
+            "Partage ta fiche de révision avec les autres élèves : PDF, photo ou fiche interactive.",
         images: [
             {
                 url: "/workytfiche.png",
                 width: 800,
                 height: 600,
-                alt: "Créer une fiche de révision",
+                alt: "Publier une fiche de révision",
             },
         ],
     },
     twitter: {
         card: "summary_large_image",
         site: "@workyt_fr",
-        title: "Créer une fiche de révision | Workyt",
+        title: "Publier une fiche de révision | Workyt",
         description:
-            "Créez une fiche de révision pour aider les autres étudiants à réussir leurs examens.",
+            "Partage ta fiche de révision avec les autres élèves : PDF, photo ou fiche interactive.",
         images: ["https://workyt.fr/workytfiche.png"],
     },
 };

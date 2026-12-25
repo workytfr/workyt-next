@@ -4,8 +4,6 @@ import { createCanvas } from 'canvas';
  * Fond « grainy gradient » organique et fluide, généré côté serveur (node-canvas),
  * pour la carte d'adhérent. Déterministe à partir d'un seed (n° d'adhérent) :
  * chaque carte a son propre dégradé unique, mais identique au re-téléchargement.
- *
- * Inspiré de fiches/_components/pdfBackground.ts (version client).
  */
 
 function hashString(s: string): number {

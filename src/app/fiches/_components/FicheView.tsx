@@ -305,6 +305,12 @@ export default function FicheView({ id, initialFiche, initialSkills = [] }: Fich
                                     {hasWktFile ? "Fiche interactive" : hasPdfFile ? "Document" : "Fichiers attachés"}
                                     <span className="text-base text-[rgba(26,21,18,0.45)]">({fiche.files.length})</span>
                                 </h2>
+                                {hasWktFile && (
+                                    <p className="-mt-2 mb-4 text-sm text-[rgba(26,21,18,0.68)]">
+                                        Clique sur un schéma pour l&apos;agrandir. S&apos;il y a des réponses à trouver,
+                                        «&nbsp;Réviser&nbsp;» les cache pour te tester.
+                                    </p>
+                                )}
                                 <FileViewer ficheId={fiche._id} files={fiche.files} />
                             </section>
                         )}

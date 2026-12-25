@@ -52,6 +52,10 @@ interface FicheEditorProps {
     value: string;
     onChange: (markdown: string) => void;
     placeholder?: string;
+    /** Version courte (gras, italique, listes, lien, formule) : ni image, ni fichier, ni dessin. */
+    compact?: boolean;
+    /** id de l'élément qui sert d'étiquette au champ. */
+    labelledBy?: string;
 }
 
 function ToolbarButton({
@@ -91,6 +95,7 @@ function Toolbar({
     onInsertMath,
     onOpenDraw,
     uploading,
+    compact,
 }: {
     editor: Editor;
     onPickImage: () => void;
@@ -98,6 +103,7 @@ function Toolbar({
     onInsertMath: (block: boolean) => void;
     onOpenDraw: () => void;
     uploading: boolean;
+    compact: boolean;
 }) {
     const setLink = () => {
         const previousUrl = editor.getAttributes("link").href as string | undefined;
@@ -113,6 +119,31 @@ function Toolbar({
     const insertTable = () => {
         editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run();
     };
+
+    if (compact) {
+        return (
+            <div role="toolbar" aria-label="Mise en forme" className="flex flex-wrap items-center gap-1 border-b border-[rgba(26,21,18,0.1)] px-2 py-1">
+                <ToolbarButton title="Gras" active={editor.isActive("bold")} onClick={() => editor.chain().focus().toggleBold().run()}>
+                    <Bold size={18} />
+                </ToolbarButton>
+                <ToolbarButton title="Italique" active={editor.isActive("italic")} onClick={() => editor.chain().focus().toggleItalic().run()}>
+                    <Italic size={18} />
+                </ToolbarButton>
+                <ToolbarButton title="Liste à puces" active={editor.isActive("bulletList")} onClick={() => editor.chain().focus().toggleBulletList().run()}>
+                    <List size={18} />
+                </ToolbarButton>
+                <ToolbarButton title="Liste numérotée" active={editor.isActive("orderedList")} onClick={() => editor.chain().focus().toggleOrderedList().run()}>
+                    <ListOrdered size={18} />
+                </ToolbarButton>
+                <ToolbarButton title="Lien" active={editor.isActive("link")} onClick={setLink}>
+                    <LinkIcon size={18} />
+                </ToolbarButton>
+                <ToolbarButton title="Formule" onClick={() => onInsertMath(false)}>
+                    <Sigma size={18} />
+                </ToolbarButton>
+            </div>
+        );
+    }
 
     return (
         <div className="sticky top-0 z-10 flex flex-wrap items-center gap-1 border-b border-gray-200 bg-white/95 backdrop-blur px-2 py-1.5 rounded-t-md">
@@ -213,7 +244,7 @@ function Toolbar({
     );
 }
 
-export default function FicheEditor({ value, onChange, placeholder }: FicheEditorProps) {
+export default function FicheEditor({ value, onChange, placeholder, compact = false, labelledBy }: FicheEditorProps) {
     const [uploading, setUploading] = useState(false);
     const [uploadError, setUploadError] = useState<string | null>(null);
     const imageInputRef = useRef<HTMLInputElement>(null);
@@ -265,13 +296,14 @@ export default function FicheEditor({ value, onChange, placeholder }: FicheEdito
         },
         editorProps: {
             attributes: {
-                class: "prose max-w-none focus:outline-none px-4 py-3 min-h-[280px]",
+                class: `prose max-w-none focus:outline-none px-4 py-3 ${compact ? "min-h-[112px]" : "min-h-[280px]"}`,
+                ...(labelledBy ? { role: "textbox", "aria-multiline": "true", "aria-labelledby": labelledBy } : {}),
             },
             handlePaste: (view, event) => {
                 const files = Array.from(event.clipboardData?.files ?? []);
                 if (files.length === 0) return false;
                 event.preventDefault();
-                void handleFiles(files);
+                if (!compact) void handleFiles(files);
                 return true;
             },
             handleDrop: (view, event) => {
@@ -279,7 +311,7 @@ export default function FicheEditor({ value, onChange, placeholder }: FicheEdito
                 const files = Array.from(dt?.files ?? []);
                 if (files.length === 0) return false;
                 event.preventDefault();
-                void handleFiles(files);
+                if (!compact) void handleFiles(files);
                 return true;
             },
         },
@@ -360,11 +392,11 @@ export default function FicheEditor({ value, onChange, placeholder }: FicheEdito
     };
 
     if (!editor) {
-        return <div className="min-h-[320px] border border-gray-200 rounded-md bg-white" />;
+        return <div className={compact ? "min-h-[162px]" : "min-h-[320px] border border-gray-200 rounded-md bg-white"} />;
     }
 
     return (
-        <div className="border border-gray-200 rounded-md bg-white shadow-sm">
+        <div className={compact ? "" : "border border-gray-200 rounded-md bg-white shadow-sm"}>
             <Toolbar
                 editor={editor}
                 onPickImage={triggerImagePick}
@@ -372,6 +404,7 @@ export default function FicheEditor({ value, onChange, placeholder }: FicheEdito
                 onInsertMath={insertMath}
                 onOpenDraw={() => setDrawOpen(true)}
                 uploading={uploading}
+                compact={compact}
             />
             <EditorContent editor={editor} />
             {uploadError && (
@@ -379,28 +412,32 @@ export default function FicheEditor({ value, onChange, placeholder }: FicheEdito
                     {uploadError}
                 </p>
             )}
-            <input
-                ref={imageInputRef}
-                type="file"
-                accept="image/*"
-                capture="environment"
-                multiple
-                hidden
-                onChange={onPickedFiles}
-            />
-            <input
-                ref={attachInputRef}
-                type="file"
-                accept="application/pdf,image/*,text/plain"
-                multiple
-                hidden
-                onChange={onPickedFiles}
-            />
-            <DrawModal
-                open={drawOpen}
-                onClose={() => setDrawOpen(false)}
-                onSave={insertDrawing}
-            />
+            {!compact && (
+                <>
+                    <input
+                        ref={imageInputRef}
+                        type="file"
+                        accept="image/*"
+                        capture="environment"
+                        multiple
+                        hidden
+                        onChange={onPickedFiles}
+                    />
+                    <input
+                        ref={attachInputRef}
+                        type="file"
+                        accept="application/pdf,image/*,text/plain"
+                        multiple
+                        hidden
+                        onChange={onPickedFiles}
+                    />
+                    <DrawModal
+                        open={drawOpen}
+                        onClose={() => setDrawOpen(false)}
+                        onSave={insertDrawing}
+                    />
+                </>
+            )}
         </div>
     );
 }

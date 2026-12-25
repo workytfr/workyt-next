@@ -128,10 +128,9 @@ Configurez un serveur SMTP pour les fonctionnalités de réinitialisation de mot
 
 ### 📝 Créer une Fiche de Révision
 1. Accédez à `/fiches/creer`
-2. Remplissez le titre et le contenu
-3. Sélectionnez la matière et le niveau
-4. Ajoutez des fichiers si nécessaire
-5. Publiez la fiche
+2. Déposez le fichier : PDF, image ou fiche Workyt Ultra (`.wkt`)
+3. Renseignez le titre, la matière et le niveau
+4. Publiez la fiche
 
 ### 💬 Poser une Question
 1. Accédez au forum

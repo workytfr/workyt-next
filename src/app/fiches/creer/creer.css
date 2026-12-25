@@ -1,0 +1,15 @@
+/* Retour au toucher des boutons de la page : rapide, interruptible, sans rebond. */
+.ultra-press { transition: transform 160ms var(--wk-ease-out), background-color 150ms ease; }
+.ultra-press:active:not(:disabled) { transform: scale(0.97); }
+
+.fiche-depot { transition: border-color 150ms ease, background-color 150ms ease; }
+
+@media (hover: hover) and (pointer: fine) {
+    .ultra-press:hover:not(:disabled) { background-color: #000; }
+    .ultra-press--clair:hover:not(:disabled) { background-color: var(--wk-paper); }
+    .fiche-depot:hover { border-color: var(--wk-accent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ultra-press:active:not(:disabled) { transform: none; }
+}

@@ -117,7 +117,7 @@ function parseWkt(text: string): Loaded {
         return {
             state: "error",
             message:
-                "Cette fiche a été enregistrée avec une ancienne version de Workyt Ultra. Rouvre-la dans l'application, enregistre-la, puis dépose-la à nouveau pour la lire ici.",
+                "Cette fiche ne contient pas l'aperçu qui permet de la lire ici. Tu peux la télécharger et l'ouvrir dans Workyt Ultra, l'application gratuite de Workyt.",
         };
     }
     const images = doc.images && typeof doc.images === "object" ? doc.images : {};
@@ -430,16 +430,16 @@ const WktViewer: React.FC<WktViewerProps> = ({ proxyUrl, fileNav, isFullscreen, 
                 {ready && (counts.hidden > 0 || canGame) && (
                     <div className="flex items-center gap-0.5" role="group" aria-label="Façon de lire la fiche">
                         <button type="button" className={pill(mode === "lire")} onClick={() => switchMode("lire")} aria-pressed={mode === "lire"}>
-                            <BookOpen className="h-4 w-4" /> <span className="hidden sm:inline">Lire</span>
+                            <BookOpen className="hidden h-4 w-4 sm:block" /> Lire
                         </button>
                         {counts.hidden > 0 && (
                             <button type="button" className={pill(mode === "reviser")} onClick={() => switchMode("reviser")} aria-pressed={mode === "reviser"} title="Cacher les réponses et les révéler une à une">
-                                <EyeOff className="h-4 w-4" /> <span className="hidden sm:inline">Réviser</span>
+                                <EyeOff className="hidden h-4 w-4 sm:block" /> Réviser
                             </button>
                         )}
                         {canGame && (
                             <button type="button" className={pill(mode === "jeu")} onClick={() => switchMode("jeu")} aria-pressed={mode === "jeu"} title="Retrouver les lieux sur la carte">
-                                <MapIcon className="h-4 w-4" /> <span className="hidden sm:inline">Jeu de la carte</span>
+                                <MapIcon className="hidden h-4 w-4 sm:block" /> Jeu<span className="hidden sm:inline"> de la carte</span>
                             </button>
                         )}
                     </div>
