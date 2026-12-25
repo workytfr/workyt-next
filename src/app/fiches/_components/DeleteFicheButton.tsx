@@ -96,7 +96,7 @@ export default function DeleteFicheButton({
                             <li>La fiche et tout son contenu</li>
                             <li>Tous les fichiers attachés du cloud storage</li>
                             <li>Tous les commentaires associés</li>
-                            <li>Vos points seront réduits de 10 points</li>
+                            <li>Les points gagnés en la publiant (10 au maximum)</li>
                         </ul>
                     </AlertDialogDescription>
                 </AlertDialogHeader>

@@ -9,6 +9,8 @@ import Comment from "@/models/Comment";
 import Report from "@/models/Report";
 import { generateSignedUrl, deleteFileFromStorage, extractFileKeyFromUrl } from "@/lib/b2Utils";
 import { hasPermission } from "@/lib/roles";
+import PointTransaction from "@/models/PointTransaction";
+import { ficheDeletionPoints } from "@/lib/fichePoints";
 
 // Connexion à MongoDB
 connectDB();
@@ -207,7 +209,10 @@ export const DELETE = async (req: NextRequest, { params }: { params: Promise<{ i
         await Revision.findByIdAndDelete(id);
 
         if (!isAdmin) {
-            await User.findByIdAndUpdate(fiche.author, { $inc: { points: -10 } });
+            const gain = await PointTransaction.findOne({ revision: fiche._id, action: 'createRevision' })
+                .select('points')
+                .lean<{ points?: number }>();
+            await User.findByIdAndUpdate(fiche.author, { $inc: { points: -ficheDeletionPoints(gain?.points) } });
         }
 
         return NextResponse.json({

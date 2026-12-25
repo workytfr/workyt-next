@@ -10,6 +10,7 @@ import { rateLimit, rateLimitResponse } from '@/lib/rateLimit';
 import { hasPermission } from "@/lib/roles";
 import { notifySeo } from '@/lib/seoNotify';
 import { buildIdSlug } from '@/utils/slugify';
+import { fichePoints } from '@/lib/fichePoints';
 
 // Configuration de Cloudflare R2 via AWS SDK
 const s3 = new S3Client({
@@ -155,7 +156,7 @@ export async function POST(req: NextRequest) {
         });
 
         const { addPointsWithBoost } = await import('@/lib/pointsService');
-        await addPointsWithBoost(user._id.toString(), 10, 'createRevision', { revision: (newRevision as any)._id.toString() });
+        await addPointsWithBoost(user._id.toString(), fichePoints(content), 'createRevision', { revision: (newRevision as any)._id.toString() });
 
         // Mettre à jour la progression des quêtes
         const { QuestService } = await import('@/lib/questService');

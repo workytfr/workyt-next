@@ -114,7 +114,7 @@ export default function ConditionsUtilisationPage() {
                 </p>
                 <ul>
                     <li>
-                        <strong>Création d&apos;une fiche :</strong> 10 points
+                        <strong>Création d&apos;une fiche :</strong> 10 points (9 sans présentation)
                     </li>
                     <li>
                         <strong>Like reçu sur une fiche :</strong> 5 points

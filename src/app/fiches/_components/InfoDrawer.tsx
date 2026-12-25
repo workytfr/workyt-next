@@ -36,7 +36,7 @@ const InfoDrawer = () => {
                         <strong>Points système :</strong>
                     </p>
                     <ul className="list-disc pl-6 space-y-1">
-                        <li>10 points sont gagnés lorsque vous déposez une fiche.</li>
+                        <li>10 points sont gagnés lorsque vous déposez une fiche, 9 si elle n&apos;a pas de présentation.</li>
                         <li>5 points sont gagnés pour chaque like reçu sur une fiche.</li>
                     </ul>
                     <p>

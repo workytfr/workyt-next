@@ -1,0 +1,15 @@
+/* Entrée discrète de la fenêtre de dessin ; la fermeture est immédiate. */
+.draw-modal {
+    transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1), transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@starting-style {
+    .draw-modal { opacity: 0; transform: scale(0.98); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .draw-modal { transition: opacity 200ms ease; }
+    @starting-style {
+        .draw-modal { transform: none; }
+    }
+}

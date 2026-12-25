@@ -2,14 +2,17 @@
 .ultra-press { transition: transform 160ms var(--wk-ease-out), background-color 150ms ease; }
 .ultra-press:active:not(:disabled) { transform: scale(0.97); }
 
-.fiche-depot { transition: border-color 150ms ease, background-color 150ms ease; }
+.fiche-choix { transition: transform 160ms var(--wk-ease-out), border-color 150ms ease, background-color 150ms ease; }
+.fiche-choix:active { transform: scale(0.98); }
+
+.etape { transition: background-color 150ms ease; }
 
 @media (hover: hover) and (pointer: fine) {
     .ultra-press:hover:not(:disabled) { background-color: #000; }
     .ultra-press--clair:hover:not(:disabled) { background-color: var(--wk-paper); }
-    .fiche-depot:hover { border-color: var(--wk-accent); }
+    .fiche-choix:hover { border-color: var(--wk-accent); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ultra-press:active:not(:disabled) { transform: none; }
+    .ultra-press:active:not(:disabled), .fiche-choix:active { transform: none; }
 }

@@ -1,6 +1,6 @@
 import { ULTRA_RELEASES_URL, ULTRA_STORE_URL } from "@/lib/workytUltra";
 
-/** Bandeau pour qui n'a pas encore de fiche : l'application où la créer. */
+/** Bandeau : l'application conseillée pour créer une belle fiche interactive. */
 export default function UltraHint() {
     return (
         <aside
@@ -11,9 +11,10 @@ export default function UltraHint() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/workyt-ultra/icone-128.webp" alt="" width={48} height={48} className="h-12 w-12 shrink-0 rounded-[14px]" />
                 <div>
-                    <p className="font-semibold">Pas encore de fiche ?</p>
+                    <p className="font-semibold">Envie d&apos;une belle fiche interactive&nbsp;?</p>
                     <p className="mt-0.5 text-sm leading-relaxed text-[rgba(26,21,18,0.72)]">
-                        Crée-la avec Workyt Ultra, notre application gratuite pour Windows et{" "}
+                        Crée-la avec Workyt Ultra : mise en page soignée, cartes interactives et caches à révéler. Gratuit sur
+                        Windows et{" "}
                         <a
                             href={ULTRA_RELEASES_URL}
                             target="_blank"

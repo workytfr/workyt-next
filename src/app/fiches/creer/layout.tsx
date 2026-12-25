@@ -4,11 +4,11 @@ export const metadata: Metadata = {
     title:
         { absolute: "Publier une fiche de révision | Workyt" },
     description:
-        "Partage ta fiche de révision avec les autres élèves : PDF, photo ou fiche interactive.",
+        "Partage ta fiche de révision avec les autres élèves : dessin, PDF, photo ou fiche interactive.",
     openGraph: {
         title: "Publier une fiche de révision | Workyt",
         description:
-            "Partage ta fiche de révision avec les autres élèves : PDF, photo ou fiche interactive.",
+            "Partage ta fiche de révision avec les autres élèves : dessin, PDF, photo ou fiche interactive.",
         images: [
             {
                 url: "/workytfiche.png",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
         site: "@workyt_fr",
         title: "Publier une fiche de révision | Workyt",
         description:
-            "Partage ta fiche de révision avec les autres élèves : PDF, photo ou fiche interactive.",
+            "Partage ta fiche de révision avec les autres élèves : dessin, PDF, photo ou fiche interactive.",
         images: ["https://workyt.fr/workytfiche.png"],
     },
 };

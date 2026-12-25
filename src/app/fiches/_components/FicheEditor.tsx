@@ -74,6 +74,8 @@ function ToolbarButton({
     return (
         <button
             type="button"
+            // Le curseur reste dans le texte : sinon, les lettres tapées juste après le clic se perdent
+            onMouseDown={(e) => e.preventDefault()}
             onClick={onClick}
             disabled={disabled}
             title={title}
