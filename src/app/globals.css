@@ -412,6 +412,16 @@
   to { opacity: 1; transform: translateY(0); }
 }
 .wk-auth-in { animation: wk-auth-in 220ms var(--wk-ease-out) both; }
+/* Quiz du jour (dashboard) : le mois suivant arrive du côté où l'on navigue.
+   --dq-dir vaut 1 (suivant), -1 (précédent) ou 0 (premier affichage : simple fondu). */
+@keyframes dq-month-in {
+  from { opacity: 0; transform: translateX(calc(var(--dq-dir, 0) * 12px)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.dq-month-in { animation: dq-month-in 200ms var(--wk-ease-out) both; }
+@media (prefers-reduced-motion: reduce) {
+  .dq-month-in { animation-name: wk-fade-in; }
+}
 
 /* Le champ mot de passe a son propre bouton « afficher » : on masque celui d'Edge */
 input[type="password"]::-ms-reveal,

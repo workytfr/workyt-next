@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, useMemo } from "react";
+import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Pencil, Trash2, Plus, Loader2, Check, CalendarDays, CircleCheck, Lock } from "lucide-react";
+import { Pencil, Trash2, Plus, Loader2, Check, CalendarDays, CircleCheck, Lock, ChevronLeft, ChevronRight } from "lucide-react";
 import {
     ToastProvider,
     ToastViewport,
@@ -34,8 +34,36 @@ const EMPTY_FORM = {
 const LETTERS = ["A", "B", "C", "D"];
 const ANSWER_MAX = 80;
 const QUESTION_MAX = 500;
-/** Nombre de jours affichés dans le calendrier, à partir d'aujourd'hui. */
-const HORIZON = 28;
+/** Jours scrutés à partir d'aujourd'hui pour trouver les prochains jours libres (fenêtre par défaut de l'API). */
+const LOOKAHEAD = 60;
+const WEEKDAYS = ["L", "M", "M", "J", "V", "S", "D"];
+
+function monthStart(d: Date): Date {
+    return new Date(d.getFullYear(), d.getMonth(), 1);
+}
+
+function addMonths(d: Date, n: number): Date {
+    return new Date(d.getFullYear(), d.getMonth() + n, 1);
+}
+
+function monthKey(d: Date): string {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+}
+
+function daysInMonth(d: Date): number {
+    return new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+}
+
+/** « décembre » */
+function monthName(d: Date): string {
+    return d.toLocaleDateString("fr-FR", { month: "long" });
+}
+
+/** « Quiz de décembre », « Quiz d'avril » */
+function ofMonth(d: Date): string {
+    const name = monthName(d);
+    return /^[aeiouyàâéèêîïôûù]/i.test(name) ? `d'${name}` : `de ${name}`;
+}
 
 /** Formate une date en YYYY-MM-DD local, pour les inputs date et les comparaisons. */
 function toDateInput(value: string | Date): string {
@@ -73,8 +101,16 @@ function humanDay(key: string): string {
 }
 
 export default function DailyQuizPage() {
-    const [quizzes, setQuizzes] = useState<DailyQuiz[]>([]);
-    const [loading, setLoading] = useState(true);
+    const [month, setMonth] = useState(() => monthStart(new Date()));
+    // Sens de la navigation : le nouveau mois arrive du côté où l'on va
+    const [dir, setDir] = useState(0);
+    // Quiz chargés par mois (YYYY-MM) : revenir sur un mois déjà vu est instantané
+    const [byMonth, setByMonth] = useState<Record<string, DailyQuiz[]>>({});
+    // Les LOOKAHEAD prochains jours, quel que soit le mois affiché : jours libres et raccourcis
+    const [horizon, setHorizon] = useState<DailyQuiz[] | null>(null);
+    const requested = useRef(new Set<string>());
+    // Une réponse lancée avant un rechargement ne doit pas écraser la plus récente
+    const generation = useRef(0);
     const [saving, setSaving] = useState(false);
     const [dialogOpen, setDialogOpen] = useState(false);
     const [editing, setEditing] = useState<DailyQuiz | null>(null);
@@ -83,43 +119,107 @@ export default function DailyQuizPage() {
 
     const showToast = (title: string, error = false) => setToast({ title, error });
 
-    // Pas de remise à « chargement » : après un enregistrement, la liste se met à jour sans clignoter
-    const fetchQuizzes = useCallback(async () => {
+    const fetchMonth = useCallback(async (m: Date) => {
+        const key = monthKey(m);
+        if (requested.current.has(key)) return;
+        requested.current.add(key);
+        const gen = generation.current;
         try {
-            // Une semaine d'historique en plus des quiz à venir
-            const from = toDateInput(addDays(startOfToday(), -7));
-            const res = await fetch(`/api/daily-quiz?from=${from}`);
+            const from = toDateInput(m);
+            const to = toDateInput(new Date(m.getFullYear(), m.getMonth(), daysInMonth(m)));
+            const res = await fetch(`/api/daily-quiz?from=${from}&to=${to}`);
             const data = await res.json();
             if (!res.ok) throw new Error(data.error || "Erreur de chargement");
-            setQuizzes(data.quizzes || []);
+            if (gen === generation.current) setByMonth((prev) => ({ ...prev, [key]: data.quizzes || [] }));
+        } catch (err: any) {
+            requested.current.delete(key);
+            showToast(err.message, true);
+        }
+    }, []);
+
+    const fetchHorizon = useCallback(async () => {
+        const gen = generation.current;
+        try {
+            const res = await fetch("/api/daily-quiz");
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || "Erreur de chargement");
+            if (gen === generation.current) setHorizon(data.quizzes || []);
         } catch (err: any) {
             showToast(err.message, true);
-        } finally {
-            setLoading(false);
         }
     }, []);
 
     useEffect(() => {
-        fetchQuizzes();
-    }, [fetchQuizzes]);
+        fetchHorizon();
+    }, [fetchHorizon]);
 
-    // Quiz indexés par jour (YYYY-MM-DD)
-    const byDay = useMemo(() => new Map(quizzes.map((q) => [toDateInput(q.date), q])), [quizzes]);
+    // Le mois affiché, puis ses voisins en avance : les flèches répondent sans attente
+    useEffect(() => {
+        fetchMonth(month);
+        fetchMonth(addMonths(month, 1));
+        fetchMonth(addMonths(month, -1));
+    }, [month, fetchMonth]);
 
-    // Les HORIZON prochains jours, avec leur quiz éventuel
-    const days = useMemo(() => {
-        const today = startOfToday();
-        return Array.from({ length: HORIZON }, (_, i) => {
-            const date = addDays(today, i);
+    /** Après un enregistrement : on garde l'affichage le temps du rechargement, sans clignoter. */
+    const refresh = () => {
+        generation.current += 1;
+        requested.current.clear();
+        const keep = new Set([monthKey(month), monthKey(addMonths(month, 1)), monthKey(addMonths(month, -1))]);
+        setByMonth((prev) => Object.fromEntries(Object.entries(prev).filter(([k]) => keep.has(k))));
+        fetchMonth(month);
+        fetchMonth(addMonths(month, 1));
+        fetchMonth(addMonths(month, -1));
+        fetchHorizon();
+    };
+
+    const goTo = (m: Date) => {
+        const target = monthStart(m);
+        if (monthKey(target) === monthKey(month)) return;
+        setDir(target > month ? 1 : -1);
+        setMonth(target);
+    };
+
+    const todayKey = toDateInput(startOfToday());
+    const mk = monthKey(month);
+    const monthQuizzes = byMonth[mk];
+    const monthLoading = monthQuizzes === undefined;
+    const isCurrentMonth = mk === monthKey(new Date());
+    const monthEndKey = toDateInput(new Date(month.getFullYear(), month.getMonth(), daysInMonth(month)));
+    const monthPast = monthEndKey < todayKey;
+
+    // Quiz indexés par jour (YYYY-MM-DD), tous mois chargés confondus
+    const byDay = useMemo(() => {
+        const map = new Map<string, DailyQuiz>();
+        for (const list of Object.values(byMonth)) for (const q of list) map.set(toDateInput(q.date), q);
+        for (const q of horizon ?? []) map.set(toDateInput(q.date), q);
+        return map;
+    }, [byMonth, horizon]);
+
+    // Grille du mois, toujours 6 semaines : la hauteur ne saute pas d'un mois à l'autre
+    const cells = useMemo(() => {
+        const offset = (month.getDay() + 6) % 7;
+        const count = daysInMonth(month);
+        return Array.from({ length: 42 }, (_, i) => {
+            const n = i - offset + 1;
+            if (n < 1 || n > count) return null;
+            const date = new Date(month.getFullYear(), month.getMonth(), n);
             const key = toDateInput(date);
             return { key, date, quiz: byDay.get(key) };
         });
-    }, [byDay]);
+    }, [month, byDay]);
 
-    const freeDays = days.filter((d) => !d.quiz);
-    const nextFree = freeDays[0]?.key;
-    const upcoming = quizzes.filter((q) => !isPublished(q.date) || toDateInput(q.date) === toDateInput(startOfToday()));
-    const past = quizzes.filter((q) => isPublished(q.date) && toDateInput(q.date) !== toDateInput(startOfToday())).reverse();
+    const openDaysInMonth = cells.filter((c) => c && c.key >= todayKey && !c.quiz).map((c) => c!.key);
+
+    // Prochains jours libres à partir d'aujourd'hui, indépendamment du mois affiché
+    const freeAhead = useMemo(() => {
+        if (!horizon) return [];
+        const today = startOfToday();
+        return Array.from({ length: LOOKAHEAD }, (_, i) => toDateInput(addDays(today, i))).filter((k) => !byDay.has(k));
+    }, [horizon, byDay]);
+    const nextFree = freeAhead[0];
+
+    const pagerLabel = (m: Date) => (m.getFullYear() !== month.getFullYear() ? `${monthName(m)} ${m.getFullYear()}` : monthName(m));
+    const monthStyle = { "--dq-dir": dir } as React.CSSProperties;
 
     const openCreate = (date?: string) => {
         setEditing(null);
@@ -159,7 +259,7 @@ export default function DailyQuizPage() {
 
             showToast(editing ? "Quiz modifié" : `Quiz programmé pour ${humanDay(form.date)}`);
             setDialogOpen(false);
-            fetchQuizzes();
+            refresh();
         } catch (err: any) {
             showToast(err.message, true);
         } finally {
@@ -174,7 +274,7 @@ export default function DailyQuizPage() {
             const data = await res.json();
             if (!res.ok) throw new Error(data.error || "Erreur de suppression");
             showToast("Quiz supprimé");
-            fetchQuizzes();
+            refresh();
         } catch (err: any) {
             showToast(err.message, true);
         }
@@ -187,7 +287,6 @@ export default function DailyQuizPage() {
     };
 
     // ----- Vérifications du formulaire, dites en clair -----
-    const todayKey = toDateInput(startOfToday());
     const takenBy = form.date ? byDay.get(form.date) : undefined;
     const dateTaken = !!takenBy && takenBy._id !== editing?._id;
     const datePast = !!form.date && form.date < todayKey;
@@ -207,7 +306,7 @@ export default function DailyQuizPage() {
     const formValid = problems.length === 0;
 
     // Jours libres proposés en raccourci dans le formulaire
-    const quickDays = freeDays.slice(0, 5).map((d) => d.key);
+    const quickDays = freeAhead.slice(0, 5);
 
     return (
         <ToastProvider>
@@ -230,21 +329,47 @@ export default function DailyQuizPage() {
                     </button>
                 </div>
 
-                {/* Calendrier des 4 prochaines semaines */}
+                {/* Calendrier du mois, navigable */}
                 <section className="rounded-3xl border border-[var(--dash-border)] bg-white p-4 sm:p-5">
-                    <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-                        <h2 className="font-[family-name:var(--dash-font-display)] text-lg">Les 4 prochaines semaines</h2>
-                        {!loading &&
-                            (freeDays.length === 0 ? (
+                    <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+                        <div className="flex items-center gap-1">
+                            <MonthArrow label={`Mois précédent : ${pagerLabel(addMonths(month, -1))}`} onClick={() => goTo(addMonths(month, -1))}>
+                                <ChevronLeft className="h-4 w-4" />
+                            </MonthArrow>
+                            <h2
+                                aria-live="polite"
+                                className="min-w-[10.5rem] text-center font-[family-name:var(--dash-font-display)] text-lg capitalize tabular-nums"
+                            >
+                                {monthName(month)} {month.getFullYear()}
+                            </h2>
+                            <MonthArrow label={`Mois suivant : ${pagerLabel(addMonths(month, 1))}`} onClick={() => goTo(addMonths(month, 1))}>
+                                <ChevronRight className="h-4 w-4" />
+                            </MonthArrow>
+                        </div>
+                        {!isCurrentMonth && (
+                            <button
+                                type="button"
+                                onClick={() => goTo(new Date())}
+                                className="rounded-full border border-[var(--dash-border)] px-3 py-1 text-xs font-semibold transition-[border-color,transform] duration-150 ease-out hover:border-[var(--dash-border-hover)] active:scale-[0.97]"
+                            >
+                                Revenir à ce mois-ci
+                            </button>
+                        )}
+                        {!monthLoading &&
+                            (monthPast ? (
+                                <span className="inline-flex items-center rounded-full bg-[var(--dash-bg-secondary)] px-2.5 py-1 text-xs font-semibold text-[var(--dash-text-secondary)]">
+                                    <span className="tabular-nums">{monthQuizzes.length}</span>&nbsp;quiz publié{monthQuizzes.length > 1 ? "s" : ""}
+                                </span>
+                            ) : openDaysInMonth.length === 0 ? (
                                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eaf7e4] px-2.5 py-1 text-xs font-semibold text-[#2c7a1c]">
                                     <CircleCheck className="h-3.5 w-3.5" /> Tous les jours sont couverts
                                 </span>
                             ) : (
                                 <span className="inline-flex items-center rounded-full bg-[var(--dash-accent-light)] px-2.5 py-1 text-xs font-semibold text-[var(--dash-accent-hover)]">
-                                    <span className="tabular-nums">{freeDays.length}</span>&nbsp;jour{freeDays.length > 1 ? "s" : ""} sans quiz
+                                    <span className="tabular-nums">{openDaysInMonth.length}</span>&nbsp;jour{openDaysInMonth.length > 1 ? "s" : ""} sans quiz
                                 </span>
                             ))}
-                        {!loading && nextFree && (
+                        {nextFree && (
                             <button
                                 type="button"
                                 onClick={() => openCreate(nextFree)}
@@ -255,58 +380,72 @@ export default function DailyQuizPage() {
                         )}
                     </div>
 
-                    {loading ? (
-                        <div className="grid grid-cols-7 gap-1.5">
-                            {Array.from({ length: HORIZON }, (_, i) => (
-                                <div key={i} className="wk-skel h-16 rounded-xl" />
-                            ))}
-                        </div>
-                    ) : (
-                        <div className="grid grid-cols-7 gap-1.5">
-                            {days.map(({ key, date, quiz }, i) => {
-                                const isToday = i === 0;
-                                const locked = !!quiz && isPublished(quiz.date);
-                                const label = quiz
-                                    ? `${humanDay(key)} : ${quiz.question}${locked ? " (publié)" : ""}`
-                                    : `${humanDay(key)} : aucun quiz, cliquer pour en programmer un`;
-                                return (
-                                    <button
-                                        key={key}
-                                        type="button"
-                                        title={label}
-                                        aria-label={label}
-                                        disabled={locked}
-                                        onClick={() => (quiz ? openEdit(quiz) : openCreate(key))}
-                                        className={`group relative flex h-16 flex-col items-start justify-between rounded-xl border p-2 text-left transition-[border-color,background-color,transform] duration-150 ease-out enabled:active:scale-[0.96] sm:h-[72px] ${
-                                            quiz
-                                                ? locked
-                                                    ? "border-[var(--dash-ink)] bg-[var(--dash-ink)] text-[var(--dash-on-ink)]"
-                                                    : "border-[#cfe6c4] bg-[#eaf7e4] text-[#1a1512] hover:border-[#3f8a1f]"
+                    <div className="mb-1.5 grid grid-cols-7 gap-1.5" aria-hidden>
+                        {WEEKDAYS.map((d, i) => (
+                            <span key={i} className="text-center text-[10px] font-semibold uppercase tracking-wide text-[var(--dash-text-tertiary)]">
+                                {d}
+                            </span>
+                        ))}
+                    </div>
+                    <div key={mk} className="dq-month-in grid grid-cols-7 gap-1.5" style={monthStyle} aria-busy={monthLoading}>
+                        {cells.map((cell, i) => {
+                            if (!cell) return <div key={`blank-${i}`} className="h-12 sm:h-[60px]" />;
+                            const { key, date, quiz } = cell;
+                            const isToday = key === todayKey;
+                            const past = key < todayKey;
+                            const locked = !!quiz && isPublished(quiz.date);
+                            const idle = monthLoading || (past && !quiz);
+                            const label = quiz
+                                ? `${humanDay(key)} : ${quiz.question}${locked ? " (publié)" : ""}`
+                                : past
+                                  ? `${humanDay(key)} : aucun quiz`
+                                  : `${humanDay(key)} : aucun quiz, cliquer pour en programmer un`;
+                            return (
+                                <button
+                                    key={key}
+                                    type="button"
+                                    title={monthLoading ? undefined : label}
+                                    aria-label={label}
+                                    disabled={locked || idle}
+                                    onClick={() => (quiz ? openEdit(quiz) : openCreate(key))}
+                                    className={`group relative flex h-12 flex-col items-start justify-between rounded-xl border p-1.5 text-left transition-[border-color,background-color,transform] duration-150 ease-out enabled:active:scale-[0.96] sm:h-[60px] sm:p-2 ${
+                                        isToday ? "ring-2 ring-[var(--dash-accent)] ring-offset-1" : ""
+                                    } ${
+                                        monthLoading
+                                            ? "border-[var(--dash-border-light)] bg-transparent text-[var(--dash-text-muted)]"
+                                            : quiz
+                                              ? locked
+                                                  ? "border-[var(--dash-ink)] bg-[var(--dash-ink)] text-[var(--dash-on-ink)]"
+                                                  : "border-[#cfe6c4] bg-[#eaf7e4] text-[#1a1512] hover:border-[#3f8a1f]"
+                                              : past
+                                                ? "border-[var(--dash-border-light)] bg-transparent text-[var(--dash-text-muted)]"
                                                 : "border-dashed border-[#f3c4a6] bg-[#fffaf6] text-[#1a1512] hover:border-[var(--dash-accent)] hover:bg-[var(--dash-accent-light)]"
-                                        }`}
-                                    >
-                                        <span className="flex w-full items-baseline justify-between gap-1">
-                                            <span className={`text-[10px] font-semibold uppercase tracking-wide ${quiz && locked ? "opacity-60" : "text-[var(--dash-text-tertiary)]"}`}>
-                                                {isToday ? "Auj." : date.toLocaleDateString("fr-FR", { weekday: "short" }).replace(".", "")}
-                                            </span>
-                                            <span className="font-[family-name:var(--dash-font-display)] text-base tabular-nums leading-none">
-                                                {date.getDate()}
-                                            </span>
+                                    }`}
+                                >
+                                    <span className="flex w-full items-baseline justify-between gap-1">
+                                        <span className={`text-[10px] font-semibold uppercase tracking-wide ${quiz && locked ? "opacity-60" : "text-[var(--dash-accent-hover)]"}`}>
+                                            {isToday ? "Auj." : ""}
                                         </span>
-                                        {quiz ? (
+                                        <span className="font-[family-name:var(--dash-font-display)] text-sm tabular-nums leading-none sm:text-base">
+                                            {date.getDate()}
+                                        </span>
+                                    </span>
+                                    {!monthLoading &&
+                                        (quiz ? (
                                             locked ? (
                                                 <Lock className="h-3.5 w-3.5 opacity-60" />
                                             ) : (
                                                 <Check className="h-3.5 w-3.5 text-[#2c7a1c]" />
                                             )
                                         ) : (
-                                            <Plus className="h-3.5 w-3.5 text-[var(--dash-accent)] opacity-60 transition-opacity group-hover:opacity-100" />
-                                        )}
-                                    </button>
-                                );
-                            })}
-                        </div>
-                    )}
+                                            !past && (
+                                                <Plus className="h-3.5 w-3.5 text-[var(--dash-accent)] opacity-60 transition-opacity group-hover:opacity-100" />
+                                            )
+                                        ))}
+                                </button>
+                            );
+                        })}
+                    </div>
                     <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--dash-text-tertiary)]">
                         <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm border border-dashed border-[#f3c4a6] bg-[#fffaf6]" /> Libre</span>
                         <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-[#eaf7e4] ring-1 ring-[#cfe6c4]" /> Programmé (modifiable)</span>
@@ -317,47 +456,67 @@ export default function DailyQuizPage() {
 
                 <DailyQuizStats />
 
-                {/* Liste à venir */}
+                {/* Liste du mois affiché */}
                 <section className="overflow-hidden rounded-3xl border border-[var(--dash-border)] bg-white">
-                    <h2 className="border-b border-[var(--dash-border-light)] px-4 py-3 font-[family-name:var(--dash-font-display)] text-lg">
-                        À venir
-                    </h2>
-                    {loading ? (
+                    <div className="flex items-baseline justify-between gap-3 border-b border-[var(--dash-border-light)] px-4 py-3">
+                        <h2 className="font-[family-name:var(--dash-font-display)] text-lg">
+                            Quiz {ofMonth(month)}
+                            {month.getFullYear() !== new Date().getFullYear() && ` ${month.getFullYear()}`}
+                        </h2>
+                        {!monthLoading && (
+                            <span className="text-sm tabular-nums text-[var(--dash-text-tertiary)]">
+                                {monthQuizzes.length} / {daysInMonth(month)} jours
+                            </span>
+                        )}
+                    </div>
+                    {monthLoading ? (
                         <ListSkeleton rows={3} />
-                    ) : upcoming.length === 0 ? (
+                    ) : monthQuizzes.length === 0 ? (
                         <ListEmpty
                             icon={<CalendarDays className="h-7 w-7" />}
-                            title="Aucun quiz programmé"
-                            text="Dépose-les à l'avance : un quiz par jour, et la récompense quotidienne garde tout son sens."
+                            title={monthPast ? "Aucun quiz ce mois-là" : "Aucun quiz programmé"}
+                            text={
+                                monthPast
+                                    ? `Aucun quiz n'a été publié en ${monthName(month)}.`
+                                    : "Dépose-les à l'avance : un quiz par jour, et la récompense quotidienne garde tout son sens."
+                            }
                             action={
-                                <button type="button" onClick={() => openCreate()} className="dash-button dash-button-secondary dash-button-sm active:scale-[0.97]">
-                                    <Plus className="h-4 w-4" /> Programmer un quiz
-                                </button>
+                                openDaysInMonth.length > 0 ? (
+                                    <button
+                                        type="button"
+                                        onClick={() => openCreate(openDaysInMonth[0])}
+                                        className="dash-button dash-button-secondary dash-button-sm active:scale-[0.97]"
+                                    >
+                                        <Plus className="h-4 w-4" /> Programmer un quiz
+                                    </button>
+                                ) : undefined
                             }
                         />
                     ) : (
-                        <ul className="divide-y divide-[var(--dash-border-light)]">
-                            {upcoming.map((quiz) => (
+                        <ul key={mk} className="dq-month-in divide-y divide-[var(--dash-border-light)]" style={monthStyle}>
+                            {monthQuizzes.map((quiz) => (
                                 <QuizRow key={quiz._id} quiz={quiz} onEdit={openEdit} onDelete={handleDelete} />
                             ))}
                         </ul>
                     )}
+                    {/* Pagination au pied de la liste : pas besoin de remonter jusqu'au calendrier */}
+                    <nav aria-label="Changer de mois" className="flex items-center justify-between gap-2 border-t border-[var(--dash-border-light)] px-2 py-2">
+                        <button
+                            type="button"
+                            onClick={() => goTo(addMonths(month, -1))}
+                            className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-medium capitalize text-[var(--dash-text-secondary)] transition-[background-color,color,transform] duration-150 ease-out hover:bg-[var(--dash-bg-secondary)] hover:text-[var(--dash-text)] active:scale-[0.97]"
+                        >
+                            <ChevronLeft className="h-4 w-4" /> {pagerLabel(addMonths(month, -1))}
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => goTo(addMonths(month, 1))}
+                            className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-medium capitalize text-[var(--dash-text-secondary)] transition-[background-color,color,transform] duration-150 ease-out hover:bg-[var(--dash-bg-secondary)] hover:text-[var(--dash-text)] active:scale-[0.97]"
+                        >
+                            {pagerLabel(addMonths(month, 1))} <ChevronRight className="h-4 w-4" />
+                        </button>
+                    </nav>
                 </section>
-
-                {/* Historique récent */}
-                {!loading && past.length > 0 && (
-                    <details className="group overflow-hidden rounded-3xl border border-[var(--dash-border)] bg-white">
-                        <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 [&::-webkit-details-marker]:hidden">
-                            <span className="font-[family-name:var(--dash-font-display)] text-lg">Publiés cette semaine</span>
-                            <span className="text-sm text-[var(--dash-text-tertiary)]">{past.length}</span>
-                        </summary>
-                        <ul className="divide-y divide-[var(--dash-border-light)] border-t border-[var(--dash-border-light)]">
-                            {past.map((quiz) => (
-                                <QuizRow key={quiz._id} quiz={quiz} onEdit={openEdit} onDelete={handleDelete} />
-                            ))}
-                        </ul>
-                    </details>
-                )}
 
                 {/* Formulaire */}
                 <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
@@ -615,5 +774,20 @@ function QuizRow({
                 </IconAction>
             </div>
         </li>
+    );
+}
+
+/** Flèche de navigation entre les mois. */
+function MonthArrow({ label, onClick, children }: { label: string; onClick: () => void; children: React.ReactNode }) {
+    return (
+        <button
+            type="button"
+            aria-label={label}
+            title={label}
+            onClick={onClick}
+            className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--dash-text-secondary)] transition-[background-color,color,transform] duration-150 ease-out hover:bg-[var(--dash-bg-secondary)] hover:text-[var(--dash-text)] active:scale-[0.94]"
+        >
+            {children}
+        </button>
     );
 }
