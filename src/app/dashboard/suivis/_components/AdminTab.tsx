@@ -33,6 +33,7 @@ interface AdminData {
         mentorsAvailable: number;
         freeSeats: number;
         openReports: number;
+        firstContact: { month: string; matched: number; silent: number; autoEmails: number }[];
     };
     queue: MentorshipSummary[];
     open: (MentorshipSummary & { waitingForMentorDays: number })[];
@@ -144,6 +145,8 @@ export default function AdminTab() {
                 <StatCard icon={Clock} tone="info" value={stats.avgWaitHours === null ? "—" : `${stats.avgWaitHours} h`} label="attente moyenne (30 j)" hint={`${stats.matchedLast30} prises en charge`} />
                 <StatCard icon={Users} tone="primary" value={stats.mentorsReady} label="bénévoles (charte signée)" hint={`${stats.mentorsAvailable} disponibles`} />
             </div>
+
+            <FirstContact rows={stats.firstContact} />
 
             {tension && (
                 <div className="dash-card flex items-start gap-3 border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
@@ -471,6 +474,58 @@ export default function AdminTab() {
                 )}
             </Dialog>
         </div>
+    );
+}
+
+/**
+ * Part des élèves qui n'ont jamais répondu après la prise en charge, mois par
+ * mois. Les e-mails automatiques « un bénévole t'a répondu » doivent la faire baisser.
+ */
+function FirstContact({ rows }: { rows: { month: string; matched: number; silent: number; autoEmails: number }[] }) {
+    if (!rows?.length) return null;
+    const label = (key: string) => {
+        const [y, mo] = key.split("-").map(Number);
+        return new Date(y, mo - 1, 1).toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+    };
+    return (
+        <section className="dash-card p-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="font-semibold">Élèves sans réponse après la prise en charge</h3>
+                <span className="text-xs text-[var(--dash-text-tertiary)]">par mois de prise en charge · l&apos;élève a 3 jours pour répondre</span>
+            </div>
+            <ul className="mt-4 space-y-3">
+                {rows.map((r) => {
+                    const rate = r.matched ? Math.round((r.silent / r.matched) * 100) : null;
+                    return (
+                        <li key={r.month} className="grid grid-cols-[7.5rem_1fr_auto] items-center gap-3 text-sm">
+                            <span className="capitalize text-[var(--dash-text-secondary)]">{label(r.month)}</span>
+                            <span className="h-2 overflow-hidden rounded-full bg-[var(--dash-bg-secondary)]" aria-hidden>
+                                <span
+                                    className="block h-full origin-left rounded-full bg-amber-500 transition-transform duration-300 ease-out"
+                                    style={{ transform: `scaleX(${rate === null ? 0 : rate / 100})` }}
+                                />
+                            </span>
+                            <span className="text-right tabular-nums">
+                                {rate === null ? (
+                                    <span className="text-[var(--dash-text-tertiary)]">aucune prise en charge</span>
+                                ) : (
+                                    <>
+                                        <strong>{rate} %</strong>{" "}
+                                        <span className="text-[var(--dash-text-tertiary)]">
+                                            ({r.silent}/{r.matched}){r.autoEmails > 0 ? ` · ${r.autoEmails} e-mail${r.autoEmails > 1 ? "s" : ""} auto.` : ""}
+                                        </span>
+                                    </>
+                                )}
+                            </span>
+                        </li>
+                    );
+                })}
+            </ul>
+            <p className="mt-4 text-xs leading-relaxed text-[var(--dash-text-tertiary)]">
+                Un élève est compté « sans réponse » s&apos;il n&apos;a écrit aucun message depuis la prise en charge. Les e-mails automatiques
+                « ton bénévole t&apos;a répondu » existent depuis fin décembre 2026 : ce taux doit baisser à partir de janvier.
+            </p>
+        </section>
     );
 }
 

@@ -176,6 +176,7 @@ async function summarize(
   const users = await usersById(list.flatMap((m) => [m.student, m.mentor]));
   const unread = new Map<string, number>();
   const activity = opts.activityFor ? await conversationActivity(list) : null;
+  const reach = opts.activityFor ? await studentReach(list) : null;
 
   if (userId && list.length) {
     // Messages non lus : postérieurs au dernier passage, écrits par quelqu'un d'autre
@@ -217,8 +218,35 @@ async function summarize(
     resumed: m.mentorHistory.length > (m.mentor ? 1 : 0),
     outcome: m.closure?.outcome || null,
     unread: unread.get(m._id.toString()) || 0,
-    ...(activity && opts.activityFor ? { activity: activityOf(m, opts.activityFor, activity) } : {})
+    ...(activity && opts.activityFor ? { activity: activityOf(m, opts.activityFor, activity) } : {}),
+    ...(reach ? { reach: reachOf(m, reach) } : {})
   }));
+}
+
+/**
+ * Côté bénévole : l'élève a-t-il vu la réponse, est-il revenu sur Workyt,
+ * peut-on le relancer par e-mail ? C'est ce qui permet de comprendre un
+ * silence au lieu de le subir. Aucune adresse n'est exposée.
+ */
+async function studentReach(list: IMentorship[]) {
+  const ids = [...new Set(list.map((m) => String(m.student)))];
+  const users = await User.find({ _id: { $in: ids } })
+    .select('lastSeenAt email')
+    .lean<{ _id: mongoose.Types.ObjectId; lastSeenAt?: Date; email?: string }[]>();
+  return new Map(users.map((u) => [u._id.toString(), { siteAt: u.lastSeenAt || null, hasEmail: !!u.email }]));
+}
+
+function reachOf(m: IMentorship, reach: Map<string, { siteAt: Date | null; hasEmail: boolean }>) {
+  const r = reach.get(String(m.student));
+  const nextEmail = nextEmailReminderAt(m.emailReminderAt);
+  return {
+    seenAt: iso(m.lastReadAt?.student),
+    siteAt: iso(r?.siteAt),
+    emailAt: iso(m.emailReminderAt),
+    emailOff: !!m.emailRemindersOff,
+    canEmail: !!r?.hasEmail && !m.emailRemindersOff && !nextEmail,
+    nextEmailAt: iso(nextEmail)
+  };
 }
 
 type MessageStats = { student: number; mentor: number; first: Date | null; last: Date | null };
@@ -480,6 +508,7 @@ export async function adminStats() {
     .filter((m) => m.status === 'available')
     .reduce((sum, m) => sum + Math.max(0, m.maxActive - m.activeCount), 0);
   const closedRecently = await Mentorship.countDocuments({ status: 'closed', closedAt: { $gte: since } });
+  const firstContact = await firstContactStats();
   const successRecently = await Mentorship.countDocuments({ status: 'closed', closedAt: { $gte: since }, 'closure.outcome': 'goal_reached' });
 
   return {
@@ -492,6 +521,49 @@ export async function adminStats() {
     avgWaitHours,
     mentorsReady: ready.length,
     mentorsAvailable: ready.filter((m) => m.status === 'available').length,
-    freeSeats
+    freeSeats,
+    firstContact
   };
+}
+
+/** Délai laissé à l'élève pour répondre avant de compter sa prise en charge comme « sans réponse » */
+const FIRST_CONTACT_GRACE_DAYS = 3;
+
+/**
+ * Élèves qui n'ont jamais répondu après la prise en charge de leur demande,
+ * mois par mois (mois de la prise en charge). Sert à mesurer l'effet des
+ * e-mails automatiques : le taux doit baisser à partir de leur mise en place.
+ */
+async function firstContactStats() {
+  const now = new Date();
+  const start = new Date(now.getFullYear(), now.getMonth() - 3, 1);
+  const until = new Date(now.getTime() - FIRST_CONTACT_GRACE_DAYS * 86400000);
+  const matched = await Mentorship.find({ matchedAt: { $gte: start, $lte: until } })
+    .select('_id matchedAt')
+    .lean<{ _id: mongoose.Types.ObjectId; matchedAt: Date }[]>();
+
+  const [lastStudent, autoEmails] = await Promise.all([
+    matched.length
+      ? MentorshipMessage.aggregate<{ _id: mongoose.Types.ObjectId; last: Date }>([
+          { $match: { mentorship: { $in: matched.map((m) => m._id) }, authorRole: 'student', status: 'visible', kind: { $in: WRITTEN_KINDS } } },
+          { $group: { _id: '$mentorship', last: { $max: '$createdAt' } } }
+        ])
+      : [],
+    MentorshipMessage.aggregate<{ _id: string; n: number }>([
+      { $match: { 'meta.event': 'email_auto', createdAt: { $gte: start } } },
+      { $group: { _id: { $dateToString: { format: '%Y-%m', date: '$createdAt', timezone: 'Europe/Paris' } }, n: { $sum: 1 } } }
+    ])
+  ]);
+  const replied = new Map(lastStudent.map((r) => [r._id.toString(), r.last]));
+  const monthKey = (d: Date) => d.toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit' }).slice(0, 7);
+
+  const months = Array.from({ length: 4 }, (_, i) => monthKey(new Date(now.getFullYear(), now.getMonth() - 3 + i, 15)));
+  return months.map((month) => {
+    const ofMonth = matched.filter((m) => monthKey(m.matchedAt) === month);
+    const silent = ofMonth.filter((m) => {
+      const last = replied.get(m._id.toString());
+      return !last || last <= m.matchedAt;
+    }).length;
+    return { month, matched: ofMonth.length, silent, autoEmails: autoEmails.find((r) => r._id === month)?.n || 0 };
+  });
 }

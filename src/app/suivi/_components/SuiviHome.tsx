@@ -418,6 +418,8 @@ function RequestForm() {
     const [goalType, setGoalType] = useState("");
     const [need, setNeed] = useState("");
     const [availability, setAvailability] = useState("");
+    // Prévenir par e-mail : la plupart des élèves ferment l'onglet après la demande
+    const [emailOk, setEmailOk] = useState(true);
     const [sending, setSending] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
@@ -439,7 +441,7 @@ function RequestForm() {
         try {
             const res = await api<{ id: string }>("/api/suivi", {
                 method: "POST",
-                json: { format, subject, level, goalType, need, availability },
+                json: { format, subject, level, goalType, need, availability, emailReminders: emailOk },
             });
             router.push(`/suivi/${res.id}`);
         } catch (err) {
@@ -552,6 +554,22 @@ function RequestForm() {
                     className={field}
                 />
             </div>
+
+            <label className="mt-6 flex cursor-pointer items-start gap-3 rounded-2xl border border-[rgba(26,21,18,0.1)] p-4 text-sm">
+                <input
+                    type="checkbox"
+                    checked={emailOk}
+                    onChange={(e) => setEmailOk(e.target.checked)}
+                    className="mt-0.5 h-4 w-4 accent-[var(--wk-accent)]"
+                />
+                <span>
+                    <span className="font-semibold">Préviens-moi par e-mail quand un bénévole me répond</span>
+                    <span className="mt-0.5 block text-xs leading-relaxed text-[rgba(26,21,18,0.55)]">
+                        Seulement si tu n&apos;as pas vu sa réponse au bout d&apos;un jour. L&apos;e-mail ne contient jamais vos messages, et tu
+                        peux l&apos;arrêter à tout moment depuis ton suivi.
+                    </span>
+                </span>
+            </label>
 
             {error && (
                 <p role="alert" className="mt-5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">

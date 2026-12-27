@@ -7,6 +7,7 @@ import { educationData } from "@/data/educationData";
 import { DEFAULT_MAX_ACTIVE, HELP_LINES } from "@/lib/mentorship/config";
 import { api, ApiError } from "@/app/suivi/_lib/client";
 import { CHARTER, ChipPicker } from "./ProfileTab";
+import { STEPS } from "./GuideTab";
 
 /**
  * Premier passage d'un bénévole sur « Suivis » : la charte et ses matières,
@@ -48,6 +49,24 @@ export default function OnboardingTab({ onDone, onSkip }: { onDone: () => void; 
                     Lis la charte et choisis les matières où tu veux aider. Tu pourras tout modifier plus tard dans « Profil &amp; charte ».
                 </p>
             </div>
+
+            {/* ─── Ce qui t'attend : le parcours en une ligne par étape ─── */}
+            <section className="dash-card p-6">
+                <h3 className="text-lg font-semibold">Comment se passe un suivi</h3>
+                <ol className="mt-4 grid gap-3 sm:grid-cols-5">
+                    {STEPS.map((s, i) => (
+                        <li key={s.title} className="flex gap-2.5 sm:flex-col sm:gap-2">
+                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--dash-accent-light)] text-xs font-semibold tabular-nums text-[var(--dash-accent)]">
+                                {i + 1}
+                            </span>
+                            <span className="text-sm leading-snug">{s.title}</span>
+                        </li>
+                    ))}
+                </ol>
+                <p className="mt-4 text-xs text-[var(--dash-text-tertiary)]">
+                    Le détail de chaque étape et les situations délicates sont dans l&apos;onglet « Guide », une fois la charte acceptée.
+                </p>
+            </section>
 
             {/* ─── 1. Charte ─── */}
             <section className="dash-card p-6">
@@ -95,10 +114,20 @@ export default function OnboardingTab({ onDone, onSkip }: { onDone: () => void; 
                     Je certifie être majeur·e.
                 </label>
                 <div className="flex flex-wrap items-center gap-3 pt-2">
-                    <button type="button" disabled={!accept || !adult || saving} onClick={submit} className="dash-button dash-button-primary disabled:opacity-50">
+                    <button
+                        type="button"
+                        disabled={!accept || !adult || saving}
+                        onClick={submit}
+                        className="dash-button dash-button-primary active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
+                    >
                         {saving && <Loader2 className="h-4 w-4 animate-spin" />}
                         Accepter la charte et commencer
                     </button>
+                    {(!accept || !adult) && (
+                        <span className="text-xs text-[var(--dash-text-tertiary)]">
+                            {!accept && !adult ? "Coche les deux cases pour continuer." : "Encore une case à cocher."}
+                        </span>
+                    )}
                     {onSkip && (
                         <button type="button" onClick={onSkip} className="dash-button dash-button-secondary">
                             Plus tard

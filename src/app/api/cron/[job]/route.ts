@@ -23,6 +23,11 @@ export const runtime = 'nodejs';
 
 type Job = () => Promise<unknown>;
 
+// Dernier passage des e-mails du suivi dans cette copie du site. Plusieurs
+// copies peuvent passer dans la même heure : sans conséquence, chaque e-mail
+// est réservé en base avant l'envoi et ne part qu'une fois.
+let lastSuiviEmails = 0;
+
 const JOBS: Record<string, Job> = {
   // Mercredi matin, relancé toutes les 15 min : chaque appel envoie un lot de
   // 450 e-mails et reprend où le précédent s'est arrêté, jusqu'à `completed`.
@@ -30,10 +35,19 @@ const JOBS: Record<string, Job> = {
     const { sendNewsletterBatch } = await import('@/lib/newsletter/sendBatch');
     return sendNewsletterBatch(450);
   },
-  // Clôture des évaluations dont le temps est écoulé
+  // Clôture des évaluations dont le temps est écoulé. Sert aussi d'horloge,
+  // au plus une fois par heure, aux e-mails « ton bénévole t'a répondu » :
+  // pas de cron de plus à créer chez l'hébergeur.
   evaluations: async () => {
     const { checkEvaluationTimeouts } = await import('@/lib/cron/evaluationTimeout');
-    return checkEvaluationTimeouts();
+    const evaluations = await checkEvaluationTimeouts();
+    if (Date.now() - lastSuiviEmails < 60 * 60_000) return evaluations;
+    lastSuiviEmails = Date.now();
+    // Sans attendre : quelques e-mails ne doivent pas retarder la clôture des évaluations
+    void import('@/lib/cron/mentorship')
+      .then(({ runMentorshipEmails }) => runMentorshipEmails())
+      .catch((error) => console.error('[Cron] e-mails du suivi :', error));
+    return { evaluations, suiviEmails: 'lancés' };
   },
   // Lundi 00h05 : formation des clans de la semaine
   'clans-formation': async () => {

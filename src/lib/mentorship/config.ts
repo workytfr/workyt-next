@@ -36,7 +36,15 @@ export const MENTOR_TIMEOUT_DAYS = 7;
 /** L'élève ne s'est pas manifesté depuis N jours → petit rappel à l'élève */
 export const STUDENT_REMINDER_DAYS = 10;
 
-/** Relance manuelle par e-mail (bouton du bénévole) : une au plus par période */
+/** Réponse du bénévole pas vue depuis N heures → e-mail automatique à l'élève (s'il l'accepte) */
+export const REPLY_EMAIL_AFTER_HOURS = 24;
+/** Au-delà, on ne prévient plus d'une vieille réponse : le rappel des 10 jours prend le relais */
+export const REPLY_EMAIL_MAX_AGE_DAYS = 7;
+
+/** Élève sans nouvelles depuis N jours malgré une relance → on propose au bénévole de clore le suivi */
+export const GHOST_CLOSE_DAYS = 21;
+
+/** Relance par e-mail (bouton du bénévole ou automatique) : une au plus par période */
 export const EMAIL_REMINDER_COOLDOWN_HOURS = 72;
 
 /** Prochaine relance par e-mail autorisée après `last` (null : possible tout de suite) */

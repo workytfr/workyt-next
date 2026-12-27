@@ -45,7 +45,9 @@ export async function POST(req: NextRequest) {
       level: String(body?.level ?? ''),
       need: String(body?.need ?? ''),
       goalType: body?.goalType,
-      availability: String(body?.availability ?? '')
+      availability: String(body?.availability ?? ''),
+      // Absent (ancienne version du formulaire, app mobile) : accord par défaut, comme la case cochée
+      emailReminders: body?.emailReminders !== false
     });
     return respond(result, 201);
   } catch (error) {

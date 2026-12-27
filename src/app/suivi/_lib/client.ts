@@ -145,6 +145,20 @@ export interface MentorshipSummary {
     waitingForMentorDays?: number;
     /** Côté bénévole : volume de la conversation et durée de ses passages */
     activity?: SuiviActivity;
+    /** Côté bénévole : ce que l'élève a vu, et si on peut le relancer */
+    reach?: StudentReach;
+}
+
+export interface StudentReach {
+    /** Dernière lecture du fil par l'élève */
+    seenAt: string | null;
+    /** Dernière visite sur Workyt, toutes pages confondues */
+    siteAt: string | null;
+    emailAt: string | null;
+    /** L'élève a refusé les relances par e-mail */
+    emailOff: boolean;
+    canEmail: boolean;
+    nextEmailAt: string | null;
 }
 
 export interface SuiviActivity {

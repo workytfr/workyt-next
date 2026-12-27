@@ -2,16 +2,18 @@
 
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { HeartHandshake, Inbox, UserCog, Gauge, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
+import { BoussoleIcon, EleveIcon, EnseignantIcon, ForumAttenteIcon, GroupeIcon, TableauIcon } from "@/components/ui/WkIcons";
 import { api, type MentorProfileView } from "@/app/suivi/_lib/client";
 import MySuivisTab from "./_components/MySuivisTab";
 import QueueTab from "./_components/QueueTab";
 import ProfileTab from "./_components/ProfileTab";
 import AdminTab from "./_components/AdminTab";
 import OnboardingTab from "./_components/OnboardingTab";
+import GuideTab from "./_components/GuideTab";
 import "../styles/dashboard-theme.css";
 
-type TabId = "suivis" | "file" | "profil" | "pilotage";
+type TabId = "suivis" | "file" | "guide" | "profil" | "pilotage";
 
 interface Rights {
     canMentor: boolean;
@@ -55,7 +57,7 @@ function SuivisDashboard() {
         return (
             <div className="dash-container">
                 <div className="dash-empty">
-                    <HeartHandshake className="mx-auto mb-3 h-8 w-8 text-[var(--dash-text-tertiary)]" />
+                    <GroupeIcon className="mx-auto mb-3 h-10 w-10" />
                     <p className="dash-empty-title">Espace réservé aux bénévoles accompagnants</p>
                     <p className="dash-empty-text">
                         Demande à un administrateur de t&apos;attribuer la permission « Accompagner des élèves en suivi ».
@@ -82,12 +84,13 @@ function SuivisDashboard() {
     const tabs: { id: TabId; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
         ...(rights.canMentor
             ? [
-                  { id: "suivis" as TabId, label: "Mes suivis", icon: HeartHandshake },
-                  { id: "file" as TabId, label: "File d'attente", icon: Inbox },
-                  { id: "profil" as TabId, label: "Profil & charte", icon: UserCog },
+                  { id: "suivis" as TabId, label: "Mes suivis", icon: EleveIcon },
+                  { id: "file" as TabId, label: "File d'attente", icon: ForumAttenteIcon },
+                  { id: "guide" as TabId, label: "Guide", icon: BoussoleIcon },
+                  { id: "profil" as TabId, label: "Profil & charte", icon: EnseignantIcon },
               ]
             : []),
-        ...(rights.canManage ? [{ id: "pilotage" as TabId, label: "Pilotage", icon: Gauge }] : []),
+        ...(rights.canManage ? [{ id: "pilotage" as TabId, label: "Pilotage", icon: TableauIcon }] : []),
     ];
     const current = tabs.some((t) => t.id === tab) ? tab : tabs[0].id;
 
@@ -108,20 +111,23 @@ function SuivisDashboard() {
                         role="tab"
                         aria-selected={current === t.id}
                         onClick={() => setTab(t.id)}
-                        className={`-mb-px flex shrink-0 items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-medium transition ${
+                        className={`-mb-px flex shrink-0 items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-medium transition-[color,border-color] duration-150 ease-out ${
                             current === t.id
                                 ? "border-[var(--dash-accent)] text-[var(--dash-text)]"
                                 : "border-transparent text-[var(--dash-text-secondary)] hover:text-[var(--dash-text)]"
                         }`}
                     >
-                        <t.icon className="h-4 w-4" />
+                        <t.icon className="h-5 w-5" />
                         {t.label}
                     </button>
                 ))}
             </div>
 
-            {current === "suivis" && <MySuivisTab goToQueue={() => setTab("file")} />}
-            {current === "file" && <QueueTab goToProfile={() => setTab("profil")} />}
+            {current === "suivis" && (
+                <MySuivisTab goToQueue={() => setTab("file")} goToProfile={() => setTab("profil")} goToGuide={() => setTab("guide")} />
+            )}
+            {current === "file" && <QueueTab goToProfile={() => setTab("profil")} goToGuide={() => setTab("guide")} />}
+            {current === "guide" && <GuideTab goToQueue={() => setTab("file")} />}
             {current === "profil" && <ProfileTab />}
             {current === "pilotage" && <AdminTab />}
         </div>

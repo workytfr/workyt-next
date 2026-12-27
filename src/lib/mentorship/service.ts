@@ -22,7 +22,7 @@ import { readAttachment, uploadAttachment } from './storage';
 import { claimAttachment } from './upload';
 import { resolveResource, checkCompletion } from './resources';
 import { notify, notifyModerators, notifyAvailableMentors, activeLoadByMentor } from './notify';
-import { sendStudentReminderEmail } from './email';
+import { sendStudentReminderEmail, type StudentEmailKind } from './email';
 import { notifySuiviRequestDiscord } from '@/lib/discord/suiviWebhook';
 import { previewText } from './plainText';
 import type { SuiviUser, SuiviViewerRole } from './access';
@@ -119,6 +119,8 @@ export interface RequestInput {
   need: string;
   goalType: MentorshipGoalType;
   availability?: string;
+  /** L'élève accepte d'être prévenu par e-mail (case cochée par défaut) */
+  emailReminders?: boolean;
 }
 
 export async function createRequest(user: SuiviUser, input: RequestInput): Promise<Result<{ id: string }>> {
@@ -160,7 +162,8 @@ export async function createRequest(user: SuiviUser, input: RequestInput): Promi
     goalType: input.goalType,
     availability,
     roomKey: crypto.randomBytes(16).toString('hex'),
-    lastStudentActivityAt: new Date()
+    lastStudentActivityAt: new Date(),
+    emailRemindersOff: input.emailReminders === false
   });
 
   // Aucun point pour une demande : on ne gamifie jamais le fait de demander de l'aide.
@@ -903,45 +906,86 @@ export async function emailReminder(m: IMentorship, viewer: SuiviViewerRole, use
     return fail(429, `Une relance par e-mail a déjà été envoyée. Prochaine possible le ${blockedUntil.toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' })}.`);
   }
 
-  const student = await User.findById(m.student).select('email username').lean<{ email?: string; username: string }>();
-  if (!student?.email) return fail(409, 'Cet élève n’a pas d’adresse e-mail.');
+  const r = await deliverStudentEmail(m, user.username, 'reminder');
+  if (r === 'no_email') return fail(409, 'Cet élève n’a pas d’adresse e-mail.');
+  if (r === 'busy') return fail(429, 'Une relance par e-mail vient déjà d’être envoyée.');
+  if (r === 'failed') return fail(502, 'L’e-mail n’a pas pu être envoyé. Réessaie plus tard.');
 
-  // On réserve le créneau AVANT l'envoi : deux clics simultanés n'envoient qu'un e-mail
+  await systemMessage(m, `Rappel envoyé par e-mail par ${user.username}.`, { meta: { event: 'email_reminder' } });
+  ping(m);
+  return { ok: true, data: { nextAt: new Date(m.emailReminderAt!.getTime() + EMAIL_REMINDER_COOLDOWN_HOURS * 3600 * 1000).toISOString() } };
+}
+
+/**
+ * Envoie l'e-mail à l'élève en réservant le créneau AVANT l'envoi : deux
+ * clics simultanés, ou un clic et le cron, n'envoient qu'un seul e-mail.
+ * Commun à la relance du bénévole et aux envois automatiques.
+ */
+async function deliverStudentEmail(
+  m: IMentorship,
+  mentorName: string,
+  kind: StudentEmailKind
+): Promise<'sent' | 'no_email' | 'busy' | 'failed'> {
+  const student = await User.findById(m.student).select('email username').lean<{ email?: string; username: string }>();
+  if (!student?.email) return 'no_email';
+
   const now = new Date();
   const reserved = await Mentorship.updateOne(
     {
       _id: m._id,
+      emailRemindersOff: { $ne: true },
       $or: [
         { emailReminderAt: { $exists: false } },
+        { emailReminderAt: null },
         { emailReminderAt: { $lte: new Date(now.getTime() - EMAIL_REMINDER_COOLDOWN_HOURS * 3600 * 1000) } }
       ]
     },
     { $set: { emailReminderAt: now } }
   );
-  if (reserved.modifiedCount === 0) return fail(429, 'Une relance par e-mail vient déjà d’être envoyée.');
+  if (reserved.modifiedCount === 0) return 'busy';
 
   let sent = false;
   try {
     sent = await sendStudentReminderEmail({
       to: student.email,
       studentName: student.username,
-      mentorName: user.username,
+      mentorName,
       subject: m.subject,
-      mentorshipId: id(m._id)
+      mentorshipId: id(m._id),
+      kind
     });
   } catch (error) {
-    console.error('Erreur relance e-mail suivi:', error);
+    console.error('Erreur e-mail suivi:', error);
   }
   if (!sent) {
     // Échec d'envoi : on libère le créneau pour pouvoir réessayer
     await Mentorship.updateOne({ _id: m._id, emailReminderAt: now }, { $unset: { emailReminderAt: 1 } });
-    return fail(502, 'L’e-mail n’a pas pu être envoyé. Réessaie plus tard.');
+    return 'failed';
   }
-
   m.emailReminderAt = now;
-  await systemMessage(m, `Rappel envoyé par e-mail par ${user.username}.`, { meta: { event: 'email_reminder' } });
+  return 'sent';
+}
+
+/**
+ * Envoi automatique (cron), avec les mêmes garde-fous que la relance du
+ * bénévole : accord de l'élève, une relance au plus toutes les 72 h.
+ * Tracé dans la conversation pour que le bénévole sache que l'élève a été prévenu.
+ */
+export async function autoEmailStudent(m: IMentorship, kind: StudentEmailKind): Promise<boolean> {
+  if (m.emailRemindersOff || !m.mentor || m.status !== 'active') return false;
+  if (nextEmailReminderAt(m.emailReminderAt)) return false;
+  const mentorName = await usernameOf(m.mentor);
+  const r = await deliverStudentEmail(m, mentorName, kind);
+  if (r !== 'sent') return false;
+  await systemMessage(
+    m,
+    kind === 'reply'
+      ? 'Un e-mail a prévenu l’élève qu’une réponse l’attend.'
+      : 'Un e-mail de rappel a été envoyé à l’élève.',
+    { meta: { event: 'email_auto' } }
+  );
   ping(m);
-  return { ok: true, data: { nextAt: new Date(now.getTime() + EMAIL_REMINDER_COOLDOWN_HOURS * 3600 * 1000).toISOString() } };
+  return true;
 }
 
 /** L'élève accepte ou refuse les relances par e-mail pour ce suivi */

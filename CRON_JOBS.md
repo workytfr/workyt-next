@@ -35,6 +35,10 @@ entre 21 h 30 et 8 h, au plus 2 par élève et par jour, et seulement pour les
 types qu'il a laissés activés dans l'app. L'hiver elles arrivent une heure
 plus tôt (17 h, 19 h 30, 16 h), ce qui reste dans la plage autorisée.
 
+Les e-mails « ton bénévole t'a répondu » (suivi) n'ont pas de tâche à eux :
+ils passent avec « Évaluations expirées », au plus une fois par heure, et
+avec « Suivi : quotidien ».
+
 Format de l'horaire : `minute heure jour-du-mois mois jour-de-semaine`
 (0 = dimanche, 1 = lundi, 3 = mercredi).
 

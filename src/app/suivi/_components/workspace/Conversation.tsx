@@ -252,7 +252,7 @@ export default function Conversation({ detail, messages, myId, typingUsers, star
             )}
             </div>
 
-            <Composer detail={detail} startTyping={startTyping} stopTyping={stopTyping} onSent={onSent} />
+            <Composer detail={detail} messages={messages} startTyping={startTyping} stopTyping={stopTyping} onSent={onSent} />
         </div>
     );
 }
@@ -794,13 +794,47 @@ function CheckinCard({ m, open, mentorshipId, onSent }: { m: Message; open: bool
 
 /* ─── Zone de saisie ─── */
 
+/**
+ * Premier message du bénévole, prêt à personnaliser : c'est le même pour tout
+ * le monde (se présenter, montrer qu'on a lu, poser la première question), et
+ * c'est souvent celui qui décide si l'élève revient.
+ */
+function firstMessage(detail: MentorshipDetail): string {
+    const student = detail.student?.username || "";
+    const mentor = detail.mentor?.username || "";
+    const resumed = (detail.mentorHistory?.length || 0) > 1;
+    const need = previewText(detail.need || "", 140);
+    const byGoal: Record<string, string> = {
+        examen: "Ton examen a lieu quand, et sur quels chapitres ?",
+        moyenne: "Tu as un devoir corrigé récent à me montrer ? Une photo suffit, avec le trombone.",
+        comprendre: "C'est quel chapitre exactement, et qu'est-ce qui coince le plus ?",
+        methode: "Comment tu t'organises en ce moment pour travailler à la maison ?",
+        decrochage: "Pas de pression : on va y aller petit à petit, à ton rythme.",
+    };
+    const lines = resumed
+        ? [
+              `Salut ${student} ! Je suis ${mentor}, je reprends ton suivi en ${detail.subject}.`,
+              "J'ai lu tout votre historique : on continue là où vous en étiez.",
+              "Dis-moi où tu en es depuis votre dernier échange ?",
+          ]
+        : [
+              `Salut ${student} ! Je suis ${mentor}, bénévole sur Workyt, et je vais t'accompagner en ${detail.subject}.`,
+              need ? `J'ai bien lu ta demande : « ${need} »` : "J'ai bien lu ta demande.",
+              byGoal[detail.goalType] || "Pour bien démarrer, dis-moi où tu en es et ce qui te bloque le plus.",
+              "Réponds-moi quand tu peux, je repasse régulièrement.",
+          ];
+    return lines.join("\n\n").slice(0, MAX_MESSAGE_LENGTH);
+}
+
 function Composer({
     detail,
+    messages,
     startTyping,
     stopTyping,
     onSent,
 }: {
     detail: MentorshipDetail;
+    messages: Message[];
     startTyping: (words?: number) => void;
     stopTyping: () => void;
     onSent: () => void;
@@ -816,6 +850,7 @@ function Composer({
     // Dessin en cours : gardé tant que le message n'est pas parti, pour le reprendre
     const [boardDoc, setBoardDoc] = useState<BoardDoc | null>(null);
     const lastTyping = useRef(0);
+    const [suggestionDismissed, setSuggestionDismissed] = useState(false);
 
     const onChange = (v: string) => {
         setText(v.slice(0, MAX_MESSAGE_LENGTH));
@@ -861,6 +896,14 @@ function Composer({
     const waiting = detail.status === "pending";
     const readOnly = closed || (waiting && detail.viewer !== "student" && detail.viewer !== "moderator");
     const staff = detail.viewer === "mentor" || detail.viewer === "moderator";
+    // Le bénévole du suivi n'a encore rien écrit : on lui propose un premier message
+    const mentorId = detail.mentor?.id;
+    const showFirstMessage =
+        detail.viewer === "mentor" &&
+        detail.status === "active" &&
+        !suggestionDismissed &&
+        !text.trim() &&
+        !messages.some((m) => m.author?.id === mentorId && (m.kind === "text" || m.kind === "block"));
 
     if (readOnly) {
         return (
@@ -911,6 +954,31 @@ function Composer({
         <div className="border-t border-[rgba(26,21,18,0.08)] bg-white px-3 pb-3 pt-2 sm:px-4">
             {/* Aligné sur le fil de messages, même en plein écran */}
             <div className="mx-auto w-full max-w-4xl">
+                {showFirstMessage && (
+                    <div className="mb-2 rounded-2xl border border-[rgba(255,106,26,0.25)] bg-[rgba(255,106,26,0.05)] p-3">
+                        <div className="flex items-baseline justify-between gap-3">
+                            <span className="text-xs font-semibold">Ton premier message, prêt à personnaliser</span>
+                            <button
+                                type="button"
+                                onClick={() => setSuggestionDismissed(true)}
+                                className="text-[11px] text-[rgba(26,21,18,0.5)] hover:text-[var(--wk-ink)]"
+                            >
+                                Non merci
+                            </button>
+                        </div>
+                        <p className="mt-1.5 line-clamp-3 whitespace-pre-line text-xs leading-relaxed text-[rgba(26,21,18,0.65)]">{firstMessage(detail)}</p>
+                        <button
+                            type="button"
+                            onClick={() => {
+                                onChange(firstMessage(detail));
+                                requestAnimationFrame(() => field.ref.current?.focus());
+                            }}
+                            className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[var(--wk-ink)] px-3.5 py-1.5 text-xs font-semibold text-white transition-transform duration-150 ease-out active:scale-[0.97]"
+                        >
+                            Utiliser et modifier
+                        </button>
+                    </div>
+                )}
                 {error && (
                     <p role="alert" className="mb-2 flex gap-2 rounded-2xl bg-red-50 px-3 py-2 text-xs leading-relaxed text-red-700">
                         <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" /> {error}

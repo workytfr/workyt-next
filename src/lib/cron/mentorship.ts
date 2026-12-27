@@ -2,7 +2,7 @@ import connectDB from '@/lib/mongodb';
 import Mentorship from '@/models/Mentorship';
 import MentorshipMessage from '@/models/MentorshipMessage';
 import { notify, notifyModerators } from '@/lib/mentorship/notify';
-import { releaseToQueue, advanceDuoStreaks } from '@/lib/mentorship/service';
+import { releaseToQueue, advanceDuoStreaks, autoEmailStudent } from '@/lib/mentorship/service';
 import { emitMentorshipChanged } from '@/lib/realtime/emit';
 import {
   CHECKIN_INTERVAL_DAYS,
@@ -10,7 +10,9 @@ import {
   EXPIRE_PENDING_DAYS,
   MENTOR_REMINDER_DAYS,
   MENTOR_TIMEOUT_DAYS,
-  STUDENT_REMINDER_DAYS
+  STUDENT_REMINDER_DAYS,
+  REPLY_EMAIL_AFTER_HOURS,
+  REPLY_EMAIL_MAX_AGE_DAYS
 } from '@/lib/mentorship/config';
 
 /**
@@ -27,7 +29,10 @@ const ago = (days: number) => new Date(Date.now() - days * DAY);
 
 export async function runMentorshipDaily(): Promise<Record<string, number>> {
   await connectDB();
-  const counts = { escalated: 0, expired: 0, mentorReminded: 0, released: 0, studentReminded: 0, checkins: 0 };
+  const counts = { escalated: 0, expired: 0, mentorReminded: 0, released: 0, studentReminded: 0, studentEmailed: 0, replyEmails: 0, checkins: 0 };
+
+  // 0. Réponses pas vues → e-mail à l'élève (aussi lancé au plus chaque heure par la tâche `evaluations`)
+  counts.replyEmails = (await runMentorshipEmails(false)).replyEmails;
 
   // 1. Demande en file depuis 48 h → la modération est alertée (une fois)
   const late = await Mentorship.find({
@@ -98,6 +103,8 @@ export async function runMentorshipDaily(): Promise<Record<string, number>> {
     await m.save();
     await notify('mentorship_update', String(m.student), String(m.mentor || m.student), String(m._id), 'Ton bénévole t’attend', `Un petit message pour dire où tu en es en ${m.subject} ?`);
     counts.studentReminded++;
+    // La cloche n'atteint que ceux qui reviennent sur le site : l'e-mail, les autres
+    if (await autoEmailStudent(m, 'reminder')) counts.studentEmailed++;
   }
 
   // 5. Points d'étape toutes les 2 semaines
@@ -121,6 +128,42 @@ export async function runMentorshipDaily(): Promise<Record<string, number>> {
   }
 
   return counts;
+}
+
+/**
+ * Le bénévole a répondu, l'élève n'a pas ouvert son suivi depuis : un e-mail
+ * le prévient, une seule fois par réponse. La plupart des élèves ferment
+ * l'onglet après leur demande et ne voient jamais la cloche du site.
+ * Lancé au plus chaque heure par la tâche `evaluations` (cron de chaque minute), pour tenir le délai de 24 h.
+ */
+export async function runMentorshipEmails(connect = true): Promise<{ replyEmails: number }> {
+  if (connect) await connectDB();
+  const now = Date.now();
+  const unseen = await Mentorship.find({
+    status: 'active',
+    mentor: { $ne: null },
+    emailRemindersOff: { $ne: true },
+    lastMentorActivityAt: {
+      $lte: new Date(now - REPLY_EMAIL_AFTER_HOURS * 3600 * 1000),
+      $gte: new Date(now - REPLY_EMAIL_MAX_AGE_DAYS * DAY)
+    },
+    $expr: {
+      $and: [
+        // Le bénévole a parlé en dernier…
+        { $gt: ['$lastMentorActivityAt', { $ifNull: ['$lastStudentActivityAt', new Date(0)] }] },
+        // … l'élève n'a pas ouvert le suivi depuis…
+        { $gt: ['$lastMentorActivityAt', { $ifNull: ['$lastReadAt.student', new Date(0)] }] },
+        // … et aucun e-mail ne l'a encore prévenu de cette réponse
+        { $gt: ['$lastMentorActivityAt', { $ifNull: ['$emailReminderAt', new Date(0)] }] }
+      ]
+    }
+  }).limit(200);
+
+  let replyEmails = 0;
+  for (const m of unseen) {
+    if (await autoEmailStudent(m, 'reply')) replyEmails++;
+  }
+  return { replyEmails };
 }
 
 export async function runMentorshipWeekly() {

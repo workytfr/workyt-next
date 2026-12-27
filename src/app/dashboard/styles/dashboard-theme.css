@@ -597,8 +597,14 @@
   cursor: pointer;
 }
 
-.dash-card-interactive:hover {
-  transform: translateY(-2px);
+/* Soulèvement au survol réservé à la souris : sur mobile, le tap le figeait */
+@media (hover: hover) and (pointer: fine) {
+  .dash-card-interactive:hover {
+    transform: translateY(-2px);
+  }
+}
+.dash-card-interactive:active {
+  transform: scale(0.99);
 }
 
 .dash-card-header {
