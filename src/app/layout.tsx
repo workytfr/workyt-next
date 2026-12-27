@@ -8,16 +8,23 @@ import ClientProviders from "@/components/ClientProviders";
 import Footer from "@/components/home/footer";
 import { ReactNode } from "react";
 import { Metadata, Viewport } from "next";
-import { Funnel_Display, Montserrat } from "next/font/google";
+import localFont from "next/font/local";
 
-const funnelDisplay = Funnel_Display({
-    subsets: ["latin"],
+// Polices servies par le site lui-même (sous-ensemble latin de Google Fonts) :
+// le serveur de build de l'hébergeur n'arrive pas toujours à joindre
+// fonts.googleapis.com, et next/font/google faisait alors échouer tout le build.
+const funnelDisplay = localFont({
+    src: "./fonts/FunnelDisplay-Variable-latin.woff2",
+    weight: "300 800",
+    style: "normal",
     variable: "--font-funnel-display",
     display: "swap",
 });
 
-const montserrat = Montserrat({
-    subsets: ["latin"],
+const montserrat = localFont({
+    src: "./fonts/Montserrat-Variable-latin.woff2",
+    weight: "100 900",
+    style: "normal",
     variable: "--font-montserrat",
     display: "swap",
 });
